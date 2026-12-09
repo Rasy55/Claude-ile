@@ -1,1 +1,46 @@
-# Kervan
+# Kervan ve Kılıç
+
+Tarayıcıda çalışan, tur bazlı bir orta çağ şehir ve krallık oyunu. Şehrini kur, kervan ve gemilerle ticaret yap, lordlarla entrika çevir, kart savaşları ve kuşatmalarla toprak kazan, tahta otur.
+
+**Oynamak için:** `index.html` dosyasını tarayıcıda aç. Kurulum gerekmez, tek dosyadır.
+
+- Oyuncu kılavuzu: [KILAVUZ.md](KILAVUZ.md)
+- Değişiklik notları: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
+
+## Kaynak kodu
+
+Tek dosyalık (index.html) tarayıcı oyunu. Kaynaklar `src/` altında; `build.py` hepsini tek HTML'de birleştirir.
+
+## Derleme
+    python3 build.py index.html
+
+Gerek duyulan tek şey Python 3. Dış kütüphane yok.
+
+## Dosya sırası (önemli)
+JS dosyaları şu sırayla birleştirilir; sonraki dosyalar öncekilerdeki fonksiyonları sarmalayarak (`{const _f=f; f=function(){...}}`) davranış ekler:
+
+| Dosya | İçerik |
+|---|---|
+| data.js | Sabitler: mallar, şehirler, krallıklar, geçmişler, dil yardımcıları |
+| core.js | Yeni oyun, ekonomi, ticaret, hanedan, ölüm/veraset, savaş ilanı |
+| realm.js | Krallık divanı, koltuklar, savaş katkısı |
+| intrigue.js | Entrika, yasalar, oylamalar, olaylar |
+| turn.js | Tur sonu işleyişi, olay zinciri |
+| battle.js | Emir kartlı meydan savaşı |
+| econ.js | Eserler (liman, katedral…), şenlik, paralı asker |
+| art.js / worldart.js | Şehir ve diyar haritası çizimi (SVG) |
+| ui.js / ui_intr.js | Arayüz, paneller |
+| king.js | Kral modu: vasallar, kendi divanın |
+| goals.js | Hırslar, süreli görevler, başarımlar, puan, tarihçe |
+| tut.js | İlk adımlar görevleri, sekme ipuçları |
+| polish.js | Kayıt yuvaları, ses, mobil ayrıntılar, denge yamaları |
+| content.js | Başlangıç senaryoları, deniz ticareti |
+| war.js | Savaş 2: dizilim, hava, komutan, deneyim, kalıcı el, izci güveni, akıllı düşman, aşamalı kuşatma |
+
+CSS: `style.css` + `bcss.css`; HTML: `body.html` + `bhtml.html`.
+
+## Simgeler
+Simgeler [game-icons.net](https://game-icons.net) (CC BY 3.0; Lorc, Delapouite ve diğerleri). `icons_subset.json` oyunda kullanılanların alt kümesidir. Yeni bir simge adı eklerseniz tam `icons.json` gerekir (npm'deki `@iconify-json/game-icons` paketinden). Dosyayı `build.py`'nin yanına `icons.json` adıyla koyun ya da yolunu `ICONS_JSON` ortam değişkeniyle verin.
+
+## Hata ayıklama
+Tarayıcı konsolunda `__S.G` oyun durumunu, `__S.endTurn()` tur bitirmeyi verir.

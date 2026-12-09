@@ -1,0 +1,71 @@
+<div class="top">
+  <div class="crest" id="crest"></div>
+  <div class="res" id="res"></div>
+  <span class="date" id="date"></span>
+  <button class="pri" id="turnBtn" title="Kısayol: Enter">Turu bitir</button>
+  <button id="helpBtn" aria-label="Nasıl oynanır">?</button>
+</div>
+<main>
+  <section class="stage">
+    <div class="views"><button data-v="sehir" aria-pressed="true">Şehir</button><button data-v="diyar" aria-pressed="false">Diyar</button><span class="info" id="vinfo"></span></div>
+    <div class="trep" id="turnRep" role="status" aria-live="polite"></div>
+    <div class="view" id="vsehir"></div>
+    <div class="view" id="vdiyar" hidden></div>
+  </section>
+  <aside class="side"><div class="tabs" id="tabs" role="tablist"></div><div id="pane"></div></aside>
+</main>
+<p class="credit">Simgeler: game-icons.net (Lorc, Delapouite ve diğerleri), CC BY 3.0. Oyun her tur sonunda bu tarayıcıya kaydedilir.</p>
+
+<div class="ov" id="dlg"><div class="box"><h2 id="dlgT"></h2><div id="dlgB"></div><div class="opts" id="dlgA"></div></div></div>
+
+<div class="ov" id="startOv"><div class="box" style="max-width:780px">
+  <h2>Kervan ve Kılıç</h2>
+  <p>1312 yılı. Kingdom of Whitebrook’a bağlı küçük bir nehir kenti olan Blackwater’ın lordusun. Şehrini büyüt, halkını doyur, kervanlarını yollara çıkar, lordlarla evlilik ve ittifak kur, gerekirse kılıcını çek. Sadık bir vasal olarak yükselebilir, tahta göz dikebilir ya da bağımsızlığını ilan edebilirsin.</p>
+  <div id="contBox"></div>
+  <h3>Lordunun adı</h3>
+  <input type="text" id="lname" value="Alaric" maxlength="18" aria-label="Lordun adı">
+  <h3>Geçmişi</h3>
+  <div class="backs" id="backs"></div>
+  <div class="row"><button class="pri" id="startBtn">Blackwater’a git</button></div>
+</div></div>
+
+<div class="ov" id="help"><div class="box">
+  <h2>Nasıl oynanır</h2>
+  <p>Oyun tur bazlı; bir tur bir mevsim. Turunda inşa et, ticaret yap, diplomasi yürüt, ordunu yönet; hazır olunca <b>Turu bitir</b>’e bas (Enter).</p>
+  <h3>Şehir</h3>
+  <ul><li>Boş arsaya tıkla, bina kur. Her bina yalnızca kendi arsasına kurulur: tarla, orman, dağ, nehir kıyısı, sur içi ya da sur dışı.</li>
+  <li>Binalar işçi ister. Köylüler tarlada, zanaatkârlar atölyede, tüccarlar pazarda, din adamları kilisede çalışır. İş açtıkça köylüler zanaatkâra ve tüccara dönüşür.</li>
+  <li>Üretim zincirleri: buğday → değirmen → un → fırın → ekmek; yün → dokumacı → kumaş; demir + odun → demirci → silah; buğday → bira evi → bira.</li>
+  <li>Tarlalar yazın bol, kışın az verir. Kış için ambar doldur; ambar depoyu büyütür ve yiyeceğin bozulmasını azaltır.</li></ul>
+  <h3>Halk</h3>
+  <ul><li>Her sınıf yemek ister; ayrıca bira, tuz, kumaş, şarap gibi istekleri vardır. Karşılanmazsa memnuniyet düşer.</li>
+  <li>Şehir büyüdükçe dertler artar: veba, yangın, lonca ve soylu talepleri, isyan, komplo.</li></ul>
+  <h3>Ticaret</h3>
+  <ul><li>Pazar sekmesinde mallarını en iyi fiyatı veren şehre sat, eksiklerini en ucuz yerden al. Her şehrin fiyatı kendi stoğuna göre değişir.</li>
+  <li>Kervan kapasiten sınırlı; pazar yerini büyütmek ve ticaret becerin kapasiteyi artırır. Ticaret anlaşmaları gümrüğü düşürür. Savaştığın devletle ticaret yapamazsın.</li></ul>
+  <h3>Diplomasi ve krallık</h3>
+  <ul><li>Whitebrook kralına vergi ödersin; savaşlarında senden asker ister. Kral seni severse lütufta bulunur.</li>
+  <li>Lordlara hediye gönder, ticaret anlaşması yap, çocuklarını evlendir. Kraliyet ailesiyle evlilik hanedanına taht hakkı verir.</li>
+  <li>Kral varissiz ölürse meclis toplanır: ünün ve taht hakkın yüksekse taç senin olur. Ya da bağımsızlık ilan et, beş şehre ulaş ve kendini taçlandır.</li></ul>
+  <h3>Savaş</h3>
+  <ul><li>Kışlada asker yaz (altın, silah ve köylü gerekir). Diyar haritasında bir şehre tıkla ve ordunu yürüt.</li>
+  <li>Meydan savaşı: önce <b>dizilim</b> seç (dengeli, okçular önde, kanatta pusu, derin saflar). Sonra her safhada elindeki 4 karttan birini oyna; oynadığın kartın yerine yenisi gelir.</li>
+  <li><b>İzci raporu</b> düşmanın bu safhadaki emrini tahmin eder ve ne kadar emin olduğunu söyler. Her kartta, izci haklıysa iki tarafın tahmini kaybı yazar. ▲ çipleri kartın üstün geldiği emirleri, ▼ çipleri yenildiğini gösterir.</li>
+  <li>5 safha sonunda morali yüksek olan kazanır; morali sıfırlanan ya da askerinin %90’ını yitiren hemen bozulur. Otomatik savaş izci raporunu iyi kullanamaz; elle oynamak daha iyi sonuç verir.</li>
+  <li><b>Hava</b> (yağmur, çamur, kar, sis, sıcak) ve arazi bazı kartları zayıflatır. <b>Komutan</b> (sen ya da 16 yaşını geçmiş çocuğun) bir kartta uzmandır (★, %20 güçlü). Ordu savaştıkça <b>deneyim</b> kazanır (en çok ★★★).</li>
+  <li><b>Kuşatma:</b> düşman şehrine varınca kuşatma başlar. Şehrin erzakı her tur azalır; erzak biterse garnizon erir ve şehir teslim olabilir. Mancınık kur ve lağım kaz: surda gedik açılır. Teslim çağrısı gönderebilirsin. Ama kampta hastalık her tur artar ve erzak parası ödersin.</li>
+  <li><b>Hücum</b> özel kartlarla oynanır: Merdivenler, Koçbaşı, gedik %50’yi geçince Gedikten Hücum. Savunan Kaynar Yağ, Sur Okçuları ve Huruç kullanır. Gedik büyüdükçe savunma zayıflar.</li>
+  <li>Blackwater kuşatılırsa sur dışındaki işler durur ve ticaret kesilir. Yiyecek biterse şehir düşer.</li></ul>
+  <h3>Hedefler</h3>
+  <ul><li>Üçüncü turda bir <b>hırs</b> seçersin (tüccar, fatih, saray, taç, bayındır). Her hırsın üç aşaması vardır; son aşama oyunu kazandırır.</li>
+  <li>Sol üstteki görev kartı 8 tur süreli küçük işler verir; başarırsan ödül alırsın. Başarımlar ve puan Hanedan sekmesinde, oyun sonunda tarihçede görünür.</li></ul>
+  <h3>Senaryolar</h3>
+  <ul><li><b>Nehir lordu:</b> sakin başlangıç. <b>Sınır beyi:</b> Ironcrag’ın vasalısın, savaş ilk gün başlar. <b>Sürgün varis:</b> bağımsızsın, Whitebrook tahtında hakkın var ama eski kral sana düşman.</li></ul>
+  <h3>Deniz ticareti</h3>
+  <ul><li>Nehir Limanı’nı kurunca Pazar sekmesinde gemi gönderebilirsin. Gemi kervan kapasitesini harcamaz, birkaç tur sonra uzak pazardan kârla döner.</li>
+  <li>Fırtınada batabilir ya da korsana yakalanabilir; refakat parası riski üçte birine indirir.</li></ul>
+  <h3>Kral olunca</h3>
+  <ul><li>Taç giyince Diplomasi sekmesinde kendi divanını kurarsın: yasaları (vergi, asker, otorite) belirler, koltuklara lord atar, vasallarından asker toplar, toprak bağışlarsın.</li>
+  <li>Vasal sadakati 18’in altına düşerse vasal seni terk eder. Adil yasalar, koltuk ve toprak sadakati artırır.</li></ul>
+  <div class="row"><button class="pri" id="helpClose">Anladım</button></div>
+</div></div>

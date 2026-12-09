@@ -1,0 +1,63 @@
+# Değişiklik notları
+
+## Sürüm 1.1: Savaş alanı
+**Kart savaşı**
+- El artık kalıcı: 4 kart, oynanan kartın yerine yenisi gelir.
+- İzci raporu güven yüzdesi verir ve muhtemel emri adıyla söyler.
+- Her kartta tahmini kayıp ve gücün hangi birliklerden geldiği yazar.
+- Savaşın nasıl bittiği ekranda ve sonuçta yazılı.
+- Düşman artık senin elini tartarak oynar. Otomatik savaş izci raporunu iyi kullanamaz, elle oynamak daha iyi sonuç verir. Simülasyonda eşit güçte otomatik %51, iyi oyun %61, izciyi doğru okuyan %99 kazandı.
+
+**Derinlik**
+- Savaş öncesi 4 dizilim.
+- Mevsime göre 6 hava durumu; yağmur ve karın görsel efektleri var.
+- Komutan seçimi (sen ya da çocukların): uzmanlık kartı, beceri gelişimi, yaralanma.
+- Ordu deneyimi: 4 kademe.
+
+**Kuşatma**
+- Erzak, gedik, kamp hastalığı ve günlük erzak gideri.
+- Mancınık, lağım, teslim çağrısı.
+- Altı özel hücum kartı ve sur görseli.
+- Kuşatma altın ve odun harcatarak geç oyunda biriken altına bir kullanım alanı açar.
+
+
+## Sürüm 1.0.1 — doğrulama turu düzeltmeleri
+Yapay zekâ oyuncularla iki uzun deneme (Sınır beyi 50 tur, Sürgün varis 55 tur, telefonda) sonrası:
+- İlk turda kurulan eserin (ör. Nehir Limanı) kayda geçmemesi ve iki kez ücret alması düzeltildi.
+- Pazar arbitrajı daha da kısıldı: mesafe maliyeti %4 → %7/durak, alım-satım fiyatı daha hızlı kayar.
+- Deniz ticareti: miktar stoğa kırpılır, tahmin yakın pazar fiyatına göre (taban fiyatın %70–110'u), korsan sonucu açıkça zarar olarak yazılır.
+- Tımar satın alma bağımsızken de mümkün (komşu krallıkların vasallarından, kral görüşü −20); düğme pasifse nedeni yazılır.
+- Sınır beyi: açılış günlüğü doğru efendiyi yazar, başlangıç altını paralı askere yeter.
+- Sürgün varis: "senin efendin" satırı kaldırıldı.
+- Barıştan sonra ordu yabancı şehirde kalmışsa da eve döner.
+- "Kendi seferimi yapacağım" sözü meydan savaşı kazanmakla da tutulur; koşul metinde yazılı.
+- Görev bitimine 2 tur kala uyarı; otomatik alım çok altın yakarsa uyarı.
+- Pazar düğmelerinde "birim fiyat" ifadesi, hırs penceresinde "Bir yıl geçti" yerine doğru metin, koltuk mesajında ses uyumu.
+
+## Sürüm 1.0 — "Kervan ve Kılıç" (Aralık 2026)
+
+### Yeni
+- **Başlangıç senaryoları:** Nehir lordu, Sınır beyi, Sürgün varis.
+- **Deniz ticareti:** limandan iki uzak pazara gemi seferi, fırtına/korsan riski, refakat; "Deniz aslanı" başarımı.
+- **Hedef sistemi:** 5 hırs × 3 aşama, süreli görevler, 22+ başarım, puan ve rütbe, oyun sonu tarihçesi, en iyi skorlar.
+- **Kral modu:** kendi divanın, yasalar, koltuk atamaları, vasal sadakati, asker toplama, toprak bağışı, vasal olayları, taç sonrası koalisyonlar.
+- **İlk adımlar:** 8 ödüllü öğretici görev ve sekme ipuçları.
+- **Cila:** 3 kayıt yuvası, otomatik kayıt, ses efektleri, diplomasi hızlı geçiş çipleri, lord şehri satın alma, yeni olaylar.
+- Oyunun adı "Kervan ve Kılıç" oldu.
+
+### Denge
+- Al–sat arbitrajı kapatıldı (fiyat makası, oyuncu alımı stoğu iki kat oynatır).
+- Hediyelerin gücü azaltıldı, aynı lorda sık hediye azalan getiri verir.
+- Vasal gelirine şehir başına tavan.
+- Erken ölümler azaltıldı; oyuncunun ölüm olasılığı 45 yaş altı yarıya indi.
+- Kuşatma, sur ve garnizona göre yavaşladı.
+- Turda en fazla iki isteğe bağlı açılır pencere.
+- Barış teklifi tekrarına bekleme süresi.
+
+### Düzeltmeler
+- Yiyecek göstergesi ile danışman uyarıları artık aynı tahmini kullanıyor.
+- Tur raporunda tekrarlayan satırlar giderildi.
+- Aynı adlı varise "II" eklenir; kadın–kadın evlilik önerisi giderildi; Türkçe ek uyumu (ör. "Şansölyesi").
+- Savaş kartları kısa ekranlarda kesilmiyor; yapay zekâ aynı kartı üst üste oynamıyor.
+- Barıştan sonra ordu yürümeye devam etmiyor; şehri kalmamış kral listeden çıkıyor.
+- Etiketsiz düğmelere erişilebilir adlar eklendi.
