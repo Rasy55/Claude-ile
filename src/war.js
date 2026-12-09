@@ -97,6 +97,7 @@ async function mySiegeTick(){const a=G.army,c=C(a.siege.city),s=sInit(a.siege,c)
   if(c.gar<8||(s.food<=0&&R()<.35)){log(`${c.name} açlık ve çaresizlikle kapılarını açtı!`,'g');chron(`${c.name} kuşatma sonunda teslim oldu.`);capture(c,myK(),'p');a.siege=null;afterBattle(true,c.k,false)}}
 {const _m=myArmyTick;myArmyTick=async function(){const a=G.army;if(a.siege&&tot(a.u)){const c=C(a.siege.city);if(!isEnemy(myK(),c.k)){c.siege=null;a.siege=null;return}return mySiegeTick()}return _m()}}
 assault=async function(){const a=G.army;if(!a.siege)return;const c=C(a.siege.city),s=sInit(a.siege,c),br=breachOf(s,c);
+  const ok=await UI.ask(`${c.name}’${hv(c.name,'a')} hücum`,`<p>Ordun (${f0(tot(a.u))} asker) ${f0(c.gar)} kişilik garnizona hücum edecek.</p><ul class="why"><li class="${br>=.5?'up':'dn'}">Gedik %${f0(br*100)}${br>=.5?': Gedikten Hücum kartı açık':': surlar hâlâ sağlam, savunma güçlü'}</li><li class="${s.food<35?'up':'dn'}">Şehrin erzakı %${f0(s.food)}${s.food<35?': savunanlar aç, morali düşük':''}</li><li>Atlılar sur önünde savaşamaz.</li></ul><p class="sub">Hücum püskürtülürse ordun kayıp verir ama kuşatma sürer.</p>`,[{t:'Hücum!',v:1,pri:1},{t:'Biraz daha bekle',v:0}]);if(!ok)return;
   const gar=mixArmy(c.k,Math.max(8,Math.round(c.gar)));const D=side(c.k,gar,{def:true,wall:Math.round(c.walls*(1-br)*10)/10});D.mor=Math.max(30,D.mor-(s.food<=0?30:s.food<35?12:0));
   const bt=newBattle(side('me',a.u),D,c.terr,{place:c.name,siege:{breach:br}});bt.me='A';
   const win=await UI.runBattle(bt,false);a.u={...bt.A.army};c.gar=tot(bt.D.army);afterBattle(win==='A',c.k,false);
@@ -105,7 +106,7 @@ assault=async function(){const a=G.army;if(!a.siege)return;const c=C(a.siege.cit
 async function siegeAct(k){const a=G.army;if(!a.siege)return;const c=C(a.siege.city),s=sInit(a.siege,c);
   if(k==='eng'){if(s.eng+s.engQ>=3||!canPay(ENG))return;pay(ENG);s.engQ++;log('Mancınık yapımı başladı; gelecek tur ateşe hazır.')}
   if(k==='mine'){if((s.cd.mine||0)>G.turn||!canPay(MINE)||!c.walls)return;pay(MINE);s.cd.mine=G.turn+3;const ch=.45+(genOf().sav-5)*.04;
-    if(R()<ch){s.wall=Math.max(0,s.wall-s.wmax*.35);log('Lağımcılar surun altını oydu: bir burç çöktü!','g')}else{a.u.H=Math.round(a.u.H*.95);a.u.M=Math.round(a.u.M*.95);log('Lağım fark edildi; savunanlar tüneli su ile doldurdu. Kayıplar var.','r')}}
+    if(R()<ch){s.wall=Math.max(0,s.wall-s.wmax*.35);log('Lağımcılar surun altını oydu: bir burç çöktü!','g');await UI.ask('Lağım',`<p>Lağımcılar surun altını oydu; bir burç çöktü! Gedik şimdi <b>%${f0(breachOf(s,c)*100)}</b>.</p>`,[{t:'Güzel',v:1,pri:1}])}else{a.u.H=Math.round(a.u.H*.95);a.u.M=Math.round(a.u.M*.95);log('Lağım fark edildi; savunanlar tüneli su ile doldurdu. Kayıplar var.','r');await UI.ask('Lağım',`<p>Savunanlar tüneli fark edip suyla doldurdu. Kalkanlı ve mızrakçılarından birkaçını kaybettin.</p>`,[{t:'Tamam',v:1,pri:1}])}}
   if(k==='parley'){if((s.cd.parley||0)>G.turn)return;s.cd.parley=G.turn+2;const ch=surrChance(s,c);
     const v=await UI.ask('Teslim çağrısı',`<p>${esc(c.name)} komutanına haber gönderiyorsun: kapıları açarsa kimseye dokunulmayacak.</p><p>Kabul şansı: <b>%${ch}</b> <small class="sub">(açlık, gedik, ordu üstünlüğü ve diplomasi becerine göre)</small></p>`,[{t:'Haberciyi gönder',v:1,pri:1},{t:'Vazgeç',v:0}]);
     if(!v){s.cd.parley=0;return}

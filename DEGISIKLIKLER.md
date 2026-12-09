@@ -14,6 +14,13 @@
 - Komutan seçimi (sen ya da çocukların): uzmanlık kartı, beceri gelişimi, yaralanma.
 - Ordu deneyimi: 4 kademe.
 
+**Testten sonra**
+- Küçük ordunun morali kayıplarda daha yavaş çöker.
+- Savaş ilanı penceresi artık ilk çarpışmadan önce çıkar.
+- Hücumdan önce gedik ve erzak durumunu gösteren onay penceresi.
+- Lağımın sonucu pencereyle bildirilir.
+- Orta boy ekranlarda kartlar kesilmez.
+
 **Kuşatma**
 - Erzak, gedik, kamp hastalığı ve günlük erzak gideri.
 - Mancınık, lağım, teslim çağrısı.

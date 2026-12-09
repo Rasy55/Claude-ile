@@ -94,3 +94,4 @@
 @media (prefers-reduced-motion:reduce){.rain,.snow{animation:none}}
 @media(min-width:701px){.hand{grid-template-columns:repeat(4,minmax(0,1fr))}.card h4{font-size:15px}}
 @media(max-width:700px){.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.card p{display:none}.card.form p{display:block}.card svg{height:56px}.card .pv{font-size:11px}}
+@media (max-height:900px) and (min-width:701px){.card p{-webkit-line-clamp:1}.card .pv{margin:0}.hand{align-items:start}}

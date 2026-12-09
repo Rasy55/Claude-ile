@@ -100,16 +100,18 @@ async function liegeTick(){if(G.indep||G.over)return;const kid=G.kings[G.liege];
   if(king.op<-50&&!isEnemy(G.liege,'oyuncu')&&R()<.1){await UI.ask('Hain ilan edildin',`<p>Kral ${esc(king.name)} seni hain ilan etti ve ordusunu üstüne yürüttü. Artık bağımsızsın, ister istemez.</p>`,[{t:'Savaşa hazırlan',v:1,pri:1}]);declareIndependence()}}
 /* =============== tur =============== */
 let BUSY=false;
+async function warMsgShow(){if(G.flags.warMsg){const w=G.wars.find(x=>x.id===G.flags.warMsg);G.flags.warMsg=0;if(w){const mine=w.A.includes(myK())?'A':'D';
+      await UI.ask('Savaş!',`<p>${esc(KN(w.A[0]))} ile ${esc(KN(w.D[0]))} arasında savaş başladı.</p><p>Senin tarafın: ${w[mine].map(x=>esc(KS(x))).join(', ')}. Karşı taraf: ${w[mine==='A'?'D':'A'].map(x=>esc(KS(x))).join(', ')}.</p><p class="sub">Diyar haritasında düşman şehrine tıklayıp ordunu yürütebilir, kuşatabilirsin. Blackwater kuşatılırsa surların ve ambarların seni korur.</p>`,[{t:'Anlaşıldı',v:1,pri:1}])}}}
 async function endTurn(){if(!G||G.over||BUSY)return;BUSY=true;UI.busy(true);G.seq0=G.lseq||0;const t0=G.turn,g0=G.pc.gold,p0=popTot();
   try{
     cityTick();mercTick();autoTrade();worldEcon();lordsTick();realmTick();intrigueTick();
     await aiRealms();if(G.over)return;
+    await warMsgShow();
     await warTick();if(G.over)return;
     await myArmyTick();if(G.over)return;
     G.turn++;G.tradeLeft=Math.round(tradeCap()*Math.max(0,1+modSum('trade')));
     if(G.turn%4===0){await yearTick();if(G.over)return}
-    if(G.flags.warMsg){const w=G.wars.find(x=>x.id===G.flags.warMsg);G.flags.warMsg=0;if(w){const mine=w.A.includes(myK())?'A':'D';
-      await UI.ask('Savaş!',`<p>${esc(KN(w.A[0]))} ile ${esc(KN(w.D[0]))} arasında savaş başladı.</p><p>Senin tarafın: ${w[mine].map(x=>esc(KS(x))).join(', ')}. Karşı taraf: ${w[mine==='A'?'D':'A'].map(x=>esc(KS(x))).join(', ')}.</p><p class="sub">Diyar haritasında düşman şehrine tıklayıp ordunu yürütebilir, kuşatabilirsin. Blackwater kuşatılırsa surların ve ambarların seni korur.</p>`,[{t:'Anlaşıldı',v:1,pri:1}])}}
+    await warMsgShow();
     if(G.flags.siegeMsg){const k=G.flags.siegeMsg;G.flags.siegeMsg=0;await UI.ask('Blackwater kuşatıldı!',`<p>${esc(KN(k))} ordusu Blackwater’ı kuşattı. Sur dışındaki tarlalar, ormanlar ve madenler çalışmıyor; ticaret kesildi.</p><p>Ordun şehirdeyse <b>Ordu</b> sekmesinden kuşatmayı kırmayı deneyebilirsin. Yiyecek biterse şehir hızla düşer.</p>`,[{t:'Anlaşıldı',v:1,pri:1}])}
     await liegeTick();await peaceTalks();if(G.over)return;
     await councilTick();if(G.over)return;

@@ -367,6 +367,7 @@ main{display:grid;gap:12px;padding:12px max(10px,1.5vw);max-width:1560px;margin:
 @media (prefers-reduced-motion:reduce){.rain,.snow{animation:none}}
 @media(min-width:701px){.hand{grid-template-columns:repeat(4,minmax(0,1fr))}.card h4{font-size:15px}}
 @media(max-width:700px){.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.card p{display:none}.card.form p{display:block}.card svg{height:56px}.card .pv{font-size:11px}}
+@media (max-height:900px) and (min-width:701px){.card p{-webkit-line-clamp:1}.card .pv{margin:0}.hand{align-items:start}}
 
 </style>
 </head>
@@ -1538,16 +1539,18 @@ async function liegeTick(){if(G.indep||G.over)return;const kid=G.kings[G.liege];
   if(king.op<-50&&!isEnemy(G.liege,'oyuncu')&&R()<.1){await UI.ask('Hain ilan edildin',`<p>Kral ${esc(king.name)} seni hain ilan etti ve ordusunu üstüne yürüttü. Artık bağımsızsın, ister istemez.</p>`,[{t:'Savaşa hazırlan',v:1,pri:1}]);declareIndependence()}}
 /* =============== tur =============== */
 let BUSY=false;
+async function warMsgShow(){if(G.flags.warMsg){const w=G.wars.find(x=>x.id===G.flags.warMsg);G.flags.warMsg=0;if(w){const mine=w.A.includes(myK())?'A':'D';
+      await UI.ask('Savaş!',`<p>${esc(KN(w.A[0]))} ile ${esc(KN(w.D[0]))} arasında savaş başladı.</p><p>Senin tarafın: ${w[mine].map(x=>esc(KS(x))).join(', ')}. Karşı taraf: ${w[mine==='A'?'D':'A'].map(x=>esc(KS(x))).join(', ')}.</p><p class="sub">Diyar haritasında düşman şehrine tıklayıp ordunu yürütebilir, kuşatabilirsin. Blackwater kuşatılırsa surların ve ambarların seni korur.</p>`,[{t:'Anlaşıldı',v:1,pri:1}])}}}
 async function endTurn(){if(!G||G.over||BUSY)return;BUSY=true;UI.busy(true);G.seq0=G.lseq||0;const t0=G.turn,g0=G.pc.gold,p0=popTot();
   try{
     cityTick();mercTick();autoTrade();worldEcon();lordsTick();realmTick();intrigueTick();
     await aiRealms();if(G.over)return;
+    await warMsgShow();
     await warTick();if(G.over)return;
     await myArmyTick();if(G.over)return;
     G.turn++;G.tradeLeft=Math.round(tradeCap()*Math.max(0,1+modSum('trade')));
     if(G.turn%4===0){await yearTick();if(G.over)return}
-    if(G.flags.warMsg){const w=G.wars.find(x=>x.id===G.flags.warMsg);G.flags.warMsg=0;if(w){const mine=w.A.includes(myK())?'A':'D';
-      await UI.ask('Savaş!',`<p>${esc(KN(w.A[0]))} ile ${esc(KN(w.D[0]))} arasında savaş başladı.</p><p>Senin tarafın: ${w[mine].map(x=>esc(KS(x))).join(', ')}. Karşı taraf: ${w[mine==='A'?'D':'A'].map(x=>esc(KS(x))).join(', ')}.</p><p class="sub">Diyar haritasında düşman şehrine tıklayıp ordunu yürütebilir, kuşatabilirsin. Blackwater kuşatılırsa surların ve ambarların seni korur.</p>`,[{t:'Anlaşıldı',v:1,pri:1}])}}
+    await warMsgShow();
     if(G.flags.siegeMsg){const k=G.flags.siegeMsg;G.flags.siegeMsg=0;await UI.ask('Blackwater kuşatıldı!',`<p>${esc(KN(k))} ordusu Blackwater’ı kuşattı. Sur dışındaki tarlalar, ormanlar ve madenler çalışmıyor; ticaret kesildi.</p><p>Ordun şehirdeyse <b>Ordu</b> sekmesinden kuşatmayı kırmayı deneyebilirsin. Yiyecek biterse şehir hızla düşer.</p>`,[{t:'Anlaşıldı',v:1,pri:1}])}
     await liegeTick();await peaceTalks();if(G.over)return;
     await councilTick();if(G.over)return;
@@ -1581,7 +1584,7 @@ function cmult(k,vs,terr){const c=CARD[k];let m=c.iyi[vs]??c.kotu[vs]??1;if(c.ca
 const beats=(a,b)=>(CARD[a].iyi[b]||0)>=1.5;
 const weakTo=(k)=>CK.filter(x=>beats(x,k));
 function chit(ka,kb,A,B,bt){const def=Math.min(.8,CARD[kb].def+(B.def?TERR[bt.terr].def+(B.wall||0)*.06:0));return cpow(ka,A)*cmult(ka,kb,bt.terr)*(1-def)*.3}
-function mloss(cas,start,k,vs){let m=cas*2.2*100/Math.max(60,start);if(beats(vs,k))m+=10;if(beats(k,vs))m-=4;if(k==='komutan')m-=20;return m}
+function mloss(cas,start,k,vs){let m=cas*1.7*100/Math.max(90,start);if(beats(vs,k))m+=10;if(beats(k,vs))m-=4;if(k==='komutan')m-=20;return m}
 function bAvail(B){const a=CK.filter(k=>{const c=CARD[k];if(c.once&&B.used[k])return false;if(c.mil&&B.mil<c.mil)return false;if(k==='komutan')return true;return cpow(k,B)>=Math.max(3,tot(B.start)*.035)});
   if(!a.some(k=>k!=='komutan')){const best=CK.filter(k=>k!=='komutan'&&!(CARD[k].mil&&B.mil<CARD[k].mil)).reduce((x,y)=>cpow(y,B)>cpow(x,B)?y:x,'genel');a.push(best)}return a}
 const ATKC=['ok','suvari','genel','top','tufek'];
@@ -2985,6 +2988,7 @@ async function mySiegeTick(){const a=G.army,c=C(a.siege.city),s=sInit(a.siege,c)
   if(c.gar<8||(s.food<=0&&R()<.35)){log(`${c.name} açlık ve çaresizlikle kapılarını açtı!`,'g');chron(`${c.name} kuşatma sonunda teslim oldu.`);capture(c,myK(),'p');a.siege=null;afterBattle(true,c.k,false)}}
 {const _m=myArmyTick;myArmyTick=async function(){const a=G.army;if(a.siege&&tot(a.u)){const c=C(a.siege.city);if(!isEnemy(myK(),c.k)){c.siege=null;a.siege=null;return}return mySiegeTick()}return _m()}}
 assault=async function(){const a=G.army;if(!a.siege)return;const c=C(a.siege.city),s=sInit(a.siege,c),br=breachOf(s,c);
+  const ok=await UI.ask(`${c.name}’${hv(c.name,'a')} hücum`,`<p>Ordun (${f0(tot(a.u))} asker) ${f0(c.gar)} kişilik garnizona hücum edecek.</p><ul class="why"><li class="${br>=.5?'up':'dn'}">Gedik %${f0(br*100)}${br>=.5?': Gedikten Hücum kartı açık':': surlar hâlâ sağlam, savunma güçlü'}</li><li class="${s.food<35?'up':'dn'}">Şehrin erzakı %${f0(s.food)}${s.food<35?': savunanlar aç, morali düşük':''}</li><li>Atlılar sur önünde savaşamaz.</li></ul><p class="sub">Hücum püskürtülürse ordun kayıp verir ama kuşatma sürer.</p>`,[{t:'Hücum!',v:1,pri:1},{t:'Biraz daha bekle',v:0}]);if(!ok)return;
   const gar=mixArmy(c.k,Math.max(8,Math.round(c.gar)));const D=side(c.k,gar,{def:true,wall:Math.round(c.walls*(1-br)*10)/10});D.mor=Math.max(30,D.mor-(s.food<=0?30:s.food<35?12:0));
   const bt=newBattle(side('me',a.u),D,c.terr,{place:c.name,siege:{breach:br}});bt.me='A';
   const win=await UI.runBattle(bt,false);a.u={...bt.A.army};c.gar=tot(bt.D.army);afterBattle(win==='A',c.k,false);
@@ -2993,7 +2997,7 @@ assault=async function(){const a=G.army;if(!a.siege)return;const c=C(a.siege.cit
 async function siegeAct(k){const a=G.army;if(!a.siege)return;const c=C(a.siege.city),s=sInit(a.siege,c);
   if(k==='eng'){if(s.eng+s.engQ>=3||!canPay(ENG))return;pay(ENG);s.engQ++;log('Mancınık yapımı başladı; gelecek tur ateşe hazır.')}
   if(k==='mine'){if((s.cd.mine||0)>G.turn||!canPay(MINE)||!c.walls)return;pay(MINE);s.cd.mine=G.turn+3;const ch=.45+(genOf().sav-5)*.04;
-    if(R()<ch){s.wall=Math.max(0,s.wall-s.wmax*.35);log('Lağımcılar surun altını oydu: bir burç çöktü!','g')}else{a.u.H=Math.round(a.u.H*.95);a.u.M=Math.round(a.u.M*.95);log('Lağım fark edildi; savunanlar tüneli su ile doldurdu. Kayıplar var.','r')}}
+    if(R()<ch){s.wall=Math.max(0,s.wall-s.wmax*.35);log('Lağımcılar surun altını oydu: bir burç çöktü!','g');await UI.ask('Lağım',`<p>Lağımcılar surun altını oydu; bir burç çöktü! Gedik şimdi <b>%${f0(breachOf(s,c)*100)}</b>.</p>`,[{t:'Güzel',v:1,pri:1}])}else{a.u.H=Math.round(a.u.H*.95);a.u.M=Math.round(a.u.M*.95);log('Lağım fark edildi; savunanlar tüneli su ile doldurdu. Kayıplar var.','r');await UI.ask('Lağım',`<p>Savunanlar tüneli fark edip suyla doldurdu. Kalkanlı ve mızrakçılarından birkaçını kaybettin.</p>`,[{t:'Tamam',v:1,pri:1}])}}
   if(k==='parley'){if((s.cd.parley||0)>G.turn)return;s.cd.parley=G.turn+2;const ch=surrChance(s,c);
     const v=await UI.ask('Teslim çağrısı',`<p>${esc(c.name)} komutanına haber gönderiyorsun: kapıları açarsa kimseye dokunulmayacak.</p><p>Kabul şansı: <b>%${ch}</b> <small class="sub">(açlık, gedik, ordu üstünlüğü ve diplomasi becerine göre)</small></p>`,[{t:'Haberciyi gönder',v:1,pri:1},{t:'Vazgeç',v:0}]);
     if(!v){s.cd.parley=0;return}

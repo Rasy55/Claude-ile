@@ -15,7 +15,7 @@ function cmult(k,vs,terr){const c=CARD[k];let m=c.iyi[vs]??c.kotu[vs]??1;if(c.ca
 const beats=(a,b)=>(CARD[a].iyi[b]||0)>=1.5;
 const weakTo=(k)=>CK.filter(x=>beats(x,k));
 function chit(ka,kb,A,B,bt){const def=Math.min(.8,CARD[kb].def+(B.def?TERR[bt.terr].def+(B.wall||0)*.06:0));return cpow(ka,A)*cmult(ka,kb,bt.terr)*(1-def)*.3}
-function mloss(cas,start,k,vs){let m=cas*2.2*100/Math.max(60,start);if(beats(vs,k))m+=10;if(beats(k,vs))m-=4;if(k==='komutan')m-=20;return m}
+function mloss(cas,start,k,vs){let m=cas*1.7*100/Math.max(90,start);if(beats(vs,k))m+=10;if(beats(k,vs))m-=4;if(k==='komutan')m-=20;return m}
 function bAvail(B){const a=CK.filter(k=>{const c=CARD[k];if(c.once&&B.used[k])return false;if(c.mil&&B.mil<c.mil)return false;if(k==='komutan')return true;return cpow(k,B)>=Math.max(3,tot(B.start)*.035)});
   if(!a.some(k=>k!=='komutan')){const best=CK.filter(k=>k!=='komutan'&&!(CARD[k].mil&&B.mil<CARD[k].mil)).reduce((x,y)=>cpow(y,B)>cpow(x,B)?y:x,'genel');a.push(best)}return a}
 const ATKC=['ok','suvari','genel','top','tufek'];
