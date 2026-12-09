@@ -52,6 +52,9 @@ EV.push({id:'kisa_ad',              // benzersiz; G.evLast[id] ile 20 tur tekrar
 6. **Rastgelelik:** `R()` kullan, `Math.random` değil (kayıt ve tohum tekrarı bozulur).
 7. **Kayıt uyumu:** yeni durum alanı gerekiyorsa `G.flags.x` ya da `G.x=G.x||…` ile başlat (bkz. `kayit-uyumu`).
 
+7. **Yeni olay, yeni ikilem:** var olan bir olayın adı ve sayıları değiştirilmiş kopyası yeni içerik sayılmaz. Örneğin "kuraklık" varken "sel" yazmak, ancak seçenekleri gerçekten farklı bir karar istiyorsa yenidir. Her yeni olayda olayın sorduğu soruyu tek cümleyle yaz ("Halkı mı doyuracaksın, hazineyi mi koruyacaksın?") ve var olan olaylarla karşılaştır.
+8. **Kazanılanı keyfî alma:** oyuncunun elindekini gerekçesiz alan bir olay ceza gibi hissettirir. Kayıp seçimle gelsin ("Fidyeyi öde ya da kervanı kaybet") ve sınırlı olsun (`denge-olcumu`, adalet kuralları).
+
 ## Zincir olaylar
 Bir olayın sonucu ileride başka bir olayı tetikleyebilir. Bunun için `f` içinde bir bayrak ayarla: `G.flags.kacakci=G.turn+4`. İkinci olayın koşulu bu bayrağı sınasın: `w:()=>G.flags.kacakci&&G.turn>=G.flags.kacakci?25:0`, ve olay çıktığında bayrağı sıfırlasın. Zincirler oyuncuya "seçimlerimin sonucu var" duygusu verir; bu en değerli içerik türüdür.
 
@@ -61,3 +64,5 @@ Bir olayın sonucu ileride başka bir olayı tetikleyebilir. Bunun için `f` iç
 3. Olayı zorla çıkararak gör: konsolda `G.evLast={}` yapıp ilgili olayın `run()`'ını çağır, ya da testte `EV.find(e=>e.id==='x').run()`. Pencereyi masaüstünde ve telefonda ekran görüntüsüyle kontrol et.
 4. 120 turluk bir otomatik oyunda kaç kez çıktığına bak (`tools/sim/ekonomi.js`'yi `G.evLast` sayacak şekilde ya da kısa bir sayaç testiyle). Hiç çıkmıyorsa koşul çok dar, 6'dan fazla çıkıyorsa sık.
 5. `DEGISIKLIKLER.md`'ye "Yeni olay: …" satırı ekle.
+
+*Esinlenilen kaynak: Xyloforge game-detail-bar §5 ve sim-economy rehberi (tekrarsız içerik, kazanılanı geri almama), MIT. Bkz. `.claude/skills/KAYNAKLAR.md`.*

@@ -40,6 +40,37 @@ Oyuncuların çoğu bir oyunu ilk 10 dakikada bırakır. Bu sürede oyuncu üç 
 
 Oyuncu notlarından bu tabloyu doldur ve `docs/oyun-testleri/ilk-on-dakika_<tarih>.md` olarak kaydet. Önceki ölçümle karşılaştır.
 
+## Öğretme ilkeleri
+- **Yaparak öğret, her seferinde tek şey.** Yeni bir eylem önce tek başına ve hatanın bedelsiz olduğu yerde çıksın. Sonra hafif bir baskı altında istensin, en son bilinenlerle birleştirilsin (tanıt → sına → çevir). Aynı anda iki yeni şey öğretme.
+- **İpucu yerinde ve kısa olsun:** ilgili düğmenin yanında tek satır. İpucu, oyuncu işi yapınca kaybolsun (süre dolunca değil). Oyuncu takılırsa, yani birkaç tur ilerleme olmazsa, geri gelsin.
+- **İlk başarısızlıklar yumuşak olsun ve kendini açıklasın:**
+  - İlk kayıplar az bir şeye mal olsun.
+  - Kötü sonuç penceresi nedeni ve tek bir ipucunu söylesin: "Yiyecek bitti: değirmen ya da balıkçı kur, ya da Pazar'dan ekmek al."
+- **Yeni şey ilk karşılaşıldığında öğretilsin.** Bu yalnız oyunun başında değil, sonra da geçerli: ilk savaş, ilk kuşatma, ilk divan toplantısı ve bağımsızlık her biri kısa bir ilk-kez kartıyla gelsin. Hepsi başta anlatılmaz.
+- **Bir kez göster, istenince yeniden göster:**
+  - İlk-kez kartları oyuncu başına bir kez çıksın (`kh_tips` gibi kayıttan ayrı bir anahtarda).
+  - Geri dönen oyuncu bunları atlayabilsin.
+  - Yardım ("?") sayfası her zaman ulaşılabilir olsun.
+- **Başlangıçtan oyuna iki dokunuş:** başlangıç ekranında ayar yığını olmasın. Ad ve köken için varsayılanlar hazır olsun, "Başla" hemen çalışsın.
+
+## Temiz profil denetimi
+`localStorage` temizlenmiş bir tarayıcıyla başla (`tools/tests/ogretici.js` kalıbı). Şunları doğrula:
+- Gerçek kontrole saniyeler içinde ulaşılıyor.
+- Her ilk-kez ipucu **tam bir kez** çıkıyor; ikinci açılışta tekrar etmiyor.
+- Hiçbir ipucu, ilgili sekme açılmadan çıkmıyor.
+
+## Eşikler (gerçek ya da yapay zekâ oyuncu gözlemi için)
+
+| Ölçüt | Sağlıklı | Uyarı | Kritik |
+|---|---|---|---|
+| İlk anlamlı eyleme kadar geçen süre | <15 sn | 15–30 sn | >30 sn |
+| İlk "anladım" anı | <90 sn | 90–180 sn | yok |
+| Öğretici tamamlanma (12 tur) | >%80 | %60–80 | <%60 |
+| 10 dakikada yardım ya da "ne yapacağım" anı | 0–1 | 2–3 | 4+ |
+| Oyuncunun keşfettiği sekme oranı (10 dk) | >%60 | %40–60 | <%40 |
+
+Bu eşikler başlangıç tahminleridir; gerçek oyuncu verisiyle güncelle.
+
 ## Sık iyileştirmeler
 - **Bilgi yükü:** ilk 3 turda yalnız Şehir ve Pazar önemli. Diğer sekmeler görünür ama ipuçları ilk açılışta çıksın; hepsi aynı anda değil.
 - **Neden pasif:** her pasif düğmenin yanında kısa neden (`fiefWhy` kalıbı).
@@ -52,3 +83,5 @@ Oyuncu notlarından bu tabloyu doldur ve `docs/oyun-testleri/ilk-on-dakika_<tari
 1. `tools/tests/ogretici.js` ve `tam-oyun.js` geçmeli.
 2. Yeni başlayan oyuncu testini yeniden çalıştır, huni tablosunu karşılaştır.
 3. Telefonda ilk ekranı ve ilk 3 turu ekran görüntüsüyle kontrol et (`gorsel-dil`).
+
+*Esinlenilen kaynaklar: Xyloforge game-detail-bar §9e (oyuncuya öğretme), gstack-game `/playtest` ölçüt eşikleri. İkisi de MIT. Bkz. `.claude/skills/KAYNAKLAR.md`.*

@@ -20,6 +20,8 @@ Değerler 2026-12'deki ölçümlerdir. Bütçe aşılırsa ya düzelt ya da kull
 | Şehir sahnesindeki öğe sayısı (`nodesCity`) | ~1160 | 1800 |
 | Telefonda yatay taşma (`scrollWidth`) | 390 | ekran genişliği (390) |
 | Tur sonu (120. turda, normal CPU) | ölçülmedi | 300 ms |
+| Tepki: tıklamadan ilk görünür değişikliğe (CPU ×4) | ölçülmedi | 100 ms (ideal <50) |
+| İlk ekran: sayfa açılışından başlangıç ekranına | ölçülmedi | 1 sn |
 
 ## Ölçüm
 - `node tools/tests/performans-telefon.js`: ilk satırda `perf x4 cpu {...}` çizim sürelerini ve öğe sayısını, ardından telefondaki taşmayı yazar.
@@ -41,7 +43,14 @@ Değerler 2026-12'deki ölçümlerdir. Bütçe aşılırsa ya düzelt ya da kull
 - **Tur sonu döngüleri:** her tur bütün şehirler × bütün krallıklar gibi iç içe döngüler. Önceden hesaplanmış komşuluk (`hops`, `pathTo`) kullan, gereksiz `JSON` kopyalarından kaçın.
 - **Kayıt boyutu:** `G.log` ve geçmiş dizileri sınırsız büyümesin. Eski girdileri kırp. `localStorage` sınırı yaklaşık 5 MB, üç yuva var.
 
+## Ölçüm ilkeleri
+- Önce ve sonra ölç, sayıyı raporla. "Daha hızlı hissettiriyor" bir sonuç değildir.
+- En kötü durumu ölç: geç oyun kaydı (`s1.2-gec.json`), en kalabalık panel, savaş sahnesi, telefon ve CPU ×4.
+- Tepki süresinin ölçümü için `oyun-hissi` becerisindeki betiğe bak.
+
 ## Yayın öncesi
 1. `performans-telefon.js` sonuçlarını bütçe tablosuyla karşılaştır.
 2. Bir bütçeyi aşan değişiklik varsa kullanıcıya önce/sonra sayılarıyla bildir.
 3. Bu tablodaki "Şu an" sütununu güncelle.
+
+*Esinlenilen kaynak: Xyloforge game-detail-bar §13–14 (telefonda ölçüm, önce/sonra sayılar), MIT. Bkz. `.claude/skills/KAYNAKLAR.md`.*

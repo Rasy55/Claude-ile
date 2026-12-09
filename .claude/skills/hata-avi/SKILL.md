@@ -7,6 +7,14 @@ description: Kervan ve Kılıç'taki bir hatayı yeniden üretir, kök nedenini 
 
 Amaç yalnız belirtiyi susturmak değil: nedeni bulmak ve aynı hatanın bir daha gelmeyeceğini bir testle güvenceye almak.
 
+## 0. Önce ortamı ele
+Kullanıcı "bozuldu" dediğinde koda dokunmadan önce ortamı kontrol et:
+- Tarayıcı eski, önbellekteki bir sürümü mü gösteriyor?
+- Yayınlanan sürüm (artifact) ile depodaki `index.html` aynı mı?
+- Kullanıcı başka bir kayıt yuvasında mı?
+
+Bulduğunu söyle. Önceki bir açıklaman yanlış çıktıysa bunu bir sonraki raporda açıkça düzelt.
+
 ## 1. Yeniden üret
 Hatanın gerçekten olduğunu kendi gözünle görmeden düzeltmeye başlama.
 - **Hızlı deneme düzeneği:** Playwright ile oyunu aç, `__S` üzerinden durumu kur, sonucu oku:
@@ -45,8 +53,16 @@ Hatanın gerçekten olduğunu kendi gözünle görmeden düzeltmeye başlama.
 - Kayda bağlı hataysa kaydı `tools/kayitlar/` altına ekle.
 - Ardından `derle-yayinla` adımları: derle, lint, bütün testler.
 
+## Hata oyunu dondurmasın
+Bugün (2026-12) oyunda yakalanmamış hatalar için genel bir yakalayıcı yok. Tur sonunda bir hata fırlarsa `endTurn`'ün `finally` bloğu meşgul durumunu kaldırır, ama oyuncu ne olduğunu bilmez. Bu konuya dokunan bir işte şunları uygula ya da öner:
+- `window.onerror` ve `unhandledrejection` için oyunun kendi üslubunda, dostça bir kart göster. İçinde "Devam et" ve "Ayrıntıları kopyala" düğmeleri olsun. Kopyalanan ayrıntı: ileti, yığın, sürüm, tur, tohum ve son günlük satırları.
+- Hata veren bir durumdan kayıt yazma; son iyi kayıt kalsın (`kayit-uyumu`).
+- Sına: bir hatayı bilerek fırlat ve kartın çıktığını, oyunun sürdüğünü, kaydın sağlam kaldığını doğrula. Fırlatma, yalnız `?qa=1` adres parametresiyle açılan bir test kancasının arkasında olsun.
+
 ## Oyun testi raporundaki hata listesi
 1. Raporlardaki hataları tek bir listeye çıkar (`docs/oyun-testleri/`).
 2. Her birini **önem** (oyun bozuluyor / yanlış bilgi / görünüş) ve **sıklık** ile sırala.
 3. Her birini önce yeniden üretmeyi dene. Üretilemeyenleri "üretilemedi" diye işaretle; tahminle düzeltme yapma.
 4. Düzeltilenleri `DEGISIKLIKLER.md`'de "Düzeltmeler" altında topla.
+
+*Esinlenilen kaynak: Xyloforge game-detail-bar §12 (hata kartı) ve §14 (önce ortamı ele, yanlış iddiayı düzelt), MIT. Bkz. `.claude/skills/KAYNAKLAR.md`.*

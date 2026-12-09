@@ -7,6 +7,9 @@ description: Kervan ve Kılıç'a yeni bir oyun mekaniği ya da büyük özellik
 
 Büyük bir özellik yarım kaldığında oyun eskisinden kötü olur. Bu beceri işi sıraya koyar ve diğer becerileri doğru yerde çağırır.
 
+## 0. Önce seçenek sun
+Tasarım sorularına tek bir cevapla değil, **iki üç somut seçenekle** gel ve birini öner. Her seçenek iki üç cümle olsun: oyuncu ne yapar, neyi riske atar, ne kazanır. Beyin fırtınası koda girmez; seçim yapılana kadar yalnız konuşmada ve tasarım notunda kalır.
+
 ## 1. Tasarım notu (koda başlamadan önce)
 `docs/tasarim/<özellik>.md` dosyasına en çok bir sayfalık bir not yaz ve kullanıcıya göster:
 - **Amaç:** oyuncuya hangi yeni ilginç kararı veriyor? (Karar yoksa mekanik değil, süsleme.)
@@ -16,6 +19,13 @@ Büyük bir özellik yarım kaldığında oyun eskisinden kötü olur. Bu beceri
 - **Arayüz:** hangi sekmede, kaç düğme, telefonda nasıl? Hangi bilgi ilk bakışta görünür?
 - **Denge hedefi:** ölçülebilir bir cümle ("aktif oyuncu 120 turda 3–6 kez kullanır", "kârı arbitrajı geçmez").
 - **Kapsam dışı:** bu sürümde bilerek yapılmayanlar.
+
+- **Fiil:** bu mekanik oyuncuya hangi yeni fiili veriyor (kuşatmak, rüşvet vermek, kervan yollamak)? Var olan bir fiilin sayı değiştirilmiş kopyası mı? `docs/tasarim/fiiller.md` listesine bak ve yenisini ekle. "Ateşli ok", "buzlu ok"un kopyasıysa yeni bir seçenek sayılmaz. Her seçeneğin kendi kuralı olsun, yalnız "+%x" değil.
+- **Zorlayıcı sorular** (notun sonunda cevapla):
+  1. Oyuncu bu mekaniği hiç kullanmazsa ne kaybeder? Cevap "hiçbir şey" ise mekanik süs olarak kalır.
+  2. 50. kullanımda hâlâ karar mı, yoksa tekrar mı?
+  3. En iyi strateji tek ve bariz mi? Öyleyse karar yok demektir.
+  4. Yanlış kullanılınca oyuncu nedenini anlayabiliyor mu?
 
 Kullanıcı onaylamadan ya da yön vermeden büyük kod yazma. Notta özgünlüğü de sına: başka bir oyunun bilinen bir mekaniğinin adını ve görünüşünü kopyalamıyoruz; tür kalıpları (kervan, kuşatma, divan) serbest.
 
@@ -39,6 +49,9 @@ Kullanıcı onaylamadan ya da yön vermeden büyük kod yazma. Notta özgünlü�
 6. `oyun-hissi` ve `ses-tasarimi`: önemli anlara geri bildirim (isteğe bağlı ama önerilir).
 7. `oyun-testi`: özelliğe uygun bir oyuncu tipiyle insan gibi deneme. Büyük özelliklerde zorunlu.
 
+## Bitti demeden önce
+`kalite-kapisi` becerisinin kontrol listesinden geç. Ölçülmemiş, görülmemiş ya da denenmemiş her şeyi raporda açıkça "denenmedi" diye yaz.
+
 ## 4. Belgeler
 - `DEGISIKLIKLER.md`: sürüm başlığı altında oyuncu diliyle.
 - `KILAVUZ.md` ve oyundaki yardım (`src/body.html`, `#help`).
@@ -48,3 +61,5 @@ Kullanıcı onaylamadan ya da yön vermeden büyük kod yazma. Notta özgünlü�
 
 ## 5. Yayın
 `derle-yayinla` ile yayınla ve gönder. Kullanıcıya ekran görüntüsü ve ölçümleri göster, açık kalan soruları söyle.
+
+*Esinlenilen kaynaklar: Xyloforge game-detail-bar §5 (her seçeneğin kendi fiili) ve §14 (önce seçenek sun), gstack-game zorlayıcı sorular. İkisi de MIT. Bkz. `.claude/skills/KAYNAKLAR.md`.*

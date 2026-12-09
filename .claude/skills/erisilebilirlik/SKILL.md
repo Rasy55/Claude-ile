@@ -31,15 +31,36 @@ Strateji oyunları çok sayıda küçük sayı ve renk kodu kullanır. Bu, renk 
    - `prefers-reduced-motion: reduce` altında sürekli ve büyük animasyonlar dursun.
    - Ekran sallanması ve yanıp sönme 3 Hz'i geçmesin.
 8. **Zaman baskısı:** oyunda gerçek zamanlı süre yok; böyle kalsın. Savaş da tur bazlıdır.
+9. **Ayarlar oyundan önce ulaşılabilir olsun:** ses, hareketi azaltma ve yazı boyutu başlangıç ekranından da açılabilsin. Ayarlar kayıttan ayrı saklansın.
+   - Yazı boyutu ayarı en az üç basamaklı olsun ve düzen bunların hepsinde dayansın.
+   - Hareketi azaltma ayarı varsayılanını `prefers-reduced-motion`'dan alsın.
+10. **Işık çakması:** saniyede üçten fazla tam ekran parlama olmasın.
+11. **Sesin bir de görüntüsü olsun:** bilgi taşıyan her ses (savaş borusu, kötü haber) ekranda da bir işaretle gelsin. Ses kapalı oynayan biri hiçbir şeyi kaçırmamalı.
 
 ## Otomatik denetim
 - **axe-core:** Playwright'a enjekte et (`npm i axe-core` ile `tools/` altına, ya da `require.resolve('axe-core')` mevcutsa). Başlangıç ekranında, şehir görünümünde, her sekmede, bir pencerede ve savaş ekranında `axe.run()` çalıştır; `serious` ve `critical` ihlalleri listele. Bunu bir test hâline getirmek istersen `tools/tests/erisilebilirlik.js` olarak yaz ve listeye ekle.
-- **Renk körlüğü görünümü:** SVG `feColorMatrix` süzgecini `<html>`'e uygulayıp (protanopi, döteranopi, tritanopi) ekran görüntüsü al. Haritada krallıklar ve savaşta taraflar hâlâ ayırt edilebiliyor mu?
+- **Renk körlüğü görünümü:** `node tools/renk-korlugu.js` şehir ve harita için hazır çalışır. Kendi testinde kullanmak istersen Chromium bunu başsız olarak yapar:
+  ```js
+  const cdp=await p.context().newCDPSession(p);
+  for(const t of ['protanopia','deuteranopia','tritanopia','achromatopsia']){
+    await cdp.send('Emulation.setEmulatedVisionDeficiency',{type:t});
+    await p.screenshot({path:SH+'renk_'+t+'.png'})}
+  await cdp.send('Emulation.setEmulatedVisionDeficiency',{type:'none'});
+  ```
+  Haritada krallıklar, savaşta taraflar ve artı/eksi değerler hâlâ ayırt edilebiliyor mu?
 - **Klavye turu:** Playwright'ta yalnız `Tab`/`Enter` ile oyunu başlat, bir bina geliştir, turu bitir, pencereyi kapat. Takılınan yeri raporla.
 - **Etiketsiz düğmeler:**
   ```js
   [...document.querySelectorAll('button')].filter(b=>!b.textContent.trim()&&!b.getAttribute('aria-label'))
   ```
 
+## Bilinen bulgular (henüz düzeltilmedi)
+- **2026-12, döteranopi:** haritada Ironcrag (kırmızı `#a8443a`) ile Khanmoor (altın `#c99a2e`) bayrakları ve gösterge noktaları neredeyse aynı zeytin tonunda görünüyor. Bluecoast (`#2a8a9a`) ile Flintgate (`#7a6a9a`) de birbirine yakın.
+  - Hafifleten şey: bölge adları haritada yazılı.
+  - Öneri: bayraklara krallık amblemini (`KING[k].em`) ekle, gösterge noktalarını amblem simgesiyle değiştir. Gerekirse bir rengin parlaklığını ayır (biri açık, biri koyu).
+  - Görüntüler `node tools/renk-korlugu.js` ile yeniden üretilir.
+
 ## Rapor
 Bulguları önem sırasına koy: oynanamaz, zor, rahatsız edici. Her bulgu için dosya, düzeltme ve ekran görüntüsü ver. Düzeltmelerden sonra testleri çalıştır ve görünüşü `gorsel-dil` ile kontrol et.
+
+*Esinlenilen kaynak: Xyloforge game-detail-bar §9d (erişilebilirlik; Chromium görme bozukluğu öykünmesi), MIT. Bkz. `.claude/skills/KAYNAKLAR.md`.*

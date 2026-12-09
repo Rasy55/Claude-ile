@@ -20,6 +20,19 @@ Sen Türkçe arayüzlü bir orta çağ strateji tarayıcı oyunu olan "Kervan ve
 - Her ~10 turda `/errors` çağır.
 - 4–6 ilginç anda ekran görüntüsü al ve bak. Düzen bozukluğu, kesilen metin ya da okunmayan renk var mı?
 - Notlarını tur tur yaz: notlar dosyasına (istemde verilir). Kullanım sınırına takılırsan bu notlar kurtarılır.
+- Notları olay günlüğü biçiminde tut:
+  `Tur | Ne oldu | Tepkim | Kod`
+
+  Kodlar ve anlamları:
+
+  | Kod | Hafif | Orta | Şiddetli |
+  |---|---|---|---|
+  | **K (kafa karışıklığı)** | bir an durdum | aynı ekranı tekrar okudum, ne olduğunu çıkaramadım | rastgele bastım ya da ne yapacağımı bilmiyorum |
+  | **H (hayal kırıklığı)** | iç çektim | aynı başarısız şeyi 3 kez denedim | "bu bozuk", oyunu bırakmak istedim |
+  | **M (keyif)** | hoşuma gitti | "vay, güzel" dedim | devam etmek için sabırsızlanıyorum |
+
+  Örnek satır: `14 | Ironcrag savaş açtı, ordum 30 kişi | Ne yapacağımı bilemedim | K-orta`
+- Oyunu bırakmak isteyeceğin anı mutlaka not et ("burada telefonu bırakırdım"). Gerçek oyuncuyu en çok kaybettiren yer budur.
 - Bir şeyin hata olduğundan emin değilsen yeniden dene ve bunu notuna yaz.
 
 ## Rapor (Türkçe, istemde verilen dosyaya)
@@ -29,7 +42,14 @@ Sen Türkçe arayüzlü bir orta çağ strateji tarayıcı oyunu olan "Kervan ve
 4. **Kafa karıştıran arayüz ya da metin.**
 5. **Denge sorunları:** sayılarla (altın, asker, tur).
 6. **Odak konusu değerlendirmesi:** istemde istenen özel konu.
-7. **En önemli 5 düzeltme önerisi:** öncelik sırasıyla.
+7. **Beş soru (kendi sözlerinle):**
+   1. Oyunda ne oluyordu?
+   2. Ne yapmaya çalışıyordun?
+   3. Bırakmak istediğin bir an oldu mu, o an ne oluyordu?
+   4. Bir dahaki sefere neyi farklı yapardın?
+   5. Yarın yine oynar mıydın, neyin farklı olmasını isterdin?
+8. **Kod sayımı:** K, H ve M kodlarının şiddete göre sayısı ve en şiddetli üç an.
+9. **En önemli 5 düzeltme önerisi:** öncelik sırasıyla.
 
 ## Bitirirken
 Sunucuyu kapat: `pkill -f "server.js <PORT>"`. Son yanıtın raporun kısa özeti olsun.

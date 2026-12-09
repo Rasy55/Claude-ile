@@ -54,9 +54,11 @@ Node.js ve Playwright gerekir: `cd tools && npm install`.
 - `tools/harness/server.js`: yapay zekâ oyuncuların oyunu HTTP üzerinden oynadığı düzenek.
 - `tools/icons_subset.py`: tam `icons.json`'dan oyunun kullandığı simgelerin alt kümesini çıkarır.
 - `tools/kayit-al.js` ve `tools/kayitlar/`: farklı sürümlerden örnek kayıtlar. `kayit-uyumu` testi eski kayıtların yeni sürümde açıldığını sınar.
+- `tools/renk-korlugu.js`: şehir ve haritanın dört renk körlüğü türünde ekran görüntülerini alır.
+- `AKIS=1 node tools/sim/ekonomi.js active 120 <tohum>`: altın akışını (gelir, gider, isteğe bağlı harcama, oran) 10 turluk dilimlerle yazar.
 - `tools/metinler.py [--say]`: oyuncuya görünen Türkçe metinleri listeler ya da sayar (metin denetimi ve çeviri için).
 
 Testlerin ve oyun testlerinin raporları `docs/oyun-testleri/` altındadır.
 
 ## Claude ile çalışmak
-`CLAUDE.md` proje kurallarını, `.claude/skills/` ise 18 proje becerisini içerir (liste ve kısa açıklamalar `CLAUDE.md`'de): yapım (`mekanik-tasarimi`, `olay-yazimi`, `hata-avi`), denetim (`derle-yayinla`, `oyun-testi`, `denge-olcumu`, `rakip-zekasi`, `kayit-uyumu`, `performans`, `ilk-on-dakika`, `erisilebilirlik`, `oyuncu-geri-bildirimi`) ve üslup (`turkce-metin`, `gorsel-dil`, `oyun-hissi`, `ses-tasarimi`, `dunya-bilgisi`, `ingilizce-surum`). Claude Code bu depoda açıldığında bunları kendiliğinden kullanır.
+`CLAUDE.md` proje kurallarını, `.claude/skills/` ise 19 proje becerisini içerir (liste ve kısa açıklamalar `CLAUDE.md`'de): yapım (`mekanik-tasarimi`, `olay-yazimi`, `hata-avi`), denetim (`kalite-kapisi`, `derle-yayinla`, `oyun-testi`, `denge-olcumu`, `rakip-zekasi`, `kayit-uyumu`, `performans`, `ilk-on-dakika`, `erisilebilirlik`, `oyuncu-geri-bildirimi`) ve üslup (`turkce-metin`, `gorsel-dil`, `oyun-hissi`, `ses-tasarimi`, `dunya-bilgisi`, `ingilizce-surum`). Claude Code bu depoda açıldığında bunları kendiliğinden kullanır.

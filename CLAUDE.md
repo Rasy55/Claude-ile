@@ -29,6 +29,13 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ �
 3. `tools/run-tests.sh`: her test GEÇTİ olmalı.
 4. Denge etkileyen bir değişiklikse `denge-olcumu` becerisiyle önce ve sonra ölç. `G`'ye alan eklediysen ya da yapıyı değiştirdiysen `kayit-uyumu` becerisine uy.
 5. `DEGISIKLIKLER.md`'ye kısa bir not ekle. Oyuncuyu ilgilendiriyorsa `KILAVUZ.md`'yi ve oyundaki "?" yardımını (`src/body.html`, `#help`) güncelle.
+6. "Bitti" demeden önce `kalite-kapisi` listesinden geç.
+
+## Çalışma ilkeleri
+- **Ölç, sonra söyle.** "Dengeli", "daha hızlı", "güzel görünüyor" gibi yargıları sayı, ekran görüntüsü ya da test çıktısı olmadan kurma.
+- **Bak.** Geçen bir test ekranın doğru göründüğünü kanıtlamaz. Değişen ekranların görüntüsünü al ve gerçekten bak.
+- **Dürüst rapor.** Neyin denenmediğini açıkça yaz. Önceki bir iddian yanlış çıktıysa bir sonraki raporda düzelt.
+- **Önce seçenek.** Tasarım sorularında iki üç somut seçenek ve bir öneri sun. Seçim yapılmadan büyük kod yazma.
 
 ## Beceriler (`.claude/skills/`)
 **Yapım:**
@@ -46,6 +53,7 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ �
 - `ilk-on-dakika`: yeni oyuncu hunisi ve öğretici.
 - `erisilebilirlik`: renk körlüğü, kontrast, klavye, ekran okuyucu.
 - `oyuncu-geri-bildirimi`: gerçek oyuncu yorumlarını ve issue'ları toplayıp önceliklendirme.
+- `kalite-kapisi`: "bitti" demeden önceki son kontrol listesi ve dürüst rapor biçimi.
 
 **Üslup:**
 - `turkce-metin`: oyun metinlerinde dil, ek uyumu ve terim denetimi.
@@ -59,4 +67,5 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ �
 - Arbitraj iki kez kısıldı: mesafe maliyeti %7/durak, oyuncunun alım ve satımı stoğu 3 kat oynatır. Sebebi, ucuz şehirden alıp pahalı şehre satmanın tek başına ekonomiyi çözmesiydi.
 - Savaşta elle oynamak otomatikten iyi olmalı. Düşman yapay zekâsı oyuncunun elini tartar (`aiCard`, sıcaklık `AI_T=4`); otomatik mod izci raporunu az kullanır. Hedef: eşit güçte otomatik ~%55, iyi elle oyun ~%65–70.
 - Turda en fazla 2 isteğe bağlı açılır pencere çıkar. Oyuncu testlerinde pencere yağmuru en çok şikâyet edilen şeydi.
-- Testlerin ayrıntılı raporları `docs/oyun-testleri/` altında.
+- Testlerin ayrıntılı raporları `docs/oyun-testleri/` altında. Tasarım notları ve oyuncu fiilleri listesi `docs/tasarim/` altında.
+- Bazı beceriler açık lisanslı dış koleksiyonlardan fikir alır; kaynaklar `.claude/skills/KAYNAKLAR.md`'de.

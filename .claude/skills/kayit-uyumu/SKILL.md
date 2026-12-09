@@ -37,6 +37,16 @@ Oyuncunun 80 turluk oyununun bir güncellemeyle bozulması bir oyunun başına g
 ```
 Yeni oyunda da aynı alan oluşmalı. `newGame` içinde ya da onu sarmalayarak başlat.
 
+## Kayıt sağlamlığı (bozuk kayıt ilerlemeyi asla kaybettirmesin)
+Bugünkü durum (2026-12): `loadSave` kaydı ayrıştıramazsa `null` döner ve yuva **boş** görünür. Oyuncu o yuvaya yeni oyun başlatırsa eski ilerleme sessizce kaybolur. Yedek kayıt da yok. Bu konuya dokunan bir işte şu kuralları uygula, ya da kullanıcıya önerip ayrı bir iş olarak yap:
+
+1. **Yedek:** yeni kaydı yazmadan önce mevcut kaydı `<anahtar>_yedek`'e kopyala. Yükleme başarısız olursa yedeği dene ve oyuncuya söyle ("Son kayıt bozuktu; bir önceki tur yüklendi"). Asla çökme, asla sessizce yeni oyun başlatma.
+2. **Yükleneni denetle:** türler, aralıklar ve artık var olmayan içeriğin kimlikleri (silinmiş bina, şehir id'si). Bilinmeyeni at ya da adil bir karşılıkla değiştir. Oyuncular kaydı elle düzenleyebilir.
+3. **Depolama hatası:** `localStorage` gizli modda ya da dolunca hata fırlatır. `save` bunu zaten yakalıyor ama oyuncuya söylemiyor. "İlerleme kaydedilemiyor" diye küçük bir uyarı göster.
+4. **Ödül tam bir kez:** sayfa yenilenince ödül ikinci kez verilmesin. Ödül verildiği anda bayrak (`G.flags.x=1`) ve kayıt yazılsın.
+5. **Ayarlar ilerlemeden ayrı dursun:** ses (`kk_snd`), ipuçları (`kh_tips`) ve en iyi skorlar (`kk_best`) zaten ayrı anahtarlarda. Kayıt silinince bunlar korunur; böyle kalsın.
+6. **Ne zaman kaydedilir:** tur sonunda, ödül ve alımdan sonra (tıklamadan 400 ms sonra), sekme gizlenince ve sayfa kapanırken. Bunların hepsi `polish.js`'de var. Riskli bir işlemden önce de kaydet; hata veren bir durumdan **sonra** kaydetme.
+
 ## Sürüm yayınlamadan önce
 1. `tools/run-tests.sh kayit-uyumu`: hepsi `tamam` olmalı.
 2. Bu sürüm kayıt yapısını değiştirdiyse yeni sürümden bir örnek kayıt üret (`kayit-al.js`) ve depoya ekle. Böylece bir sonraki sürüm bunu da sınar.
@@ -47,3 +57,5 @@ Yeni oyunda da aynı alan oluşmalı. `newGame` içinde ya da onu sarmalayarak b
 - Kaydı `tools/kayitlar/hata-<tarih>.json` biçimine sar: `{ad,aciklama,oyun:'oyuncu',tur,senaryo,anahtar:'kale-sehir-v2',kayit:<JSON>}`.
 - Testi çalıştır, hatayı `hata-avi` ile çöz. Kaydı depoda bırak; artık kalıcı bir sınama örneği.
 - Oyuncunun kişisel bilgisini (lord adı dışında yok, ama yine de) depoya koymadan önce kontrol et.
+
+*Esinlenilen kaynak: Xyloforge game-detail-bar §12 (kayıtlar ve oyuncuya saygı), MIT. Bkz. `.claude/skills/KAYNAKLAR.md`.*
