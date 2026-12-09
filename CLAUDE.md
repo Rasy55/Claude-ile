@@ -27,15 +27,33 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ �
 1. `python3 build.py index.html`
 2. `tools/lint.sh`: "LINT temiz" yazmalı.
 3. `tools/run-tests.sh`: her test GEÇTİ olmalı.
-4. Denge etkileyen bir değişiklikse `denge-olcumu` becerisiyle önce ve sonra ölç.
+4. Denge etkileyen bir değişiklikse `denge-olcumu` becerisiyle önce ve sonra ölç. `G`'ye alan eklediysen ya da yapıyı değiştirdiysen `kayit-uyumu` becerisine uy.
 5. `DEGISIKLIKLER.md`'ye kısa bir not ekle. Oyuncuyu ilgilendiriyorsa `KILAVUZ.md`'yi ve oyundaki "?" yardımını (`src/body.html`, `#help`) güncelle.
 
 ## Beceriler (`.claude/skills/`)
+**Yapım:**
+- `mekanik-tasarimi`: yeni özellik ya da mekanik için baştan sona yol. Önce tasarım notu, sonra kod, test, denge ve belge. Büyük işlerde diğer becerileri sırayla çağırır.
+- `olay-yazimi`: rastgele olay, karar, görev ve zincir olay şablonu ve ölçütleri.
+- `hata-avi`: hatayı yeniden üretme, daraltma (bisect dahil), düzeltme, kalıcı test.
+
+**Denetim ve ölçüm:**
 - `derle-yayinla`: derleme, denetim, test, yayın ve GitHub'a gönderme.
 - `oyun-testi`: yapay zekâ oyuncularla insan gibi oyun testi ve rapor.
 - `denge-olcumu`: savaş, arbitraj ve ekonomi simülasyonları; sayılarla denge kararı.
+- `rakip-zekasi`: krallık, lord ve düşman kararları; dünya simülasyonu ölçümü.
+- `kayit-uyumu`: eski kayıtların yeni sürümde açılması. Örnek kayıtlar `tools/kayitlar/`, test `kayit-uyumu.js`, göç kalıbı.
+- `performans`: dosya boyutu, çizim süresi, telefon bütçeleri.
+- `ilk-on-dakika`: yeni oyuncu hunisi ve öğretici.
+- `erisilebilirlik`: renk körlüğü, kontrast, klavye, ekran okuyucu.
+- `oyuncu-geri-bildirimi`: gerçek oyuncu yorumlarını ve issue'ları toplayıp önceliklendirme.
+
+**Üslup:**
 - `turkce-metin`: oyun metinlerinde dil, ek uyumu ve terim denetimi.
 - `gorsel-dil`: SVG çizim kuralları, renkler, savaş ve harita stili.
+- `oyun-hissi`: canlandırma ve geri bildirim ("juice"), ölçülü ve hareket-azaltmaya uygun.
+- `ses-tasarimi`: Web Audio ile özgün ses efektleri (`sfx`).
+- `dunya-bilgisi`: krallıklar, şehirler, ad kuralları, dönem ve ton.
+- `ingilizce-surum`: İngilizce dil seçeneği mimarisi ve çeviri kuralları.
 
 ## Geçmiş kararlar (neden böyle)
 - Arbitraj iki kez kısıldı: mesafe maliyeti %7/durak, oyuncunun alım ve satımı stoğu 3 kat oynatır. Sebebi, ucuz şehirden alıp pahalı şehre satmanın tek başına ekonomiyi çözmesiydi.
