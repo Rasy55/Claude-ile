@@ -1,0 +1,13 @@
+{
+  "name": "kervan-araclar",
+  "private": true,
+  "description": "Kervan ve Kılıç: test, simülasyon ve yapay zekâ oyun testi araçları",
+  "scripts": {
+    "lint": "bash lint.sh",
+    "test": "bash run-tests.sh"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "playwright": "^1.48.0"
+  }
+}

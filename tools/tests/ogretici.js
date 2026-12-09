@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const SH=require('../lib').SHOTS;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').split('\n').slice(1,3).join(' ')));p.on('dialog',d=>d.accept());await p.route(/fonts\./,r=>r.abort());
+await p.goto(require('../lib').GAME);await p.evaluate(()=>{try{localStorage.clear()}catch(e){}});await p.click('#startBtn');await p.waitForTimeout(300);
+await p.locator('.tut').screenshot({path:SH+'tut1.png'});
+const g0=await p.evaluate(()=>{__S.G.pc.gold=900;const pl=__S.G.pc.plots.find(x=>x.b&&x.b!=='konak');upgrade(pl.i);render();return __S.G.pc.gold});
+await p.waitForTimeout(100);await p.click('[data-tq=upg]');const g1=await p.evaluate(()=>__S.G.pc.gold);console.log('claim',g0,g1,await p.evaluate(()=>JSON.stringify(__S.G.flags)));
+await p.locator('.tut').screenshot({path:SH+'tut2.png'});
+await p.click('[data-tab=pazar]');await p.waitForTimeout(100);console.log('tip',await p.locator('.tip').count());await p.locator('#pane').screenshot({path:SH+'tip.png',clip:undefined}).catch(e=>console.log(e.message));
+await p.click('[data-tipx]');await p.click('[data-tab=halk]');await p.click('[data-tab=pazar]');console.log('tip after',await p.locator('.tip').count());
+await p.click('[data-tutoff]');console.log('tut after off',await p.locator('.tut').count());
+const pm=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});await pm.route(/fonts\./,r=>r.abort());await pm.goto(require('../lib').GAME);await pm.evaluate(()=>{try{localStorage.clear()}catch(e){}});await pm.click('#startBtn');await pm.waitForTimeout(300);await pm.locator('.tut').screenshot({path:SH+'tut_m.png'});
+console.log('ERRS',errs.join('\n')||'none');await b.close()})();

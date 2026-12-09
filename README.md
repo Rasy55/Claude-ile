@@ -45,3 +45,16 @@ Simgeler [game-icons.net](https://game-icons.net) (CC BY 3.0; Lorc, Delapouite v
 
 ## Hata ayıklama
 Tarayıcı konsolunda `__S.G` oyun durumunu, `__S.endTurn()` tur bitirmeyi verir.
+
+## Test ve ölçüm araçları (`tools/`)
+Node.js ve Playwright gerekir: `cd tools && npm install`.
+- `tools/lint.sh`: derlenmiş oyunda sözdizimi ve tanımsız ad denetimi.
+- `tools/run-tests.sh [test…]`: `tools/tests/` altındaki tarayıcı testleri (tam oyun, telefon, öğretici, kral modu, savaş ve kuşatma…). Ekran görüntüleri `tools/out/shots/` altına düşer.
+- `tools/sim/`: denge simülasyonları (`savas.js`, `arbitraj.js`, `ekonomi.js active|passive 120 <tohum>`, `komsuluk.js`).
+- `tools/harness/server.js`: yapay zekâ oyuncuların oyunu HTTP üzerinden oynadığı düzenek.
+- `tools/icons_subset.py`: tam `icons.json`'dan oyunun kullandığı simgelerin alt kümesini çıkarır.
+
+Testlerin ve oyun testlerinin raporları `docs/oyun-testleri/` altındadır.
+
+## Claude ile çalışmak
+`CLAUDE.md` proje kurallarını, `.claude/skills/` ise beş proje becerisini içerir: `derle-yayinla`, `oyun-testi`, `denge-olcumu`, `turkce-metin`, `gorsel-dil`. Claude Code bu depoda açıldığında bunları kendiliğinden kullanır.

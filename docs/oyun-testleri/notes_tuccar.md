@@ -1,0 +1,26 @@
+# Notlar (Tüccar)
+- T0 (İlkbahar 1312): Giriş ekranı net. Ad alanına yazdım. Başlangıç: 300 altın +13/tur, halk 550/610, 230 işsiz köylü, yiyecek -2/tur.
+- Pazar sekmesinde "sat/al" yazısı onay kutusu (oto), asıl düğmeler fiyat hücreleri ("2 Whitebrook") - ilk bakışta anlaşılmıyor.
+- Görev "Ödülü al" düğmesi basınca ödül görünmedi (altın değişmedi?) bakılacak.
+- T1: Kuraklık olayı metni "tarlalar kavruluyor" ama üstte "tarlalar %135 verir" (yaz) - çelişkili hissettiriyor.
+- Buğday 10 sat: ~15 altın (fiyat her satışta düşüyor).
+- T3-6: Olay penceresi "Turu bitir"e basınca çıkıyor, seçince tur işleniyor. Sonuçlar rapor kutusunda.
+- BUG? "Zengin damar: +60 demir" raporu 3 tur üst üste tekrar etti (Kış, İlkbahar'ta da). Demir gerçekten +60 mı +180 mi? Demir stoku 108 görünüyor -> muhtemelen çoklu verildi / sadece mesaj tekrarı.
+- BUG? "Ödülü al" (+40 altın) bastım, sonra rapor "Görev tamamlandı: Pazarda alışveriş (+40)" yazdı - çift ödül olabilir.
+- Üst bar "Yiyecek −0" iken Kâhya "−7/tur, ~12 tur" diyor; kış "−0/tur ~212 tur yeter" gibi anlamsız süre. Tutarsız.
+- Yapılar sekmesinde yer kalmayan binaların düğmesi "Boş tarla yok" olarak değişiyor - iyi. Ama pasif düğmenin neden pasif olduğu (odun 28<30) söylenmiyor.
+- PAZAR ARBİTRAJI: Silah 15'ten satış, 9,9'dan alış (farklı şehir). 10 silah sat -> +139 altın. Alış-satış farkı %40-50 (kumaş 7,4/11,4; tuz 4,9/8,5; şarap 6,3/9,9). Kapasite 120/tur. Gelir +18/tur iken tek turda +139 -> ekonomi dengesi için aşırı güçlü/ Tüccar için çok karlı. TEST edilecek: al-sat döngüsü.
+- Göçmenler olayı iyi. Evler inşaatı anında kapasiteyi artırıyor (610->700) ama "kuruldu" mesajı sonraki turda.
+- (Oyun 9. turda yeniden başlatıldı; kumanda düzeltildi. Aşağıdaki notlar ilk oyundan.)
+- Yaz1312 (2.oyun): Kâhya 'Ambar dolu, buğday depo 250' dedi ama buğday 163 idi -> yanlış uyarı.
+- 2.oyun T7: Kapasite (120-160/tur) asıl kısıt; al+sat ikisi de kapasiteden yer. Silah al/sat döngüsü %30-40 kâr; 10 birimlik her kalem ~+30-130 altın. Ordu "mızrak/silah" üretmeden sadece alıp satmak, binaların (+14-20/tur) kazancının 10 katı. 
+- Yeni kumanda: boş arsaya tıklayınca inşa menüsü (maliyet+üretim) çok net; harita iyi.
+- Her turda olay bildirimleri aynı eski mesajı tekrarlıyor (örn. "Gezgin ozan: Destan meyhanelerde" 2 tur).
+- 2.oyun Kış 1314 (~T10): Lord Kerem 33 yaşında 'yaşlılık ve hastalık'tan öldü: mantıksız (ürkütücü erken ölüm), varis 15 yaşında. Savaşta kıtlık fiyatları: ekmek 10,6, balık 7,7 -> tek turda 127->1016 altın.
+- Savaş ekranı (Yaz 1315, 148 Ironcrag vs 85 benim, sur 1): kart seçme (Kalkan Duvarı/Ok Yağmuru/Atlı Hücumu/Genel Hücum/Sahte Kaçış/Komutan Öne) taş-kağıt-makas + izci raporu "yanılabilir" - ÇOK iyi, görsel güzel. Sorun: 3 kart sığmıyor, pencere kayınca üst başlık kayboluyor; "izci raporu" her tur aynı metin ("atlıları geride, kaçmaya hazır") ve düşman hep Sahte Kaçış/Mızrak Seddi seçti. Kazandım (kayıp 14, düşman 43).
+- Savaş sırasında üst düğme "Tur işleniyor…" pasif; harita tıklanabilirliği? Nasıl devam edeceğim: "Haritaya dön".
+- İlk adımlar paneli 0/8 gösteriyor, ama 4 görev 'Ödülü al' bekliyor; ödüller otomatik gelmiyor, görevler tur boyunca birikiyor. (kafa karıştırıcı: 'Görev tamamlandı +40' hem raporda hem butonda)
+- T20 (1317): Pazar 'Otomatik' sat/al kutuları + hedef stok (30/60/120) var; hangi hedefin hangi mala ait olduğu belli değil (sadece 3 alan). Kutular '[ ] sat' etiketli, işaretlenince metin değişmiyor mu?
+- Yaz 1318: 'Evlilik teklifi: Henry'nin çocuğu Isolde ile senin Maud' - ikisi de kadın ismi (Hanedan'da Maud kız çocuk). Cinsiyet/mantık tuhaf. Kabul ettim (ün +12).
+- Oturum yeniden başlayınca 'Kayıtlı oyuna devam et' çalıştı; kayıt tur başında, o turdaki alım/inşaatlar kayboldu (otomatik kayıt sadece tur sonunda).
+- Divan 'Önerge sun' içinde 'Savaş ilanı: X' var (ikinci şehir için yol bu) ama bulması zor: Diyar şehir paneli ve Ordu sekmesinde savaş ilanı/kuşatma ipucu yok; ordu barışta düşman şehrine yürüyüp 'Sat/Al' aktif oluyor (ilginç: sadece oradaysan alışveriş). 'Kont' için 2 şehir gerekiyor, öğretici bunu anlatmıyor.

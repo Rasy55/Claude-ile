@@ -1,0 +1,34 @@
+# Notlar (Sürgün varis / Tüccar)
+- Başlangıç ekranı: senaryo kartı açıklaması dar sütunda satır satır kırılıyor (390px) - bkz shots_8822/start.png
+- Başlangıç günlüğü "Kingdom of Whitebrook kralı Harold senin efendin" diyor ama senaryo "kimseye bağlı değilsin"; ilk tur başarı "Kimsenin kulu".
+- Tur1: altın 420. Odun 8x10 alım = 216 altın (2,6/br). 40 ekmek sattım +128.
+- BUG: Nehir Limanı inşa edildi (300 altın+150 odun harcandı, günlükte "Büyük proje tamamlandı: Nehir Limanı"), ama Yapılar'da hala "İnşa et" fiyatla görünüyor, Pazar'da Deniz ticareti paneli "önce Nehir Limanı kur" diyor, kapasite 120 kaldı (+20 olmalıydı).
+- (not: ortak dizinde diger ajanlarin script'leri benimkileri ezdi; sg/ dizininde p.sh kullaniyorum)
+- Yangin olayi: "Yeniden inşa et 40 odun,20 taş" odun yoksa pasif; olay modalken pazara gidip odun alamiyorsun -> çaresiz "Kaderine bırak".
+- Ticaret: kervan kapasitesi 120 BIRIM/tur (10'luk 12 islem). Odun arbitraji 60 al/60 sat = +83 altin. Kapasite hem alim hem satimi sayiyor.
+- Gelir +16/tur cok dusuk; barinma 610 sinirinda, 250 issiz koylu.
+- Tur ~9: Kral Harold öldü, tahtta hakkım vardı ama meclis Henry'yi seçti ("daha çok ün topla"): ün ~146 yetmedi. Elimde kaçınılmaz uyarı yoktu; ben yanlış script yüzünden 7 tur kazara geçirdim (kendi hatam).
+- 2. Nehir Limanı inşası (Yaz 1315): 300 altın+150 odun, bu sefer kart "Tamamlandı" oldu ve kapasite 140, Deniz paneli açıldı. Yani 1. inşa (İlkbahar 1312, 300+150 harcandı, günlükte "tamamlandı" yazdı) kayboldu/işlemedi = 300 altın+150 odun boşa. (Sebep belirsiz; paralelde aynı dizinde başka ajan scriptleri çalışıyordu)
+- Deniz paneli: 1 gemi, yük seç (Buğday/Un/Taş/Silah/Yün; sadece stoğu olan mallar) 20/40/60, Güney 3 tur x1.25-1.6 risk %12, Doğu 5 tur x1.45-2.05 risk %20. Refakat 54-66 altın risk %4. Tahmini dönüş: taş 60 -> 225-288 (pazarda ~180).
+- DENEME 1: 60 Taş Güneye refakatsiz (Yaz 1315).
+- Pazar fiyat uçurumu: Silah sat 16.9 / al 8 (Whitebrook/Flintgate). 30 silah sattım +399; 40 al/40 sat arbitraj +90.
+- Veba olayi 'Limandan gelen bir gemiyle' (Sonbahar 1315): liman yan etkisi, hekim 100 altin kayip %4
+- DENEME 1 sonuc: 60 taş Güney, refakatsiz, Yaz1315 gönderildi -> İlkbahar1316 (3 tur ama arada 4. tur sonunda rapor) döndü: 239 altın (x1,3). Pazarda ~180 (tahmin). Kâr ~+59, 4 tur bağlı.
+- Pazar arbitraj hataları: Yaz 1316'da Kumaş al 5,7 / sat 19,9 (savaş/kıtlık olayı sonrası). 60 al = 374 altın, 60 sat = 845 altın -> +471 tek turda (gelir +20/tur iken). Dengesiz/istismar edilebilir.
+- Deniz tahmini 'pazarda bugün ~X' taban fiyat üzerinden hesaplanıyor (şarap 60 = ~270 => 4,5/br) halbuki o gün pazarda şarap 16,6. Ayrıca stok 32 iken 60 seçili tahmin 60 üzerinden gösteriyor.
+- Deniz tahminleri 60 birim: Şarap G 338-432 / D 392-554; Kumaş G 250-320 / D 290-410; Yün G 225-288 / D 261-369; Odun G 150-192.
+- DENEME 2: 60 Yün Doğu adaları refakatsiz (Yaz 1316)
+- DENEME 2 sonuc: 60 Yün Doğu, refakatsiz, Yaz1316 -> Kış 1317 (5 tur): "Korsanlar gemini bastı; kurtarılan malla 128 altın kazandın." Yani KORSAN BASKINI: beklenen 261-369, pazar ~180; gerçek 128 (-%30 vs pazar). Metin "kazandın" diyor ama zarar.
+- Arbitraj (cap 185-225 birim/tur): Tuz +408, Kumaş +152, Bira +433(11 lot) tek turda. Gelir +20-40/tur iken 3000 altina ulasti (tur 22 civari). Dengesiz.
+- Pazar 'al' en ucuz şehir/'sat' en pahalı şehir x2-4 fark, mesafe/maliyet yok (sadece %4-14 gümrük).
+- Olay: Kervan baskini fidye 160; Hanedan 1.asama +150 altin.
+- DENEME 3: 60 Yün Güney REFAKATLI (66 altın; risk güney %4, doğu %7; refakatsiz %12/%20), Kış 1317
+- DENEME 3 sonuc: 60 Yün Güney REFAKATLİ -> 268 altın (x1,5), refakat 66 => net 202 vs pazar ~180: +22 (3 tur). DENEME 4: 40 Şarap Doğu refakatli 48 altın (Kış 1318). Refakat riski: Güney 12->4, Doğu 20->7. Tahmin 40 şarap D: 392-554, pazar ~270
+- DENEME 4 sonuc: 30 şarap (40 seçildi ama ×30 gitti) Doğu refakatli 48 -> 517 altın (x1,9) Yaz 1320; 'Deniz aslanı' başarımı. Net +469. DENEME 5: 60 şarap (pazardan 5,3 ile alındı) Doğu refakatli, Sonbahar 1320
+- Tımarını satın al (1950-2700 altın) HEP pasif, sebep yazmıyor: 4000+ altınla, görüş 41'e çıkarınca da (6 hediye=300 altın) açılmadı. Neden pasif belli değil (kullanıcıya gösterilmeli).
+- Ticaret anlaşması: Torvald %39 -> 4. denemede kabul; Agnes ilk denemede. Hanedan 2.aşama bitti (+300 altın,ün+30).
+- Tur ~39: 4000+ altin, gelir +60. 80 paralı asker (760 altın, bakım -64/tur) bir hataydı: Khanmoor ordusu 256 vs benim 170, sebepsiz savaş -15 güvenilirlik -10 ün, vazgeçtim. 5 şehir yolu fiilen kapalı (satın alma pasif, savaş pahalı).
+- DENEME 5 sonuç aşağıda; veba olayı limanla 2 kez geldi.
+- Sonbahar 1321 (~tur 39): HANEDAN ZAFERİ (Tüccar Prensi, puan 1673). Oyun devam ediyor. Sea trade ve arbitraj ile ~39 turda. Çok kolay.
+- DENEME 5: 60 şarap Doğu refakatli (66) -> 988 (x1,8). DENEME 6: 60 şarap Doğu refakatsiz -> 951 (x1,8) (maliyet ~330). DENEME 7: 60 ekmek Güney refakatsiz gönderildi Yaz-Sonbahar 1324. Depo sınırı 250: mal çürüyor, Ambar öneriliyor ama sea trade ile fazla mal satılabilir.
+- DENEME 7 sonuc: 60 ekmek Güney refakatsiz -> korsan, kurtarılan 172 (tahmin 300-384, pazar ~240). Panel 'x/2 gemi' (ikinci gemi sonradan açıldı?). Tur 55: altın 7585, hanedan zaferi alındı, 5 şehir yok.

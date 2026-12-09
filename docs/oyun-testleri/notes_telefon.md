@@ -1,0 +1,23 @@
+# Notlar (telefon, Saray çocuğu, Aslan)
+- Dizin/kontrol numaraları her tıklamada kayıyor (bina listesi "İnşa et" düğmeleri etiketsiz; ikinci bina kurunca +2 kayma -> yanlışlıkla 2. Bira Evi kurdum).
+- Üst bar sayıları ikonlu, etiketsiz; ilk bakışta hangi sayı ne bilinmiyor. Hediye/satış sonrası üst bar anında güncellenmedi (Tamam'a basana dek eski altın).
+- Kâhya "Yiyecek -2/tur ~60 tur yeter" derken üst barda -17 ve Halk sekmesinde "iki turdan az yetiyor" yazdı: çelişki.
+- Oto-sat buğday + 2 Bira Evi -> ekmek 0'a düştü, uyarı yok; sonradan ekmek aldım (~30 altın/10).
+- Pazar tablosunda Sat/Al sütun başlıkları telefonda belli değil, fiyat düğmeleri hangisi sat hangisi al belirsiz.
+- Hediye 50 altın = +17 görüş: çok ucuz/güçlü. Kral hediyesi 100 altın +16. Kral "Henüz değil" koltuk %15-18.
+- Dava %66 ile kaybettim; sonuç tur raporunda, ayrı bildirim yok. İftira %52 diplomasi kaybedildi.
+- Hanedan sekmesi sadece bilgi; evlilik seçeneği hiçbir yerde yok (çocuk 10 ve 13 yaşında; lordlarda "evlenebilir çocuk" yazıyor ama düğme yok).
+- Tam sayfa ekran görüntüsünde yapışkan üst bar ortada tekrar görünüyor (muhtemelen yalnızca shot artefaktı). Harita telefonda yarım genişlikte, kenarlar kesik: shots_8813/han1.png
+- Diplomasi sekmesi çok uzun tek sayfa; lord listesi en altta, kaydırma çok.
+- Divan oyu/lobi: cok iyi; sonuc turda gorunuyor (5-5 beraberlikte "reddedildi"). Ama Avice'ye "Ikna et" onu EVET yaptı (ters etki, belirsiz).
+- Ilk oyunda divan onergesi bildirimi ancak tur raporunda; Diplomasi sekmesine girmezsen oylama sessizce biter.
+- Tur raporunda olay penceresi basinca bazen iki mevsim birden gecti (dialog Tamam + Turu bitir zinciri benim sorunum olabilir ama sezon atladı).
+- Koltuk iste dugmeleri 3-4 mevsim boyunca kayboldu, neden belirtilmedi; sonra kral kendisi Hazinedar'a cagirdi.
+- Hediyeler ust uste yigiliyor (+15,+16...), 3 hediyede kral %52->%58; hediye 2. kez/tur sonra gizleniyor.
+- Barış tavsiyesi Ordu sekmesinde, Diplomasi'de yok. Evlilik Hanedan'da degil, lordun/krali panelinde.
+- Altin sisiyor: 2900+ altin bos kaldi; harcama yolu yok (tas yok, Katedral sarti, proje pasif). Tas pazar fiyatinda ucuz ama 12 alim = 167 altin.
+- Yangin/Yeniden insa et tas gerektiriyor (stok 0, pasif) -> sıkıntı.
+- Kral Isolde'in "çocuğu Henry (24)" kendinden yaşlı/kardeş: mantık hatası. Edric evlilik: "eşi Henry" (Edric erkek, Henry erkek? cinsiyet belirsiz).
+- Lordlar cok hizli oluyor (4 lord bir turda öldü), iliskiler sifirlaniyor.
+- Pazar tablosu basligi "Otomatik" kesik ("Otomati").
+- /errors: bos.

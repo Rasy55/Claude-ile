@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const SH=require('../lib').SHOTS;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.route(/fonts\./,r=>r.abort());
+await p.goto(require('../lib').GAME);await p.evaluate(()=>{localStorage.clear()});await p.click('#startBtn');await p.waitForTimeout(200);
+await p.evaluate(()=>{setInterval(()=>{const d=document.getElementById('dlg');if(d.classList.contains('show')){const b=d.querySelector('#dlgA button:not(:disabled)');b&&b.click()}},80)});
+const r=await p.evaluate(async()=>{const G=__S.G;G.pc.gold=5000;const lo=realmLords().sort((a,b)=>b.op-a.op)[0];lo.op=90;lo.amb='servet';__S.U.tab='dip';__S.U.lord=lo.id;render();
+  const bt=document.querySelector(`[data-fief="${lo.id}"]`);const txt=bt&&bt.textContent;bt.click();await new Promise(r=>setTimeout(r,800));return{txt,cities:myCities().map(c=>c.name),gold:G.pc.gold,title:title()}});
+console.log(JSON.stringify(r));
+for(let i=0;i<12;i++)await p.evaluate(()=>__S.endTurn());
+console.log(await p.evaluate(()=>JSON.stringify({log:__S.G.log.slice(0,3).map(x=>x.txt),rep:document.getElementById('turnRep').innerText.slice(0,300)})));
+console.log('ERRS',errs.join('\n')||'none');await b.close()})();
