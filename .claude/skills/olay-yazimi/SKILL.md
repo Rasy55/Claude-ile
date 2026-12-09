@@ -58,6 +58,13 @@ EV.push({id:'kisa_ad',              // benzersiz; G.evLast[id] ile 20 tur tekrar
 ## Zincir olaylar
 Bir olayın sonucu ileride başka bir olayı tetikleyebilir. Bunun için `f` içinde bir bayrak ayarla: `G.flags.kacakci=G.turn+4`. İkinci olayın koşulu bu bayrağı sınasın: `w:()=>G.flags.kacakci&&G.turn>=G.flags.kacakci?25:0`, ve olay çıktığında bayrağı sıfırlasın. Zincirler oyuncuya "seçimlerimin sonucu var" duygusu verir; bu en değerli içerik türüdür.
 
+## Tekrar ölçümü (1.3.0)
+`node tools/sim/ekonomi.js active 200 <tohum>` çıktısındaki pencere sayımı (`{"Başlık":n,…}` satırı) hangi olayın kaç kez çıktığını verir. 200 turda bir olayın 7'den fazla çıkması tekrar sayılır. Bu ölçümle bulunan ve düzeltilen nedenler:
+- Reddedilen teklifin aynen geri gelmesi: teklif edilen nesneye bir zaman damgası koy (`lo.sec.tk`).
+- Mevsime bağlı yüksek ağırlık: kendi bekleme süresini ekle (`(G.court.cd.ziyafet||-99)+24<=G.turn`).
+
+Yeni olaylar `src/olaylar.js`'de. Test: `tools/tests/olaylar.js` her olayın her seçeneğini ve zincirleri çalıştırır; yeni olay eklersen `IDS` listesine de ekle. Olayın simgesi `SAHNE_TUR`'da bir sahneye eşlenmeli (`gorsel-zenginlestirme`).
+
 ## Bitirme adımları
 1. Metni `turkce-metin` becerisiyle denetle (ekler, terimler, ton).
 2. Derle, lint, test (`derle-yayinla`).

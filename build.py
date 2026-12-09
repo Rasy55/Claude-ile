@@ -3,7 +3,7 @@ S='src/'
 r=lambda f:open(S+f,encoding='utf-8').read()
 _full=os.environ.get('ICONS_JSON') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'icons.json')
 d=json.load(open(_full if os.path.exists(_full) else os.path.join(os.path.dirname(os.path.abspath(__file__)),'icons_subset.json')))['icons']
-js='\n'.join(r(f) for f in ['data.js','core.js','realm.js','intrigue.js','turn.js','battle.js','econ.js','art.js','worldart.js','sahne.js','ui.js','ui_intr.js','king.js','goals.js','tut.js','polish.js','content.js','war.js','denge.js'])
+js='\n'.join(r(f) for f in ['data.js','core.js','realm.js','intrigue.js','turn.js','battle.js','econ.js','art.js','worldart.js','sahne.js','ui.js','ui_intr.js','king.js','goals.js','tut.js','polish.js','content.js','war.js','denge.js','olaylar.js'])
 names=sorted(set(re.findall(r"[a-z]+(?:-[a-z]+)*",js))&set(d))
 js=js.replace('/*ICONS*/{}',json.dumps({n:d[n]['body'] for n in names},separators=(',',':')))
 html=f'''<!DOCTYPE html>

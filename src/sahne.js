@@ -15,6 +15,8 @@ const SAHNE={
    o+=shHills(62,'#8aa0a8',14)+shHills(74,kurak?'#b8a05a':SH_YER[s][1],10);
    for(let i=0;i<7;i++)o+=`<path d="M${-10+i*20} 100L${150+i*12} 74" stroke="${s===3?'#d4dbe0':kurak?'#c9a85a':'#c8b048'}" stroke-width="7" opacity=".55"/>`;
    o+=hall(250,80,{w:40,h:13,chim:s===3?1:0,lit:s===3})+tree(205,82,.9)+tree(320,86,1.1,1)+tree(30,78,.8)+fence(214,92,300,96,7)+sheep(120,92)+sheep(140,95,.8);
+   if(ic==='raining'){o+=`<path d="M0 88C60 84 120 92 180 88S300 84 360 90V100H0Z" fill="#6a8ab0" opacity=".85"/><path d="M20 92q15-3 30 0M120 94q15-3 30 0M230 92q15-3 30 0" stroke="#fff" stroke-width=".8" opacity=".5" fill="none"/>`;for(let i=0;i<40;i++)o+=`<path d="M${(i*47)%360} ${30+(i*13)%40}l-3 8" stroke="#5a6a80" stroke-width=".8" opacity=".6"/>`}
+   if(ic==='sheep')o+=[[60,94],[84,97]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-8 -4q4-4 12-3l4-3 1 3 3 1-3 2v4h-2l-1-3h-9l-1 3h-2z" fill="#4a4a52"/><circle cx="9" cy="-7" r=".7" fill="#e8d070"/></g>`).join('');
    if(ic==='pitchfork')o+=person(150,96,'#6a4a2a')+person(162,97,'#5a5a3a')+person(174,95,'#7a3a2a');
    if(ic==='lyre')o+=person(170,96,'#2c5f86');return o},
  maden:(ic,s)=>shSky(SH_GOK[s],'maden')+`<path d="M90 100L170 36L230 66L270 46L360 100Z" fill="#7c776d"/><path d="M170 36L190 52L180 51L170 60L162 48Z" fill="${s===3?'#f4f7f9':'#9c978c'}"/>`+shHills(86,SH_YER[s][1],6)
@@ -43,7 +45,8 @@ const SAHNE={
    o+=`<rect y="90" width="360" height="10" fill="#2a2a30"/><path d="M168 94l4-20h12l4 20z" fill="#14141c"/><circle cx="178" cy="70" r="6" fill="#14141c"/><path d="M171 72q7-12 14 0" fill="#0a0a10"/>`;return o},
  yol:(ic,s)=>{let o=shSky(SH_GOK[s],'yol')+shHills(60,'#8aa0a8',16)+shHills(80,SH_YER[s][1],12)+`<path d="M180 100C170 92 220 86 200 80S150 74 170 70" stroke="#c8b08a" stroke-width="10" fill="none"/>`;
    o+=tree(40,88,1.1,1)+tree(70,92,.9)+tree(300,90,1.2,1)+tree(330,94,1)+tree(250,82,.7,1);
-   if(ic==='bandit')o+=person(150,94,'#3a3028')+person(162,96,'#2a2a2a')+person(236,94,'#3a3028')+crate(206,92)+`<path d="M196 92h24l-3-10h-18z" fill="#a8885a" stroke="#5a3a1c" stroke-width=".8"/>`;
+   if(ic==='stone-bridge')o+=`<path d="M0 92C80 88 140 96 200 92S300 88 360 94V100H0Z" fill="#5a8ab0"/><path d="M140 92v-8q30-18 60 0v8h-8v-4q-22-12-44 0v4z" fill="#9c978c" stroke="#5a564e" stroke-width=".8"/><path d="M136 84h72" stroke="#7c776d" stroke-width="2"/>`;
+   else    if(ic==='bandit')o+=person(150,94,'#3a3028')+person(162,96,'#2a2a2a')+person(236,94,'#3a3028')+crate(206,92)+`<path d="M196 92h24l-3-10h-18z" fill="#a8885a" stroke="#5a3a1c" stroke-width=".8"/>`;
    else if(ic==='laurel-crown')o+=`<path d="M110 90h140" stroke="#8a5530" stroke-width="2"/>`+flagPole(110,90,30,'#a5452c')+flagPole(250,90,30,'#3c5f86')+person(160,92,'#a5452c')+person(200,92,'#3c5f86');
    else o+=`<g transform="translate(196 92)"><ellipse cx="0" cy="-7" rx="9" ry="4" fill="#6a4a2a"/><path d="M-6-5v7M5-5v7" stroke="#5a3a1c" stroke-width="2"/><path d="M8-9l5-6" stroke="#6a4a2a" stroke-width="3"/>${person(0,-8,'#55606a')}<path d="M3-16v-10" stroke="#3a2a1a" stroke-width="1"/></g>`;
    return o},

@@ -1,7 +1,7 @@
 /* =============== olaylar =============== */
 function addMod(k,v,turns){G.mods.push({k,v,until:G.turn+turns-1})}
 async function choose(title,icon,text,opts){
-  const v=await UI.ask(title,`${evScene(icon)}<div class="evh">${UI.ic(icon,'ic big')}<p>${text}</p></div>`,opts.map((o,i)=>({t:o.t,d:o.d,v:i,dis:o.ok&&!o.ok(),pri:i===0})));
+  const v=await UI.ask(title,`${evScene(icon)}<div class="evh">${UI.ic(icon,'ic big')}<p>${text}</p></div>`,(B=>{if(B.length&&B.every(b=>b.dis))B[B.length-1].dis=false;return B})(opts.map((o,i)=>({t:o.t,d:o.d,v:i,dis:o.ok&&!o.ok(),pri:i===0}))));/* bütün seçenekler pasifse sonuncusu açık kalır: oyun kilitlenmesin */
   const o=opts[v];const msg=o&&o.f?await o.f():'';if(msg)log(`${title}: ${msg}`,o.c||'');return v}
 const hasB=b=>lvlSum(b)>0;
 const EV=[

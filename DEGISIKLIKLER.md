@@ -1,5 +1,19 @@
 # Değişiklik notları
 
+## Sürüm 1.3.0: Olay havuzu
+- 20 yeni olay eklendi; rastgele olay havuzu 22'den 42'ye çıktı. Her biri bir ikilem kurar ve bedelleri şehir büyüdükçe artar:
+  - **Doğa:** nehir taşkını (set çek, suyu komşu lordun ovasına ver ya da tarlaları feda et), kurt sürüsü, erken don, kuyruklu yıldız.
+  - **Şehir:** değirmenci payı, kalp akçe, şifacı kadın, hacı kafilesi, keşişlerin yazıhanesi, usta taşçı (heykel mi, çeşme mi?).
+  - **Ordu ve siyaset:** başıboş paralı bölük, yaralı askerler, komşu lordla ortak kervan, bağımsızlıkta kendi sikkeni bastırmak.
+- **Zincir olaylar:** seçimin sonucu birkaç tur sonra gelir.
+  - **Kaçakçılar:** göz yumarsan iş sonunda duyulur. Vasalsan kralın hazinedarı hesap sorar; bağımsızsan kaçakçılar liman ister.
+  - **Taş köprü:** sağlamı pahalı ama kalıcı ticaret getirir; ucuzu çökebilir.
+  - **Kayıp kervan:** arama ekibi ya kervanı bulur ya da bir fidye mektubu getirir; ödersin, baskın yaparsın ya da reddedersin.
+- Şifacıyı korursan bundan sonraki salgınlarda kayıp üçte bir azalır.
+- **Tekrar azaldı:** aynı sır artık 10 yıl içinde yeniden satılmaya çalışılmıyor ("Fısıltı"). Kralın ziyafeti en sık 6 yılda bir. "Komşu lord yardım istiyor" daha seyrek.
+- Olay sahnelerine taşkın, kurt ve köprü çizimleri eklendi.
+- Güvence: bir olay penceresinde bütün seçenekler pasif kalırsa sonuncusu her zaman seçilebilir; oyun kilitlenmez.
+
 ## Sürüm 1.2.5: Görsel paneller
 - Başlangıç ekranında Blackwater'ın ilkbahar manzarası görünüyor.
 - Paneller artık durumunu resimle de gösteriyor:

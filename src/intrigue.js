@@ -84,11 +84,11 @@ const IEV=[
    return choose('İyilik borcu','shaking-hands',`${esc(lo.name)} (${esc(C(lo.city).name)}) sana olan iyiliğini hatırlatıyor: ${ask==='gold'?`${n} altın`:`${n} askerlik bir birlik`} istiyor.`,[
    {t:ask==='gold'?`${n} altın gönder`:`${n} asker gönder`,d:'Borcun kapanır, güvenilirlik +3.',ok:()=>ask==='gold'?G.pc.gold>=n:tot(G.army.u)>=n&&n>0,f:()=>{if(ask==='gold')G.pc.gold-=n;else for(const t of UT)G.army.u[t]=Math.max(0,G.army.u[t]-Math.round(G.army.u[t]*.2));lo.fav++;addOp(lo,6,'İyiliğini ödedi');addTrust(3);return'Borcunu ödedin.'},c:'g'},
    {t:'Reddet',d:'Güvenilirlik −10, görüşü −20.',f:()=>{lo.fav=0;addOp(lo,-20,'İyilik borcunu ödemedi');addTrust(-10,`${lo.name}’e borcunu ödemedin`);return'Sözünü tutmadın.'},c:'r'}])}},
- {id:'yardim',w:()=>!G.indep&&realmLords().length?4:0,run:()=>{const lo=pick(realmLords()),need=pick(['tahil','odun','tas']),n=40;
+ {id:'yardim',w:()=>!G.indep&&realmLords().length?2.5:0,run:()=>{const lo=pick(realmLords()),need=pick(['tahil','odun','tas']),n=40;
    return choose('Komşu lord yardım istiyor','wheat',`${esc(lo.name)} (${esc(C(lo.city).name)}) zor bir mevsim geçiriyor ve senden ${n} ${GOODS[need].ad.toLocaleLowerCase('tr-TR')} istiyor. Karşılığında iyilik borçlu kalacak.`,[
    {t:`${n} ${GOODS[need].ad.toLocaleLowerCase('tr-TR')} gönder`,d:'Sana bir iyilik borçlu olur, görüşü +8.',ok:()=>G.pc.stock[need]>=n,f:()=>{G.pc.stock[need]-=n;lo.fav++;addOp(lo,8,'Kıtlıkta yardım etti');return`${lo.name} sana borçlu.`},c:'g'},
    {t:'Kibarca reddet',d:'Görüşü −4.',f:()=>{addOp(lo,-4,'Yardım etmedi');return'Yardım etmedin.'}}])}},
- {id:'sirsat',w:()=>Object.values(G.lords).some(l=>l.sec&&!l.sec.known)?3:0,run:()=>{const lo=pick(Object.values(G.lords).filter(l=>l.sec&&!l.sec.known));
+ {id:'sirsat',w:()=>Object.values(G.lords).some(l=>l.sec&&!l.sec.known&&(l.sec.tk||-99)+40<=G.turn)?2:0,run:()=>{const lo=pick(Object.values(G.lords).filter(l=>l.sec&&!l.sec.known&&(l.sec.tk||-99)+40<=G.turn));lo.sec.tk=G.turn;/* aynı sır 10 yıl içinde yeniden satılmaz */
    return choose('Fısıltı','hooded-figure',`Bir uşak, ${esc(lo.name)} (${esc(C(lo.city).name)}) hakkında bir sır bildiğini söylüyor. 30 altına anlatacak.`,[
    {t:'30 altın ver',d:'Sırrı öğrenirsin; şantaj ya da ifşa için kullanabilirsin.',ok:()=>G.pc.gold>=30,f:()=>{G.pc.gold-=30;lo.sec.known=true;lo.ambKnown=true;return`${lo.name}: ${SECRET[lo.sec.t].ad}. ${SECRET[lo.sec.t].d}`},c:'g'},
    {t:'Uşağı kov',d:'Hiçbir şey olmaz.',f:()=>'Dedikoduya kulak asmadın.'}])}},

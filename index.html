@@ -1124,7 +1124,7 @@ async function usurp(){const rg=G.court.regency;if(!rg||rg.regent!=='p')return;c
 
 /* =============== saray olayları =============== */
 const CEV=[
- {id:'ziyafet',w:()=>seasonOf(G.turn)===1?6:0,run:()=>{const king=kingLo();return choose('Kralın ziyafeti','wine-bottle',`Kral ${esc(king.name)} yaz ziyafeti veriyor. Krallığın bütün lordları sarayda olacak.`,[
+ {id:'ziyafet',w:()=>seasonOf(G.turn)===1&&(G.court.cd.ziyafet||-99)+24<=G.turn?4:0,/* en sık 6 yılda bir */run:()=>{const king=kingLo();return choose('Kralın ziyafeti','wine-bottle',`Kral ${esc(king.name)} yaz ziyafeti veriyor. Krallığın bütün lordları sarayda olacak.`,[
    {t:'Değerli bir hediyeyle git (40 altın)',d:'Kral +8, tüm lordlar +4.',ok:()=>G.pc.gold>=40,f:()=>{G.pc.gold-=40;addOp(king,8,'Ziyafete hediyeyle geldi');for(const l of realmLords())addOp(l,4,'Ziyafette sohbet ettiniz');gainXP('dip',10);const rv=rivalLo();if(rv&&R()<.4){addOp(king,-5,`${rv.name} seninle alay etti`);return`Ziyafet güzel geçti ama ${rv.name} herkesin önünde seninle alay etti.`}return'Sarayda parladın.'},c:'g'},
    {t:'Sade bir hediyeyle git',d:'Kral +3.',f:()=>{addOp(king,3,'Ziyafete katıldı');return'Ziyafete katıldın.'}},
    {t:'Gitme',d:'Kral −6.',f:()=>{addOp(king,-6,'Ziyafetine gelmedi');return'Yokluğun fark edildi.'},c:'r'}])}},
@@ -1290,11 +1290,11 @@ const IEV=[
    return choose('İyilik borcu','shaking-hands',`${esc(lo.name)} (${esc(C(lo.city).name)}) sana olan iyiliğini hatırlatıyor: ${ask==='gold'?`${n} altın`:`${n} askerlik bir birlik`} istiyor.`,[
    {t:ask==='gold'?`${n} altın gönder`:`${n} asker gönder`,d:'Borcun kapanır, güvenilirlik +3.',ok:()=>ask==='gold'?G.pc.gold>=n:tot(G.army.u)>=n&&n>0,f:()=>{if(ask==='gold')G.pc.gold-=n;else for(const t of UT)G.army.u[t]=Math.max(0,G.army.u[t]-Math.round(G.army.u[t]*.2));lo.fav++;addOp(lo,6,'İyiliğini ödedi');addTrust(3);return'Borcunu ödedin.'},c:'g'},
    {t:'Reddet',d:'Güvenilirlik −10, görüşü −20.',f:()=>{lo.fav=0;addOp(lo,-20,'İyilik borcunu ödemedi');addTrust(-10,`${lo.name}’e borcunu ödemedin`);return'Sözünü tutmadın.'},c:'r'}])}},
- {id:'yardim',w:()=>!G.indep&&realmLords().length?4:0,run:()=>{const lo=pick(realmLords()),need=pick(['tahil','odun','tas']),n=40;
+ {id:'yardim',w:()=>!G.indep&&realmLords().length?2.5:0,run:()=>{const lo=pick(realmLords()),need=pick(['tahil','odun','tas']),n=40;
    return choose('Komşu lord yardım istiyor','wheat',`${esc(lo.name)} (${esc(C(lo.city).name)}) zor bir mevsim geçiriyor ve senden ${n} ${GOODS[need].ad.toLocaleLowerCase('tr-TR')} istiyor. Karşılığında iyilik borçlu kalacak.`,[
    {t:`${n} ${GOODS[need].ad.toLocaleLowerCase('tr-TR')} gönder`,d:'Sana bir iyilik borçlu olur, görüşü +8.',ok:()=>G.pc.stock[need]>=n,f:()=>{G.pc.stock[need]-=n;lo.fav++;addOp(lo,8,'Kıtlıkta yardım etti');return`${lo.name} sana borçlu.`},c:'g'},
    {t:'Kibarca reddet',d:'Görüşü −4.',f:()=>{addOp(lo,-4,'Yardım etmedi');return'Yardım etmedin.'}}])}},
- {id:'sirsat',w:()=>Object.values(G.lords).some(l=>l.sec&&!l.sec.known)?3:0,run:()=>{const lo=pick(Object.values(G.lords).filter(l=>l.sec&&!l.sec.known));
+ {id:'sirsat',w:()=>Object.values(G.lords).some(l=>l.sec&&!l.sec.known&&(l.sec.tk||-99)+40<=G.turn)?2:0,run:()=>{const lo=pick(Object.values(G.lords).filter(l=>l.sec&&!l.sec.known&&(l.sec.tk||-99)+40<=G.turn));lo.sec.tk=G.turn;/* aynı sır 10 yıl içinde yeniden satılmaz */
    return choose('Fısıltı','hooded-figure',`Bir uşak, ${esc(lo.name)} (${esc(C(lo.city).name)}) hakkında bir sır bildiğini söylüyor. 30 altına anlatacak.`,[
    {t:'30 altın ver',d:'Sırrı öğrenirsin; şantaj ya da ifşa için kullanabilirsin.',ok:()=>G.pc.gold>=30,f:()=>{G.pc.gold-=30;lo.sec.known=true;lo.ambKnown=true;return`${lo.name}: ${SECRET[lo.sec.t].ad}. ${SECRET[lo.sec.t].d}`},c:'g'},
    {t:'Uşağı kov',d:'Hiçbir şey olmaz.',f:()=>'Dedikoduya kulak asmadın.'}])}},
@@ -1448,7 +1448,7 @@ function lobby(k,id){const m=G.court.motion;if(!m||!m.my)return'Önce kendi oyun
 /* =============== olaylar =============== */
 function addMod(k,v,turns){G.mods.push({k,v,until:G.turn+turns-1})}
 async function choose(title,icon,text,opts){
-  const v=await UI.ask(title,`${evScene(icon)}<div class="evh">${UI.ic(icon,'ic big')}<p>${text}</p></div>`,opts.map((o,i)=>({t:o.t,d:o.d,v:i,dis:o.ok&&!o.ok(),pri:i===0})));
+  const v=await UI.ask(title,`${evScene(icon)}<div class="evh">${UI.ic(icon,'ic big')}<p>${text}</p></div>`,(B=>{if(B.length&&B.every(b=>b.dis))B[B.length-1].dis=false;return B})(opts.map((o,i)=>({t:o.t,d:o.d,v:i,dis:o.ok&&!o.ok(),pri:i===0}))));/* bütün seçenekler pasifse sonuncusu açık kalır: oyun kilitlenmesin */
   const o=opts[v];const msg=o&&o.f?await o.f():'';if(msg)log(`${title}: ${msg}`,o.c||'');return v}
 const hasB=b=>lvlSum(b)>0;
 const EV=[
@@ -2026,6 +2026,8 @@ const SAHNE={
    o+=shHills(62,'#8aa0a8',14)+shHills(74,kurak?'#b8a05a':SH_YER[s][1],10);
    for(let i=0;i<7;i++)o+=`<path d="M${-10+i*20} 100L${150+i*12} 74" stroke="${s===3?'#d4dbe0':kurak?'#c9a85a':'#c8b048'}" stroke-width="7" opacity=".55"/>`;
    o+=hall(250,80,{w:40,h:13,chim:s===3?1:0,lit:s===3})+tree(205,82,.9)+tree(320,86,1.1,1)+tree(30,78,.8)+fence(214,92,300,96,7)+sheep(120,92)+sheep(140,95,.8);
+   if(ic==='raining'){o+=`<path d="M0 88C60 84 120 92 180 88S300 84 360 90V100H0Z" fill="#6a8ab0" opacity=".85"/><path d="M20 92q15-3 30 0M120 94q15-3 30 0M230 92q15-3 30 0" stroke="#fff" stroke-width=".8" opacity=".5" fill="none"/>`;for(let i=0;i<40;i++)o+=`<path d="M${(i*47)%360} ${30+(i*13)%40}l-3 8" stroke="#5a6a80" stroke-width=".8" opacity=".6"/>`}
+   if(ic==='sheep')o+=[[60,94],[84,97]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-8 -4q4-4 12-3l4-3 1 3 3 1-3 2v4h-2l-1-3h-9l-1 3h-2z" fill="#4a4a52"/><circle cx="9" cy="-7" r=".7" fill="#e8d070"/></g>`).join('');
    if(ic==='pitchfork')o+=person(150,96,'#6a4a2a')+person(162,97,'#5a5a3a')+person(174,95,'#7a3a2a');
    if(ic==='lyre')o+=person(170,96,'#2c5f86');return o},
  maden:(ic,s)=>shSky(SH_GOK[s],'maden')+`<path d="M90 100L170 36L230 66L270 46L360 100Z" fill="#7c776d"/><path d="M170 36L190 52L180 51L170 60L162 48Z" fill="${s===3?'#f4f7f9':'#9c978c'}"/>`+shHills(86,SH_YER[s][1],6)
@@ -2054,7 +2056,8 @@ const SAHNE={
    o+=`<rect y="90" width="360" height="10" fill="#2a2a30"/><path d="M168 94l4-20h12l4 20z" fill="#14141c"/><circle cx="178" cy="70" r="6" fill="#14141c"/><path d="M171 72q7-12 14 0" fill="#0a0a10"/>`;return o},
  yol:(ic,s)=>{let o=shSky(SH_GOK[s],'yol')+shHills(60,'#8aa0a8',16)+shHills(80,SH_YER[s][1],12)+`<path d="M180 100C170 92 220 86 200 80S150 74 170 70" stroke="#c8b08a" stroke-width="10" fill="none"/>`;
    o+=tree(40,88,1.1,1)+tree(70,92,.9)+tree(300,90,1.2,1)+tree(330,94,1)+tree(250,82,.7,1);
-   if(ic==='bandit')o+=person(150,94,'#3a3028')+person(162,96,'#2a2a2a')+person(236,94,'#3a3028')+crate(206,92)+`<path d="M196 92h24l-3-10h-18z" fill="#a8885a" stroke="#5a3a1c" stroke-width=".8"/>`;
+   if(ic==='stone-bridge')o+=`<path d="M0 92C80 88 140 96 200 92S300 88 360 94V100H0Z" fill="#5a8ab0"/><path d="M140 92v-8q30-18 60 0v8h-8v-4q-22-12-44 0v4z" fill="#9c978c" stroke="#5a564e" stroke-width=".8"/><path d="M136 84h72" stroke="#7c776d" stroke-width="2"/>`;
+   else    if(ic==='bandit')o+=person(150,94,'#3a3028')+person(162,96,'#2a2a2a')+person(236,94,'#3a3028')+crate(206,92)+`<path d="M196 92h24l-3-10h-18z" fill="#a8885a" stroke="#5a3a1c" stroke-width=".8"/>`;
    else if(ic==='laurel-crown')o+=`<path d="M110 90h140" stroke="#8a5530" stroke-width="2"/>`+flagPole(110,90,30,'#a5452c')+flagPole(250,90,30,'#3c5f86')+person(160,92,'#a5452c')+person(200,92,'#3c5f86');
    else o+=`<g transform="translate(196 92)"><ellipse cx="0" cy="-7" rx="9" ry="4" fill="#6a4a2a"/><path d="M-6-5v7M5-5v7" stroke="#5a3a1c" stroke-width="2"/><path d="M8-9l5-6" stroke="#6a4a2a" stroke-width="3"/>${person(0,-8,'#55606a')}<path d="M3-16v-10" stroke="#3a2a1a" stroke-width="1"/></g>`;
    return o},
@@ -3221,6 +3224,131 @@ function tourney(){if(G.pc.gold<tourCost()||(G.pc.tourT||-99)+8>G.turn)return;G.
   return h}}
 $('pane').addEventListener('click',e=>{const b=e.target.closest('[data-dg]');if(!b||b.disabled||BUSY||!G)return;e.stopPropagation();if(b.dataset.dg==='charity')charity();else tourney();save();render()},true);
 ACH.push(['hayir','Hayırsever','church','Üç hayır vakfı kur.',()=>(G.stats.charity||0)>=3,10]);
+
+/* =============== olay havuzu genişlemesi (1.3.0): 14 tekil olay + 3 zincir (6 olay) =============== */
+/* Ölçek: bedeller nüfusla büyür; K=1 başlangıçta (≈650 kişi). Her olay bir ikilem kurar; "hiçbir şey yapma" da bir şey kaybettirir. */
+const OK_=()=>Math.max(1,popTot()/650),r10=x=>Math.max(10,Math.round(x/10)*10),bed=b=>r10(b*OK_());
+const komsuLord=()=>{const d=hops(0);const L=Object.values(G.lords).filter(l=>!l.king&&l.city!=null&&C(l.city)&&C(l.city).lord!=='p'&&d[l.city]!=null&&d[l.city]<=2);return L.length?pick(L):null};
+const lordAd=lo=>`${esc(lo.name)} (${esc(C(lo.city).name)})`;
+const evdeOrdu=n=>G.army.loc===0&&tot(G.army.u)>=n;
+Object.assign(SAHNE_TUR,{raining:'tarla',sheep:'tarla',windmill:'tarla','falling-leaf':'tarla','monk-face':'saray','open-book':'saray',
+  'two-coins':'kent','stone-bridge':'yol',sailboat:'yol',spears:'ordugah','heart-plus':'saray',key:'gece',hidden:'gece',trade:'yol','light-bulb':'gece'});
+
+EV.push(
+ /* --- doğa ve mevsim --- */
+ {id:'sel',w:()=>seasonOf(G.turn)===0?3:0,run:()=>{const o=bed(30),t=bed(20),lo=komsuLord();
+   return choose('Nehir taşıyor','raining',`Bahar yağmurlarıyla nehir kabardı; su aşağı tarlalara yürüyor. Bir set çekilebilir${lo?`, ya da yukarıdaki eski kanal açılıp su ${lordAd(lo)} topraklarına verilebilir`:''}.`,[
+   {t:`Set çek (${o} odun, ${t} taş)`,d:'Tarlalar kurtulur.',ok:()=>G.pc.stock.odun>=o&&G.pc.stock.tas>=t,f:()=>{G.pc.stock.odun-=o;G.pc.stock.tas-=t;gainXP('yon',6);return'Set tuttu, tarlalar kuru.'},c:'g'},
+   ...(lo?[{t:'Kanalı aç',d:`Tarlaların kurtulur ama ${esc(lo.name)} sana kin tutar (görüş −15).`,f:()=>{addOp(lo,-15,'Selini topraklarıma saldı');return`Su ${esc(C(lo.city).name)} ovasını bastı.`}}]:[]),
+   {t:'Suyu tarlalara bırak',d:'3 tur hasat %35 düşük.',f:()=>{addMod('hasat',-.35,3);return'Aşağı tarlalar su altında kaldı.'},c:'r'}])}},
+ {id:'kurt',w:()=>seasonOf(G.turn)===3&&hasB('agil')?3:0,run:()=>{const a=bed(30),b=bed(60),y=Math.min(Math.round(G.pc.stock.yun),bed(30));
+   return choose('Kurt sürüsü','sheep','Kar dağlardan kurtları indirdi. Her gece ağıllardan koyun kayboluyor; çobanlar yardım istiyor.',[
+   {t:`Avcı tut (${a} altın)`,d:'Sürüler korunur.',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;return'Avcılar sürüyü dağıttı.'}},
+   {t:`Soylulara av düzenle (${b} altın)`,d:'Soylular +12 (4 tur), ün +6.',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;addMod('sat_soylu',12,4);addUn(6);return'Av, soyluların dilinden düşmüyor.'},c:'g'},
+   {t:'Çobanlar baş etsin',d:`${y} yün kaybı, köylüler −5 (3 tur).`,f:()=>{G.pc.stock.yun-=y;addMod('sat_koylu',-5,3);return'Kurtlar ağıllara dadandı.'},c:'r'}])}},
+ {id:'don',w:()=>seasonOf(G.turn)===2?2.5:0,run:()=>{const g=bed(40);
+   return choose('Erken don','falling-leaf','Gece don bastırdı; ekinin bir kısmı henüz tarlada. Elde ne kadar el varsa hasada koşmalı.',[
+   {t:'Atölyeleri kapat, herkes tarlaya',d:'Hasat kurtulur; zanaatkâr üretimi 1 tur yarıya iner.',f:()=>{addMod('grev',1,1);return'Şehir boşaldı, herkes tarlada.'}},
+   {t:`Gündelikçi tut (${g} altın)`,d:'Kayıp küçük: 2 tur hasat %10 düşük.',ok:()=>G.pc.gold>=g,f:()=>{G.pc.gold-=g;addMod('hasat',-.1,2);return'Gündelikçiler ekinin çoğunu kaldırdı.'}},
+   {t:'Donmuş ekine katlan',d:'2 tur hasat %30 düşük.',f:()=>{addMod('hasat',-.3,2);return'Ekinin bir kısmı tarlada çürüdü.'},c:'r'}])}},
+ {id:'yildiz',w:()=>G.turn>8?.8:0,run:()=>{const g=bed(30);
+   return choose('Kuyruklu yıldız','light-bulb','Gökte kuyruklu bir yıldız belirdi. Halk ne anlama geldiğini senden duymak istiyor.',[
+   {t:'Kötü alamet: oruç ve dua',d:'Din adamları +12, köylüler −6 (4 tur).',f:()=>{addMod('sat_din',12,4);addMod('sat_koylu',-6,4);return'Kiliseler doldu taştı.'}},
+   {t:'Hanedanın yükselişinin işareti',d:'Ün +10; din adamları −8 (4 tur).',f:()=>{addUn(10);addMod('sat_din',-8,4);return'Halk yıldızı senin adınla anıyor.'},c:'g'},
+   {t:`Gökbilimci getirt (${g} altın)`,d:'Tüccarlar +6 (4 tur), Diplomasi deneyimi +10.',ok:()=>G.pc.gold>=g,f:()=>{G.pc.gold-=g;addMod('sat_tuccar',6,4);gainXP('dip',10);return'Gökbilimci yıldızın yolunu hesapladı.'}}])}},
+ /* --- şehir ve sınıflar --- */
+ {id:'degirmenci',w:()=>hasB('degirmen')?1.8:0,run:()=>{const a=bed(50),b=bed(40);
+   return choose('Değirmenci payı','windmill','Köylüler değirmencinin unlarından giderek büyük pay kestiğinden yakınıyor. Değirmenci ise vergisini ödediğini söylüyor.',[
+   {t:'Sabit ücret koy',d:'Köylüler +10, zanaatkârlar −10 (4 tur).',f:()=>{addMod('sat_koylu',10,4);addMod('sat_zanaat',-10,4);return'Değirmen ücreti sabitlendi.'}},
+   {t:`Değirmenciden pay al (+${a} altın)`,d:'Köylüler −10 (4 tur).',f:()=>{G.pc.gold+=a;addMod('sat_koylu',-10,4);return'Hazineye un parası girdi.'}},
+   {t:`Konağın değirmencisini ata (${b} altın)`,d:'Köylüler +6 (4 tur), Yönetim deneyimi +10.',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;addMod('sat_koylu',6,4);gainXP('yon',10);return'Değirmen artık konağın.'},c:'g'}])}},
+ {id:'kalp',w:()=>G.pc.pop.tuccar>=15?2:0,run:()=>{const k=r10(G.pc.gold*.08),u=bed(30);
+   return choose('Kalp akçe','two-coins','Pazarda içi bakır sahte akçeler dolaşıyor. Tüccarlar paraya güvenmez oldu.',[
+   {t:`Sahteleri topla, yenisini ver (${k} altın)`,d:'Tüccarlar +10 (6 tur).',ok:()=>G.pc.gold>=k,f:()=>{G.pc.gold-=k;addMod('sat_tuccar',10,6);return'Sahte paralar eritildi.'},c:'g'},
+   {t:`Kalpazanı yakalat (${u} altın)`,d:'Yarı yarıya: yakalanırsa ün +6, tüccarlar +8; yakalanmazsa para gider.',ok:()=>G.pc.gold>=u,f:()=>{G.pc.gold-=u;if(R()<.55){addUn(6);addMod('sat_tuccar',8,4);return'Kalpazan meydanda yargılandı.'}return'Kalpazan izini kaybettirdi.'}},
+   {t:'Sessiz kal',d:'6 tur kervan kapasitesi %25 az, tüccarlar −8.',f:()=>{addMod('trade',-.25,6);addMod('sat_tuccar',-8,6);return'Pazarda güven sarsıldı.'},c:'r'}])}},
+ {id:'sifaci',w:()=>G.pc.pop.din>=8&&G.flags.sifaci==null?1.5:0,run:()=>choose('Şifacı kadın','hooded-figure','Köyde otlarla hastaları iyileştiren yaşlı bir kadın büyücülükle suçlanıyor. Rahipler yargılanmasını istiyor; köylüler onu seviyor.',[
+   {t:'Yargılat',d:'Din adamları +15 (6 tur), köylüler −8 (4 tur).',f:()=>{G.flags.sifaci=0;addMod('sat_din',15,6);addMod('sat_koylu',-8,4);return'Şifacı şehirden kovuldu.'}},
+   {t:'Koru ve şehre yerleştir',d:'Din adamları −12 (6 tur), köylüler +8. Bundan sonra salgınlarda kayıp üçte bir azalır.',f:()=>{G.flags.sifaci=1;addMod('sat_din',-12,6);addMod('sat_koylu',8,4);return'Şifacı konağın himayesinde.'},c:'g'},
+   {t:'Sessizce sürgüne gönder',d:'Din adamları +5, köylüler −3 (3 tur).',f:()=>{G.flags.sifaci=0;addMod('sat_din',5,3);addMod('sat_koylu',-3,3);return'Şifacı bir gece kayboldu.'}}])},
+ {id:'hacilar',w:()=>hasB('kilise')?1.4:0,run:()=>{const e=Math.min(Math.round(G.pc.stock.ekmek),bed(30)),g=bed(40);
+   return choose('Hacı kafilesi','monk-face','Uzak bir tapınağa giden kalabalık bir hacı kafilesi şehrinden geçiyor.',[
+   {t:`Ağırla (${e} ekmek)`,d:'Din adamları +10, köylüler +3 (4 tur), ün +5.',ok:()=>e>=10,f:()=>{G.pc.stock.ekmek-=e;addMod('sat_din',10,4);addMod('sat_koylu',3,4);addUn(5);return'Hacılar Blackwater’ı dualarında anacak.'},c:'g'},
+   {t:`Geçiş ücreti al (+${g} altın)`,d:'Din adamları −10 (4 tur).',f:()=>{G.pc.gold+=g;addMod('sat_din',-10,4);return'Hacılar söylenerek ödedi.'}}])}},
+ {id:'kutuphane',w:()=>G.pc.pop.din>=8&&G.turn>10?1.5:0,run:()=>{const a=bed(90),b=bed(25);
+   return choose('Keşişlerin kitapları','open-book','Keşişler eski kitapları kopyalamak için bir yazıhane kurmak istiyor. Senden kâğıt, mürekkep ve ışık parası bekliyorlar.',[
+   {t:`Yazıhane kur (${a} altın)`,d:'Yönetim deneyimi +25, Diplomasi +15, din adamları +8 (6 tur).',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;gainXP('yon',25);gainXP('dip',15);addMod('sat_din',8,6);return'Yazıhanede kalemler cızırdıyor.'},c:'g'},
+   {t:`Tek bir kitap kopyalat (${b} altın)`,d:'Yönetim deneyimi +8.',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;gainXP('yon',8);return'Kitap konağın rafında.'}},
+   {t:'Reddet',d:'Din adamları −6 (4 tur).',f:()=>{addMod('sat_din',-6,4);return'Keşişler eli boş döndü.'},c:'r'}])}},
+ {id:'heykel',w:()=>popTot()>700&&G.pc.gold>=bed(200)?1.5:0,run:()=>{const a=bed(120),b=bed(100);
+   return choose('Usta taşçı','hammer-nails','Ünlü bir taş ustası şehrine geldi. Bir eser yapmaya razı; ama parası ancak birine yeter.',[
+   {t:`Konağa heykelin (${a} altın)`,d:'Ün +15, soylular +10, köylüler −5 (6 tur).',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;addUn(15);addMod('sat_soylu',10,6);addMod('sat_koylu',-5,6);return'Heykelin konağın avlusunda yükseliyor.'}},
+   {t:`Meydana çeşme (${b} altın)`,d:'Köylüler +12, zanaatkârlar +6 (8 tur).',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;addMod('sat_koylu',12,8);addMod('sat_zanaat',6,8);return'Meydandaki çeşme şehrin buluşma yeri oldu.'},c:'g'},
+   {t:'Gönder',d:'Usta komşu lorda gider; ün −3.',f:()=>{addUn(-3);return'Usta başka bir sarayın yolunu tuttu.'}}])}},
+ /* --- savaş, ordu, siyaset --- */
+ {id:'paralilar',w:()=>G.turn>12&&!atWarAny(myK())?1.5:0,run:()=>{const a=bed(80),b=bed(40);
+   return choose('Başıboş bölük','spears','Bir savaştan dönen paralı bölük yakınlarda kamp kurdu; köylerden tavuk ve tahıl alıp ödemiyorlar.',[
+   {t:`Bölüğü hizmetine al (${a} altın)`,d:'+20 mızrakçı, +10 kalkanlı. Köylüler −6 (4 tur).',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;G.army.u.M+=20;G.army.u.H+=10;addMod('sat_koylu',-6,4);return'Bölük sancağına girdi.'}},
+   {t:`Para verip gönder (${b} altın)`,d:'Sorun biter.',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;return'Bölük başka diyarlara yürüdü.'}},
+   {t:'Kılıçla kov',d:'Ordu şehirde ve en az 60 asker olmalı. Kayıplar olur; ün +10, köylüler +6.',ok:()=>evdeOrdu(60),f:()=>{G.army.u.H=Math.max(0,G.army.u.H-6);G.army.u.M=Math.max(0,G.army.u.M-6);addUn(10);gainXP('sav',12);addMod('sat_koylu',6,4);return'Bölük dağıtıldı.'},c:'g'}])}},
+ {id:'yarali',w:()=>atWarAny(myK())&&tot(G.army.u)>=40?3:0,run:()=>{const a=bed(60),n=Math.max(4,Math.round(tot(G.army.u)*.06));
+   return choose('Yaralı askerler','heart-plus',`Cepheden ${n} kadar yaralı asker döndü. Bakılırlarsa iyileşip sancağa dönebilirler.`,[
+   {t:`Şifahane kur (${a} altın)`,d:`${n} mızrakçı geri döner.`,ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;G.army.u.M+=n;return'Yaralılar ayağa kalktı.'},c:'g'},
+   {t:'Köylerine gönder',d:`+${n*2} köylü (aileleriyle); köylüler −3 (3 tur).`,f:()=>{G.pc.pop.koylu+=n*2;addMod('sat_koylu',-3,3);return'Yaralılar tarlalarına döndü.'}},
+   {t:'Kendi hâllerine bırak',d:'Ün −5.',f:()=>{addUn(-5);return'Yaralılar sokaklarda dileniyor.'},c:'r'}])}},
+ {id:'ortakkervan',w:()=>G.turn>6&&komsuLord()?2:0,run:()=>{const lo=komsuLord();if(!lo)return;const a=bed(60);
+   return choose('Ortak kervan','trade',`${lordAd(lo)} uzak pazarlara ortak bir kervan çıkarmayı teklif ediyor: masrafı paylaşırsanız ikiniz de kazanırsınız.`,[
+   {t:`Ortak ol (${a} altın)`,d:`6 tur kervan kapasitesi %30 fazla; ${esc(lo.name)} görüşü +8.`,ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;addMod('trade',.3,6);addOp(lo,8,'Ortak kervan');return'Ortak kervan yola çıktı.'},c:'g'},
+   {t:'Reddet',d:`${esc(lo.name)} görüşü −4.`,f:()=>{addOp(lo,-4,'Ortaklığımı reddetti');return'Teklif geri çevrildi.'}}])}},
+ {id:'sikke',w:()=>G.indep&&!G.flags.sikke?3:0,run:()=>{const a=bed(150);
+   return choose('Kendi sikken','crown','Artık bir efendin yok. Darphane ustaları, adının ve armanın basılı olduğu bir sikke kesmeyi öneriyor.',[
+   {t:`Sikke bastır (${a} altın)`,d:'Ün +20; tüccarlar yeni paraya alışana dek −10 (3 tur).',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;G.flags.sikke=1;addUn(20);addMod('sat_tuccar',-10,3);return'Sikkelerin pazarlarda dolaşıyor.'},c:'g'},
+   {t:'Komşu cumhuriyetin parasını kullan',d:'6 tur kervan kapasitesi %20 fazla; ün −5.',f:()=>{G.flags.sikke=2;addMod('trade',.2,6);addUn(-5);return'Bluecoast akçesi pazarın parası oldu.'}}])}},
+
+ /* --- zincir 1: kaçakçılar → 4–6 tur sonra duyulur --- */
+ {id:'kacakci',w:()=>G.pc.pop.tuccar>=15&&!G.flags.kacakT&&((G.evLast||{}).kacakci2||-99)+40<=G.turn?1.5:0,run:()=>{const a=bed(60),b=bed(20);
+   return choose('Kaçakçılar','key','Bazı tüccarlar geceleri nehirde gümrüksüz mal taşıyor. Yakalanan biri, payını verirse ağzını kapalı tutacaklarını söylüyor.',[
+   {t:`Göz yum, payını al (+${a} altın)`,d:'Şimdilik kâr. Ama bu işler eninde sonunda duyulur.',f:()=>{G.pc.gold+=a;G.flags.kacakT=G.turn+4+Math.floor(R()*3);return'Nehir geceleri sessiz değil.'}},
+   {t:'Mallara el koy',d:`+${b} tuz, +${b} şarap; tüccarlar −8 (4 tur).`,f:()=>{G.pc.stock.tuz+=b;G.pc.stock.sarap+=b;addMod('sat_tuccar',-8,4);return'Kaçak mallar ambara kaldırıldı.'},c:'g'}])}},
+ {id:'kacakci2',w:()=>G.flags.kacakT&&G.turn>=G.flags.kacakT?25:0,run:()=>{G.flags.kacakT=0;const a=bed(100);
+   if(!G.indep){const kg=kingLo();return choose('Kaçakçılık duyuldu','scales',`Kralın hazinedarı nehirdeki kaçakçılığı öğrendi ve senin de payın olduğundan şüpheleniyor.`,[
+     {t:`Cezayı öde (${a} altın)`,d:'Mesele kapanır.',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;return'Ceza hazineye ödendi.'}},
+     {t:'İnkâr et',d:`Kralın görüşü −15, güvenilirlik −8.`,f:()=>{if(kg)addOp(kg,-15,'Kaçakçılığı örttü');addTrust(-8,'Kaçakçılığı inkâr ettin');return'Hazinedar sana inanmadı.'},c:'r'}])}
+   return choose('Kaçakçılar büyüdü','key','Göz yumduğun kaçakçılar artık kendi limanlarını istiyor; karşılığında pazarına mal yağdıracaklar.',[
+     {t:'Liman ver',d:'12 tur kervan kapasitesi %20 fazla; ün −8.',f:()=>{addMod('trade',.2,12);addUn(-8);return'Kaçakçılar artık neredeyse tüccar.'}},
+     {t:'Çeteyi dağıt',d:'Ordu şehirde ve en az 40 asker olmalı. Ün +8, tüccarlar −10 (4 tur).',ok:()=>evdeOrdu(40),f:()=>{G.army.u.M=Math.max(0,G.army.u.M-4);addUn(8);addMod('sat_tuccar',-10,4);return'Nehir temizlendi.'},c:'g'},
+     {t:`Sus payı ver (${a} altın)`,d:'Bir süre ses çıkmaz.',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;return'Kaçakçılar şimdilik susuyor.'}}])}},
+
+ /* --- zincir 2: taş köprü → 4 tur sonra biter ya da çöker --- */
+ {id:'kopru',w:()=>G.turn>8&&!G.flags.kopru?1.5:0,run:()=>{const a=bed(160),t=bed(40),b=bed(70);
+   return choose('Taş köprü','stone-bridge','Gezgin bir duvarcı ustası nehre taş bir köprü kurmayı öneriyor. Kervanlar bir gün kazanır. Usta iki fiyat veriyor: sağlamı ve çabuğu.',[
+   {t:`Sağlamını yap (${a} altın, ${t} taş)`,d:'4 tur sonra biter.',ok:()=>G.pc.gold>=a&&G.pc.stock.tas>=t,f:()=>{G.pc.gold-=a;G.pc.stock.tas-=t;G.flags.kopru='iyi';G.flags.kopruT=G.turn+4;return'Köprünün temelleri atıldı.'},c:'g'},
+   {t:`Ucuzunu yap (${b} altın)`,d:'4 tur sonra biter… umarsın.',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;G.flags.kopru='ucuz';G.flags.kopruT=G.turn+4;return'Usta işe hızla girişti.'}},
+   {t:'Kayıkçılar yeter',d:'Zanaatkârlar +4 (3 tur); öneri bir daha gelmez.',f:()=>{G.flags.kopru='red';addMod('sat_zanaat',4,3);return'Kayıkçılar sevindi.'}}])}},
+ {id:'kopru2',w:()=>G.flags.kopruT&&G.turn>=G.flags.kopruT?25:0,run:()=>{G.flags.kopruT=0;
+   if(G.flags.kopru==='iyi'||(G.flags.kopru==='ucuz'&&R()<.45)){const iyi=G.flags.kopru==='iyi';G.flags.kopru='bitti';
+     return choose('Köprü tamamlandı','stone-bridge','Taş köprü nehrin iki yakasını birleştirdi; ilk kervanlar alkışlarla geçiyor.',[
+     {t:'Açılışı kutla',d:`Ün +10; kervan kapasitesi kalıcı %${iyi?15:8} fazla.`,f:()=>{addUn(10);addMod('trade',iyi?.15:.08,999);return'Köprü kervan yolunu kısalttı.'},c:'g'}])}
+   G.flags.kopru='coktu';const a=bed(100);
+   return choose('Köprü çöktü','stone-bridge','Ucuz harçla örülen köprü ilk sel suyunda yıkıldı; iki işçi yaralandı. Usta çoktan kaçtı.',[
+     {t:`Sağlam ustalarla yeniden kur (${a} altın)`,d:'3 tur sonra biter.',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;G.flags.kopru='iyi';G.flags.kopruT=G.turn+3;return'Bu kez temeller derin.'}},
+     {t:'Vazgeç',d:'Köylüler −6 (3 tur), ün −5.',f:()=>{addMod('sat_koylu',-6,3);addUn(-5);return'Yıkıntı nehrin ortasında duruyor.'},c:'r'}])}},
+
+ /* --- zincir 3: kayıp kervan → 2 tur sonra haber --- */
+ {id:'kayip',w:()=>G.turn>6&&!G.flags.kayipT&&((G.evLast||{}).kayip||-99)+40<=G.turn?1.5:0,run:()=>{const a=bed(30);
+   return choose('Kayıp kervan','trade','Uzak pazara giden kervanın dönmesi gereken günü çoktan geçti. Ne haber var ne de iz.',[
+   {t:`Arama ekibi gönder (${a} altın)`,d:'2 tur içinde haber gelir.',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;G.flags.kayipT=G.turn+2;return'Atlılar yollara düştü.'}},
+   {t:'Kayıp say',d:'Tüccarlar −6 (4 tur).',f:()=>{addMod('sat_tuccar',-6,4);return'Kervan kayıplara yazıldı.'},c:'r'}])}},
+ {id:'kayip2',w:()=>G.flags.kayipT&&G.turn>=G.flags.kayipT?25:0,run:()=>{G.flags.kayipT=0;const g=bed(80),f=bed(70),m=bed(20);
+   if(R()<.5)return choose('Kervan bulundu','trade','Arama ekibi kervanı bir dağ köyünde buldu: kar yolu kapatmış, adamlar kış boyu beklemiş.',[
+     {t:'Hoş geldiler',d:`+${g} altın, +${m} kumaş.`,f:()=>{G.pc.gold+=g;G.pc.stock.kumas+=m;return'Kervan yükü eksiksiz döndü.'},c:'g'}]);
+   return choose('Fidye mektubu','hidden','Kervanı bir eşkıya beyi tutuyor. Mektubunda fidye istiyor; yoksa malları satıp adamları köle pazarına götürecek.',[
+     {t:`Fidyeyi öde (${f} altın)`,d:`Adamlar ve ${m} kumaş döner, tüccarlar +5.`,ok:()=>G.pc.gold>=f,f:()=>{G.pc.gold-=f;G.pc.stock.kumas+=m;addMod('sat_tuccar',5,4);return'Kervancılar evlerine döndü.'}},
+     {t:'Baskın yap',d:'Ordu şehirde ve en az 40 asker olmalı. Kayıplar olur; mallar, ün +10.',ok:()=>evdeOrdu(40),f:()=>{G.army.u.A=Math.max(0,G.army.u.A-3);G.army.u.M=Math.max(0,G.army.u.M-3);G.pc.stock.kumas+=m;G.pc.gold+=r10(g/2);addUn(10);gainXP('sav',10);return'Eşkıya yuvası basıldı.'},c:'g'},
+     {t:'Fidyeyi reddet',d:'Tüccarlar −12 (6 tur), ün −6.',f:()=>{addMod('sat_tuccar',-12,6);addUn(-6);return'Kervancılardan bir daha haber alınamadı.'},c:'r'}])}}
+);
+/* şifacı korunduysa salgın kaybı üçte bir azalır */
+{const _p=plague;plague=function(p){return _p(G.flags.sifaci===1?p*2/3:p)}}
 
 </script>
 </body>

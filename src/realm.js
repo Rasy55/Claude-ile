@@ -135,7 +135,7 @@ async function usurp(){const rg=G.court.regency;if(!rg||rg.regent!=='p')return;c
 
 /* =============== saray olayları =============== */
 const CEV=[
- {id:'ziyafet',w:()=>seasonOf(G.turn)===1?6:0,run:()=>{const king=kingLo();return choose('Kralın ziyafeti','wine-bottle',`Kral ${esc(king.name)} yaz ziyafeti veriyor. Krallığın bütün lordları sarayda olacak.`,[
+ {id:'ziyafet',w:()=>seasonOf(G.turn)===1&&(G.court.cd.ziyafet||-99)+24<=G.turn?4:0,/* en sık 6 yılda bir */run:()=>{const king=kingLo();return choose('Kralın ziyafeti','wine-bottle',`Kral ${esc(king.name)} yaz ziyafeti veriyor. Krallığın bütün lordları sarayda olacak.`,[
    {t:'Değerli bir hediyeyle git (40 altın)',d:'Kral +8, tüm lordlar +4.',ok:()=>G.pc.gold>=40,f:()=>{G.pc.gold-=40;addOp(king,8,'Ziyafete hediyeyle geldi');for(const l of realmLords())addOp(l,4,'Ziyafette sohbet ettiniz');gainXP('dip',10);const rv=rivalLo();if(rv&&R()<.4){addOp(king,-5,`${rv.name} seninle alay etti`);return`Ziyafet güzel geçti ama ${rv.name} herkesin önünde seninle alay etti.`}return'Sarayda parladın.'},c:'g'},
    {t:'Sade bir hediyeyle git',d:'Kral +3.',f:()=>{addOp(king,3,'Ziyafete katıldı');return'Ziyafete katıldın.'}},
    {t:'Gitme',d:'Kral −6.',f:()=>{addOp(king,-6,'Ziyafetine gelmedi');return'Yokluğun fark edildi.'},c:'r'}])}},
