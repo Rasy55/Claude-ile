@@ -104,6 +104,7 @@ main{display:grid;gap:12px;padding:12px max(10px,1.5vw);max-width:1560px;margin:
 .opts{display:grid;gap:6px;margin-top:12px}
 .opts button{text-align:left;display:block}
 .opts button small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.evscene{display:block;width:100%;height:120px;border-radius:8px;border:1px solid #0003;margin:0 0 12px;box-shadow:inset 0 0 0 1px #fff2}
 .evh{display:flex;gap:14px;align-items:flex-start}.evh p{margin:0}
 .backs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0}
 .back{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--edge);border-radius:12px;padding:10px;background:var(--panel2);display:grid;grid-template-columns:34px 1fr;gap:4px 10px}
@@ -263,3 +264,5 @@ main{display:grid;gap:12px;padding:12px max(10px,1.5vw);max-width:1560px;margin:
 @media(max-width:600px){.sgrid{grid-template-columns:1fr}}
 .gens button[aria-pressed=true] small{color:#4a3510}
 .slot .sub.bad{color:var(--bad)}
+
+@media (max-width:700px){.evscene{height:92px}}

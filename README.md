@@ -29,6 +29,7 @@ JS dosyaları şu sırayla birleştirilir; sonraki dosyalar öncekilerdeki fonks
 | battle.js | Emir kartlı meydan savaşı |
 | econ.js | Eserler (liman, katedral…), şenlik, paralı asker |
 | art.js / worldart.js | Şehir ve diyar haritası çizimi (SVG) |
+| sahne.js | Olay pencerelerinin üstündeki küçük manzara sahneleri (SVG) |
 | ui.js / ui_intr.js | Arayüz, paneller |
 | king.js | Kral modu: vasallar, kendi divanın |
 | goals.js | Hırslar, süreli görevler, başarımlar, puan, tarihçe |
@@ -61,4 +62,4 @@ Node.js ve Playwright gerekir: `cd tools && npm install`.
 Testlerin ve oyun testlerinin raporları `docs/oyun-testleri/` altındadır.
 
 ## Claude ile çalışmak
-`CLAUDE.md` proje kurallarını, `.claude/skills/` ise 19 proje becerisini içerir (liste ve kısa açıklamalar `CLAUDE.md`'de): yapım (`mekanik-tasarimi`, `olay-yazimi`, `hata-avi`), denetim (`kalite-kapisi`, `derle-yayinla`, `oyun-testi`, `denge-olcumu`, `rakip-zekasi`, `kayit-uyumu`, `performans`, `ilk-on-dakika`, `erisilebilirlik`, `oyuncu-geri-bildirimi`) ve üslup (`turkce-metin`, `gorsel-dil`, `oyun-hissi`, `ses-tasarimi`, `dunya-bilgisi`, `ingilizce-surum`). Claude Code bu depoda açıldığında bunları kendiliğinden kullanır.
+`CLAUDE.md` proje kurallarını, `.claude/skills/` ise 21 proje becerisini içerir (liste ve kısa açıklamalar `CLAUDE.md`'de): yapım (`mekanik-tasarimi`, `olay-yazimi`, `hata-avi`, `kod-sadelestirme`, `gorsel-zenginlestirme`), denetim (`kalite-kapisi`, `derle-yayinla`, `oyun-testi`, `denge-olcumu`, `rakip-zekasi`, `kayit-uyumu`, `performans`, `ilk-on-dakika`, `erisilebilirlik`, `oyuncu-geri-bildirimi`) ve üslup (`turkce-metin`, `gorsel-dil`, `oyun-hissi`, `ses-tasarimi`, `dunya-bilgisi`, `ingilizce-surum`). Claude Code bu depoda açıldığında bunları kendiliğinden kullanır.

@@ -1,5 +1,10 @@
 # Değişiklik notları
 
+## Sürüm 1.2.2: Sahneler
+- Olay pencerelerinin üstünde artık elle çizilmiş küçük bir sahne var. Tarla, maden, kent sokağı, saray salonu, gece, yol ve ordugâh olmak üzere 7 sahne türü bulunur ve olaya göre seçilir. Yangında ev alev alır, vebada kapılar işaretlenir, kuraklıkta güneş yakar.
+- Sahneler mevsime uyar: kışın kar yağar, sonbaharda yapraklar sararır. Saray sancakları bağlı olduğun krallığın rengindedir.
+- İç düzen: kayıt ve başlangıç ekranının kullanılmayan eski kodları temizlendi. Olay penceresi ses ve sayaç sarmalayıcıları tek parçada birleşti. Oyuncu açısından davranış değişmedi.
+
 ## Sürüm 1.2.1: Güvence
 - **Kayıtların yedeği:** oyun her kayıtta bir önceki sağlam kaydı yedek olarak saklar. Kayıt bozulursa oyun yedekten açılır ve bunu sana söyler; en fazla birkaç dakikalık ilerleme kaybolur.
 - Hem kaydı hem yedeği bozuk olan yuva artık "boş" görünmez. "Kayıt bozuk" diye işaretlenir ve silinebilir. Yeni oyun o yuvaya ancak bunu belirterek yazılır.

@@ -19,7 +19,7 @@ function slotsHTML(){const S=[0,1,2].map(i=>loadSave(i)),firstEmpty=S.findIndex(
   return`<div class="slots"><h4>Kayıtlar</h4>${S.map((s,i)=>`<div class="slot${i===SLOT?' cur':''}"><span><b>${i+1}. yuva</b> ${s?`<small class="sub">${esc(s.G.P.name)} · ${s.G.kingTitle?'Kral':s.G.indep?'Bağımsız':'Lord'} · ${dateTxt(s.G.turn)}${s.G.over?' · bitti':''}${s._yedek?' · son kayıt bozuk, bir önceki kayıt açılacak':''}</small>`:kayitBozuk(i)?'<small class="sub bad">kayıt bozuk, açılamıyor</small>':'<small class="sub">boş</small>'}</span>
     ${s&&!s.G.over?`<button class="pri sm" data-slot-go="${i}">Devam et</button>`:''}${s||kayitBozuk(i)?`<button class="sm" data-slot-del="${i}" aria-label="${i+1}. yuvayı sil">Sil</button>`:''}</div>`).join('')}
    <label class="sub nslot">Yeni oyunu şu yuvaya kaydet: <select id="newSlot">${[0,1,2].map(i=>`<option value="${i}" ${i===(firstEmpty<0?SLOT:firstEmpty)?'selected':''}>${i+1}. yuva${S[i]&&!S[i].G.over?' (üzerine yazılır)':kayitBozuk(i)?' (bozuk kayıt silinir)':''}</option>`).join('')}</select></label></div>`}
-showStart=function(){$('contBox').innerHTML=slotsHTML()+bestHTML();$('backs').innerHTML=Object.entries(BACK).map(([k,b])=>`<button class="back" data-b="${k}" aria-pressed="${U.back===k}">${ic(b.i)}<h4>${b.ad}</h4><p>${b.d}</p></button>`).join('');show('startOv')};
+{const _s=showStart;showStart=function(){$('contBox').innerHTML=slotsHTML()+bestHTML();_s()}}
 UI.showStart=showStart;
 $('contBox').addEventListener('click',e=>{const g=e.target.closest('[data-slot-go]'),d=e.target.closest('[data-slot-del]');
   if(g){SLOT=+g.dataset.slotGo;const s=loadSave(SLOT);if(!s)return;const yd=s._yedek;delete s._yedek;applySave(s);U._ck=U._wk=null;hide('startOv');
@@ -45,7 +45,6 @@ function sfx(kind){if(!SND.on)return;try{SND.ctx=SND.ctx||new(window.AudioContex
   b.onclick=()=>{SND.on=!SND.on;try{localStorage.setItem('kk_snd',SND.on?'1':'0')}catch(e){/* yok */}lab();sfx('tik')};$('helpBtn').before(b)}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[role=button]');if(b&&b.id!=='sndBtn'&&b.id!=='turnBtn')sfx('tik')},true);
 {const _rep=UI.report;UI.report=function(t0,...a){_rep(t0,...a);const L=G.log.filter(x=>x.s!=null&&G.seq0!=null?x.s>G.seq0:x.t>=t0);if(L.some(x=>/^(Şan defterine|Görev tamamlandı)|aşaması tamamlandı/.test(x.txt)))sfx('zafer');else if(L.filter(x=>x.c==='r').length>=2)sfx('kotu');else sfx('tur')}}
-{const _a=ask1;ask1=function(t,...a){sfx(/zafer|Taç|kral oldun/i.test(t)?'zafer':'sayfa');return _a(t,...a)}}
 {const _b=runBattle;runBattle=function(...a){sfx('davul');return _b(...a)}}
 /* diplomasi içi atlama */
 $('pane').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;e.stopPropagation();const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},true);
@@ -76,7 +75,8 @@ $('vsehir').addEventListener('click',e=>{const b=e.target.closest('.advmore');if
 $('tabs').addEventListener('click',()=>{if(innerWidth<=700)setTimeout(()=>$('tabs').scrollIntoView({behavior:'smooth',block:'start'}),30)});
 /* ---------- bir turda en çok iki isteğe bağlı olay penceresi ---------- */
 const ASKC={t:-1,n:0};const askCnt=()=>ASKC.t===G.turn?ASKC.n:0;
-{const _a=ask1;ask1=function(...a){if(G){if(ASKC.t!==G.turn){ASKC.t=G.turn;ASKC.n=0}ASKC.n++}return _a(...a)}}
+/* ask1: ses ve tur başına pencere sayacı tek sarmalayıcıda */
+{const _a=ask1;ask1=function(t,...a){if(G){if(ASKC.t!==G.turn){ASKC.t=G.turn;ASKC.n=0}ASKC.n++}sfx(/zafer|Taç|kral oldun/i.test(t)?'zafer':'sayfa');return _a(t,...a)}}
 {const _i=intrigueEvents;intrigueEvents=async function(){if(askCnt()>=2)return;return _i()}}
 /* ---------- sık otomatik kayıt ---------- */
 {let tm=0;document.addEventListener('click',()=>{if(!G||G.over)return;clearTimeout(tm);tm=setTimeout(()=>{if(!BUSY)save()},400)});

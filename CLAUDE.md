@@ -42,6 +42,8 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ �
 - `mekanik-tasarimi`: yeni özellik ya da mekanik için baştan sona yol. Önce tasarım notu, sonra kod, test, denge ve belge. Büyük işlerde diğer becerileri sırayla çağırır.
 - `olay-yazimi`: rastgele olay, karar, görev ve zincir olay şablonu ve ölçütleri.
 - `hata-avi`: hatayı yeniden üretme, daraltma (bisect dahil), düzeltme, kalıcı test.
+- `kod-sadelestirme`: davranışı değiştirmeden sadeleştirme. Sarmalayıcı zincirleri ve ölü tanımlar `tools/sadelik.py` ile bulunur; her adımdan sonra test.
+- `gorsel-zenginlestirme`: art.js yardımcılarıyla yeni SVG sahne ve süs ekleme; önce/sonra görüntü, süre ve boyut ölçümü.
 
 **Denetim ve ölçüm:**
 - `derle-yayinla`: derleme, denetim, test, yayın ve GitHub'a gönderme.

@@ -333,7 +333,7 @@ function ask(t,html,btns){const p=ASKQ.then(()=>ask1(t,html,btns));ASKQ=p.catch(
 function ask1(t,html,btns){return new Promise(res=>{$('dlgT').textContent=t;$('dlgB').innerHTML=html;
   $('dlgA').innerHTML=btns.map((b,i)=>`<button data-i="${i}" class="${b.pri?'pri':''}" ${b.dis?'disabled':''}>${esc(b.t)}${b.d?`<small>${esc(b.d)}</small>`:''}</button>`).join('');
   ASKRES=v=>{hide('dlg');ASKRES=null;res(v)};$('dlgA').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ASKRES(btns[+b.dataset.i].v)};show('dlg');setTimeout(()=>{const f=$('dlgA').querySelector('button.pri:not(:disabled)')||$('dlgA').querySelector('button:not(:disabled)');f&&f.focus()},30)})}
-function showStart(){const s=loadSave();$('contBox').innerHTML=s&&!s.G.over?`<div class="row"><button class="pri" id="contBtn">Kayıtlı oyuna devam et</button><span class="sub">${esc(s.G.P.name)} · ${dateTxt(s.G.turn)}</span></div>`:'';$('contBox').innerHTML+=bestHTML();
+function showStart(){/* kayıt yuvaları polish.js'te eklenir */
   $('backs').innerHTML=Object.entries(BACK).map(([k,b])=>`<button class="back" data-b="${k}" aria-pressed="${U.back===k}">${ic(b.i)}<h4>${b.ad}</h4><p>${b.d}</p></button>`).join('');show('startOv')}
 const UI={ask,runBattle:(bt,auto)=>runBattle(bt,auto),render,showStart,report,busy:b=>{$('turnBtn').disabled=b;$('turnBtn').textContent=b?'Tur işleniyor…':'Turu bitir'},ic};
 
@@ -393,7 +393,6 @@ $('turnRep').addEventListener('click',e=>{if(e.target.closest('.x'))hide('turnRe
 $('helpBtn').onclick=()=>show('help');$('helpClose').onclick=()=>hide('help');
 $('backs').addEventListener('click',e=>{const b=e.target.closest('.back');if(!b)return;U.back=b.dataset.b;document.querySelectorAll('.back').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('startBtn').onclick=()=>{newGame({name:$('lname').value.trim()||'Alaric',back:U.back});hide('startOv');U.view='sehir';U.tab='sec';U.plot=0;save();render()};
-$('contBox').addEventListener('click',e=>{if(e.target.closest('#contBtn')){applySave(loadSave());hide('startOv');render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hide('help');hide('turnRep')}
   if(e.key==='Enter'&&G&&!G.over&&!BUSY&&(e.target===document.body||e.target.id==='turnBtn')&&!document.querySelector('.ov.show')){e.preventDefault();hide('turnRep');endTurn()}});
 globalThis.__S={get G(){return G},endTurn,newGame,trade,build,upgrade,recruit,orderMarch,assault,dipAct,accept,markets,produce,render,U,set BFAST(v){BFAST=v},get BT(){return BT},declareIndependence,save};

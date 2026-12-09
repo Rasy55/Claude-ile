@@ -1,7 +1,7 @@
 /* =============== olaylar =============== */
 function addMod(k,v,turns){G.mods.push({k,v,until:G.turn+turns-1})}
 async function choose(title,icon,text,opts){
-  const v=await UI.ask(title,`<div class="evh">${UI.ic(icon,'ic big')}<p>${text}</p></div>`,opts.map((o,i)=>({t:o.t,d:o.d,v:i,dis:o.ok&&!o.ok(),pri:i===0})));
+  const v=await UI.ask(title,`${evScene(icon)}<div class="evh">${UI.ic(icon,'ic big')}<p>${text}</p></div>`,opts.map((o,i)=>({t:o.t,d:o.d,v:i,dis:o.ok&&!o.ok(),pri:i===0})));
   const o=opts[v];const msg=o&&o.f?await o.f():'';if(msg)log(`${title}: ${msg}`,o.c||'');return v}
 const hasB=b=>lvlSum(b)>0;
 const EV=[
@@ -124,6 +124,7 @@ async function endTurn(){if(!G||G.over||BUSY)return;BUSY=true;UI.busy(true);G.se
   }finally{BUSY=false;UI.busy(false)}
   UI.render();if(!G.over)UI.report(t0,g0,p0)}
 async function victory(t,txt){G.won=true;await UI.ask(t,`<div class="evh">${UI.ic('crown','ic big')}<p>${txt}</p></div><p class="sub">Oyun bitmedi: krallığını yönetmeye devam edebilirsin.</p>`,[{t:'Devam et',v:1,pri:1}])}
-function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({G,LID,oy:KING.oyuncu}))}catch(e){/* depolama yok */}}
-function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');if(!s||!s.G||s.G.v!==1)return null;return s}catch(e){return null}}
+/* save ve loadSave asıl hâliyle polish.js'te (yuvalı kayıt ve yedek) yeniden tanımlanır */
+function save(){}
+function loadSave(){return null}
 function applySave(s){G=s.G;LID=s.LID||200;Object.assign(KING.oyuncu,s.oy||{});R=rng(G.seed+G.turn*7919);intSync()}
