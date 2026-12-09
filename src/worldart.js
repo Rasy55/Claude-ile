@@ -40,7 +40,10 @@ function townArt(c,kc){const x=c.x,y=c.y+8,mine=c.lord==='p',cap=c.cap,big=cap||
   if(wl>=2||big)for(const a of [-1,1])s+=tower(x+a*wallR,y+2,4,12,{col:'#9c978c'});
   return s}
 /* şerit şeklinde isim etiketi */
-function ribbon(x,y,txt,kc,mine){const w=Math.max(56,txt.length*8.4+18);return`<g pointer-events="none"><path d="M${x-w/2-8} ${y-1}l6 -7-6 -7h10v14z" fill="${kc}" opacity=".85"/><path d="M${x+w/2+8} ${y-1}l-6 -7 6 -7h-10v14z" fill="${kc}" opacity=".85"/>
-  <rect x="${x-w/2}" y="${y-17}" width="${w}" height="18" rx="2" fill="${mine?'#f3d27a':'#f3e7c8'}" stroke="#5a3a1c" stroke-width="1.2"/><rect x="${x-w/2}" y="${y-2}" width="${w}" height="3" fill="${kc}"/><text class="mlbl" x="${x}" y="${y-4}" text-anchor="middle">${esc(txt)}</text></g>`}
+/* k verilirse şeridin solunda krallık amblemi çizilir: renk körü oyuncular krallıkları simgeden de ayırt etsin */
+function ribbon(x,y,txt,kc,mine,k){const w=Math.max(56,txt.length*8.4+18),em=k&&KING[k]&&KING[k].em,bx=x-w/2-7,by=y-8;
+  const badge=em&&ICONS[em]?`<circle cx="${bx}" cy="${by}" r="10.5" fill="${kc}" stroke="#2b1d10" stroke-width="1.4"/><svg x="${bx-6.5}" y="${by-6.5}" width="13" height="13" viewBox="0 0 512 512" color="#fff8e6">${ICONS[em]}</svg>`:'';
+  return`<g pointer-events="none"><path d="M${x-w/2-8} ${y-1}l6 -7-6 -7h10v14z" fill="${kc}" opacity=".85"/><path d="M${x+w/2+8} ${y-1}l-6 -7 6 -7h-10v14z" fill="${kc}" opacity=".85"/>
+  <rect x="${x-w/2}" y="${y-17}" width="${w}" height="18" rx="2" fill="${mine?'#f3d27a':'#f3e7c8'}" stroke="#5a3a1c" stroke-width="1.2"/><rect x="${x-w/2}" y="${y-2}" width="${w}" height="3" fill="${kc}"/><text class="mlbl" x="${x}" y="${y-4}" text-anchor="middle">${esc(txt)}</text>${badge}</g>`}
 const compass=(x,y)=>`<g transform="translate(${x} ${y})" opacity=".85"><circle r="30" fill="#f3e7c8" stroke="#5a3a1c" stroke-width="1.5"/><circle r="24" fill="none" stroke="#5a3a1c" stroke-width=".6"/><path d="M0 -28L5 0 0 28-5 0Z" fill="#5a3a1c"/><path d="M-28 0L0 5 28 0 0-5Z" fill="#8a6a44"/><path d="M0 -28L5 0H-5Z" fill="#a8443a"/><text y="-33" text-anchor="middle" font-size="11" font-weight="700" fill="#f3e7c8" stroke="#2b1d10" stroke-width="2.5" paint-order="stroke">K</text></g>`;
 const ship=(d,dur,b)=>`<g><path d="M-10 0h20l-4 5h-12z" fill="#6a4020"/><path d="M0 0v-16M0 -15l8 12h-8zM-1 -14l-6 11h6z" stroke="#3a2410" stroke-width=".8" fill="#efe6d2"/><animateMotion dur="${dur}s" begin="${b}s" repeatCount="indefinite" path="${d}"/></g>`;

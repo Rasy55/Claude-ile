@@ -2,18 +2,31 @@
 /* ---------- üç kayıt yuvası (0. yuva eski kayıt anahtarını kullanır) ---------- */
 let SLOT=(()=>{try{return+(localStorage.getItem('kk_slot')||0)}catch(e){return 0}})();
 const slotKey=i=>i?`${SAVEKEY}_${i}`:SAVEKEY;
-save=function(){try{localStorage.setItem(slotKey(SLOT),JSON.stringify({G,LID,oy:KING.oyuncu}));localStorage.setItem('kk_slot',SLOT)}catch(e){/* depolama yok */}};
-loadSave=function(i=SLOT){try{const s=JSON.parse(localStorage.getItem(slotKey(i))||'null');if(!s||!s.G||s.G.v!==1)return null;return s}catch(e){return null}};
-function slotsHTML(){const S=[0,1,2].map(i=>loadSave(i)),firstEmpty=S.findIndex(s=>!s||s.G.over);
-  return`<div class="slots"><h4>Kayıtlar</h4>${S.map((s,i)=>`<div class="slot${i===SLOT?' cur':''}"><span><b>${i+1}. yuva</b> ${s?`<small class="sub">${esc(s.G.P.name)} · ${s.G.kingTitle?'Kral':s.G.indep?'Bağımsız':'Lord'} · ${dateTxt(s.G.turn)}${s.G.over?' · bitti':''}</small>`:'<small class="sub">boş</small>'}</span>
-    ${s&&!s.G.over?`<button class="pri sm" data-slot-go="${i}">Devam et</button>`:''}${s?`<button class="sm" data-slot-del="${i}" aria-label="${i+1}. yuvayı sil">Sil</button>`:''}</div>`).join('')}
-   <label class="sub nslot">Yeni oyunu şu yuvaya kaydet: <select id="newSlot">${[0,1,2].map(i=>`<option value="${i}" ${i===(firstEmpty<0?SLOT:firstEmpty)?'selected':''}>${i+1}. yuva${S[i]&&!S[i].G.over?' (üzerine yazılır)':''}</option>`).join('')}</select></label></div>`}
+/* Kayıt güvencesi: yeni kayıt yazılmadan önce sağlam olan eski kayıt <anahtar>_yedek'e kopyalanır.
+   Ana kayıt bozulursa yedek yüklenir; depolama yazamıyorsa oyuncu bir kez uyarılır. */
+const yedekKey=i=>slotKey(i)+'_yedek';
+const kayitOk=s=>!!(s&&s.G&&s.G.v===1&&s.G.pc&&s.G.P);
+const kayitOku=k=>{try{const s=JSON.parse(localStorage.getItem(k)||'null');return kayitOk(s)?s:null}catch(e){return null}};
+const KYT={uyarildi:false};
+save=function(){try{const k=slotKey(SLOT),eski=localStorage.getItem(k);
+    if(eski&&kayitOku(k))localStorage.setItem(yedekKey(SLOT),eski);
+    localStorage.setItem(k,JSON.stringify({G,LID,oy:KING.oyuncu}));localStorage.setItem('kk_slot',SLOT)}
+  catch(e){if(!KYT.uyarildi&&G){KYT.uyarildi=true;log('Tarayıcı oyunu kaydedemiyor (gizli pencere ya da depolama dolu olabilir). İlerlemen bu oturum kapanınca kaybolur.','r');try{UI.render()}catch(e2){/* yok */}}}};
+loadSave=function(i=SLOT){const s=kayitOku(slotKey(i));if(s)return s;const y=kayitOku(yedekKey(i));if(y){y._yedek=true;return y}return null};
+/* yuvada kayıt var ama ne kendisi ne yedeği okunabiliyor */
+const kayitBozuk=i=>{try{return localStorage.getItem(slotKey(i))!=null&&!loadSave(i)}catch(e){return false}};
+function slotsHTML(){const S=[0,1,2].map(i=>loadSave(i)),firstEmpty=S.findIndex((s,i)=>(!s||s.G.over)&&!kayitBozuk(i));
+  return`<div class="slots"><h4>Kayıtlar</h4>${S.map((s,i)=>`<div class="slot${i===SLOT?' cur':''}"><span><b>${i+1}. yuva</b> ${s?`<small class="sub">${esc(s.G.P.name)} · ${s.G.kingTitle?'Kral':s.G.indep?'Bağımsız':'Lord'} · ${dateTxt(s.G.turn)}${s.G.over?' · bitti':''}${s._yedek?' · son kayıt bozuk, bir önceki kayıt açılacak':''}</small>`:kayitBozuk(i)?'<small class="sub bad">kayıt bozuk, açılamıyor</small>':'<small class="sub">boş</small>'}</span>
+    ${s&&!s.G.over?`<button class="pri sm" data-slot-go="${i}">Devam et</button>`:''}${s||kayitBozuk(i)?`<button class="sm" data-slot-del="${i}" aria-label="${i+1}. yuvayı sil">Sil</button>`:''}</div>`).join('')}
+   <label class="sub nslot">Yeni oyunu şu yuvaya kaydet: <select id="newSlot">${[0,1,2].map(i=>`<option value="${i}" ${i===(firstEmpty<0?SLOT:firstEmpty)?'selected':''}>${i+1}. yuva${S[i]&&!S[i].G.over?' (üzerine yazılır)':kayitBozuk(i)?' (bozuk kayıt silinir)':''}</option>`).join('')}</select></label></div>`}
 showStart=function(){$('contBox').innerHTML=slotsHTML()+bestHTML();$('backs').innerHTML=Object.entries(BACK).map(([k,b])=>`<button class="back" data-b="${k}" aria-pressed="${U.back===k}">${ic(b.i)}<h4>${b.ad}</h4><p>${b.d}</p></button>`).join('');show('startOv')};
 UI.showStart=showStart;
 $('contBox').addEventListener('click',e=>{const g=e.target.closest('[data-slot-go]'),d=e.target.closest('[data-slot-del]');
-  if(g){SLOT=+g.dataset.slotGo;const s=loadSave(SLOT);if(!s)return;applySave(s);U._ck=U._wk=null;hide('startOv');save();render()}
-  if(d){const i=+d.dataset.slotDel;if(!confirm(`${i+1}. yuvadaki kayıt silinsin mi?`))return;try{localStorage.removeItem(slotKey(i))}catch(err){/* yok */}showStart()}},true);
-{const o=$('startBtn').onclick;$('startBtn').onclick=()=>{const ns=$('newSlot');if(ns){const i=+ns.value,s=loadSave(i);if(s&&!s.G.over&&!confirm(`${i+1}. yuvadaki kayıt (${s.G.P.name}) silinecek. Devam edilsin mi?`))return;SLOT=i}U._ck=U._wk=null;o()}}
+  if(g){SLOT=+g.dataset.slotGo;const s=loadSave(SLOT);if(!s)return;const yd=s._yedek;delete s._yedek;applySave(s);U._ck=U._wk=null;hide('startOv');
+    if(yd)log('Son kayıt bozuk çıktı; bir önceki kayıt yüklendi. Birkaç dakikalık ilerleme kaybolmuş olabilir.','r');save();render()}
+  if(d){const i=+d.dataset.slotDel;if(!confirm(`${i+1}. yuvadaki kayıt silinsin mi?`))return;try{localStorage.removeItem(slotKey(i));localStorage.removeItem(yedekKey(i))}catch(err){/* yok */}showStart()}},true);
+{const o=$('startBtn').onclick;$('startBtn').onclick=()=>{const ns=$('newSlot');if(ns){const i=+ns.value,s=loadSave(i);if(s&&!s.G.over&&!confirm(`${i+1}. yuvadaki kayıt (${s.G.P.name}) silinecek. Devam edilsin mi?`))return;SLOT=i;
+    /* yeni oyun eski oyunun kaydını yedek olarak devralmasın */try{localStorage.removeItem(slotKey(i));localStorage.removeItem(yedekKey(i))}catch(e){/* yok */}}U._ck=U._wk=null;o()}}
 /* ---------- sesler: tarayıcıda üretilen kısa efektler ---------- */
 const SND={on:(()=>{try{return localStorage.getItem('kk_snd')!=='0'}catch(e){return true}})(),ctx:null};
 function sfx(kind){if(!SND.on)return;try{SND.ctx=SND.ctx||new(window.AudioContext||window.webkitAudioContext)();const A=SND.ctx;if(A.state==='suspended')A.resume();

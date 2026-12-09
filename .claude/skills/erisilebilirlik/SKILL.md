@@ -54,11 +54,12 @@ Strateji oyunları çok sayıda küçük sayı ve renk kodu kullanır. Bu, renk 
   [...document.querySelectorAll('button')].filter(b=>!b.textContent.trim()&&!b.getAttribute('aria-label'))
   ```
 
-## Bilinen bulgular (henüz düzeltilmedi)
-- **2026-12, döteranopi:** haritada Ironcrag (kırmızı `#a8443a`) ile Khanmoor (altın `#c99a2e`) bayrakları ve gösterge noktaları neredeyse aynı zeytin tonunda görünüyor. Bluecoast (`#2a8a9a`) ile Flintgate (`#7a6a9a`) de birbirine yakın.
-  - Hafifleten şey: bölge adları haritada yazılı.
-  - Öneri: bayraklara krallık amblemini (`KING[k].em`) ekle, gösterge noktalarını amblem simgesiyle değiştir. Gerekirse bir rengin parlaklığını ayır (biri açık, biri koyu).
+## Geçmiş bulgular
+- **2026-12, döteranopi:** haritada Ironcrag (kırmızı) ile Khanmoor (altın), Bluecoast ile Flintgate renkleri birbirine karışıyordu.
+  - **Düzeltme (1.2.1):** şehir adı şeridinde ve göstergede krallık amblemi (`KING[k].em`). `ribbon(…,k)` ile çizilir.
+  - Test: `kayit-guvence.js` amblem sayısını denetler.
   - Görüntüler `node tools/renk-korlugu.js` ile yeniden üretilir.
+  - Yeni bir krallık eklenirse ona da ayırt edici bir amblem ver.
 
 ## Rapor
 Bulguları önem sırasına koy: oynanamaz, zor, rahatsız edici. Her bulgu için dosya, düzeltme ve ekran görüntüsü ver. Düzeltmelerden sonra testleri çalıştır ve görünüşü `gorsel-dil` ile kontrol et.

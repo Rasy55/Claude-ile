@@ -51,6 +51,7 @@ main{display:grid;gap:12px;padding:12px max(10px,1.5vw);max-width:1560px;margin:
 .march-a{animation:mar 1.6s ease-in-out infinite alternate}@keyframes mar{to{transform:translateY(-3px)}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 4px 0;font-size:12.5px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.legend .lgem{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:5px;vertical-align:-4px;border:1px solid #2b1d10;color:#fff8e6}.legend .lgem .ic{width:12px;height:12px}
 .side{display:grid;gap:10px;align-content:start}
 .tabs{display:flex;flex-wrap:wrap;gap:5px}
 .tabs button{padding:5px 10px;min-height:38px;font-size:14px}
@@ -249,6 +250,7 @@ main{display:grid;gap:12px;padding:12px max(10px,1.5vw);max-width:1560px;margin:
 .advmore{display:none}@media(max-width:700px){.adv:not(.open) .advt tbody tr:nth-child(n+4){display:none}.advmore{display:block;margin-top:6px;width:100%}}
 .ywhy{display:block;margin-top:3px}
 
+.scens .back{align-content:start}.scens .back>.ic{grid-row:span 3}/* başlık, zorluk ve açıklama üç satır: simge üçünü de kaplasın, açıklama simge sütununa düşmesin */
 .scens .back .scz{display:block;font-size:11px;color:var(--gold,#e0b44a);margin:-2px 0 4px;letter-spacing:.04em;text-transform:uppercase}
 .sea select{background:#1a1510;color:inherit;border:1px solid #4a3d2c;border-radius:6px;padding:4px 6px;margin-left:6px}
 .sea .kseg{margin:8px 0}
@@ -260,3 +262,4 @@ main{display:grid;gap:12px;padding:12px max(10px,1.5vw);max-width:1560px;margin:
 .gens button{display:flex;flex-direction:column;align-items:flex-start}.gens button small{font-size:11px;color:var(--muted)}
 @media(max-width:600px){.sgrid{grid-template-columns:1fr}}
 .gens button[aria-pressed=true] small{color:#4a3510}
+.slot .sub.bad{color:var(--bad)}

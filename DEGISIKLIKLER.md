@@ -1,5 +1,12 @@
 # Değişiklik notları
 
+## Sürüm 1.2.1: Güvence
+- **Kayıtların yedeği:** oyun her kayıtta bir önceki sağlam kaydı yedek olarak saklar. Kayıt bozulursa oyun yedekten açılır ve bunu sana söyler; en fazla birkaç dakikalık ilerleme kaybolur.
+- Hem kaydı hem yedeği bozuk olan yuva artık "boş" görünmez. "Kayıt bozuk" diye işaretlenir ve silinebilir. Yeni oyun o yuvaya ancak bunu belirterek yazılır.
+- Tarayıcı oyunu kaydedemiyorsa (gizli pencere, dolu depolama) günlükte bir kez uyarı çıkar.
+- **Renk körlüğü:** haritadaki şehir adlarının yanında ve göstergede krallık amblemi var (Whitebrook taç, Ironcrag kule, Khanmoor at başı, Bluecoast yelkenli, Flintgate terazi). Renkleri ayırt edemeyen oyuncular krallıkları simgeden tanıyabilir.
+- Başlangıç ekranında senaryo kartlarının açıklaması masaüstünde kelime kelime alt alta diziliyordu; düzeltildi.
+
 ## Sürüm 1.2: Denge
 - Paralı asker daha iyi değerde: 30 asker, 10 tur, bakım 10 altın/tur (önceden 20 asker, 8 tur, 14 altın).
 - Reddedilen diplomatik teklif (anlaşma, evlilik, ittifak…) 3 tur boyunca aynı lorda yeniden sorulamaz.

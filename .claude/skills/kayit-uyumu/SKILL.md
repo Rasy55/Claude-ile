@@ -38,11 +38,19 @@ Oyuncunun 80 turluk oyununun bir güncellemeyle bozulması bir oyunun başına g
 Yeni oyunda da aynı alan oluşmalı. `newGame` içinde ya da onu sarmalayarak başlat.
 
 ## Kayıt sağlamlığı (bozuk kayıt ilerlemeyi asla kaybettirmesin)
-Bugünkü durum (2026-12): `loadSave` kaydı ayrıştıramazsa `null` döner ve yuva **boş** görünür. Oyuncu o yuvaya yeni oyun başlatırsa eski ilerleme sessizce kaybolur. Yedek kayıt da yok. Bu konuya dokunan bir işte şu kuralları uygula, ya da kullanıcıya önerip ayrı bir iş olarak yap:
+Bugünkü durum (1.2.1, `src/polish.js`):
+- `save` yeni kaydı yazmadan önce sağlam olan eski kaydı `<anahtar>_yedek`'e kopyalar.
+- `loadSave` ana kayıt bozuksa yedeği döndürür (`_yedek` işaretiyle). Başlangıç ekranı bunu yuvada yazar, açılınca günlüğe not düşer.
+- İkisi de bozuksa yuva "kayıt bozuk" görünür (`kayitBozuk`) ve silinebilir.
+- Depolama yazamazsa oyuncu bir kez uyarılır.
+- Yeni oyun başlatılan yuvanın ana kaydı ve yedeği önce silinir.
+- Test: `tools/tests/kayit-guvence.js`.
 
-1. **Yedek:** yeni kaydı yazmadan önce mevcut kaydı `<anahtar>_yedek`'e kopyala. Yükleme başarısız olursa yedeği dene ve oyuncuya söyle ("Son kayıt bozuktu; bir önceki tur yüklendi"). Asla çökme, asla sessizce yeni oyun başlatma.
+Bu düzeni korurken şu kurallara uy:
+
+1. **Yedek:** kayıt yazan yeni bir yol eklersen (ör. yeni yuva, dışa aktarma) yedek düzenini atlama. `kayitOk` denetimini yeni zorunlu alanlarla güncelle. Asla çökme, asla sessizce yeni oyun başlatma.
 2. **Yükleneni denetle:** türler, aralıklar ve artık var olmayan içeriğin kimlikleri (silinmiş bina, şehir id'si). Bilinmeyeni at ya da adil bir karşılıkla değiştir. Oyuncular kaydı elle düzenleyebilir.
-3. **Depolama hatası:** `localStorage` gizli modda ya da dolunca hata fırlatır. `save` bunu zaten yakalıyor ama oyuncuya söylemiyor. "İlerleme kaydedilemiyor" diye küçük bir uyarı göster.
+3. **Depolama hatası:** `localStorage` gizli modda ya da dolunca hata fırlatır. `save` bunu yakalar ve oyuncuyu bir kez uyarır. Üç yuva ve yedekleriyle toplam altı kayıt tutulur (her biri yaklaşık 15–35 KB); sınır yaklaşık 5 MB.
 4. **Ödül tam bir kez:** sayfa yenilenince ödül ikinci kez verilmesin. Ödül verildiği anda bayrak (`G.flags.x=1`) ve kayıt yazılsın.
 5. **Ayarlar ilerlemeden ayrı dursun:** ses (`kk_snd`), ipuçları (`kh_tips`) ve en iyi skorlar (`kk_best`) zaten ayrı anahtarlarda. Kayıt silinince bunlar korunur; böyle kalsın.
 6. **Ne zaman kaydedilir:** tur sonunda, ödül ve alımdan sonra (tıklamadan 400 ms sonra), sekme gizlenince ve sayfa kapanırken. Bunların hepsi `polish.js`'de var. Riskli bir işlemden önce de kaydet; hata veren bir durumdan **sonra** kaydetme.

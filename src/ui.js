@@ -177,7 +177,7 @@ function renderWorld(){artDefsOnce();
   if(G.army.path&&G.army.path.length){let p=`M${C(G.army.loc).x} ${C(G.army.loc).y}`;for(const id of G.army.path)p+=`L${C(id).x} ${C(id).y}`;o+=`<path class="mpath" d="${p}" stroke="#fff3c4" stroke-width="4" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>`}
   /* şehirler */
   for(const c of G.cities){const mine=c.lord==='p',kc=KC(own(c)),sel=U.view==='diyar'&&U.city===c.id,r=c.cap||c.pop>=1500?40:c.pop>=850?32:26;
-    o+=`<g class="wc${sel?' sel':''}" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c.name)}, ${esc(KS(c.k))}"><ellipse class="ring" cx="${c.x}" cy="${c.y+10}" rx="${r+6}" ry="${(r+6)*.5}"/><g class="lift">${townArt(c,kc)}</g>${ribbon(c.x,c.y+r*.5+30,c.name,kc,mine)}`;
+    o+=`<g class="wc${sel?' sel':''}" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c.name)}, ${esc(KS(c.k))}"><ellipse class="ring" cx="${c.x}" cy="${c.y+10}" rx="${r+6}" ry="${(r+6)*.5}"/><g class="lift">${townArt(c,kc)}</g>${ribbon(c.x,c.y+r*.5+30,c.name,kc,mine,own(c))}`;
     if(c.siege){const A=c.siege==='me'?G.army.siege:Object.values(G.armies).find(a=>a.siege&&a.siege.city===c.id)?.siege;const pr=A?A.prog/100:0,R0=r+10,ang=pr*Math.PI*2;
       o+=`<ellipse class="glow" cx="${c.x+r*.6}" cy="${c.y-4}" rx="6" ry="8" fill="url(#g-fire)"/><circle cx="${c.x}" cy="${c.y}" r="${R0}" fill="none" stroke="#0006" stroke-width="5"/><path d="M${c.x} ${c.y-R0}A${R0} ${R0} 0 ${ang>Math.PI?1:0} 1 ${c.x+R0*Math.sin(ang)} ${c.y-R0*Math.cos(ang)}" fill="none" stroke="#ff6a4a" stroke-width="5"/>`}
     o+='</g>'}
@@ -189,7 +189,7 @@ function renderWorld(){artDefsOnce();
   o+=ship('M28 600V60',70,0)+ship('M140 14H960',90,-30)+ship('M990 620Q1000 560 996 470',40,-10);
   o+=compass(62,580)+`<g transform="translate(205 616)"><rect x="-80" y="-20" width="160" height="27" rx="4" fill="#f3e7c8" stroke="#5a3a1c" stroke-width="1.5"/><text y="-1" text-anchor="middle" class="mlbl">Diyar · ${yearOf(G.turn)}</text></g>`;
   o+=`<rect width="1000" height="640" fill="url(#vig)" pointer-events="none"/><rect width="1000" height="640" filter="url(#f-grain)" opacity=".5" pointer-events="none"/><rect x="4" y="4" width="992" height="632" fill="none" stroke="#5a3a1c" stroke-width="6" pointer-events="none"/><rect x="11" y="11" width="978" height="618" fill="none" stroke="#e0c88a" stroke-width="1.2" pointer-events="none"/>`;
-  $('vdiyar').innerHTML='<div class="mapw">'+o+`</svg></div><div class="legend">${[...REALMS.filter(k=>G.kings[k]),'mavikiyi','tashan',...(G.indep?['oyuncu']:[])].map(k=>`<span><i style="background:${KC(k)}"></i>${esc(KS(k))}</span>`).join('')}<span>— kesik kırmızı: savaştaki yol</span></div>`}
+  $('vdiyar').innerHTML='<div class="mapw">'+o+`</svg></div><div class="legend">${[...REALMS.filter(k=>G.kings[k]),'mavikiyi','tashan',...(G.indep?['oyuncu']:[])].map(k=>`<span><b class="lgem" style="background:${KC(k)}">${ic(KING[k].em)}</b>${esc(KS(k))}</span>`).join('')}<span>— kesik kırmızı: savaştaki yol</span></div>`}
 
 /* ---------- paneller ---------- */
 const TABS=[['sec','Seçim'],['yapi','Yapılar'],['halk','Halk'],['pazar','Pazar'],['ordu','Ordu'],['dip','Diplomasi'],['hane','Hanedan'],['gun','Günlük']];
