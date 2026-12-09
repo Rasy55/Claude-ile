@@ -52,6 +52,25 @@ const SAHNE={
    o+=`<path d="M170 86v-18a10 10 0 0 1 20 0v18z" fill="#3a2414"/>`+tower(128,86,12,52,{roof:ROOFS.slate,flag:kc})+tower(232,86,12,52,{roof:ROOFS.slate,flag:kc})+tower(180,54,9,26,{roof:kc,flag:kc});
    o+=[150,210].map(x=>`<path d="M${x-7} 56h14v22l-7-5-7 5z" fill="${kc}" stroke="#e0ad48" stroke-width=".8"/>`).join('');
    o+=tree(40,92,1.1,1)+tree(80,96,.9)+tree(310,94,1.1,1);for(let i=0;i<11;i++)o+=person(110+i*14,98-(i%3),['#3c5f86','#7a3a2a','#2a5a3a','#6a3a6a','#8a6a2a'][i%5]);return o},
+ /* tur raporu mevsim şeridi: Blackwater nehir kıyısı; mevsime göre tarla, ağaç, gök; savaşta uzak ordugâh */
+ mevsim:(ic,s)=>{const kc=KING[myK()]?KC(myK()):'#a5452c';let o=shSky(SH_GOK[s],'mevsim');
+   if(s===1)o+='<circle cx="320" cy="44" r="9" fill="#fff0b0"/><circle cx="320" cy="44" r="16" fill="#fff0b0" opacity=".25"/>';
+   if(s===2)o+='<circle cx="40" cy="58" r="10" fill="#f6b860" opacity=".8"/>';
+   if(s===0)o+=[[90,40],[104,44],[250,38]].map(([x,y])=>`<path d="M${x} ${y}l4 3 4-3" stroke="#3a3a3a" stroke-width="1" fill="none"/>`).join('');
+   o+=shHills(66,'#8aa0a8',12);
+   if(G&&atWarAny(myK()))o+=`<path d="M300 58l5-7 5 7zM312 59l5-7 5 7z" fill="#e8dcc0" stroke="#7a6a50" stroke-width=".6"/><path d="M286 56q-4-8 2-14q-6-6 0-12" stroke="#4a4040" stroke-width="3" fill="none" opacity=".45"/>`;
+   o+=shHills(78,SH_YER[s][1],8);
+   const fc=[['#8ab04a','#6e9a3a'],['#d8b850','#c8a040'],['#b08a4a','#9a7a40'],['#eef1f3','#dde3e8']][s];
+   for(let i=0;i<6;i++)o+=`<path d="M${200+i*26} 100L${236+i*18} 80" stroke="${fc[i%2]}" stroke-width="9" opacity=".8"/>`;
+   if(s===2)o+=[[250,92],[280,96],[310,90]].map(([x,y])=>`<path d="M${x-7} ${y}a7 9 0 0 1 14 0z" fill="#d8b050" stroke="#8a6a2a" stroke-width=".7"/>`).join('');
+   o+=`<path d="M0 94C40 90 70 98 110 94S170 88 200 92C214 95 222 98 228 100H0Z" fill="${s===3?'#c8dce8':'#5a8ab0'}"/><path d="M10 97q20-3 40 0M80 98q20-3 40 0" stroke="#fff" stroke-width=".8" opacity=".5" fill="none"/>`;
+   o+=`<path d="M118 96q14-10 28 0" stroke="#7a6a5a" stroke-width="4" fill="none"/>`;
+   o+=tower(160,84,8,34,{roof:ROOFS.slate,flag:kc})+house(60,84,{w:20,h:13,d:10,rh:9,roof:ROOFS.red,tf:1,chim:s===3?1:0,lit:s===3})+house(90,82,{w:18,h:12,d:10,rh:9,roof:ROOFS.brown,lit:s===3})+house(186,84,{w:18,h:12,d:10,rh:9,roof:ROOFS.thatch,tex:'pt-thatch'});
+   o+=tree(20,86,.8)+tree(225,82,.8)+tree(340,86,.9,1);
+   if(s===0)o+=[[20,70],[225,66]].map(([x,y])=>`<circle cx="${x-3}" cy="${y}" r="2.2" fill="#f4c0d0"/><circle cx="${x+3}" cy="${y+2}" r="2" fill="#f8d4e0"/><circle cx="${x}" cy="${y-3}" r="1.8" fill="#f4c0d0"/>`).join('');
+   if(s===2)for(let i=0;i<8;i++)o+=`<rect x="${(i*47)%360}" y="${52+(i*19)%30}" width="2.6" height="1.8" fill="${i%2?'#c8782a':'#a8562a'}" transform="rotate(${i*40} ${(i*47)%360} ${52+(i*19)%30})"/>`;
+   if(s===3)for(let i=0;i<26;i++)o+=`<circle cx="${(i*41)%360}" cy="${32+(i*23)%64}" r="${i%3?.9:1.3}" fill="#fff" opacity=".85"/>`;
+   return o},
  ordugah:(ic,s)=>{let o=shSky(SH_GOK[s],'ordugah')+shHills(66,'#8aa0a8',12)+shHills(82,SH_YER[s][1],8);
    const kc=KING[myK()]?KC(myK()):'#a5452c';
    [[90,90,'#e8dcc0'],[150,86,'#d8ccb0'],[220,90,'#e8dcc0'],[280,88,'#d8ccb0']].forEach(([x,y,c])=>{o+=`<path d="M${x-18} ${y}L${x} ${y-24}L${x+18} ${y}Z" fill="${c}" stroke="#7a6a50" stroke-width="1"/><path d="M${x} ${y}L${x} ${y-24}L${x-5} ${y}z" fill="#3a2a1a" opacity=".7"/>`});

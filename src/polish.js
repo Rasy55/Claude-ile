@@ -44,7 +44,8 @@ function sfx(kind){if(!SND.on)return;try{SND.ctx=SND.ctx||new(window.AudioContex
 {const b=document.createElement('button');b.id='sndBtn';const lab=()=>{b.textContent=SND.on?'♪':'♪̸';b.title=SND.on?'Sesi kapat':'Sesi aç';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',SND.on)};lab();
   b.onclick=()=>{SND.on=!SND.on;try{localStorage.setItem('kk_snd',SND.on?'1':'0')}catch(e){/* yok */}lab();sfx('tik')};$('helpBtn').before(b)}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[role=button]');if(b&&b.id!=='sndBtn'&&b.id!=='turnBtn')sfx('tik')},true);
-{const _rep=UI.report;UI.report=function(t0,...a){_rep(t0,...a);const L=G.log.filter(x=>x.s!=null&&G.seq0!=null?x.s>G.seq0:x.t>=t0);if(L.some(x=>/^(Şan defterine|Görev tamamlandı)/.test(x.txt))){const h=$('turnRep').querySelector('h3');if(h)h.insertAdjacentHTML('afterend',evScene('castle',{kutla:1}).replace('class="evscene"','class="evscene mini"'))}
+{const _rep=UI.report;UI.report=function(t0,...a){_rep(t0,...a);const L=G.log.filter(x=>x.s!=null&&G.seq0!=null?x.s>G.seq0:x.t>=t0);{const h=$('turnRep').querySelector('h3'),sn=L.some(x=>/^(Şan defterine|Görev tamamlandı)/.test(x.txt));/* başarım turunda kutlama, diğer turlarda mevsim şeridi */
+   if(h)h.insertAdjacentHTML('afterend',(sn?evScene('castle',{kutla:1}):evScene('',{tur:'mevsim'})).replace('class="evscene"','class="evscene mini"'))}
   if(L.some(x=>/^(Şan defterine|Görev tamamlandı)|aşaması tamamlandı/.test(x.txt)))sfx('zafer');else if(L.filter(x=>x.c==='r').length>=2)sfx('kotu');else sfx('tur')}}
 {const _b=runBattle;runBattle=function(...a){sfx('davul');return _b(...a)}}
 /* diplomasi içi atlama */

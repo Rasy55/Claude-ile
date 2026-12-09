@@ -1,5 +1,10 @@
 # Değişiklik notları
 
+## Sürüm 1.2.4: Mevsim şeridi
+- Tur raporunun üstünde artık Blackwater'ın nehir kıyısını gösteren küçük bir şerit var ve mevsime göre değişiyor. İlkbaharda ağaçlar çiçek açar ve kuşlar uçar, yazın buğday sararır, sonbaharda yapraklar düşer ve tarlada ekin yığınları belirir, kışın kar yağar ve nehir donar.
+- Savaştayken uzak tepede bir ordugâh ve duman görünür.
+- Başarım ya da görev tamamlanan turlarda bu şeridin yerine kutlama şeridi çıkar.
+
 ## Sürüm 1.2.3: Kutlama sahneleri
 - Hırs aşaması, zafer (taç, taç giyme, hanedan zaferi), şehir satın alma ve naiplik pencerelerinde artık sahne var. Kutlamalarda krallığının renginde flamalar ve saçılan yapraklar görünür. Taç giyme sahnesinde tahtın üstünde taç ve kırmızı halıda bekleyen kalabalık bulunur.
 - Şan defterine bir başarım yazıldığında ya da bir görev tamamlandığında tur raporunun üstünde küçük bir kutlama şeridi çıkar. Yeni bir açılır pencere eklenmedi.

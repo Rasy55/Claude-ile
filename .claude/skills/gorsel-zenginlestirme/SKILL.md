@@ -16,7 +16,7 @@ Görsel, oyuncunun **uzun baktığı ama az şey gördüğü** yere konur. Her y
 | Olay pencereleri (`choose`, turn.js) | **Var (1.2.2):** `evScene(icon)` ile simgeye göre sahne. | src/sahne.js |
 | Hırs aşaması, zafer, şehir alma, naiplik | **Var (1.2.3):** `evScene(icon,{tur,kutla})`; `kutla:1` flama ve saçılan yaprak ekler, `tur:'zafer'` kale sahnesi. | sahne.js, goals.js, turn.js `victory` |
 | Şan defteri başarımı, görev tamamlama | **Var (1.2.3):** ayrı pencere yok (tur başına 2 pencere kuralı); tur raporunun üstüne küçük kutlama şeridi (`.evscene.mini`). | polish.js `UI.report` sarmalayıcısı |
-| Tur raporu | Yalnızca metin. | Küçük bir mevsim şeridi olabilir. |
+| Tur raporu | **Var (1.2.4):** her turda mevsim şeridi (`tur:'mevsim'`: nehir kıyısı, mevsime göre tarla, ağaç ve gök; savaşta uzak ordugâh). Başarım turunda yerine kutlama şeridi çıkar. | sahne.js, polish.js `UI.report` |
 | Divan ve entrika paneli (ui_intr.js) | Kişi kartları simgeyle gösteriliyor. | Basit büst çizimi olabilir. |
 | Kuşatma aşamaları (war.js) | Çizim var. | Aşamaya göre hasar katmanı eklenebilir. |
 | Başlangıç ekranı | Geçmiş kartları simgeyle gösteriliyor. | Hafif bir arka plan manzarası eklenebilir. |
