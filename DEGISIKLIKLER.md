@@ -1,5 +1,14 @@
 # Değişiklik notları
 
+## Sürüm 1.2: Denge
+- Paralı asker daha iyi değerde: 30 asker, 10 tur, bakım 10 altın/tur (önceden 20 asker, 8 tur, 14 altın).
+- Reddedilen diplomatik teklif (anlaşma, evlilik, ittifak…) 3 tur boyunca aynı lorda yeniden sorulamaz.
+- Sınır beyi: Ironcrag ordusunun büyük kısmı başka cephede, Whitebrook daha güçlü; ilk aylarda kaleni kendin tutmalısın.
+- Yeni altın harcama yerleri:
+  - **Hayır vakfı** (Halk): bütün sınıflara 8 tur boyunca +6 memnuniyet, ün +15.
+  - **Turnuva** (Ordu): ordu deneyimi +30, ün +20, lordların görüşü artar.
+- Yeni başarım: Hayırsever.
+
 ## Sürüm 1.1: Savaş alanı
 **Kart savaşı**
 - El artık kalıcı: 4 kart, oynanan kartın yerine yenisi gelir.

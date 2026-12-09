@@ -19,7 +19,10 @@ Haritanın üstündeki **İlk adımlar** kartı ilk 8 işi ödüllü olarak gös
 - **Eserler** (Yapılar sekmesi): liman, yol, kemer, katedral… büyük bonuslar verir.
 
 ## Halk
-Her sınıfın yemeği ve istekleri (bira, tuz, kumaş, şarap) vardır. Memnuniyet düşerse verim düşer, isyan çıkar. **Şenlik** 4 tur boyunca herkesi sevindirir.
+Her sınıfın yemeği ve istekleri (bira, tuz, kumaş, şarap) vardır. Memnuniyet düşerse verim düşer, isyan çıkar.
+- **Şenlik** 4 tur boyunca herkesi sevindirir.
+- **Hayır vakfı** (8 turda bir) 8 tur boyunca bütün sınıflara +6 memnuniyet ve +15 ün verir.
+- Ordu sekmesindeki **turnuva** (8 turda bir) ordu deneyimi, ün ve lord dostluğu kazandırır.
 
 ## Ticaret
 - **Pazar** sekmesi: her şehrin fiyatı kendi stoğuna bağlı. Ucuz yerden al, pahalı yere sat. Kervan kapasitesi pazarla ve ticaret becerisiyle büyür.
@@ -27,7 +30,7 @@ Her sınıfın yemeği ve istekleri (bira, tuz, kumaş, şarap) vardır. Memnuni
 - **Deniz ticareti** (liman gerekir): 20/40/60 birim malı uzak limana gönder. *Güney limanları* 3 turda ×1,25–1,6; *Doğu adaları* 5 turda ×1,45–2,05 öder. Fırtına malı batırır, korsan yarısını alır; refakat riski üçte birine indirir. Pazar 3. seviyeye gelince ikinci gemi açılır.
 
 ## Diplomasi
-- Lordlara hediye (aynı lorda sık hediye etkisini yitirir), ticaret anlaşması, evlilik, ittifak.
+- Lordlara hediye (aynı lorda sık hediye etkisini yitirir), ticaret anlaşması, evlilik, ittifak. Reddedilen bir teklifi aynı lorda 3 tur boyunca yeniden soramazsın.
 - Kralın divanında koltuk iste (mareşal, hazinedar, şansölye), oylamalarda taraf tut, entrika çevir.
 - Bir lordun şehrini **satın alabilirsin** (lord sana yakınsa ve hazine doluysa).
 - **Bağımsızlık** ilan et, 5 şehre ulaş, 350 ün ve 300 altınla taç giy.

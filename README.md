@@ -35,6 +35,7 @@ JS dosyaları şu sırayla birleştirilir; sonraki dosyalar öncekilerdeki fonks
 | tut.js | İlk adımlar görevleri, sekme ipuçları |
 | polish.js | Kayıt yuvaları, ses, mobil ayrıntılar, denge yamaları |
 | content.js | Başlangıç senaryoları, deniz ticareti |
+| denge.js | Denge yamaları: paralı asker, diplomasi bekleme süresi, senaryo ayarı, hayır vakfı, turnuva |
 | war.js | Savaş 2: dizilim, hava, komutan, deneyim, kalıcı el, izci güveni, akıllı düşman, aşamalı kuşatma |
 
 CSS: `style.css` + `bcss.css`; HTML: `body.html` + `bhtml.html`.
