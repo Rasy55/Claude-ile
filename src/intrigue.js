@@ -99,7 +99,7 @@ const IEV=[
 function allyCall(){if(!G.indep)return null;for(const lo of Object.values(G.lords)){if(!lo.ally||!lo.king)continue;const w=G.wars.find(w=>(w.A.includes(lo.k)||w.D.includes(lo.k))&&!w.A.includes('oyuncu')&&!w.D.includes('oyuncu'));
     if(w&&!G.icd['call'+lo.id+'_'+w.id]){const es=warSide(w,lo.k)==='A'?'D':'A';if(w[es].some(k=>G.lords[G.kings[k]]&&G.lords[G.kings[k]].ally))continue;return{lo,w}}}return null}
 async function intrigueEvents(){if(G.over)return;intSync();if((G.icd.last||-99)+3>G.turn)return;
-  const el=IEV.map(e=>({e,w:(G.icd[e.id]||-99)+10>G.turn?0:e.w()})).filter(x=>x.w>0);if(!el.length)return;
+  const el=IEV.map(e=>({e,w:(G.icd[e.id]||-99)+20>G.turn?0:e.w()}))/* aynı entrika olayı en sık 5 yılda bir */.filter(x=>x.w>0);if(!el.length)return;
   const forced=el.filter(x=>x.w>=20);if(!forced.length&&R()>.3)return;const pool=forced.length?forced:el;
   let x=R()*pool.reduce((s,a)=>s+a.w,0),i=0;while(i<pool.length-1&&x>pool[i].w){x-=pool[i].w;i++}
   const e=pool[i].e;G.icd[e.id]=G.turn;G.icd.last=G.turn;await e.run()}

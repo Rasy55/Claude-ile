@@ -1,5 +1,9 @@
 # Değişiklik notları
 
+## Sürüm 1.3.1: Daha az tekrar
+- Aynı saray olayı ya da entrika olayı en sık 5 yılda bir çıkar (önce 3 ve 2,5 yıldı). "Vasalın yardım istiyor" daha seyrek.
+- Hata düzeltmesi: savaş kötü giderken düşmanın teslimiyet şartlarını reddedersen pencere artık her tur yeniden açılmıyor; en erken 4 tur sonra gelir. "Beyaz barış önerisi" için de aynısı geçerli. Bir ölçümde bu pencere 200 turda 20 kez açılmıştı.
+
 ## Sürüm 1.3.0: Olay havuzu
 - 20 yeni olay eklendi; rastgele olay havuzu 22'den 42'ye çıktı. Her biri bir ikilem kurar ve bedelleri şehir büyüdükçe artar:
   - **Doğa:** nehir taşkını (set çek, suyu komşu lordun ovasına ver ya da tarlaları feda et), kurt sürüsü, erken don, kuyruklu yıldız.

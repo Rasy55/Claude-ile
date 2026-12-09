@@ -70,7 +70,7 @@ function kingTick(){if(!G.indep)return;kc();for(const lo of myVassals()){
 /* vasal olayları */
 const vpick=f=>{const l=myVassals().filter(f||(()=>1));return l.length?pick(l):null};
 IEV.push(
- {id:'vkitlik',w:()=>myVassals().length?5:0,run:()=>{const lo=vpick();if(!lo)return;const n=Math.round(40+C(lo.city).pop/25);
+ {id:'vkitlik',w:()=>myVassals().length?3:0,run:()=>{const lo=vpick();if(!lo)return;const n=Math.round(40+C(lo.city).pop/25);
    return choose('Vasalın yardım istiyor','wheat',`${esc(lo.name)} (${esc(C(lo.city).name)}): “Efendim, hasat yandı. Halkım aç. ${n} altın yardım isterim.”`,[
    {t:`${n} altın gönder`,d:'Sadakati +12, görüşü +10, güvenilirlik +2.',ok:()=>G.pc.gold>=n,f:()=>{G.pc.gold-=n;lo.loy=clamp(lo.loy+12,0,100);addOp(lo,10,'Kıtlıkta yardım etti');addTrust(2);return`${lo.name} minnettar.`},c:'g'},
    {t:'Bu yıl vergisini affet',d:'4 tur vergi almazsın; sadakati +8.',f:()=>{lo.exU=G.turn+4;lo.loy=clamp(lo.loy+8,0,100);return'Vergi affedildi.'}},

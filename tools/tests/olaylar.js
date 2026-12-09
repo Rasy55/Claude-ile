@@ -28,6 +28,11 @@ const r=await p.evaluate(async()=>{const S=__S,out=[],bad=[];const askAsil=UI.as
   const kay=(P0-P1)/P0;out.push('şifacıyla veba %9 → %'+(kay*100).toFixed(1));if(kay>.07)bad.push('şifacı salgını azaltmadı');S.G.flags.sifaci=null;
   /* ölçek: büyük şehirde bedel artar */
   const c1=bed(100);S.G.pc.pop.koylu+=1300;const c2=bed(100);out.push('bedel 100 → '+c1+' / büyük şehirde '+c2);if(!(c2>c1))bad.push('bedel ölçeklenmiyor');
+  /* savaşta reddedilen teslimiyet şartı her tur geri gelmemeli */
+  {const G=S.G;G.indep=true;G.wars.push({A:['demirkaya'],D:['oyuncu'],why:'test',ex:{A:0,D:0},contrib:0,wins:0});const w=G.wars[G.wars.length-1];
+   const sm=window.scoreMine;window.scoreMine=()=>-60;let n=0;const R0=R;R=()=>0;SEC=0;
+   for(let i=0;i<8;i++){SON=null;await peaceTalks();if(SON&&/teslimiyet/.test(SON.t))n++;G.turn++}
+   R=R0;window.scoreMine=sm;G.wars=G.wars.filter(x=>x!==w);G.indep=false;out.push('8 turda teslimiyet penceresi: '+n);if(n>2||n<1)bad.push('teslimiyet penceresi '+n+' kez açıldı (beklenen 2)')}
   /* kilitlenme güvencesi: bütün seçenekler pasifse biri açık kalmalı */
   SON=null;await choose('Deneme','coins','x',[{t:'A',ok:()=>false,f:()=>''},{t:'B',ok:()=>false,f:()=>''}]);if(!SON||SON.btns.every(b=>b.dis))bad.push('bütün seçenekler pasif kaldı');
   UI.ask=askAsil;return{out,bad}});

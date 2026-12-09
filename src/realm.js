@@ -98,9 +98,9 @@ async function peaceTalks(){for(const w of [...G.wars]){warInit(w);const lead=w.
       if(v===2){endWar(w,`${KN(enemy)} ile barış: ${gain.name} artık senin.`);const old=gain.lord;if(old&&G.lords[old]&&!G.lords[old].king)delete G.lords[old];gain.lord='p';gain.k=myK();addUn(30)}
       if(v===1){endWar(w,`${KN(enemy)} ile barış: ${repar} altın tazminat aldın.`);G.pc.gold+=repar;addUn(12)}
       if(v===3){endWar(w,`${KN(enemy)} bağımsızlığını tanıdı.`);addUn(40)}}
-    else if(w.ex[ms]>=55&&w.ex[es]>=55&&s>-25&&s<25&&R()<.4){const v=await UI.ask('Beyaz barış önerisi',`<p>İki taraf da tükendi (yorgunluk: sen ${f0(w.ex[ms])}, onlar ${f0(w.ex[es])}). ${esc(KN(enemy))} kimsenin bir şey kazanmadığı bir barış öneriyor${w.why==='bağımsızlık isyanı'?' ve bağımsızlığını tanıyor':''}.</p>`,[{t:'Savaşa devam',v:0},{t:'Kabul et',v:1,pri:1}]);
+    else if((w.wT||-99)+4<=G.turn&&w.ex[ms]>=55&&w.ex[es]>=55&&s>-25&&s<25&&R()<.4){w.wT=G.turn;const v=await UI.ask('Beyaz barış önerisi',`<p>İki taraf da tükendi (yorgunluk: sen ${f0(w.ex[ms])}, onlar ${f0(w.ex[es])}). ${esc(KN(enemy))} kimsenin bir şey kazanmadığı bir barış öneriyor${w.why==='bağımsızlık isyanı'?' ve bağımsızlığını tanıyor':''}.</p>`,[{t:'Savaşa devam',v:0},{t:'Kabul et',v:1,pri:1}]);
       if(v)endWar(w,`${KN(enemy)} ile beyaz barış yapıldı.`)}
-    else if(s<=-35&&R()<.35){const cede=myCities().filter(c=>c.id!==0);const v=await UI.ask(`${KN(enemy)} teslimiyet istiyor`,`<p>Savaş kötü gidiyor (skor <b class="dn">${sg(s)}</b>). ${esc(KN(enemy))} barış için şartlarını sundu.</p>`,
+    else if((w.sT||-99)+4<=G.turn&&s<=-35&&R()<.35){w.sT=G.turn;/* reddedilen şartlar en erken 4 tur sonra yeniden gelir */const cede=myCities().filter(c=>c.id!==0);const v=await UI.ask(`${KN(enemy)} teslimiyet istiyor`,`<p>Savaş kötü gidiyor (skor <b class="dn">${sg(s)}</b>). ${esc(KN(enemy))} barış için şartlarını sundu.</p>`,
       [{t:'Reddet, savaş sürsün',v:0},{t:'250 altın öde',v:1,dis:G.pc.gold<250},...(cede.length?[{t:`${cede[0].name} şehrini ver`,v:2}]:[]),...(w.why==='bağımsızlık isyanı'?[{t:'Yeniden biat et',v:3,pri:1}]:[])]);
       if(v===1){G.pc.gold-=250;endWar(w,`${KN(enemy)} ile barış: 250 altın ödendi.`)}
       if(v===2){const c=cede[0];c.lord=mkLord(newName(),30,c.id,enemy);c.k=enemy;endWar(w,`${KN(enemy)} ile barış: ${c.name} verildi.`)}
@@ -196,7 +196,7 @@ async function courtEvents(){if(G.indep||G.over)return;courtSync();const ct=G.co
   /* borç geri ödemeleri */
   for(const L of [...ct.loans]){if(G.turn<L.due)continue;ct.loans=ct.loans.filter(x=>x!==L);const l=G.lords[L.l];if(!l)continue;if(R()<(l.tr.includes('cimri')||l.tr.includes('hirsli')?.45:.85)){G.pc.gold+=L.n;addOp(l,5,'Borcunu ödedi');log(`${l.name} borcunu faiziyle ödedi: +${L.n} altın.`,'g')}else{addOp(l,-5,'Borcunu ödemedi');log(`${l.name} borcunu ödemedi.`,'r')}}
   if((ct.cd.last||-99)+4>G.turn)return;
-  const el=CEV.map(e=>({e,w:(ct.cd[e.id]||-99)+12>G.turn?0:e.w()})).filter(x=>x.w>0);if(!el.length)return;
+  const el=CEV.map(e=>({e,w:(ct.cd[e.id]||-99)+20>G.turn?0:e.w()}))/* aynı saray olayı en sık 5 yılda bir */.filter(x=>x.w>0);if(!el.length)return;
   const forced=el.filter(x=>x.w>=20);if(!forced.length&&R()>.35)return;const pool=forced.length?forced:el;
   let x=R()*pool.reduce((s,a)=>s+a.w,0),i=0;while(i<pool.length-1&&x>pool[i].w){x-=pool[i].w;i++}
   const e=pool[i].e;ct.cd[e.id]=G.turn;ct.cd.last=G.turn;await e.run()}
