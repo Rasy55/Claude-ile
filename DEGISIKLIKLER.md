@@ -1,5 +1,9 @@
 # Değişiklik notları
 
+## Sürüm 1.2.3: Kutlama sahneleri
+- Hırs aşaması, zafer (taç, taç giyme, hanedan zaferi), şehir satın alma ve naiplik pencerelerinde artık sahne var. Kutlamalarda krallığının renginde flamalar ve saçılan yapraklar görünür. Taç giyme sahnesinde tahtın üstünde taç ve kırmızı halıda bekleyen kalabalık bulunur.
+- Şan defterine bir başarım yazıldığında ya da bir görev tamamlandığında tur raporunun üstünde küçük bir kutlama şeridi çıkar. Yeni bir açılır pencere eklenmedi.
+
 ## Sürüm 1.2.2: Sahneler
 - Olay pencerelerinin üstünde artık elle çizilmiş küçük bir sahne var. Tarla, maden, kent sokağı, saray salonu, gece, yol ve ordugâh olmak üzere 7 sahne türü bulunur ve olaya göre seçilir. Yangında ev alev alır, vebada kapılar işaretlenir, kuraklıkta güneş yakar.
 - Sahneler mevsime uyar: kışın kar yağar, sonbaharda yapraklar sararır. Saray sancakları bağlı olduğun krallığın rengindedir.

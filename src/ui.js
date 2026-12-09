@@ -386,7 +386,7 @@ $('pane').addEventListener('click',async e=>{const b=e.target.closest('[data-act
   else if(a==='ptable'){const w=G.wars.find(x=>x.id===+d.w);if(w){const m=await peaceTable(w);if(m)await ask('Barış',`<p>${esc(m)}</p>`,[{t:'Tamam',v:1,pri:1}])}}
   else if(a==='callally'){const lo=G.lords[d.l],w=G.wars.find(x=>x.id===+d.w);if(lo&&w){const m=callAlly(lo,w);await ask('Müttefik çağrısı',`<p>${esc(m)}</p>`,[{t:'Tamam',v:1,pri:1}])}}
   else if(a==='indep'){const k=G.armies[G.liege];const ok=await ask('Bağımsızlık',`<p>Bağımsızlık ilan edersen ${esc(KN(G.liege))} ordusu (${f0(tot(k?.u||{}))} asker) üstüne yürür. Senin ordun: ${f0(tot(G.army.u))} asker, surların ${G.pc.walls}. seviye, yiyeceğin ${f0(G.pc.stock.ekmek+G.pc.stock.balik)}.</p><p>Kazanırsan kimseye vergi ödemezsin, savaş ilan edebilir, ittifak kurabilir ve kendini taçlandırabilirsin.</p>`,[{t:'Vazgeç',v:0},{t:'Bağımsızlık ilan et',v:1,pri:1}]);if(ok)declareIndependence()}
-  else if(a==='crown'){if(crownSelf())await victory('Taç giyme',`${esc(G.P.name)} başına tacı koydu. ${esc(KN('oyuncu'))} artık bir krallık.`)}
+  else if(a==='crown'){if(crownSelf())await victory('Taç giyme',`${esc(G.P.name)} başına tacı koydu. ${esc(KN('oyuncu'))} artık bir krallık.`,{tur:'saray'})}
   void flash;render()});
 $('turnBtn').onclick=()=>{hide('turnRep');endTurn()};
 $('turnRep').addEventListener('click',e=>{if(e.target.closest('.x'))hide('turnRep')});

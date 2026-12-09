@@ -5,7 +5,7 @@ const SAHNE_TUR={wheat:'tarla',sun:'tarla','snowflake-1':'tarla',pitchfork:'tarl
   fire:'kent',coins:'kent','two-coins':'kent',church:'kent','plague-doctor-profile':'kent','hammer-nails':'kent',person:'kent',
   'throne-king':'saray','scroll-unfurled':'saray','shaking-hands':'saray','party-flags':'saray','wine-bottle':'saray',ring:'saray','book-cover':'saray',scales:'saray','heart-plus':'saray',
   'hooded-figure':'gece','hooded-assassin':'gece',spy:'gece',
-  bandit:'yol','mounted-knight':'yol','laurel-crown':'yol','crossed-swords':'ordugah'};
+  bandit:'yol','mounted-knight':'yol','laurel-crown':'yol','crossed-swords':'ordugah',crown:'saray',castle:'zafer','family-house':'kent'};
 const SH_GOK=[['#bfd8e6','#eef3e6'],['#9fcbe8','#f4ecd0'],['#d9b98a','#f1dcb8'],['#c9d2da','#eef1f3']];/* mevsim: ilkbahar, yaz, sonbahar, kış */
 const SH_YER=[['#7d9a4a','#62813a'],['#a2a24c','#878a3a'],['#a58a4a','#8a6e36'],['#e6eaee','#c9d0d6']];
 const shHills=(y,c,a=18)=>`<path d="M0 ${y}C60 ${y-a} 110 ${y-a*.4} 170 ${y-a*.8}S290 ${y-a*.2} 360 ${y-a}V100H0Z" fill="${c}"/>`;
@@ -34,6 +34,7 @@ const SAHNE={
    const kc=G.liege&&KING[G.liege]?KC(G.liege):'#8a2a2a';
    o+=`<path d="M0 26h360v6H0z" fill="#3a2e24"/>`+[90,270].map(x=>`<path d="M${x-10} 30h20v30l-10-6-10 6z" fill="${kc}" stroke="#e0ad48" stroke-width="1"/>`).join('');
    if(/party|wine|ring/.test(ic)){o+=`<rect x="60" y="74" width="240" height="8" rx="2" fill="#8a5a2c"/><rect x="60" y="82" width="240" height="4" fill="#5a3a1c"/>`;for(let i=0;i<8;i++)o+=`<path d="M${80+i*28} 74v-5h4v5" fill="#d8c070"/>`;o+=person(90,72,'#7a3a2a')+person(150,72,'#3c5f86')+person(210,72,'#2a5a3a')+person(270,72,'#6a3a6a')}
+   else if(ic==='crown'){o+=`<path d="M172 82V48h16v34" fill="#7a2a2a" stroke="#e0ad48" stroke-width="1.4"/><path d="M164 82h32v-10h-32z" fill="#8a5a2c"/><path d="M168 47l2-12 6 6 4-9 4 9 6-6 2 12z" fill="#e0ad48" stroke="#8a6a1a" stroke-width="1"/><circle cx="180" cy="42" r="1.6" fill="#a8443a"/><rect x="120" y="82" width="120" height="18" fill="#8a2a2a"/>`;for(let i=0;i<9;i++)o+=person(40+i*35+(i>3?60:0)-(i>3?35:0),97-(i%2)*3,['#3c5f86','#7a3a2a','#2a5a3a','#6a3a6a'][i%4])}
    else o+=`<path d="M172 82V48h16v34" fill="#7a2a2a" stroke="#e0ad48" stroke-width="1.4"/><path d="M164 82h32v-10h-32z" fill="#8a5a2c"/><circle cx="180" cy="44" r="5" fill="#e0ad48"/>`+person(130,92,'#3c5f86')+person(232,92,'#6a3a2a');
    o+=`<circle cx="24" cy="62" r="3" fill="#ffd47a" class="glow"/><circle cx="336" cy="62" r="3" fill="#ffd47a" class="glow"/>`;return o},
  gece:(ic,s)=>{let o=`<rect width="360" height="100" fill="#1c2438"/><circle cx="300" cy="44" r="10" fill="#f0ead0"/><circle cx="305" cy="41" r="9" fill="#1c2438"/>`;
@@ -46,10 +47,19 @@ const SAHNE={
    else if(ic==='laurel-crown')o+=`<path d="M110 90h140" stroke="#8a5530" stroke-width="2"/>`+flagPole(110,90,30,'#a5452c')+flagPole(250,90,30,'#3c5f86')+person(160,92,'#a5452c')+person(200,92,'#3c5f86');
    else o+=`<g transform="translate(196 92)"><ellipse cx="0" cy="-7" rx="9" ry="4" fill="#6a4a2a"/><path d="M-6-5v7M5-5v7" stroke="#5a3a1c" stroke-width="2"/><path d="M8-9l5-6" stroke="#6a4a2a" stroke-width="3"/>${person(0,-8,'#55606a')}<path d="M3-16v-10" stroke="#3a2a1a" stroke-width="1"/></g>`;
    return o},
+ zafer:(ic,s)=>{const kc=KING[myK()]?KC(myK()):'#a5452c';let o=shSky(SH_GOK[s],'zafer')+shHills(70,'#8aa0a8',12)+shHills(84,SH_YER[s][1],8);
+   o+=`<rect x="128" y="52" width="104" height="34" fill="#9c978c"/><rect x="128" y="52" width="104" height="34" fill="url(#pt-brick)"/>`;for(let i=0;i<9;i++)o+=`<rect x="${129+i*11.6}" y="47" width="7" height="6" fill="#9c978c" stroke="#5a564e" stroke-width=".6"/>`;
+   o+=`<path d="M170 86v-18a10 10 0 0 1 20 0v18z" fill="#3a2414"/>`+tower(128,86,12,52,{roof:ROOFS.slate,flag:kc})+tower(232,86,12,52,{roof:ROOFS.slate,flag:kc})+tower(180,54,9,26,{roof:kc,flag:kc});
+   o+=[150,210].map(x=>`<path d="M${x-7} 56h14v22l-7-5-7 5z" fill="${kc}" stroke="#e0ad48" stroke-width=".8"/>`).join('');
+   o+=tree(40,92,1.1,1)+tree(80,96,.9)+tree(310,94,1.1,1);for(let i=0;i<11;i++)o+=person(110+i*14,98-(i%3),['#3c5f86','#7a3a2a','#2a5a3a','#6a3a6a','#8a6a2a'][i%5]);return o},
  ordugah:(ic,s)=>{let o=shSky(SH_GOK[s],'ordugah')+shHills(66,'#8aa0a8',12)+shHills(82,SH_YER[s][1],8);
    const kc=KING[myK()]?KC(myK()):'#a5452c';
    [[90,90,'#e8dcc0'],[150,86,'#d8ccb0'],[220,90,'#e8dcc0'],[280,88,'#d8ccb0']].forEach(([x,y,c])=>{o+=`<path d="M${x-18} ${y}L${x} ${y-24}L${x+18} ${y}Z" fill="${c}" stroke="#7a6a50" stroke-width="1"/><path d="M${x} ${y}L${x} ${y-24}L${x-5} ${y}z" fill="#3a2a1a" opacity=".7"/>`});
    o+=flagPole(185,92,40,kc)+`<circle cx="45" cy="92" r="5" fill="url(#g-fire)"/>`+person(36,96,'#55606a')+person(58,96,'#55606a')+tree(330,94,1,1);return o}
 };
-function evScene(icon){const k=SAHNE_TUR[icon]||'kent';if(!G)return'';try{artDefsOnce();const s=seasonOf(G.turn),AS0=AS;AS=s;const o=SAHNE[k](icon,s);AS=AS0;
+/* kutlama süsü: üstte flama dizisi ve saçılan yapraklar (hareketsiz) */
+const shKutla=()=>{const kc=KING[myK()]?KC(myK()):'#a5452c',C=[kc,'#e0ad48','#f4ecd8'];let o='<path d="M0 30Q90 50 180 30T360 30" stroke="#5a3a1c" stroke-width="1" fill="none"/>';
+  for(let i=0;i<12;i++){const x=15+i*30,y=30+10*Math.sin(Math.PI*(x%180)/180);o+=`<path d="M${x-4.5} ${y}h9l-4.5 8z" fill="${C[i%3]}" stroke="#0003" stroke-width=".5"/>`}
+  for(let i=0;i<16;i++){const x=(i*53)%355,y=48+(i*29)%38;o+=`<rect x="${x}" y="${y}" width="3" height="2" fill="${C[i%3]}" transform="rotate(${(i*47)%90} ${x} ${y})" opacity=".9"/>`}return o};
+function evScene(icon,op={}){const k=op.tur||SAHNE_TUR[icon]||'kent';if(!G)return'';try{artDefsOnce();const s=seasonOf(G.turn),AS0=AS;AS=s;const o=SAHNE[k](icon,s)+(op.kutla?shKutla():'');AS=AS0;
   return`<svg class="evscene" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`}catch(e){return''}}

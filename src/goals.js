@@ -84,7 +84,7 @@ async function goalsTurn(){if(G.over)return;G.ach=G.ach||{};if(!G.flags.tutOff)f
   if(G.amb&&G.amb.st<3){const rows=ambRows();if(rows.length&&rows.every(r=>r.ok)){const st=G.amb.st,rw=AMBREW[st],A=AMBS[G.amb.k];G.amb.st++;G.pc.gold+=rw.gold;addUn(rw.un);chron(`${A.ad}: ${st+1}. aşama tamamlandı.`);
       log(`${A.ad} hırsının ${st+1}. aşaması tamamlandı: +${rw.gold} altın, ün +${rw.un}.`,'g');
       if(G.amb.st>=3){G.ach.hirs=G.ach.hirs||G.turn;await victory('Hanedan zaferi',`${esc(G.P.name)} hanedanı “${A.ad}” hırsını gerçekleştirdi. Hanedan puanın: <b>${f0(score())}</b> (${rankOf(score())}).`)}
-      else await UI.ask(`${A.ad} · ${st+1}. aşama`,`<div class="evh">${UI.ic(A.i,'ic big')}<p>Hanedanın hırsında bir adım daha attı. Ödül: <b>+${rw.gold} altın</b>, <b>ün +${rw.un}</b>.</p></div><p><b>Sıradaki aşama:</b></p><ul>${ambRows().map(r=>`<li>${esc(r.t)}: ${f0(r.n)}</li>`).join('')}</ul>`,[{t:'Devam',v:1,pri:1}])}}
+      else await UI.ask(`${A.ad} · ${st+1}. aşama`,`${evScene(A.i==='scales'?'coins':A.i,{kutla:1})}<div class="evh">${UI.ic(A.i,'ic big')}<p>Hanedanın hırsında bir adım daha attı. Ödül: <b>+${rw.gold} altın</b>, <b>ün +${rw.un}</b>.</p></div><p><b>Sıradaki aşama:</b></p><ul>${ambRows().map(r=>`<li>${esc(r.t)}: ${f0(r.n)}</li>`).join('')}</ul>`,[{t:'Devam',v:1,pri:1}])}}
   /* hırs seçimi */
   if(!G.amb&&G.turn>=3&&(G.flags.ambAsk||0)<=G.turn){await pickAmbition();}
   /* dönem görevi */

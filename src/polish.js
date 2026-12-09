@@ -44,7 +44,8 @@ function sfx(kind){if(!SND.on)return;try{SND.ctx=SND.ctx||new(window.AudioContex
 {const b=document.createElement('button');b.id='sndBtn';const lab=()=>{b.textContent=SND.on?'♪':'♪̸';b.title=SND.on?'Sesi kapat':'Sesi aç';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',SND.on)};lab();
   b.onclick=()=>{SND.on=!SND.on;try{localStorage.setItem('kk_snd',SND.on?'1':'0')}catch(e){/* yok */}lab();sfx('tik')};$('helpBtn').before(b)}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[role=button]');if(b&&b.id!=='sndBtn'&&b.id!=='turnBtn')sfx('tik')},true);
-{const _rep=UI.report;UI.report=function(t0,...a){_rep(t0,...a);const L=G.log.filter(x=>x.s!=null&&G.seq0!=null?x.s>G.seq0:x.t>=t0);if(L.some(x=>/^(Şan defterine|Görev tamamlandı)|aşaması tamamlandı/.test(x.txt)))sfx('zafer');else if(L.filter(x=>x.c==='r').length>=2)sfx('kotu');else sfx('tur')}}
+{const _rep=UI.report;UI.report=function(t0,...a){_rep(t0,...a);const L=G.log.filter(x=>x.s!=null&&G.seq0!=null?x.s>G.seq0:x.t>=t0);if(L.some(x=>/^(Şan defterine|Görev tamamlandı)/.test(x.txt))){const h=$('turnRep').querySelector('h3');if(h)h.insertAdjacentHTML('afterend',evScene('castle',{kutla:1}).replace('class="evscene"','class="evscene mini"'))}
+  if(L.some(x=>/^(Şan defterine|Görev tamamlandı)|aşaması tamamlandı/.test(x.txt)))sfx('zafer');else if(L.filter(x=>x.c==='r').length>=2)sfx('kotu');else sfx('tur')}}
 {const _b=runBattle;runBattle=function(...a){sfx('davul');return _b(...a)}}
 /* diplomasi içi atlama */
 $('pane').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;e.stopPropagation();const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},true);
@@ -63,7 +64,7 @@ async function buyFief(lo){const c=C(lo.city),cost=fiefCost(lo),a=fiefBuyChance(
   if(!v)return;lo.buyT=G.turn;
   if(R()*100<a.ch){G.pc.gold-=cost;c.k0=c.k;c.lord='p';c.k=myK();delete G.lords[lo.id];for(const s in (G.court&&G.court.seats)||{})if(G.court.seats[s]===lo.id)G.court.seats[s]=null;
     {const kg=G.lords[G.kings[c.k0]];if(kg&&kg.king)addOp(kg,G.indep&&c.k0!==G.liege?-20:-4,`${c.name} tımarını satın aldı`)}addUn(15);gainXP('tic',10);chron(`${c.name} satın alındı.`);log(`${lo.name}, ${c.name} tımarını ${f0(cost)} altına sana sattı. Şehir artık senin!`,'g');
-    await UI.ask('Anlaşma tamam',`<div class="evh">${UI.ic('castle','ic big')}<p>${esc(c.name)} artık Blackwater hanedanının. Geliri her tur hazinene akacak.</p></div>`,[{t:'Harika',v:1,pri:1}])}
+    await UI.ask('Anlaşma tamam',`${evScene('castle',{kutla:1})}<div class="evh">${UI.ic('castle','ic big')}<p>${esc(c.name)} artık Blackwater hanedanının. Geliri her tur hazinene akacak.</p></div>`,[{t:'Harika',v:1,pri:1}])}
   else{addOp(lo,-8,'Toprağına göz dikti');log(`${lo.name}, ${c.name} için teklifini reddetti.`,'r')}}
 {const _la=lordActs;lordActs=function(lo){let h=_la(lo);if(lo.king||isEnemy(myK(),lo.k))return h;const ok=fiefOk(lo),cost=fiefCost(lo);
   const btn=`<div class="row"><button class="sm" data-fief="${lo.id}" ${ok&&G.pc.gold>=cost?'':'disabled'}>Tımarını satın al · ${f0(cost)} altın${ok?` · %${fiefBuyChance(lo).ch}`:''}</button>${!ok?`<small class="sub">${fiefWhy(lo)}</small>`:G.pc.gold<cost?`<small class="sub">${f0(cost-G.pc.gold)} altın eksik</small>`:''}</div>`;

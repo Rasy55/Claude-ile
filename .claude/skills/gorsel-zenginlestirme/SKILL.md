@@ -14,7 +14,8 @@ Görsel, oyuncunun **uzun baktığı ama az şey gördüğü** yere konur. Her y
 | Yer | Şimdiki durum | Not |
 |---|---|---|
 | Olay pencereleri (`choose`, turn.js) | **Var (1.2.2):** `evScene(icon)` ile simgeye göre sahne. | src/sahne.js |
-| Başarım, hırs ve zafer pencereleri (goals.js, `victory`) | Yalnızca büyük simge var. | Aynı `evScene` kalıbıyla yapılabilir. |
+| Hırs aşaması, zafer, şehir alma, naiplik | **Var (1.2.3):** `evScene(icon,{tur,kutla})`; `kutla:1` flama ve saçılan yaprak ekler, `tur:'zafer'` kale sahnesi. | sahne.js, goals.js, turn.js `victory` |
+| Şan defteri başarımı, görev tamamlama | **Var (1.2.3):** ayrı pencere yok (tur başına 2 pencere kuralı); tur raporunun üstüne küçük kutlama şeridi (`.evscene.mini`). | polish.js `UI.report` sarmalayıcısı |
 | Tur raporu | Yalnızca metin. | Küçük bir mevsim şeridi olabilir. |
 | Divan ve entrika paneli (ui_intr.js) | Kişi kartları simgeyle gösteriliyor. | Basit büst çizimi olabilir. |
 | Kuşatma aşamaları (war.js) | Çizim var. | Aşamaya göre hasar katmanı eklenebilir. |
@@ -32,7 +33,7 @@ await p.evaluate(()=>choose('Örnek olay','fire','Metin…',[{t:'Seçenek'}]));
 await (await p.$('.ov.show .box')).screenshot({path:'once.png'});
 ```
 
-Hazır betik: `node tools/sahne-goruntu.js` bütün sahne türlerini (masaüstü) ve yangın sahnesini (telefon) `tools/out/sahne/` altına çeker, çizim süresini yazar. "Önce" görüntüsü için yeni fonksiyonu geçici olarak boş döndür (`evScene=()=>''`).
+Hazır betikler: `node tools/sahne-zafer-goruntu.js` kutlama sahnelerini çeker; `node tools/sahne-goruntu.js` bütün sahne türlerini (masaüstü) ve yangın sahnesini (telefon) `tools/out/sahne/` altına çeker, çizim süresini yazar. "Önce" görüntüsü için yeni fonksiyonu geçici olarak boş döndür (`evScene=()=>''`).
 
 ## 3. Çiz: yardımcılarla, katman katman
 

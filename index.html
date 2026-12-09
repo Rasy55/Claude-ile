@@ -276,6 +276,7 @@ main{display:grid;gap:12px;padding:12px max(10px,1.5vw);max-width:1560px;margin:
 .slot .sub.bad{color:var(--bad)}
 
 @media (max-width:700px){.evscene{height:92px}}
+.evscene.mini{height:auto;aspect-ratio:5;max-width:460px;margin:4px 0 8px}
 
 .ov{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:12px;z-index:10}
 .ov.show{display:grid}
@@ -805,7 +806,7 @@ async function becomeKing(k,oldKing){
   const a=G.armies[k];if(a){for(const t of UT)G.army.u[t]+=Math.round(a.u[t]*.5);delete G.armies[k]}
   for(const w of G.wars){for(const s of['A','D'])w[s]=w[s].map(x=>x===k?'oyuncu':x)}
   G.wars=G.wars.filter(w=>!(w.A.includes('oyuncu')&&w.D.includes('oyuncu')));
-  addUn(150);await victory('Taç senin',`Meclis seni seçti ve ${KING[k].ad} tahtına oturdun. Lordların artık sana bağlı.`)}
+  addUn(150);await victory('Taç senin',`Meclis seni seçti ve ${KING[k].ad} tahtına oturdun. Lordların artık sana bağlı.`,{tur:'saray'})}
 async function playerDies(why){
   const heir=G.P.kids.filter(k=>k.age>=14).sort((a,b)=>b.age-a.age)[0]||G.P.kids.sort((a,b)=>b.age-a.age)[0];
   if(!heir){G.over=true;await UI.ask('Hanedan söndü',`<p>${esc(G.P.name)} ${why} yüzünden öldü ve geride varis kalmadı. Blackwater başka ellere geçti.</p>`+chronicleHTML(),[{t:'Yeni oyun',v:1,pri:1}]);UI.showStart();return}
@@ -1105,7 +1106,7 @@ async function startRegency(k,lo,ch){const old=lo.name;lo.name=ch.name;lo.age=ch
   log(`${KN(k)} Kralı ${old} öldü. Tahtın varisi ${ch.name} henüz ${ch.age} yaşında: krallığı bir naip yönetecek.`,'r');
   const mine=!G.indep&&G.liege===k;let regent=null;
   if(mine){courtSync();const myScore=(lo.op+30)/2+G.un/4+(seatOf()?25:0)+(G.claims[k]?20:0)+G.P.sk.dip*3,ls=realmLords(k),best=ls.sort((a,b)=>(b.un/4+b.loy/3)-(a.un/4+a.loy/3))[0],bs=best?best.un/4+best.loy/3:0;
-    if(myScore>bs){const v=await UI.ask('Naiplik teklifi',`<div class="evh">${UI.ic('throne-king','ic big')}<p>Kral ${esc(old)} öldü. Genç ${esc(ch.name)} (${ch.age}) yetişkin olana dek divan krallığı yönetecek bir naip arıyor ve gözler sende.</p></div><p>Naip olarak: krala vergi ödemezsin, her tur 20 altın alırsın, krallığın savaşlarında barışa sen karar verirsin. Genç kral büyüyünce sana minnettar olur.</p><p class="sub">Tahtı gasp etmek de mümkün olacak, ama lordlar bunu affetmez.</p>`,
+    if(myScore>bs){const v=await UI.ask('Naiplik teklifi',`${evScene('throne-king')}<div class="evh">${UI.ic('throne-king','ic big')}<p>Kral ${esc(old)} öldü. Genç ${esc(ch.name)} (${ch.age}) yetişkin olana dek divan krallığı yönetecek bir naip arıyor ve gözler sende.</p></div><p>Naip olarak: krala vergi ödemezsin, her tur 20 altın alırsın, krallığın savaşlarında barışa sen karar verirsin. Genç kral büyüyünce sana minnettar olur.</p><p class="sub">Tahtı gasp etmek de mümkün olacak, ama lordlar bunu affetmez.</p>`,
         [{t:'Naipliği kabul et',v:1,pri:1},{t:'Reddet',d:'Başka bir lord naip olur',v:0}]);
       if(v){regent='p';addUn(25);addOp(lo,20,'Naibi oldun');log(`${G.P.name}, genç Kral ${ch.name} adına ${KN(k)} naibi oldu.`,'g')}}
     if(!regent&&best){regent=best.id;log(`${best.name} (${C(best.city).name}) ${KN(k)} naibi oldu.`);for(const l of ls)if(l!==best)l.loy-=8}}
@@ -1568,7 +1569,7 @@ async function endTurn(){if(!G||G.over||BUSY)return;BUSY=true;UI.busy(true);G.se
     save();
   }finally{BUSY=false;UI.busy(false)}
   UI.render();if(!G.over)UI.report(t0,g0,p0)}
-async function victory(t,txt){G.won=true;await UI.ask(t,`<div class="evh">${UI.ic('crown','ic big')}<p>${txt}</p></div><p class="sub">Oyun bitmedi: krallığını yönetmeye devam edebilirsin.</p>`,[{t:'Devam et',v:1,pri:1}])}
+async function victory(t,txt,sc={tur:'zafer'}){G.won=true;await UI.ask(t,`${evScene('crown',{...sc,kutla:1})}<div class="evh">${UI.ic('crown','ic big')}<p>${txt}</p></div><p class="sub">Oyun bitmedi: krallığını yönetmeye devam edebilirsin.</p>`,[{t:'Devam et',v:1,pri:1}])}
 /* save ve loadSave asıl hâliyle polish.js'te (yuvalı kayıt ve yedek) yeniden tanımlanır */
 function save(){}
 function loadSave(){return null}
@@ -2014,7 +2015,7 @@ const SAHNE_TUR={wheat:'tarla',sun:'tarla','snowflake-1':'tarla',pitchfork:'tarl
   fire:'kent',coins:'kent','two-coins':'kent',church:'kent','plague-doctor-profile':'kent','hammer-nails':'kent',person:'kent',
   'throne-king':'saray','scroll-unfurled':'saray','shaking-hands':'saray','party-flags':'saray','wine-bottle':'saray',ring:'saray','book-cover':'saray',scales:'saray','heart-plus':'saray',
   'hooded-figure':'gece','hooded-assassin':'gece',spy:'gece',
-  bandit:'yol','mounted-knight':'yol','laurel-crown':'yol','crossed-swords':'ordugah'};
+  bandit:'yol','mounted-knight':'yol','laurel-crown':'yol','crossed-swords':'ordugah',crown:'saray',castle:'zafer','family-house':'kent'};
 const SH_GOK=[['#bfd8e6','#eef3e6'],['#9fcbe8','#f4ecd0'],['#d9b98a','#f1dcb8'],['#c9d2da','#eef1f3']];/* mevsim: ilkbahar, yaz, sonbahar, kış */
 const SH_YER=[['#7d9a4a','#62813a'],['#a2a24c','#878a3a'],['#a58a4a','#8a6e36'],['#e6eaee','#c9d0d6']];
 const shHills=(y,c,a=18)=>`<path d="M0 ${y}C60 ${y-a} 110 ${y-a*.4} 170 ${y-a*.8}S290 ${y-a*.2} 360 ${y-a}V100H0Z" fill="${c}"/>`;
@@ -2043,6 +2044,7 @@ const SAHNE={
    const kc=G.liege&&KING[G.liege]?KC(G.liege):'#8a2a2a';
    o+=`<path d="M0 26h360v6H0z" fill="#3a2e24"/>`+[90,270].map(x=>`<path d="M${x-10} 30h20v30l-10-6-10 6z" fill="${kc}" stroke="#e0ad48" stroke-width="1"/>`).join('');
    if(/party|wine|ring/.test(ic)){o+=`<rect x="60" y="74" width="240" height="8" rx="2" fill="#8a5a2c"/><rect x="60" y="82" width="240" height="4" fill="#5a3a1c"/>`;for(let i=0;i<8;i++)o+=`<path d="M${80+i*28} 74v-5h4v5" fill="#d8c070"/>`;o+=person(90,72,'#7a3a2a')+person(150,72,'#3c5f86')+person(210,72,'#2a5a3a')+person(270,72,'#6a3a6a')}
+   else if(ic==='crown'){o+=`<path d="M172 82V48h16v34" fill="#7a2a2a" stroke="#e0ad48" stroke-width="1.4"/><path d="M164 82h32v-10h-32z" fill="#8a5a2c"/><path d="M168 47l2-12 6 6 4-9 4 9 6-6 2 12z" fill="#e0ad48" stroke="#8a6a1a" stroke-width="1"/><circle cx="180" cy="42" r="1.6" fill="#a8443a"/><rect x="120" y="82" width="120" height="18" fill="#8a2a2a"/>`;for(let i=0;i<9;i++)o+=person(40+i*35+(i>3?60:0)-(i>3?35:0),97-(i%2)*3,['#3c5f86','#7a3a2a','#2a5a3a','#6a3a6a'][i%4])}
    else o+=`<path d="M172 82V48h16v34" fill="#7a2a2a" stroke="#e0ad48" stroke-width="1.4"/><path d="M164 82h32v-10h-32z" fill="#8a5a2c"/><circle cx="180" cy="44" r="5" fill="#e0ad48"/>`+person(130,92,'#3c5f86')+person(232,92,'#6a3a2a');
    o+=`<circle cx="24" cy="62" r="3" fill="#ffd47a" class="glow"/><circle cx="336" cy="62" r="3" fill="#ffd47a" class="glow"/>`;return o},
  gece:(ic,s)=>{let o=`<rect width="360" height="100" fill="#1c2438"/><circle cx="300" cy="44" r="10" fill="#f0ead0"/><circle cx="305" cy="41" r="9" fill="#1c2438"/>`;
@@ -2055,12 +2057,21 @@ const SAHNE={
    else if(ic==='laurel-crown')o+=`<path d="M110 90h140" stroke="#8a5530" stroke-width="2"/>`+flagPole(110,90,30,'#a5452c')+flagPole(250,90,30,'#3c5f86')+person(160,92,'#a5452c')+person(200,92,'#3c5f86');
    else o+=`<g transform="translate(196 92)"><ellipse cx="0" cy="-7" rx="9" ry="4" fill="#6a4a2a"/><path d="M-6-5v7M5-5v7" stroke="#5a3a1c" stroke-width="2"/><path d="M8-9l5-6" stroke="#6a4a2a" stroke-width="3"/>${person(0,-8,'#55606a')}<path d="M3-16v-10" stroke="#3a2a1a" stroke-width="1"/></g>`;
    return o},
+ zafer:(ic,s)=>{const kc=KING[myK()]?KC(myK()):'#a5452c';let o=shSky(SH_GOK[s],'zafer')+shHills(70,'#8aa0a8',12)+shHills(84,SH_YER[s][1],8);
+   o+=`<rect x="128" y="52" width="104" height="34" fill="#9c978c"/><rect x="128" y="52" width="104" height="34" fill="url(#pt-brick)"/>`;for(let i=0;i<9;i++)o+=`<rect x="${129+i*11.6}" y="47" width="7" height="6" fill="#9c978c" stroke="#5a564e" stroke-width=".6"/>`;
+   o+=`<path d="M170 86v-18a10 10 0 0 1 20 0v18z" fill="#3a2414"/>`+tower(128,86,12,52,{roof:ROOFS.slate,flag:kc})+tower(232,86,12,52,{roof:ROOFS.slate,flag:kc})+tower(180,54,9,26,{roof:kc,flag:kc});
+   o+=[150,210].map(x=>`<path d="M${x-7} 56h14v22l-7-5-7 5z" fill="${kc}" stroke="#e0ad48" stroke-width=".8"/>`).join('');
+   o+=tree(40,92,1.1,1)+tree(80,96,.9)+tree(310,94,1.1,1);for(let i=0;i<11;i++)o+=person(110+i*14,98-(i%3),['#3c5f86','#7a3a2a','#2a5a3a','#6a3a6a','#8a6a2a'][i%5]);return o},
  ordugah:(ic,s)=>{let o=shSky(SH_GOK[s],'ordugah')+shHills(66,'#8aa0a8',12)+shHills(82,SH_YER[s][1],8);
    const kc=KING[myK()]?KC(myK()):'#a5452c';
    [[90,90,'#e8dcc0'],[150,86,'#d8ccb0'],[220,90,'#e8dcc0'],[280,88,'#d8ccb0']].forEach(([x,y,c])=>{o+=`<path d="M${x-18} ${y}L${x} ${y-24}L${x+18} ${y}Z" fill="${c}" stroke="#7a6a50" stroke-width="1"/><path d="M${x} ${y}L${x} ${y-24}L${x-5} ${y}z" fill="#3a2a1a" opacity=".7"/>`});
    o+=flagPole(185,92,40,kc)+`<circle cx="45" cy="92" r="5" fill="url(#g-fire)"/>`+person(36,96,'#55606a')+person(58,96,'#55606a')+tree(330,94,1,1);return o}
 };
-function evScene(icon){const k=SAHNE_TUR[icon]||'kent';if(!G)return'';try{artDefsOnce();const s=seasonOf(G.turn),AS0=AS;AS=s;const o=SAHNE[k](icon,s);AS=AS0;
+/* kutlama süsü: üstte flama dizisi ve saçılan yapraklar (hareketsiz) */
+const shKutla=()=>{const kc=KING[myK()]?KC(myK()):'#a5452c',C=[kc,'#e0ad48','#f4ecd8'];let o='<path d="M0 30Q90 50 180 30T360 30" stroke="#5a3a1c" stroke-width="1" fill="none"/>';
+  for(let i=0;i<12;i++){const x=15+i*30,y=30+10*Math.sin(Math.PI*(x%180)/180);o+=`<path d="M${x-4.5} ${y}h9l-4.5 8z" fill="${C[i%3]}" stroke="#0003" stroke-width=".5"/>`}
+  for(let i=0;i<16;i++){const x=(i*53)%355,y=48+(i*29)%38;o+=`<rect x="${x}" y="${y}" width="3" height="2" fill="${C[i%3]}" transform="rotate(${(i*47)%90} ${x} ${y})" opacity=".9"/>`}return o};
+function evScene(icon,op={}){const k=op.tur||SAHNE_TUR[icon]||'kent';if(!G)return'';try{artDefsOnce();const s=seasonOf(G.turn),AS0=AS;AS=s;const o=SAHNE[k](icon,s)+(op.kutla?shKutla():'');AS=AS0;
   return`<svg class="evscene" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`}catch(e){return''}}
 
 /* =============== arayüz =============== */
@@ -2451,7 +2462,7 @@ $('pane').addEventListener('click',async e=>{const b=e.target.closest('[data-act
   else if(a==='ptable'){const w=G.wars.find(x=>x.id===+d.w);if(w){const m=await peaceTable(w);if(m)await ask('Barış',`<p>${esc(m)}</p>`,[{t:'Tamam',v:1,pri:1}])}}
   else if(a==='callally'){const lo=G.lords[d.l],w=G.wars.find(x=>x.id===+d.w);if(lo&&w){const m=callAlly(lo,w);await ask('Müttefik çağrısı',`<p>${esc(m)}</p>`,[{t:'Tamam',v:1,pri:1}])}}
   else if(a==='indep'){const k=G.armies[G.liege];const ok=await ask('Bağımsızlık',`<p>Bağımsızlık ilan edersen ${esc(KN(G.liege))} ordusu (${f0(tot(k?.u||{}))} asker) üstüne yürür. Senin ordun: ${f0(tot(G.army.u))} asker, surların ${G.pc.walls}. seviye, yiyeceğin ${f0(G.pc.stock.ekmek+G.pc.stock.balik)}.</p><p>Kazanırsan kimseye vergi ödemezsin, savaş ilan edebilir, ittifak kurabilir ve kendini taçlandırabilirsin.</p>`,[{t:'Vazgeç',v:0},{t:'Bağımsızlık ilan et',v:1,pri:1}]);if(ok)declareIndependence()}
-  else if(a==='crown'){if(crownSelf())await victory('Taç giyme',`${esc(G.P.name)} başına tacı koydu. ${esc(KN('oyuncu'))} artık bir krallık.`)}
+  else if(a==='crown'){if(crownSelf())await victory('Taç giyme',`${esc(G.P.name)} başına tacı koydu. ${esc(KN('oyuncu'))} artık bir krallık.`,{tur:'saray'})}
   void flash;render()});
 $('turnBtn').onclick=()=>{hide('turnRep');endTurn()};
 $('turnRep').addEventListener('click',e=>{if(e.target.closest('.x'))hide('turnRep')});
@@ -2722,7 +2733,7 @@ async function goalsTurn(){if(G.over)return;G.ach=G.ach||{};if(!G.flags.tutOff)f
   if(G.amb&&G.amb.st<3){const rows=ambRows();if(rows.length&&rows.every(r=>r.ok)){const st=G.amb.st,rw=AMBREW[st],A=AMBS[G.amb.k];G.amb.st++;G.pc.gold+=rw.gold;addUn(rw.un);chron(`${A.ad}: ${st+1}. aşama tamamlandı.`);
       log(`${A.ad} hırsının ${st+1}. aşaması tamamlandı: +${rw.gold} altın, ün +${rw.un}.`,'g');
       if(G.amb.st>=3){G.ach.hirs=G.ach.hirs||G.turn;await victory('Hanedan zaferi',`${esc(G.P.name)} hanedanı “${A.ad}” hırsını gerçekleştirdi. Hanedan puanın: <b>${f0(score())}</b> (${rankOf(score())}).`)}
-      else await UI.ask(`${A.ad} · ${st+1}. aşama`,`<div class="evh">${UI.ic(A.i,'ic big')}<p>Hanedanın hırsında bir adım daha attı. Ödül: <b>+${rw.gold} altın</b>, <b>ün +${rw.un}</b>.</p></div><p><b>Sıradaki aşama:</b></p><ul>${ambRows().map(r=>`<li>${esc(r.t)}: ${f0(r.n)}</li>`).join('')}</ul>`,[{t:'Devam',v:1,pri:1}])}}
+      else await UI.ask(`${A.ad} · ${st+1}. aşama`,`${evScene(A.i==='scales'?'coins':A.i,{kutla:1})}<div class="evh">${UI.ic(A.i,'ic big')}<p>Hanedanın hırsında bir adım daha attı. Ödül: <b>+${rw.gold} altın</b>, <b>ün +${rw.un}</b>.</p></div><p><b>Sıradaki aşama:</b></p><ul>${ambRows().map(r=>`<li>${esc(r.t)}: ${f0(r.n)}</li>`).join('')}</ul>`,[{t:'Devam',v:1,pri:1}])}}
   /* hırs seçimi */
   if(!G.amb&&G.turn>=3&&(G.flags.ambAsk||0)<=G.turn){await pickAmbition();}
   /* dönem görevi */
@@ -2854,7 +2865,8 @@ function sfx(kind){if(!SND.on)return;try{SND.ctx=SND.ctx||new(window.AudioContex
 {const b=document.createElement('button');b.id='sndBtn';const lab=()=>{b.textContent=SND.on?'♪':'♪̸';b.title=SND.on?'Sesi kapat':'Sesi aç';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',SND.on)};lab();
   b.onclick=()=>{SND.on=!SND.on;try{localStorage.setItem('kk_snd',SND.on?'1':'0')}catch(e){/* yok */}lab();sfx('tik')};$('helpBtn').before(b)}
 document.addEventListener('click',e=>{const b=e.target.closest('button,[role=button]');if(b&&b.id!=='sndBtn'&&b.id!=='turnBtn')sfx('tik')},true);
-{const _rep=UI.report;UI.report=function(t0,...a){_rep(t0,...a);const L=G.log.filter(x=>x.s!=null&&G.seq0!=null?x.s>G.seq0:x.t>=t0);if(L.some(x=>/^(Şan defterine|Görev tamamlandı)|aşaması tamamlandı/.test(x.txt)))sfx('zafer');else if(L.filter(x=>x.c==='r').length>=2)sfx('kotu');else sfx('tur')}}
+{const _rep=UI.report;UI.report=function(t0,...a){_rep(t0,...a);const L=G.log.filter(x=>x.s!=null&&G.seq0!=null?x.s>G.seq0:x.t>=t0);if(L.some(x=>/^(Şan defterine|Görev tamamlandı)/.test(x.txt))){const h=$('turnRep').querySelector('h3');if(h)h.insertAdjacentHTML('afterend',evScene('castle',{kutla:1}).replace('class="evscene"','class="evscene mini"'))}
+  if(L.some(x=>/^(Şan defterine|Görev tamamlandı)|aşaması tamamlandı/.test(x.txt)))sfx('zafer');else if(L.filter(x=>x.c==='r').length>=2)sfx('kotu');else sfx('tur')}}
 {const _b=runBattle;runBattle=function(...a){sfx('davul');return _b(...a)}}
 /* diplomasi içi atlama */
 $('pane').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;e.stopPropagation();const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},true);
@@ -2873,7 +2885,7 @@ async function buyFief(lo){const c=C(lo.city),cost=fiefCost(lo),a=fiefBuyChance(
   if(!v)return;lo.buyT=G.turn;
   if(R()*100<a.ch){G.pc.gold-=cost;c.k0=c.k;c.lord='p';c.k=myK();delete G.lords[lo.id];for(const s in (G.court&&G.court.seats)||{})if(G.court.seats[s]===lo.id)G.court.seats[s]=null;
     {const kg=G.lords[G.kings[c.k0]];if(kg&&kg.king)addOp(kg,G.indep&&c.k0!==G.liege?-20:-4,`${c.name} tımarını satın aldı`)}addUn(15);gainXP('tic',10);chron(`${c.name} satın alındı.`);log(`${lo.name}, ${c.name} tımarını ${f0(cost)} altına sana sattı. Şehir artık senin!`,'g');
-    await UI.ask('Anlaşma tamam',`<div class="evh">${UI.ic('castle','ic big')}<p>${esc(c.name)} artık Blackwater hanedanının. Geliri her tur hazinene akacak.</p></div>`,[{t:'Harika',v:1,pri:1}])}
+    await UI.ask('Anlaşma tamam',`${evScene('castle',{kutla:1})}<div class="evh">${UI.ic('castle','ic big')}<p>${esc(c.name)} artık Blackwater hanedanının. Geliri her tur hazinene akacak.</p></div>`,[{t:'Harika',v:1,pri:1}])}
   else{addOp(lo,-8,'Toprağına göz dikti');log(`${lo.name}, ${c.name} için teklifini reddetti.`,'r')}}
 {const _la=lordActs;lordActs=function(lo){let h=_la(lo);if(lo.king||isEnemy(myK(),lo.k))return h;const ok=fiefOk(lo),cost=fiefCost(lo);
   const btn=`<div class="row"><button class="sm" data-fief="${lo.id}" ${ok&&G.pc.gold>=cost?'':'disabled'}>Tımarını satın al · ${f0(cost)} altın${ok?` · %${fiefBuyChance(lo).ch}`:''}</button>${!ok?`<small class="sub">${fiefWhy(lo)}</small>`:G.pc.gold<cost?`<small class="sub">${f0(cost-G.pc.gold)} altın eksik</small>`:''}</div>`;

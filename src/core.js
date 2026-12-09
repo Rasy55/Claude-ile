@@ -225,7 +225,7 @@ async function becomeKing(k,oldKing){
   const a=G.armies[k];if(a){for(const t of UT)G.army.u[t]+=Math.round(a.u[t]*.5);delete G.armies[k]}
   for(const w of G.wars){for(const s of['A','D'])w[s]=w[s].map(x=>x===k?'oyuncu':x)}
   G.wars=G.wars.filter(w=>!(w.A.includes('oyuncu')&&w.D.includes('oyuncu')));
-  addUn(150);await victory('Taç senin',`Meclis seni seçti ve ${KING[k].ad} tahtına oturdun. Lordların artık sana bağlı.`)}
+  addUn(150);await victory('Taç senin',`Meclis seni seçti ve ${KING[k].ad} tahtına oturdun. Lordların artık sana bağlı.`,{tur:'saray'})}
 async function playerDies(why){
   const heir=G.P.kids.filter(k=>k.age>=14).sort((a,b)=>b.age-a.age)[0]||G.P.kids.sort((a,b)=>b.age-a.age)[0];
   if(!heir){G.over=true;await UI.ask('Hanedan söndü',`<p>${esc(G.P.name)} ${why} yüzünden öldü ve geride varis kalmadı. Blackwater başka ellere geçti.</p>`+chronicleHTML(),[{t:'Yeni oyun',v:1,pri:1}]);UI.showStart();return}

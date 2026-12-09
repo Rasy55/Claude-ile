@@ -123,7 +123,7 @@ async function endTurn(){if(!G||G.over||BUSY)return;BUSY=true;UI.busy(true);G.se
     save();
   }finally{BUSY=false;UI.busy(false)}
   UI.render();if(!G.over)UI.report(t0,g0,p0)}
-async function victory(t,txt){G.won=true;await UI.ask(t,`<div class="evh">${UI.ic('crown','ic big')}<p>${txt}</p></div><p class="sub">Oyun bitmedi: krallığını yönetmeye devam edebilirsin.</p>`,[{t:'Devam et',v:1,pri:1}])}
+async function victory(t,txt,sc={tur:'zafer'}){G.won=true;await UI.ask(t,`${evScene('crown',{...sc,kutla:1})}<div class="evh">${UI.ic('crown','ic big')}<p>${txt}</p></div><p class="sub">Oyun bitmedi: krallığını yönetmeye devam edebilirsin.</p>`,[{t:'Devam et',v:1,pri:1}])}
 /* save ve loadSave asıl hâliyle polish.js'te (yuvalı kayıt ve yedek) yeniden tanımlanır */
 function save(){}
 function loadSave(){return null}
