@@ -53,7 +53,7 @@ const SAHNE={
    o+=[150,210].map(x=>`<path d="M${x-7} 56h14v22l-7-5-7 5z" fill="${kc}" stroke="#e0ad48" stroke-width=".8"/>`).join('');
    o+=tree(40,92,1.1,1)+tree(80,96,.9)+tree(310,94,1.1,1);for(let i=0;i<11;i++)o+=person(110+i*14,98-(i%3),['#3c5f86','#7a3a2a','#2a5a3a','#6a3a6a','#8a6a2a'][i%5]);return o},
  /* tur raporu mevsim şeridi: Blackwater nehir kıyısı; mevsime göre tarla, ağaç, gök; savaşta uzak ordugâh */
- mevsim:(ic,s)=>{const kc=KING[myK()]?KC(myK()):'#a5452c';let o=shSky(SH_GOK[s],'mevsim');
+ mevsim:(ic,s)=>{const kc=G&&KING[myK()]?KC(myK()):'#3f6fb0';let o=shSky(SH_GOK[s],'mevsim');
    if(s===1)o+='<circle cx="320" cy="44" r="9" fill="#fff0b0"/><circle cx="320" cy="44" r="16" fill="#fff0b0" opacity=".25"/>';
    if(s===2)o+='<circle cx="40" cy="58" r="10" fill="#f6b860" opacity=".8"/>';
    if(s===0)o+=[[90,40],[104,44],[250,38]].map(([x,y])=>`<path d="M${x} ${y}l4 3 4-3" stroke="#3a3a3a" stroke-width="1" fill="none"/>`).join('');
@@ -71,6 +71,44 @@ const SAHNE={
    if(s===2)for(let i=0;i<8;i++)o+=`<rect x="${(i*47)%360}" y="${52+(i*19)%30}" width="2.6" height="1.8" fill="${i%2?'#c8782a':'#a8562a'}" transform="rotate(${i*40} ${(i*47)%360} ${52+(i*19)%30})"/>`;
    if(s===3)for(let i=0;i<26;i++)o+=`<circle cx="${(i*41)%360}" cy="${32+(i*23)%64}" r="${i%3?.9:1.3}" fill="#fff" opacity=".85"/>`;
    return o},
+ /* ---------- panel şeritleri: verilere bağlı ---------- */
+ sehirgor:(ic,s,op)=>{const c=op.c,mine=c.lord==='p',kc=KC(mine?myK():c.k),t=c.terr,pop=c.id===0?popTot():c.pop,wl=c.id===0?G.pc.walls:c.walls;
+   let o=shSky(SH_GOK[s],'sg');
+   if(t==='dag')o+=`<path d="M0 80L50 38L90 62L140 30L200 70L250 40L300 66L360 44V100H0Z" fill="#8a857a"/><path d="M140 30L152 42L140 40L130 44z" fill="#f4f7f9"/><path d="M50 38L60 48L50 47L42 50z" fill="#f4f7f9"/>`;
+   else if(t==='tepe')o+=shHills(70,'#a8a070',18)+shHills(80,'#9a9460',12);
+   else o+=shHills(66,'#8aa0a8',10);
+   const yer={ova:'#8ab04a',orman:'#5f8a4a',tepe:'#a8a070',dag:'#8a8a70',bozkir:'#c8b070',kiyi:'#a9b862'}[t]||'#8ab04a';
+   o+=`<rect y="82" width="360" height="18" fill="${s===3?'#e6eaee':yer}"/>`;
+   if(t==='kiyi')o+=`<path d="M0 72H110C100 80 96 90 104 100H0Z" fill="#4a7aa8"/><path d="M20 80q10-3 20 0M50 88q10-3 20 0" stroke="#fff" stroke-width=".8" opacity=".5" fill="none"/><path d="M40 80h18l-3 5h-12z" fill="#6a4a2a"/><path d="M49 80v-12l8 10z" fill="#efe6d2"/>`;
+   if(t==='orman')for(let i=0;i<9;i++)o+=tree(i<5?10+i*22:250+(i-5)*28,82+(i%2)*4,.8,1);
+   if(t==='bozkir')for(let i=0;i<7;i++)o+=`<path d="M${20+i*50} 90q3-6 6 0q3-5 6 0" stroke="#7a7040" stroke-width="1.2" fill="none"/>`;
+   const n=Math.max(3,Math.min(9,Math.round(pop/180))),x0=180-(n-1)*13;
+   for(let i=0;i<n;i++)o+=house(x0+i*26,83+(i%2)*2,{w:20,h:12+(i%3)*3,d:10,rh:9,roof:[ROOFS.red,ROOFS.brown,ROOFS.slate,ROOFS.thatch][i%4],tf:i%2,lit:s===3});
+   o+=tower(180,80,c.cap?10:7,c.cap?46:32,{roof:ROOFS.slate,flag:kc});
+   if(wl>0){const wy=96-wl*1.5;o+=`<rect x="${x0-24}" y="${wy}" width="${n*26+22}" height="${100-wy}" fill="#9c978c"/><rect x="${x0-24}" y="${wy}" width="${n*26+22}" height="${100-wy}" fill="url(#pt-brick)"/>`;
+     for(let i=0;i<(n*26+22)/8;i++)o+=`<rect x="${x0-24+i*8}" y="${wy-3}" width="5" height="3" fill="#9c978c"/>`;o+=tower(x0-26,96,6,18+wl*2,{cren:1})+tower(x0+n*26,96,6,18+wl*2,{cren:1})}
+   return o},
+ pazar:(ic,s)=>{let o=shSky(SH_GOK[s],'pz')+shHills(70,'#9aa6a8',8)+house(40,80,{w:24,h:16,roof:ROOFS.red,tf:1})+house(320,80,{w:24,h:16,roof:ROOFS.brown})+`<rect y="80" width="360" height="20" fill="#b8a888"/>`;
+   const aw=['#a5452c','#3c5f86','#d8a040','#4b6a3a','#6a3a6a'];
+   for(let i=0;i<5;i++){const x=80+i*50;o+=`<path d="M${x-18} 94v-14h36v14" fill="#c8a060" stroke="#5a3a1c" stroke-width=".8"/><path d="M${x-22} 80h44l-4-9h-36z" fill="${aw[i]}"/><path d="M${x-22} 80h44" stroke="#fff6" stroke-width="2" stroke-dasharray="4 4"/><path d="M${x-20} 94v-22M${x+20} 94v-22" stroke="#5a3a1c" stroke-width="1.2"/>`+(i%2?barrel(x-8,94)+crate(x+8,94,6):crate(x-6,94,6)+`<circle cx="${x+8}" cy="90" r="3" fill="#d8a040"/>`)}
+   for(let i=0;i<7;i++)o+=person(70+i*38+(i%2)*6,99,['#3c5f86','#7a3a2a','#2a5a3a','#6a3a6a','#8a6a2a'][i%5]);return o},
+ ordu:(ic,s)=>{const kc=KING[myK()]?KC(myK()):'#a5452c',a=G.army.u,tot=Object.values(a).reduce((x,y)=>x+y,0);let o=shSky(SH_GOK[s],'od')+shHills(68,'#8aa0a8',10)+shHills(82,SH_YER[s][1],6);
+   [[40,84],[320,86]].forEach(([x,y])=>{o+=`<path d="M${x-16} ${y}L${x} ${y-20}L${x+16} ${y}Z" fill="#e8dcc0" stroke="#7a6a50" stroke-width="1"/><path d="M${x} ${y}L${x} ${y-20}L${x-4} ${y}z" fill="#3a2a1a" opacity=".7"/>`});
+   o+=flagPole(180,74,30,kc);
+   /* her 10 asker bir figür; sıralar: kalkanlı, mızrakçı, okçu, atlı */
+   const col={H:'#55606a',M:'#6a5a3a',O:'#3a5a3a',A:'#7a3a2a'};let k=0;const N=Math.min(28,Math.round(tot/10));
+   for(const t of ['H','M','O','A'])for(let i=0;i<Math.round((a[t]||0)/10)&&k<N;i++,k++){const x=88+(k%14)*14,y=90+Math.floor(k/14)*9;
+     const f=t==='A'?`<ellipse cx="0" cy="-2" rx="4.5" ry="2.2" fill="#6a4a2a"/><path d="M-3 -1v3M3 -1v3" stroke="#4a3a2a" stroke-width=".9"/>`+person(0,-2,col[t]):person(0,0,col[t])+(t==='M'?`<path d="M2 0v-14" stroke="#5a4a3a" stroke-width=".8"/>`:t==='H'?`<rect x="-3.6" y="-6" width="2.6" height="4" rx="1" fill="${kc}"/>`:t==='O'?`<path d="M2.5 -9a5 5 0 0 1 0 7" stroke="#5a3a1c" stroke-width=".7" fill="none"/>`:'');
+     o+=`<g transform="translate(${x} ${y}) scale(1.35)">${f}</g>`}
+   if(!N)o+=`<circle cx="180" cy="94" r="4" fill="#5a5a5a"/>`;return o},
+ halk:(ic,s)=>{const p=G.pc.pop,tot=Object.values(p).reduce((x,y)=>x+y,0)||1,col={koylu:'#7a5a3a',zanaat:'#3c5f86',tuccar:'#2a6a3a',din:'#e8e0d0',soylu:'#6a3a6a'};
+   let o=shSky(SH_GOK[s],'hk')+shHills(68,'#9aa6a8',8);[[30,82,ROOFS.red],[70,80,ROOFS.thatch],[290,80,ROOFS.brown],[330,82,ROOFS.slate]].forEach(([x,y,r])=>o+=house(x,y,{w:22,h:14,roof:r,tf:1,lit:s===3}));
+   o+=`<rect y="80" width="360" height="20" fill="#b8a888"/><ellipse cx="180" cy="90" rx="16" ry="4" fill="#8a8a8a"/><path d="M168 90v-6h24v6" fill="#9c978c"/><path d="M180 84v-8" stroke="#5a5a5a" stroke-width="2"/><path d="M174 78q6-6 12 0" stroke="#7ab0d0" stroke-width="2" fill="none"/>`;
+   const F=[];for(const k in col)for(let i=0;i<Math.round(p[k]/tot*28);i++)F.push(col[k]);
+   F.forEach((c,i)=>{const x=100+(i*37)%160+(i%2?6:0),y=88+(i*13)%12;o+=person(x+(x>168&&x<192?30:0),y,c)});return o},
+ hane:(ic,s)=>{const P=G.P;let o=SAHNE.saray('book-cover',s).split('<path d="M172 82V48h16v34"')[0];
+   o+=`<path d="M60 70h240v-6H60z" fill="#8a5a2c"/>`;const fam=[[P.name,1,'#8a2a2a',1]];if(P.spouse)fam.push([P.spouse.name,1,'#3c5f86',0]);(P.kids||[]).forEach(k=>fam.push([k.name,k.age<16?.75:1,'#2a5a3a',0]));
+   const x0=180-(fam.length-1)*20;fam.forEach(([n,sc,c,lord],i)=>{const x=x0+i*40;o+=`<g transform="translate(${x} 98) scale(${2.3*sc})">${person(0,0,c)}${lord?'<path d="M-2 -11.5l1-2 1 1.2 1-1.2 1 2z" fill="#e0ad48"/>':''}</g>`});return o},
  ordugah:(ic,s)=>{let o=shSky(SH_GOK[s],'ordugah')+shHills(66,'#8aa0a8',12)+shHills(82,SH_YER[s][1],8);
    const kc=KING[myK()]?KC(myK()):'#a5452c';
    [[90,90,'#e8dcc0'],[150,86,'#d8ccb0'],[220,90,'#e8dcc0'],[280,88,'#d8ccb0']].forEach(([x,y,c])=>{o+=`<path d="M${x-18} ${y}L${x} ${y-24}L${x+18} ${y}Z" fill="${c}" stroke="#7a6a50" stroke-width="1"/><path d="M${x} ${y}L${x} ${y-24}L${x-5} ${y}z" fill="#3a2a1a" opacity=".7"/>`});
@@ -80,5 +118,5 @@ const SAHNE={
 const shKutla=()=>{const kc=KING[myK()]?KC(myK()):'#a5452c',C=[kc,'#e0ad48','#f4ecd8'];let o='<path d="M0 30Q90 50 180 30T360 30" stroke="#5a3a1c" stroke-width="1" fill="none"/>';
   for(let i=0;i<12;i++){const x=15+i*30,y=30+10*Math.sin(Math.PI*(x%180)/180);o+=`<path d="M${x-4.5} ${y}h9l-4.5 8z" fill="${C[i%3]}" stroke="#0003" stroke-width=".5"/>`}
   for(let i=0;i<16;i++){const x=(i*53)%355,y=48+(i*29)%38;o+=`<rect x="${x}" y="${y}" width="3" height="2" fill="${C[i%3]}" transform="rotate(${(i*47)%90} ${x} ${y})" opacity=".9"/>`}return o};
-function evScene(icon,op={}){const k=op.tur||SAHNE_TUR[icon]||'kent';if(!G)return'';try{artDefsOnce();const s=seasonOf(G.turn),AS0=AS;AS=s;const o=SAHNE[k](icon,s)+(op.kutla?shKutla():'');AS=AS0;
-  return`<svg class="evscene" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`}catch(e){return''}}
+function evScene(icon,op={}){const k=op.tur||SAHNE_TUR[icon]||'kent';if(!G&&!op.bas)return'';try{artDefsOnce();const s=G?seasonOf(G.turn):0,AS0=AS;AS=s;const o=SAHNE[k](icon,s,op)+(op.kutla?shKutla():'');AS=AS0;
+  return`<svg class="evscene${op.cls?' '+op.cls:''}" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`}catch(e){return''}}

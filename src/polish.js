@@ -19,7 +19,8 @@ function slotsHTML(){const S=[0,1,2].map(i=>loadSave(i)),firstEmpty=S.findIndex(
   return`<div class="slots"><h4>Kayıtlar</h4>${S.map((s,i)=>`<div class="slot${i===SLOT?' cur':''}"><span><b>${i+1}. yuva</b> ${s?`<small class="sub">${esc(s.G.P.name)} · ${s.G.kingTitle?'Kral':s.G.indep?'Bağımsız':'Lord'} · ${dateTxt(s.G.turn)}${s.G.over?' · bitti':''}${s._yedek?' · son kayıt bozuk, bir önceki kayıt açılacak':''}</small>`:kayitBozuk(i)?'<small class="sub bad">kayıt bozuk, açılamıyor</small>':'<small class="sub">boş</small>'}</span>
     ${s&&!s.G.over?`<button class="pri sm" data-slot-go="${i}">Devam et</button>`:''}${s||kayitBozuk(i)?`<button class="sm" data-slot-del="${i}" aria-label="${i+1}. yuvayı sil">Sil</button>`:''}</div>`).join('')}
    <label class="sub nslot">Yeni oyunu şu yuvaya kaydet: <select id="newSlot">${[0,1,2].map(i=>`<option value="${i}" ${i===(firstEmpty<0?SLOT:firstEmpty)?'selected':''}>${i+1}. yuva${S[i]&&!S[i].G.over?' (üzerine yazılır)':kayitBozuk(i)?' (bozuk kayıt silinir)':''}</option>`).join('')}</select></label></div>`}
-{const _s=showStart;showStart=function(){$('contBox').innerHTML=slotsHTML()+bestHTML();_s()}}
+{const _s=showStart;showStart=function(){$('contBox').innerHTML=slotsHTML()+bestHTML();_s();
+  const h=document.querySelector('#startOv h2');if(h&&!document.querySelector('#startOv .evscene'))h.insertAdjacentHTML('afterend',evScene('',{tur:'mevsim',bas:1,cls:'hero'}))}}
 UI.showStart=showStart;
 $('contBox').addEventListener('click',e=>{const g=e.target.closest('[data-slot-go]'),d=e.target.closest('[data-slot-del]');
   if(g){SLOT=+g.dataset.slotGo;const s=loadSave(SLOT);if(!s)return;const yd=s._yedek;delete s._yedek;applySave(s);U._ck=U._wk=null;hide('startOv');
@@ -109,3 +110,8 @@ function coalitionTick(){if(!G.kingTitle||atWarAny('oyuncu')||(G.coalT||-99)+20>
   const w=declareWar(ks[0],'oyuncu','yükselen tahtından korkuyorlar');if(!w)return;G.coalT=G.turn;if(ks[1])w.A.push(ks[1]);
   log(`Koalisyon! ${ks.slice(0,2).map(KN).join(' ve ')} yükselen krallığından korkup birlikte sana savaş açtı.`,'r');chron('Komşu krallar koalisyon kurdu.')}
 {const _i=intrigueTick;intrigueTick=function(){_i();realmCleanup();coalitionTick()}}
+
+/* ---------- panel şeritleri: Halk, Pazar, Ordu, Diplomasi, Hanedan ve diyardaki şehir için verilere bağlı küçük sahne (src/sahne.js) ---------- */
+{const _r=renderPane;renderPane=function(){_r();const pn=$('pane').querySelector('.pn');if(!pn)return;
+  const t=U.tab,op=t==='sec'&&U.view==='diyar'&&C(U.city)?{tur:'sehirgor',c:C(U.city)}:{halk:{tur:'halk'},pazar:{tur:'pazar'},ordu:{tur:'ordu'},dip:{tur:'saray'},hane:{tur:'hane'}}[t];if(!op)return;
+  const at=t==='dip'?pn.querySelector(':scope>h2'):pn.querySelector(':scope>.bhd')||pn.querySelector(':scope>h2');if(at)at.insertAdjacentHTML('afterend',evScene(t==='dip'?'throne-king':'',{...op,cls:'pane'}))}}

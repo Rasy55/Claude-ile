@@ -17,13 +17,17 @@ Görsel, oyuncunun **uzun baktığı ama az şey gördüğü** yere konur. Her y
 | Hırs aşaması, zafer, şehir alma, naiplik | **Var (1.2.3):** `evScene(icon,{tur,kutla})`; `kutla:1` flama ve saçılan yaprak ekler, `tur:'zafer'` kale sahnesi. | sahne.js, goals.js, turn.js `victory` |
 | Şan defteri başarımı, görev tamamlama | **Var (1.2.3):** ayrı pencere yok (tur başına 2 pencere kuralı); tur raporunun üstüne küçük kutlama şeridi (`.evscene.mini`). | polish.js `UI.report` sarmalayıcısı |
 | Tur raporu | **Var (1.2.4):** her turda mevsim şeridi (`tur:'mevsim'`: nehir kıyısı, mevsime göre tarla, ağaç ve gök; savaşta uzak ordugâh). Başarım turunda yerine kutlama şeridi çıkar. | sahne.js, polish.js `UI.report` |
-| Divan ve entrika paneli (ui_intr.js) | Kişi kartları simgeyle gösteriliyor. | Basit büst çizimi olabilir. |
+| Halk, Pazar, Ordu, Diplomasi, Hanedan panelleri ve diyarda şehir bilgisi | **Var (1.2.5):** verilere bağlı şeritler. Halk sınıf oranında kalabalık, ordu 10 askere bir figür, hanedan aile üyeleri; şehirde nüfusa göre ev, sura göre duvar, araziye göre manzara. | polish.js `renderPane` sarmalayıcısı, `.evscene.pane` |
+| Başlangıç ekranı | **Var (1.2.5):** ilkbahar Blackwater manzarası (`bas:1`, G olmadan çizer). | polish.js `showStart` |
+| Divan ve entrika kişi kartları (ui_intr.js) | Simgeyle gösteriliyor. | Basit büst çizimi olabilir. |
+| Günlük, Yapılar | Bilinçli olarak sahnesiz: biri kayıt listesi, öbüründe her binanın küçük resmi var. | |
 | Kuşatma aşamaları (war.js) | Çizim var. | Aşamaya göre hasar katmanı eklenebilir. |
-| Başlangıç ekranı | Geçmiş kartları simgeyle gösteriliyor. | Hafif bir arka plan manzarası eklenebilir. |
 
 Bir seferde tek bir yer seç. Kullanıcıya iki üç seçenek sun ve öneriyi yaz (CLAUDE.md, "Önce seçenek").
 
 ## 2. Önce görüntü al
+
+Görselsiz yerleri bulmak için `node tools/ekran-turu.js` bütün panellerin ve diyardaki her şehrin görüntüsünü `tools/out/tur/` altına çeker.
 
 Değiştirmeden önce o ekranın masaüstü (1280×800) ve telefon (390×844, `deviceScaleFactor:2`) görüntüsünü al. Bir olayı zorla açmak için:
 

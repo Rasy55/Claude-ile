@@ -1,5 +1,15 @@
 # Değişiklik notları
 
+## Sürüm 1.2.5: Görsel paneller
+- Başlangıç ekranında Blackwater'ın ilkbahar manzarası görünüyor.
+- Paneller artık durumunu resimle de gösteriyor:
+  - **Halk:** meydandaki kalabalık, sınıfların oranında renklenir.
+  - **Pazar:** renkli tenteli tezgâhlar.
+  - **Ordu:** her 10 asker için bir figür; kalkanlı, mızrakçı, okçu ve atlı ayrı çizilir.
+  - **Diplomasi:** kralın taht salonu.
+  - **Hanedan:** salonda sen, eşin ve çocukların.
+- Diyar haritasında bir şehre dokununca şehrin kendi görünüşü çıkar: ev sayısı nüfusa, sur yüksekliği sur seviyesine, manzara araziye bağlıdır (dağ, orman, tepe, bozkır, kıyı). Sancak sahibinin rengindedir.
+
 ## Sürüm 1.2.4: Mevsim şeridi
 - Tur raporunun üstünde artık Blackwater'ın nehir kıyısını gösteren küçük bir şerit var ve mevsime göre değişiyor. İlkbaharda ağaçlar çiçek açar ve kuşlar uçar, yazın buğday sararır, sonbaharda yapraklar düşer ve tarlada ekin yığınları belirir, kışın kar yağar ve nehir donar.
 - Savaştayken uzak tepede bir ordugâh ve duman görünür.
