@@ -15,6 +15,7 @@ function portreBilgi(kim){
   if(kim==='ben'){const b=G.ben;return{id:'ben',renk:b.renk,kadin:!!b.kadin,sac:b.sac??1,ten:b.ten??0,sakal:!b.kadin&&b.sakal!==false,yas:34,ruh:0,kol:b.koltuk,tac:0,stil:b.kadin?0:1}}
   if(kim==='kral'){const k=G.kral,kad=/Kraliçe/.test(k.ad),g=G.ben?G.ben.goz:50;
     return{id:'kral',renk:'#7a1f2b',kadin:kad,sac:kad?3:2,ten:0,sakal:!kad,yas:k.yas,ruh:g>65?1:g<30?-1:0,kol:'kral',tac:2,stil:kad?0:1}}
+  if(kim.huk){const id=kim.id,il=kim.iliski??0;const o={id,renk:kim.renk,kadin:!!kim.kadin,din:false,sac:hsh(id)%6,ten:hsh(id+'t')%3,yas:kim.yas,ruh:il>30?1:il<-20?-1:0,kol:'hukumdar',tac:2,stil:hsh(id+'s')%3};o.sakal=!o.kadin&&hsh(id)%4!==1;return o}
   const id=kim.id,varis=['edmund','maud','tobin'].includes(id),il=kim.iliski??0;
   const o={id,renk:varis?'#7a1f2b':(HANELER[kim.hane]||{}).r||'#7a1f2b',kadin:KADIN.has(id),din:!!kim.din,sac:kim.sac??hsh(id)%6,ten:hsh(id+'t')%3,
     yas:kim.yas||30,ruh:il>30?1:il<-20?-1:0,kol:varis?'varis':(G&&G.koltuk?KOLTUKLAR.find(k=>G.koltuk[k]===id)||null:null),tac:varis?1:0,stil:hsh(id+'s')%3};
@@ -29,6 +30,7 @@ function pGiysi(b){const R=b.renk,G0='url(#pAltin)';
   if(din)return govde('#4a3f5c')+golge+`<path d="M-9 13L-6 36M9 13L6 36" stroke="#c9a24a" stroke-width="3"/><path d="M-2.6 23.5h5.2l-1.1 3.2h-3z" fill="${G0}"/><circle cy="22.2" r="1.2" fill="#ffd37a"/>`;
   switch(b.kol){
   case'kral':return govde('#6a1420')+golge+`<path d="M-21 15C-12 22 12 22 21 15L23 21C12 29-12 29-23 21Z" fill="url(#pErmin)"/><path d="M-6 21L0 30 6 21" fill="none" stroke="${G0}" stroke-width="1.4"/>`;
+  case'hukumdar':return govde(koyu(R,.75))+golge+`<path d="M-21 15C-12 22 12 22 21 15L23 21C12 29-12 29-23 21Z" fill="url(#pErmin)"/><path d="M-5 22L0 29 5 22" fill="none" stroke="${G0}" stroke-width="1.3"/><circle cy="31" r="1.6" fill="${R}" stroke="${G0}" stroke-width=".6"/>`;
   case'varis':return govde('#7a1f2b')+golge+`<path d="M-7 12.5L0 19 7 12.5" fill="none" stroke="${G0}" stroke-width="1.6"/><circle cy="24" r="1.4" fill="${G0}"/><circle cy="29" r="1.4" fill="${G0}"/>`;
   case'serdar':return govde('#3a3f48')+`<path d="M-27 36C-26 18-15 12 0 12S26 18 27 36Z" fill="url(#pHalka)" opacity=".5"/><path d="M-9 14L9 14 10.5 36-10.5 36Z" fill="${R}"/>`+golge+
     `<ellipse cx="-19" cy="19.5" rx="9.5" ry="6.5" fill="url(#pCelik)" stroke="#262a31" stroke-width=".8"/><ellipse cx="19" cy="19.5" rx="9.5" ry="6.5" fill="url(#pCelik)" stroke="#262a31" stroke-width=".8"/>`+

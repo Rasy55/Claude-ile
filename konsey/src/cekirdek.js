@@ -9,16 +9,26 @@ const f0=n=>Math.round(n).toLocaleString('tr-TR');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tarih=(t=G.ay)=>`${AYLAR[t%12]} ${YIL0+Math.floor(t/12)}`;
 
+/* Türkçe ek: özel adın son sesine göre (İngilizce yazılışlar için düzeltmelerle). t: 'in' (ilgi), 'a' (yönelme), 'dan' (ayrılma) */
+const EK_SES={Saltmere:'i',Dunmere:'i',Ashcombe:'u',Varrow:'u',Carrow:'u',Krallığı:'ı+',Ordası:'ı+',Hugh:'u',Vane:'i',Isolde:'e'};
+function ek(s,t){const w=String(s).trim().split(/\s+/).pop().replace(/[()]/g,'');let o=EK_SES[w],son,iyelik=false;
+  if(o){son=o[0];iyelik=o[1]==='+'}else{const m=w.toLowerCase().match(/[aeıioöuü](?=[^aeıioöuü]*$)/);son=m?m[0]:'e'}
+  const sesli=!o&&/[aeıioöuü]$/i.test(w),ince='eiöü'.includes(son),yuv='ouöü'.includes(son),sert=/[pçtkfhsşc]$/i.test(w)&&!sesli&&!iyelik;
+  const ap=iyelik?'':"'";
+  if(t==='in'){const v=yuv?(ince?'ü':'u'):(ince?'i':'ı');return s+ap+(iyelik||sesli?'n':'')+v+'n'}
+  if(t==='a'){const v=ince?'e':'a';return s+ap+(iyelik?'n':sesli?'y':'')+v}
+  const v=ince?'e':'a';return s+ap+(iyelik?'n':'')+(sert?'t':'d')+v+'n'}
+
 function yeniOyun(o){
   const tohum=o.tohum??(Date.now()%1e9);
-  G={rs:tohum|0};const _g={v:1,surum:SURUM,rs:0,tohum,ay:0,son:null,log:[],bayrak:{},pencere:0,
+  G={rs:tohum|0};const _g={v:2,surum:SURUM,rs:0,tohum,ay:0,son:null,log:[],bayrak:{},pencere:0,
     ben:{ad:o.ad||'Rowan',hane:o.hane||'Merrow',renk:o.renk||RENKLER[0],arma:o.arma||ARMALAR[0],koltuk:o.koltuk||'hazinedar',
       altin:250,nufuz:6,goz:45,sohret:30,suphe:5,ep:3,sirlar:[],asker:20,orduSad:10,destek:null,sozler:[],gecmis:[]},
     kral:{...SARAY.kral,iliski:40},
     varisler:SARAY.varisler.map(v=>({...v,sag:true,iliski:RI(-5,15)})),
-    diyar:{hazine:900,borc:300,ordu:90,huzur:62,inanc:55,vergi:.15,kale:0,haraç:0},
-    haneler:Object.fromEntries(Object.entries(HANELER).map(([k,h])=>[k,{...h,destek:RI(0,15)}])),
-    komsu:Object.fromEntries(Object.entries(KOMSU).map(([k,h])=>[k,{...h}])),
+    diyar:{hazine:900,borc:300,ordu:90,huzur:62,inanc:55,vergi:.15,kale:0},
+    haneler:Object.fromEntries(TAC_HANELERI.map(k=>[k,{...HANELER[k],destek:RI(0,15)}])),
+    komsu:krallikKur(),hizmet:null,
     savaslar:[],gundem:[],kisi:{},koltuk:{}};
   _g.rs=G.rs;G=_g;
   for(const p of KISILER)G.kisi[p.id]={...p,iliski:RI(-15,15),kin:0,sag:true,koltuk:null,sirBilinen:[],sirAday:[...SIR_ADAY[p.id]],sirOyuncu:0,hedef:null};
@@ -48,8 +58,8 @@ function iliski(id,v){if(id==='kral'){G.kral.iliski=kis(G.kral.iliski+v,-100,100
 
 /* aylık gelir ve gider */
 function hazineAkisi(){const d=G.diyar;
-  const gelir=100+d.vergi*1300*(0.5+d.huzur/200)-(G.bayrak.ambargo>G.ay?120:0);
-  const gider=d.ordu*1.6+d.borc*.02+G.savaslar.reduce((s,w)=>s+[0,60,140][w.odenek],0)+(d.haraç?60:0)+Math.max(0,(d.hazine-1000)*.1);
+  const gelir=100+d.vergi*1300*(0.5+d.huzur/200)-(G.bayrak.ambargo>G.ay?120:0)+tacPayi();
+  const gider=d.ordu*1.6+d.borc*.02+G.savaslar.reduce((s,w)=>s+[0,60,140][w.odenek],0)+Math.max(0,(d.hazine-1000)*.1);
   return{gelir,gider,net:gelir-gider}}
 
 function aySonu(){
@@ -57,6 +67,7 @@ function aySonu(){
   const rapor=[];const d=G.diyar,b=G.ben;
   // oylama
   oylamalar(rapor);
+  istekKontrol(rapor);
   // hazine
   const h=hazineAkisi();d.hazine+=h.net;
   if(d.hazine<0){d.huzur=kis(d.huzur-4,0,100);d.ordu=Math.max(10,d.ordu-4);rapor.push('Hazine boş: askerlere ödeme yapılamadı, huzur düşüyor.')}
@@ -71,6 +82,7 @@ function aySonu(){
   yzAyi(rapor);
   // komşular
   komsuAyi(rapor);
+  hizmetAyi(rapor);
   // oyuncu
   b.nufuz=Math.min(30,b.nufuz+nufuzGeliri());
   b.suphe=kis(b.suphe-1.5,0,100);
@@ -80,9 +92,13 @@ function aySonu(){
   b.ep=benMuhurdar()?4:3;
   G.pencere=0;
   sonKontrol(rapor);
-  if(!G.son)gundemKur();
+  if(!G.son){gundemKur();const e=G.hizmet&&G.hizmet.istek;istekKur();const y=G.hizmet&&G.hizmet.istek;if(y&&y!==e)rapor.push(`📜 ${G.komsu[G.hizmet.k].huk.ad} bir şey istiyor: ${istekMetni(y)}`)}
   return rapor;
 }
+/* bağlı krallıklardan gelen Taç payı ve kayıplar */
+const tacPayi=()=>{let v=0;const d=G.diyar;for(const k of KRALLIKLAR){const kr=G.komsu[k];if(!kr)continue;if(!kr.bagli){v-=30;continue}v+=(kr.vergi||0)*25;if(kr.ozerk)v-=30;if(kr.muaf)v-=40}
+  return v-(d.tekel?60:0)-(d.toprakKaybi?40:0)};
+const birlikMi=()=>bagliler().length>=6&&KRALLIKLAR.filter(k=>G.komsu[k].tamam).length<=1&&G.ben.goz>=60&&!G.komsu.varrow.tamam&&!G.komsu.thornwick.tamam&&G.ben.goz>=55&&(!G.hizmet||G.hizmet.tur!=='acik');
 const nufuzGeliri=()=>2+(benMuhurdar()?3:0)+Math.floor(G.ben.goz/30)+Math.floor(G.ben.sohret/40);
 
 /* kral yaşlanır; ölünce veraset */
@@ -99,7 +115,7 @@ function verasetAc(rapor,neden){
   // tahta kim çıkar
   if(b.destek&&b.destek!==v.id&&G.bayrak.desteklenen){/* desteklediğin varis sıradaki değil: belki tahtı onun için ele geçirmek gerekir, şimdilik sıradaki çıkar */}
   if(benMuhurdar()&&v.yas<16){G.son={tur:'naip',baslik:'Naip',m:`${v.ad} ${v.yas} yaşında tahta çıktı. Mühürdar olarak krallığı onun adına sen yöneteceksin. Taç onun başında, ama mühür senin elinde.`};return}
-  if(benMuhurdar()&&b.destek===v.id){G.son={tur:'yapici',baslik:'Kral yapıcı',m:`Desteklediğin ${v.ad} tahta çıktı ve ilk işi seni Mühürdar olarak onaylamak oldu. Valdren'in kaderi artık senin öğütlerinle yazılacak.`};return}
+  if(benMuhurdar()&&b.destek===v.id){G.son={tur:'yapici',baslik:'Kral yapıcı',m:`Desteklediğin ${v.ad} tahta çıktı ve ilk işi seni Mühürdar olarak onaylamak oldu. Yüce Taç'ın kaderi artık senin öğütlerinle yazılacak.`};return}
   // yeni kral: oyun sürer
   const eski=G.kral;
   G.kral={ad:v.ad.replace(/^Prens(es)? /,'')+(v.id==='maud'?' (Kraliçe)':''),yas:v.yas,saglik:kis(90-Math.max(0,v.yas-40),40,95),iliski:v.iliski,varisId:v.id};
@@ -114,26 +130,28 @@ function verasetAc(rapor,neden){
 /* varis kalmadıysa konsey ve haneler yeni kralı seçer */
 function secim(rapor){
   const b=G.ben;
-  const benP=b.sohret*1.2+b.goz*.5+Object.values(G.haneler).reduce((s,h)=>s+h.destek,0)*.6+(benMuhurdar()?20:0)+uyeler().filter(id=>id!=='ben'&&G.kisi[id].iliski>30).length*8;
-  const ced=G.kisi.cedric;const rakipP=ced&&ced.sag?60+ced.hirs*.4+G.haneler.varrow.asker*.5:45;
-  rapor.push(`Taht boş. Konsey ve büyük haneler yeni hükümdarı seçmek için toplandı. (Senin desteğin ≈${f0(benP)}, en güçlü rakibin ≈${f0(rakipP)})`);
-  if(benP>=rakipP)G.son={tur:'tac',baslik:'Taç',m:`Varissiz kalan Valdren'de konsey ve haneler seni seçti. ${b.ad} ${b.hane}, Highmarch'ta taç giydi.`};
-  else G.son={tur:'yenilgi',baslik:'Yeni hanedan',m:`Taht ${ced&&ced.sag?ced.ad:'başka bir hane'} ile yeni bir hanedana geçti. İlk işi eski konseyi dağıtmak oldu; sen de malikânene çekildin.`};
+  const benP=b.sohret*1.2+b.goz*.5+Object.values(G.haneler).reduce((s,h)=>s+h.destek,0)*.6+KRALLIKLAR.reduce((s,k)=>s+Math.max(0,G.komsu[k].sana),0)*.3+(benMuhurdar()?20:0)+uyeler().filter(id=>id!=='ben'&&G.kisi[id].iliski>30).length*8;
+  const vr=G.komsu.varrow;const rakipP=50+(vr.bagli?vr.ordu*.5:0)+vr.ilerleme*.3;
+  rapor.push(`Taht boş. Konsey, haneler ve krallar yeni hükümdarı seçmek için toplandı. (Senin desteğin ≈${f0(benP)}, en güçlü rakibin ≈${f0(rakipP)})`);
+  if(benP>=rakipP)G.son={tur:'tac',baslik:'Taç',m:`Varissiz kalan Yüce Taç'ta konsey ve krallar seni seçti. ${b.ad} ${b.hane}, Highmarch'ta taç giydi.`};
+  else G.son={tur:'yenilgi',baslik:'Yeni hanedan',m:`Yüce Taht ${vr.huk.ad} ile yeni bir hanedana geçti. İlk işi eski konseyi dağıtmak oldu; sen de malikânene çekildin.`};
 }
 
 function sonKontrol(rapor){const b=G.ben,d=G.diyar;
   if(G.son)return;
   if(b.suphe>=100){G.son={tur:'idam',baslik:'Zindan',m:'Şüpheler kanıta dönüştü. Muhafızlar gece kapını çaldı; davan kısa sürdü.'};return}
   if(!Object.values(G.koltuk).includes('ben')){G.son={tur:'surgun',baslik:'Sürgün',m:'Konseydeki koltuğunu kaybettin. Saray kapıları sana kapandı; haneni de alıp sürgüne gittin.'};return}
-  if(G.bayrak.baskentDustu){G.son={tur:'dusus',baslik:'Highmarch düştü',m:'Düşman orduları başkente girdi. Valdren artık yok; konsey de onunla birlikte dağıldı.'};return}
+  if(G.bayrak.baskentDustu){G.son={tur:'dusus',baslik:'Highmarch düştü',m:'Düşman orduları başkente girdi. Yüce Taç artık yok; konsey de onunla birlikte dağıldı.'};return}
+  if(kopanlar().length>=3){G.son={tur:'parcalanma',baslik:'Parçalanma',m:`${kopanlar().map(k=>G.komsu[k].k).join(', ')} Yüce Taç'tan koptu. Highmarch artık birkaç vadinin efendisi; konsey bir gölgeye dönüştü.`};return}
+  if(G.ay>=144&&birlikMi()){G.son={tur:'birlik',baslik:'Birliğin bekçisi',m:`On iki yıl boyunca altı krallığı tek tacın altında tuttun. Hiçbir hırs Yüce Taht'ı sarsamadı; tarihçeler ${b.ad} ${b.hane}'i birliğin bekçisi diye anacak.`};return}
   if(G.ay>=144){G.son={tur:'hizmet',baslik:'Uzun hizmet',m:`On iki yıl konseyde kaldın. ${benMuhurdar()?'Mühürdar olarak':KOLTUK[b.koltuk].ad+' olarak'} adın tarihçelere yazıldı.`};return}
   void rapor;void d;
 }
 
 /* puan: son ekranı için */
-function puan(){const b=G.ben;const s={tac:1000,naip:800,yapici:700,hizmet:300,yenilgi:0,surgun:0,idam:0,dusus:0}[G.son?G.son.tur:'hizmet']||0;
+function puan(){const b=G.ben;const s={tac:1000,birlik:900,naip:800,efendi:750,yapici:700,ayrilik:600,hizmet:300,parcalanma:0,yenilgi:0,surgun:0,idam:0,dusus:0}[G.son?G.son.tur:'hizmet']||0;
   return Math.round(s+b.sohret*3+b.goz*2+(benMuhurdar()?150:0)+G.ay*2+b.altin/10)}
 
 /* kayıt */
 function kaydet(){try{localStorage.setItem(KAYIT,JSON.stringify(G))}catch(e){}}
-function yukle(){try{const s=localStorage.getItem(KAYIT);if(!s)return null;const g=JSON.parse(s);if(!g||g.v!==1)return null;return g}catch(e){return null}}
+function yukle(){try{const s=localStorage.getItem(KAYIT);if(!s)return null;const g=JSON.parse(s);if(!g)return null;if(g.v===1)gocV2(g);if(g.v!==2)return null;return g}catch(e){return null}}

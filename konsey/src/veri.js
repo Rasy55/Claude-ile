@@ -1,5 +1,5 @@
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.3.0',KAYIT='tacgolge1',YIL0=412;
+const SURUM='0.4.0',KAYIT='tacgolge1',YIL0=412;
 const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Hazan','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
@@ -26,12 +26,29 @@ const HANELER={
   kestrel:{ad:'Kestrel',r:'#d0883a',i:'feather',d:'Ticaretle yükselen yeni para.',asker:20,servet:70,sadakat:50}
 };
 
-/* Komşular */
-const KOMSU={
-  carrow:{ad:'Carrow Krallığı',k:'Carrow',i:'lion',r:'#c8533c',ordu:110,iliski:-20,d:'Güneyin büyük ordulu, eski düşmanı.'},
-  thornwick:{ad:'Thornwick Prensliği',k:'Thornwick',i:'bear-head',r:'#7c6a58',ordu:45,iliski:-30,d:'Kuzeyin akıncı prensliği.'},
-  saltmere:{ad:'Saltmere Cumhuriyeti',k:'Saltmere',i:'anchor',r:'#3aa0a8',ordu:35,iliski:20,d:'Doğu kıyısının tüccar şehirleri; krallığın alacaklısı.'}
+/* Yüce Taç'a bağlı altı krallık. iliski: Taç'a bağlılığı (−100..100); sana: hükümdarın sana bakışı; hirs: HIRS anahtarı */
+const KRALLIK={
+  carrow:{ad:'Carrow Krallığı',k:'Carrow',i:'lion',r:'#c8533c',ordu:100,servet:50,iliski:-10,hirs:'toprak',huk:{ad:'Kral Leofric',yas:51,kadin:0},rakip:'varrow',d:'Güneyin kalabalık ordulu krallığı; Yüce Taç\'a yarım asır önce boyun eğdi.'},
+  thornwick:{ad:'Thornwick Krallığı',k:'Thornwick',i:'bear-head',r:'#7c6a58',ordu:45,servet:25,iliski:-25,hirs:'bagimsizlik',huk:{ad:'Kraliçe Hild',yas:38,kadin:1},rakip:'dunmere',d:'Kuzey dağlarının akıncı krallığı; Taç\'a ödediği vergiyi hâlâ haraç sayar.'},
+  saltmere:{ad:'Saltmere Krallığı',k:'Saltmere',i:'anchor',r:'#3aa0a8',ordu:35,servet:90,iliski:25,hirs:'ticaret',huk:{ad:'Kral Orrin',yas:60,kadin:0},rakip:'ashcombe',d:'Doğu kıyısının tüccar krallığı; Yüce Taç\'ın alacaklısı.'},
+  varrow:{ad:'Varrow Krallığı',k:'Varrow',i:'raven',r:'#9a5ad0',ordu:55,servet:55,iliski:-15,hirs:'taht',huk:{ad:'Kral Aldwin Varrow',yas:46,kadin:0},rakip:'carrow',d:'Eski kan. Büyük büyükbabaları Yüce Taht\'taydı; bunu kimse unutmadı.'},
+  dunmere:{ad:'Dunmere Krallığı',k:'Dunmere',i:'wolf-head',r:'#8a8f98',ordu:70,servet:40,iliski:30,hirs:'zafer',huk:{ad:'Kral Godric Dunmere',yas:55,kadin:0},rakip:'thornwick',d:'Kuzey sınırının savaşçı krallığı; Taç\'ın kalkanı olmakla övünür.'},
+  ashcombe:{ad:'Ashcombe Krallığı',k:'Ashcombe',i:'two-coins',r:'#3f7cc4',ordu:35,servet:85,iliski:20,hirs:'konsey',huk:{ad:'Kraliçe Elinor',yas:49,kadin:1},rakip:'saltmere',d:'Batının zengin krallığı; altınla yönetir, Highmarch\'ı uzaktan idare etmek ister.'}
 };
+const KRALLIKLAR=Object.keys(KRALLIK);
+/* diyarın dışından gelen tehdit */
+const DIS={draskar:{ad:'Draskar Ordası',k:'Draskar',i:'drakkar',r:'#5a6a7a',ordu:80,iliski:-45,d:'Kuzey denizinin ötesinden uzun gemilerle gelen akıncılar.'}};
+/* krallıkların hırsları; ilerleme 100 olunca gerçekleşir */
+const HIRS={
+  taht:{ad:'Yüce taht',kisa:'taht',d:'Yüce Taht\'ı Varrow kanına geri almak.',son:'Varrow ordusu Highmarch\'a yürür.'},
+  bagimsizlik:{ad:'Bağımsızlık',kisa:'bağımsızlık',d:'Yüce Taç\'tan kopmak; kendi tacını tek başına taşımak.',son:'Thornwick bağımsızlığını ilan eder ve savaşa girer.'},
+  toprak:{ad:'Toprak',kisa:'toprak',d:'Pell\'in bereketli nehir topraklarını almak.',son:'Carrow nehir kalelerini ister: ya verilir ya savaş çıkar.'},
+  ticaret:{ad:'Ticaret tekeli',kisa:'tekel',d:'Yüce Taç\'ın bütün ticaretini Saltmere limanlarına bağlamak.',son:'Saltmere tekeli alır; Taç\'ın geliri düşer.'},
+  zafer:{ad:'Büyük sefer',kisa:'sefer',d:'Draskar\'a karşı bir sefer açıp şanı Dunmere sancağına yazdırmak.',son:'Dunmere, diyarı Draskar\'a karşı savaşa sürükler.'},
+  konsey:{ad:'Konseye hâkim olmak',kisa:'konsey',d:'Mühürdarlık mührünü bir Ashcombe adamına aldırmak.',son:'Mühürdarlık bir Ashcombe adamına geçer.'}
+};
+/* Taç'a doğrudan bağlı haneler (krallık olmayanlar) */
+const TAC_HANELERI=['pell','kestrel'];
 
 /* Konsey üyesi adayları (yapay zekâ): koltuklara dağıtılır, kalanlar yedek olur */
 const KISILER=[

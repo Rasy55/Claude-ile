@@ -162,6 +162,20 @@ button:active:not(:disabled){transform:translateY(1px)}
 .muhur{width:64px;height:64px;transform:rotate(-8deg);filter:drop-shadow(0 3px 4px #000a);animation:damga .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--g)}
 @keyframes damga{0%{opacity:0;transform:scale(1.9) rotate(-20deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
 @media(max-width:640px){.dlg{padding:16px 14px}.sahneKutu{margin:-15px -13px 10px}.giris h1{font-size:2.2rem}.damga,.muhur{width:52px;height:52px}}
+/* ---- 0.4 krallıklar ---- */
+.krallik{border-left:4px solid var(--r)}
+.krallik.kopuk{opacity:.82;background-image:repeating-linear-gradient(45deg,#ffffff05 0 6px,transparent 6px 12px)}
+.kBas{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.kBas .ad{flex:1;min-width:0}
+.kBas .ad b{font-size:1.02rem}
+.kBas .ad small{display:block;color:var(--soluk);font-size:.8rem}
+.kBas svg{flex:none}
+.hizmetKart{border-left:4px solid var(--r)}
+.hizmetKart .uye{grid-template-columns:44px minmax(0,1fr)}
+.hizmetKart .uye .ad{white-space:normal}
+.istek{margin:.5em 0 0}
+.etiket.kotu{color:var(--kotu);border-color:#8a3a2a}
+.secenek.vazgec{opacity:.8}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .onMuhur::before{content:'';position:absolute;left:6px;top:16px;width:12px;height:16px;background:var(--r);filter:brightness(.7);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:-1}
 .onMuhur::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid #0004;box-shadow:inset 1px 1px 0 #fff3}

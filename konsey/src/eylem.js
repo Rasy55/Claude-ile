@@ -21,6 +21,7 @@ const EYLEM={
     yap:h=>{const v=RI(6,12);h.destek=kis(h.destek+v,0,100);return`${h.ad} hanesi mektubuna sıcak karşılık verdi. Destek +${v}.`}},
   varisDestek:{ad:'Bir varisi destekle',i:'crown',hedef:'varis',d:'Bir varisin yanında olduğunu ona bildir. O tahta çıkarsa bunu unutmaz.',
     yap:v=>{G.ben.destek=v.id;v.iliski=kis(v.iliski+15,-100,100);return`${v.ad} artık senin desteğine güveniyor. İlişki +15.`}},
+  krallik:{ad:'Krallıkla görüş',i:'scroll-quill',hedef:'krallik',d:'Bağlı bir krallığın hükümdarına elçi gönder: hizmetine gir, teklifini ihbar et ya da onu Taç\'a bağlılığa çağır.'},
   // koltuğa özgü
   denetim:{ad:'Hesap denetimi',i:'scroll-unfurled',koltuk:'hazinedar',d:'Defterleri incele: kayıp parayı bul, belki birinin zimmetini.',
     yap:()=>{const g=RI(60,160);G.diyar.hazine+=g;ekle('goz',2);const ac=konseyKisileri().filter(p=>p.sirAday.includes('zimmet'));
@@ -54,8 +55,8 @@ const EYLEM={
     yap:p=>{for(const m of G.gundem)m.sir[p.id]=99*yon(m);p.kin+=25;iliski(p.id,-15);ekle('suphe',4);return`${p.ad} bembeyaz kesildi. Bu ay senin dediğini oylayacak.`}},
   gundem:{ad:'Gündemden çek',i:'wax-seal',koltuk:'muhurdar',d:'Bir önergeyi bu ay oylamaya sunma.',uygun:()=>G.gundem.some(m=>m.oneren!=='ben'),
     yap:()=>{const m=G.gundem.find(m=>m.oneren!=='ben');G.gundem=G.gundem.filter(x=>x!==m);if(G.kisi[m.oneren])iliski(m.oneren,-8);return`“${onBaslik(m)}” gündemden çekildi.`}},
-  mektup:{ad:'Kral adına mektup',i:'scroll-unfurled',koltuk:'muhurdar',d:'Kral adına komşu saraya yaz: ilişki +12.',
-    yap:()=>{const k=pick(Object.keys(G.komsu).filter(x=>!savasta(x)&&KOMSU[x]));G.komsu[k].iliski=kis(G.komsu[k].iliski+12,-100,100);return`${G.komsu[k].ad} ile ilişki +12.`}}
+  mektup:{ad:'Kral adına mektup',i:'scroll-unfurled',koltuk:'muhurdar',d:'Kral adına Taç\'a en gevşek bağlı krallığa yaz: bağlılığı +12, hırsı −4.',uygun:()=>bagliler().some(x=>!savasta(x)),
+    yap:()=>{const k=bagliler().filter(x=>!savasta(x)).sort((a,b)=>G.komsu[a].iliski-G.komsu[b].iliski)[0];const kr=G.komsu[k];kr.iliski=kis(kr.iliski+12,-100,100);ilerle(k,-4);return`${kr.huk.ad} mührünü öptü: ${ek(kr.k,'in')} Taç'a bağlılığı +12.`}}
 };
 
 function eylemler(){const k=G.ben.koltuk;return Object.entries(EYLEM).filter(([id,e])=>!e.koltuk||e.koltuk===k).map(([id,e])=>({id,...e}))}
@@ -65,11 +66,11 @@ function eylemYap(id,hedef){const e=EYLEM[id];if(!e||G.ben.ep<1||G.son)return nu
   const s=e.yap(h);gunluk(s);return s}
 
 /* darbe: yalnız şartlar uygunsa */
-function darbeSartlari(){const b=G.ben;const haneler=Object.values(G.haneler).filter(h=>h.destek>=55).length;
+function darbeSartlari(){const b=G.ben;const haneler=Object.values(G.haneler).filter(h=>h.destek>=55).length+KRALLIKLAR.filter(k=>G.komsu[k].sana>=55).length;
   return{sohret:b.sohret>=60,ordu:b.orduSad>=50||b.koltuk==='serdar'&&b.orduSad>=35,haneler:haneler>=2,altin:b.altin>=300,hn:haneler}}
 function darbeSans(){const b=G.ben,s=darbeSartlari();return kis(.25+b.sohret/300+b.orduSad/250+s.hn*.07-G.kral.iliski/400-(G.diyar.huzur>70?.1:0),.05,.9)}
 function darbe(){const s=darbeSartlari();if(!(s.sohret&&s.ordu&&s.haneler&&s.altin))return null;
   G.ben.altin-=300;const ok=R()<darbeSans();
-  if(ok)G.son={tur:'tac',baslik:'Taç (darbe)',m:`Muhafızlar senin sancağını taşıdı, haneler kapılarını açtı. ${G.kral.ad} bir manastıra gönderildi. ${G.ben.ad} ${G.ben.hane} artık Valdren'in hükümdarı.`};
+  if(ok)G.son={tur:'tac',baslik:'Taç (darbe)',m:`Muhafızlar senin sancağını taşıdı, haneler kapılarını açtı. ${G.kral.ad} bir manastıra gönderildi. ${G.ben.ad} ${G.ben.hane} artık Yüce Kral.`};
   else G.son={tur:'idam',baslik:'Başarısız darbe',m:'Kapılar açılmadı. Sana güvendiğin haneler son anda geri çekildi; şafakta zincirler içindeydin.'};
   return ok}

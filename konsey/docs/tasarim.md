@@ -32,7 +32,7 @@ Tür ve tema tanıdık: hanedan entrikası, konsey, veraset. Ama dünya, adlar, 
 - Konsey koltuklarının adları Türkçe ve tarihsel kökenlidir (Mühürdar, Hazinedar, Serdar, Gözcübaşı, Kadı, Başrahip).
 - Özel adlar İngilizcedir; Kervan'daki kural burada da geçerli.
 
-## Dünya: Valdren Krallığı
+## Dünya: Valdren Krallığı (0.1–0.3; 0.4'te Yüce Taç'a dönüştü, aşağıya bak)
 - **Taht:** Highmarch'taki Kral Aldric III. Yaşlı ve hastalıklı.
   - Kraliçe: Isolde.
   - Varisler: Prens Edmund (büyük, atılgan), Prenses Maud (zeki, sevilen), küçük Prens Tobin.
@@ -102,6 +102,16 @@ Oyuncu Mühürdar dışındaki beş koltuktan birini seçer. Öteki koltuklarda 
 - Barış ve haraç teklifleri konseye önerge olarak gelir.
 - Yenilgi toprak, huzur ve hazine kaybettirir. Başkentin düşmesi oyunu bitirir.
 
+## Yüce Taç (0.4, 2026-12-10, kullanıcıyla)
+Kullanıcının isteği: bütün krallıklar tek bir krallığa bağlansın, her birinin kendi hırsı olsun; oyuncu krallıklarla görüşüp onlara hizmet edebilsin ya da krala sadık kalıp iş yapabilsin. Seçilenler: "Yüce taç + 6 krallık", "gizli de açık da hizmet", "her krallık kendi hedefini kovalasın".
+- **Yapı:** Highmarch'taki Yüce Kral; altı bağlı krallık (`G.komsu`: carrow, thornwick, saltmere, varrow, dunmere, ashcombe), Taç'a doğrudan bağlı iki hane (`G.haneler`: pell, kestrel), dış düşman Draskar. Konsey üyelerinin `hane` alanı artık çoğunlukla bir krallığı gösterir.
+- **Krallık durumu:** `iliski` (Taç'a bağlılık, −100..100; ekranda 0–100), `sana` (hükümdarın oyuncuya ilişkisi), `hirs` ve `ilerleme` (0–100), `bagli` (0 olursa koptu), `tamam` (hırsı gerçekleşti), `vergi`, `rehine` (bitiş ayı), `ozerk`, `muaf`, `danisman`.
+- **Hırs hızı:** ayda `0,32 + (50 − bağlılık)/180`, hırsa özgü katkılar (hasta kral, savaş, düşük huzur, borç, Draskar tehdidi, konseydeki Ashcombe adamları), hizmet ettiğin krallığa +1 (gizli) ya da +1,4 (açık); rehine varken yarı hız.
+- **Ayaklanma:** hırs ayaklanmasında krallık +40 ordu (Varrow +60) kazanır; kendiliğinden ayaklanma bağlılık −70'in altında, ayda %5. İsyancı savaşta ×1,3 (kendi topraklarında), oyuncunun efendisiyse ×1,2. Bağlılığı 40'ı geçen krallıklar ordularının dörtte birini Taç'a verir.
+- **Hizmet:** `G.hizmet={k,tur,guven,bas,istek,sonIstek}`. Maaş servet × 0,5 (gizli) ya da 0,7 (açık), güvene göre. Gizli: şüphe +1,2/ay, ifşa şansı %1,2 + şüphe/800. Açık: kralın gözü −1/ay, efendinin adamlarından önergelerine +15. İstek en erken 3 ayda bir.
+- **Sonlar:** birlik, efendi, ayrılık, parçalanma (bkz. Sonlar).
+- **Bilinen eksik:** simülasyonlarda Varrow tahtı hiç düşmedi ve dengeli (sadık) oyuncu hırsları kolayca bastırıyor; birlik sonu sadık oyunda sık (16/30). Sonraki denge turunda bakılacak.
+
 ## Yükseliş
 - Mühürdar koltuğu boşalınca kral birini atar. Koltuk ölüm, azil ya da emeklilikle boşalır. Kral en yüksek puanlı üyeyi seçer: kralın gözü + ilişki + şöhret.
 - Bir üyeyi koltuğundan etmek için Kadı'ya dava açtırılabilir ya da sırla suçlama önergesi getirilebilir. Konsey kabul ederse üye düşer; boşalan koltuğa kral birini atar.
@@ -112,7 +122,10 @@ Oyuncu Mühürdar dışındaki beş koltuktan birini seçer. Öteki koltuklarda 
 - **Naip:** Mühürdar'sın ve desteklediğin varis küçük yaşta tahta çıkar. Krallığı onun adına sen yönetirsin.
 - **Kral yapıcı:** desteklediğin varis tahta çıkar ve sen Mühürdar'sın.
 - **Uzun hizmet:** 12 yıl konseyde kal; puanla biter.
-- **Kayıp:** idam (şüphe 100 ve suçlama kabul), sürgün (konseyden atılma), krallığın düşmesi.
+- **Birliğin bekçisi (0.4):** 12 yıl dolduğunda altı krallık da bağlı, en çok bir hırs gerçekleşmiş, kralın gözü 60+ ve açık hizmette değilsin.
+- **Yeni efendi (0.4):** Varrow tahtı alır ve sen ona hizmet ediyordun.
+- **Bağımsız krallığın Mühürdarı (0.4):** hizmet ettiğin krallık koparsa daveti kabul edersin.
+- **Kayıp:** idam (şüphe 100 ve suçlama kabul), sürgün (konseyden atılma), krallığın düşmesi, Varrow'un tahtı alması (hizmet etmediysen), parçalanma (üç krallık koptu).
 
 ## İlk sürüm (0.1) kapsamı
 - Koltuk seçimi.

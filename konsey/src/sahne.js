@@ -100,7 +100,10 @@ const SAHNE={
   hazine:()=>sahneSvg(icMekan('#241e1a')+masa(150,140,300,'#2a1c10')+[200,226,252,330,356].map((x,i)=>[...Array(3+i%3)].map((_,j)=>`<ellipse cx="${x}" cy="${138-j*4}" rx="10" ry="3" fill="#e8bd55" stroke="#8a6a1c" stroke-width=".6"/>`).join('')).join('')+
     `<path d="M400 140v-30h40v30Z" fill="#3a2614"/><path d="M400 110q20-14 40 0Z" fill="#4a3018"/>`+mum(170,140,.9)+sancak(480,30,'#3aa0a8',80,'anchor')+fig(110,196,1,'pelerin','','#ffcf7a'),{ad:'Hazine'})
 };
-const OLAY_SAHNE={sorusturma:'mahkeme',soz:'el',kralHasta:'yatak',zehir:'ziyafet',sinir:'yangin',kitlik:'kitlik',dugun:'dugun',muhbir:'gece',varrowTeklif:'kuzgun',isyanci:'isyan',maud:'bahce',edmund:'avlu',turnuva:'turnuva',mektup:'mektup',elci:'elci',borcOde:'hazine'};
+/* bir krallığın elçisi: o krallığın sancakları arasında hükümdarın mührü (krallık G.bayrak.elciK'den) */
+SAHNE.elciK=()=>{const kr=G.komsu[G.bayrak.elciK]||G.komsu.carrow;return sahneSvg(icMekan('#231e2a')+sancak(120,30,kr.r,110,kr.i)+sancak(452,30,kr.r,110,kr.i)+masa(200,150,200,'#20140e')+
+  fig(250,176,.9,'pelerin','','#ffcf7a')+fig(352,176,.9,'erkek','','#ffcf7a',-1)+`<path d="M290 146h22l-2 6h-18Z" fill="${kr.r}"/>`+mum(214,150,1)+mum(386,150,1),{ad:kr.k})};
+const OLAY_SAHNE={elciKrallik:'elciK',ayrilik:'elciK',ifsa:'mektup',hakem:'mahkeme',sorusturma:'mahkeme',soz:'el',kralHasta:'yatak',zehir:'ziyafet',sinir:'yangin',kitlik:'kitlik',dugun:'dugun',muhbir:'gece',varrowTeklif:'kuzgun',isyanci:'isyan',maud:'bahce',edmund:'avlu',turnuva:'turnuva',mektup:'mektup',elci:'elci',borcOde:'hazine'};
 function olaySahne(id){const f=SAHNE[OLAY_SAHNE[id]];try{return f?f():''}catch(e){return''}}
 
 /* ---- son tabloları (600×250) ---- */
@@ -122,6 +125,14 @@ function sonSahne(tur){const b=G.ben,R0=b.renk||'#2f6fb0',H=250;
   case'dusus':return sahneSvg(`<path d="M0 250V150h40v-30h30v30h40v-50h30v50h50V110l30-30 30 30v40h60v-40h30v40h50v-60h30v60h40v-30h30v30h50V250Z" fill="${S_KARA}"/>`+
     [80,190,300,420,520].map((x,i)=>ates(x,150-(i%2)*30,1.3)).join('')+duman(80,110)+duman(300,90)+duman(520,110)+
     sancak(300,40,'#c8533c',70,'lion'),{h:H,gok:['#2a0c10','#8a3a1c'],isik:'#ff9a3a',ad:'Başkent düştü'});
+  case'birlik':return sahneSvg(ic+huzme(300,0,130,'#ffe0a0',250)+KRALLIKLAR.map((k,i)=>sancak([40,120,200,372,452,532][i],18,KRALLIK[k].r,112,KRALLIK[k].i)).join('')+tahtCiz(300,220,1.2)+fig(300,206,.6,'erkek','tac','#ffe0a0')+
+    fig(380,240,1,'pelerin','','#ffcf7a',-1)+mum(250,226,1.1)+mum(452,236,1.1),{h:H,gok:['#2a2030','#4a3428'],ad:'Birlik'});
+  case'efendi':return sahneSvg(ic+huzme(300,0,110,'#c9a0e0',250)+sancak(120,20,'#6a3a90',110,'raven')+sancak(452,20,'#6a3a90',110,'raven')+tahtCiz(300,220,1.2,'#6a3a90')+fig(300,206,.8,'pelerin','tac','#c9a0e0')+
+    fig(380,240,1.02,'pelerin','','#c9a0e0',-1)+`<circle cx="380" cy="186" r="5" fill="#e8bd55"/>`+karga(200,60)+karga(230,72,.7),{h:H,isik:'#c9a0e0',ad:'Kuzgun taht'});
+  case'ayrilik':{const kr=G.komsu[Object.keys(G.komsu).find(k=>KRALLIK[k]&&!G.komsu[k].bagli)]||G.komsu.thornwick;return sahneSvg(`<circle cx="300" cy="130" r="40" fill="#ffd090" opacity=".7"/>`+tepeler(150,'#3a3040',1)+kale(300,170,1.1,'#2a2030')+sancak(286,52,kr.r,80,kr.i)+
+    `<path d="M0 250L240 180H360L600 250Z" fill="#4a3a2e"/>`+fig(300,226,.9,'pelerin','','#ffd090')+karga(150,70)+karga(470,62,.8),{h:H,gok:['#2a2440','#e09a5a'],isik:'#ffd090',ad:kr.k})}
+  case'parcalanma':return sahneSvg(ic+tahtCiz(300,220,1.2)+KRALLIKLAR.map((k,i)=>`<g transform="rotate(${[-14,9,-6,12,-10,7][i]} ${[60,140,220,380,460,540][i]} 230)">${sancak([60,140,220,380,460,540][i],120,KRALLIK[k].r,60,KRALLIK[k].i)}</g>`).join('')+
+    ates(150,236,1.2)+ates(450,236,1.2)+karga(240,50)+karga(270,62,.7)+karga(380,44,.8),{h:H,gok:['#1e1820','#3a2420'],isik:'#ff9a3a',ad:'Parçalanma'});
   default:return sahneSvg(ic+tahtCiz(300,220,1.2,'#6a3a90')+sancak(120,20,'#6a3a90',110,'raven')+sancak(452,20,'#6a3a90',110,'raven')+fig(300,206,.8,'pelerin','tac','#c9a0e0')+
     `<g transform="translate(220 236)"><path d="M-18 0Q-16-26-12-40Q-8-48 0-48Q8-48 12-40Q16-26 18 0Z" fill="${S_KARA}"/><circle cy="-56" r="8.5" fill="${S_KARA}"/></g>`,{h:H,ad:'Yeni hanedan'})}
   }catch(e){return''}}

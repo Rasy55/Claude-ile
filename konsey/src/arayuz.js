@@ -22,7 +22,7 @@ function ozetCiz(){const d=G.diyar,h=hazineAkisi(),k=G.kral;
 function ciz(){if(!G)return;ustCiz();masaCiz();ozetCiz();panoCiz()}
 function panoCiz(){
   for(const b of document.querySelectorAll('#sekme button')){b.classList.toggle('on',b.dataset.s===U.sekme);b.setAttribute('aria-selected',b.dataset.s===U.sekme)}
-  $('pano').innerHTML=({gundem:gundemHTML,eylem:eylemHTML,diyar:diyarHTML,sir:sirHTML,gunluk:gunlukHTML})[U.sekme]();
+  $('pano').innerHTML=({gundem:gundemHTML,eylem:eylemHTML,diyar:diyarHTML,krallik:krallikHTML,sir:sirHTML,gunluk:gunlukHTML})[U.sekme]();
   baglan()}
 
 /* ---- gündem ---- */
@@ -56,14 +56,14 @@ function eylemHTML(){const b=G.ben;const s=darbeSartlari();
   <div class="kart"><h3>${ic('wax-seal')} Koltuğa göz dik</h3><p class="alt">Bir koltuk boşalırsa kral seni de düşünsün. Mühürdarlık için herkes zaten aday sayılır. Seçim: <b>${G.bayrak.aday?KOLTUK[G.bayrak.aday].ad:'yok'}</b></p>
    <div class="oy">${bos.map(k=>`<button class="kucuk ${G.bayrak.aday===k?'sec':''}" data-aday="${k}">${KOLTUK[k].ad}</button>`).join('')}</div></div>
   <div class="kart"><h3>${ic('crown')} Darbe</h3><p class="alt">Tahtı zorla almak. Başarırsan taç senin; başaramazsan zindan.</p>
-   <ul class="sartlar">${[[s.sohret,'Şöhret en az 60'],[s.ordu,'Ordunun sadakati en az 50 (Serdar için 35)'],[s.haneler,`En az iki hanenin desteği 55+ (${s.hn}/2)`],[s.altin,'300 altın']].map(([v,t])=>`<li>${v?'✓':'✗'} ${t}</li>`).join('')}</ul>
+   <ul class="sartlar">${[[s.sohret,'Şöhret en az 60'],[s.ordu,'Ordunun sadakati en az 50 (Serdar için 35)'],[s.haneler,`En az iki hane ya da kralın desteği 55+ (${s.hn}/2)`],[s.altin,'300 altın']].map(([v,t])=>`<li>${v?'✓':'✗'} ${t}</li>`).join('')}</ul>
    <button data-darbe ${s.sohret&&s.ordu&&s.haneler&&s.altin?'':'disabled'}>Darbeyi başlat (şans %${Math.round(darbeSans()*100)})</button></div>`}
 
 /* ---- krallık ---- */
 const cubuk=(v,m=100,c='')=>`<div class="cubuk ${c}"><i style="width:${kis(v/m*100,0,100)}%"></i></div>`;
 function diyarHTML(){const d=G.diyar,h=hazineAkisi(),k=G.kral;
   const st=[['Hazine',`${f0(d.hazine)} (${h.net>=0?'+':''}${f0(h.net)}/ay)`],...(d.hazine>1000?[['Saray masrafı',`${f0((d.hazine-1000)*.1)}/ay`]]:[]),['Saltmere borcu',f0(d.borc)],['Ordu gücü',f0(d.ordu)],['Vergi','%'+Math.round(d.vergi*100)],['Sınır kaleleri',d.kale+'/3']];
-  let o=`<div class="kart haritaKart">${haritaCiz()}</div><div class="kart"><h3>${ic('castle')} Valdren</h3><div class="tablo">${st.map(([a,b])=>`<div class="satir"><span class="lb">${a}</span><b>${b}</b></div>`).join('')}
+  let o=`<div class="kart haritaKart">${haritaCiz()}</div><div class="kart"><h3>${ic('castle')} Yüce Taç</h3><div class="tablo">${st.map(([a,b])=>`<div class="satir"><span class="lb">${a}</span><b>${b}</b></div>`).join('')}
     <div class="satir"><span class="lb">Huzur</span><b>${Math.round(d.huzur)}</b></div>${cubuk(d.huzur)}<div class="satir"><span class="lb">İnanç</span><b>${Math.round(d.inanc)}</b></div>${cubuk(d.inanc)}</div></div>`;
   o+=`<div class="kart"><h3>${ic('throne-king')} Hanedan</h3><div class="uye">${portreKucuk('kral')}<div class="ad">${esc(k.ad)}<small>${k.yas} yaşında · sağlık ${Math.round(k.saglik)}</small></div><div>${cubuk(k.saglik)}</div></div>
     ${G.varisler.map((v,i)=>`<div class="uye">${portreKucuk(v)}<div class="ad">${esc(v.ad)}${v.sag?'':' (öldü)'}<small>${v.yas} yaşında · ${esc(v.huy)} · sana ilişkisi ${Math.round(v.iliski)}</small></div><div>${G.ben.destek===v.id?'<span class="etiket">desteklediğin</span>':''}${v.sag&&i===G.varisler.findIndex(x=>x.sag)?' <span class="etiket">sıradaki</span>':''}</div></div>`).join('')}</div>`;
@@ -73,9 +73,29 @@ function diyarHTML(){const d=G.diyar,h=hazineAkisi(),k=G.kral;
     <div class="satir"><span class="lb">Strateji</span><b>${STRAT[w.strat].ad}</b></div><div class="satir"><span class="lb">Komutan</span><b>${esc(kimAd(w.komutan||'—'))}</b></div>
     <div class="satir"><span class="lb">Ödenek</span><b>${['az','olağan','bol'][w.odenek]}</b></div><div class="satir"><span class="lb">Düşman ordusu</span><b>≈${f0(kom.ordu)}</b></div>
     <p class="alt">Strateji ve barış konsey önergesiyle değişir. ${G.ben.koltuk==='serdar'?'Serdar olarak ödeneği ve komutayı Eylemler\'den yönetirsin.':''}</p></div>`}).join('');
-  o+=`<div class="kart"><h3>${ic('world')} Komşular</h3>${Object.values(G.komsu).map(kk=>`<div class="satir"><span>${ic(kk.i)} ${kk.ad}</span><b>${kk.iliski>20?'dost':kk.iliski>-20?'soğuk':kk.iliski>-55?'düşmanca':'savaşa hazır'} (${Math.round(kk.iliski)})</b></div><div class="alt">Ordu ≈${f0(kk.ordu)} · ${kk.d}</div>`).join('')}</div>`;
-  o+=`<div class="kart"><h3>${ic('family-tree')} Büyük haneler</h3>${Object.values(G.haneler).map(hh=>`<div class="satir"><span>${ic(hh.i)} ${hh.ad}</span><span class="alt">tahta sadakat ${Math.round(hh.sadakat)} · sana destek <b>${Math.round(hh.destek)}</b></span></div>`).join('')}</div>`;
+  o+=`<div class="kart"><h3>${ic('family-tree')} Taç\'a bağlı haneler</h3>${Object.values(G.haneler).map(hh=>`<div class="satir"><span>${ic(hh.i)} ${hh.ad}</span><span class="alt">tahta sadakat ${Math.round(hh.sadakat)} · sana destek <b>${Math.round(hh.destek)}</b></span></div>`).join('')}</div>`;
   return o}
+
+/* ---- krallıklar ---- */
+const bagAd=v=>v>70?'sadık':v>50?'bağlı':v>30?'huzursuz':v>18?'asi':'kopmak üzere';
+function krallikHTML(){const h=G.hizmet;let o='';
+  if(h){const kr=G.komsu[h.k];o+=`<div class="kart hizmetKart" style="--r:${kr.r}"><h3>${ic(kr.i)} ${h.tur==='gizli'?'Gizli hizmet':'Açık hizmet'}: ${esc(kr.ad)}</h3>
+    <div class="uye">${portreKucuk(hukumdar(h.k),20)}<div class="ad">${esc(kr.huk.ad)}<small>Güveni ${Math.round(h.guven)}/100 · ${G.ay>h.bas?f0(G.ay-h.bas)+' aydır hizmetindesin':'hizmete yeni girdin'}${h.tur==='gizli'?' · yakalanırsan ihanet':''}</small></div></div>${cubuk(h.guven)}
+    <p class="istek">${h.istek?`${ic('tied-scroll')} <b>İstek:</b> ${esc(istekMetni(h.istek))}`:'<span class="alt">Şu an bir isteği yok.</span>'}</p></div>`}
+  else o+=`<div class="kart"><h3>${ic('kneeling')} Yüce Taç'a sadıksın</h3><p class="alt">Hiçbir krala hizmet etmiyorsun. Hırsları frenlemek için krallıkları Taç'a bağlılığa çağırabilir, tekliflerini ihbar edebilir, konseyde rehine ve vergi önergeleri verebilirsin.</p></div>`;
+  for(const k of KRALLIKLAR){const kr=G.komsu[k],H=HIRS[kr.hirs],bg=tacaBaglilik(kr),sav=savasta(k),ben=h&&h.k===k;
+    const durum=!kr.bagli?'<span class="etiket kotu">bağımsız</span>':sav?'<span class="etiket kotu">ayaklandı</span>':kr.tamam?'<span class="etiket">hırsına ulaştı</span>':'';
+    o+=`<div class="kart krallik ${kr.bagli?'':'kopuk'}" style="--r:${kr.r}"><div class="kBas">${portreKucuk(hukumdar(k),22)}<div class="ad"><b>${ic(kr.i)} ${esc(kr.ad)}</b> ${durum}${ben?' <span class="etiket">efendin</span>':''}<small>${esc(kr.huk.ad)}, ${kr.huk.yas} yaşında · sana ${Math.round(kr.sana)}</small></div>
+      <button class="kucuk" data-gorus="${k}" ${G.ben.ep>0&&kr.bagli&&!sav?'':'disabled'}>Görüş</button></div>
+      <div class="satir"><span class="lb">Hırs: ${H.ad}</span><b>%${Math.round(kr.ilerleme)}</b></div>${cubuk(kr.ilerleme,100,kr.ilerleme>75?'kotu':'')}
+      <div class="satir"><span class="lb">Taç'a bağlılık</span><b>${bagAd(bg)} (${bg})</b></div>
+      <div class="alt">${esc(H.d)} · Ordu ≈${f0(kr.ordu)}${rehineMi(kr)?` · veliahdı rehine (${kr.rehine-G.ay} ay)`:''}${kr.vergi?` · Taç payı +${kr.vergi*25}`:''}${kr.ozerk?' · özerk':''}${kr.muaf?' · vergiden muaf':''}</div></div>`}
+  const dr=G.komsu.draskar;o+=`<div class="kart"><h3>${ic(dr.i)} ${esc(dr.ad)}</h3><div class="satir"><span class="lb">Tutum</span><b>${dr.iliski<-55?'saldırıya hazır':'kıyıları kolluyor'} (${Math.round(dr.iliski)})</b></div><div class="alt">Ordu ≈${f0(dr.ordu)} · ${esc(dr.d)}</div></div>`;
+  return o}
+async function gorusBaslat(k){if(G.ben.ep<1)return;const o=gorusmeOlay(k,true);
+  const s=o.s.map((x,i)=>({...x,dis:x.ok&&!x.ok()}));
+  dlg(`<div class="olayBas"><div class="portreBuyuk">${portreKucuk(hukumdar(k),40)}</div><div><h2>${esc(o.b)}</h2><p>${esc(o.m)}</p></div></div>${s.map((x,i)=>`<button class="secenek ${x.vazgec?'vazgec':''}" data-i="${i}" ${x.dis?'disabled':''}><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</button>`).join('')}`);
+  $('dlgIc').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{const x=s[+b.dataset.i];const r=x.f();if(x.vazgec){kapat();return}gunluk(`${G.komsu[k].k}: ${r}`);await bilgi(esc(G.komsu[k].k),`<p>${esc(r)}</p>`);ciz()})}
 
 /* ---- sırlar ---- */
 function sirHTML(){const b=G.ben;
@@ -95,6 +115,7 @@ function baglan(){const P=$('pano');
   P.querySelectorAll('[data-soz]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.soz.split('|');sozVer(mbul(id),k);toast(`${G.kisi[k].ad} sözünü aldı; birkaç ay içinde karşılığını isteyecek.`);panoCiz()});
   const ov=P.querySelector('[data-onergever]');if(ov)ov.onclick=onergeSec;
   P.querySelectorAll('[data-eylem]').forEach(b=>b.onclick=()=>eylemBaslat(b.dataset.eylem));
+  P.querySelectorAll('[data-gorus]').forEach(b=>b.onclick=()=>gorusBaslat(b.dataset.gorus));
   P.querySelectorAll('[data-aday]').forEach(b=>b.onclick=()=>{G.bayrak.aday=G.bayrak.aday===b.dataset.aday?null:b.dataset.aday;panoCiz()});
   const db=P.querySelector('[data-darbe]');if(db)db.onclick=async()=>{if(await onay('Darbe','Geri dönüşü yok. Başarısız olursan oyun biter.')){darbe();sonaBak()}};
 }
@@ -126,6 +147,7 @@ async function onergeSec(){const L=verilebilir();
 async function eylemBaslat(id){const e=EYLEM[id];let h=null;
   if(e.hedef==='kisi'){const L=konseyKisileri();h=await secListe(e.ad,L.map(p=>({v:p.id,dis:e.uygun&&!e.uygun(p),html:`<b>${esc(p.ad)}</b><span>${koltukAd(p.id)} · ilişki ${Math.round(p.iliski)}${e.sans?` · başarı %${Math.round(e.sans(p)*100)}`:''}${id==='sirAra'&&!p.sirAday.length?' · bulunacak sır kalmadı':''}</span>`})));if(!h)return}
   if(e.hedef==='hane'){h=await secListe(e.ad,Object.entries(G.haneler).map(([k,x])=>({v:k,html:`<b>${x.ad}</b><span>${x.d} Sana destek ${Math.round(x.destek)}</span>`})));if(!h)return}
+  if(e.hedef==='krallik'){const k=await secListe(e.ad,bagliler().map(k=>{const kr=G.komsu[k];return{v:k,dis:!!savasta(k),html:`<b>${esc(kr.huk.ad)}, ${esc(kr.ad)}</b><span>Hırs: ${HIRS[kr.hirs].ad} %${Math.round(kr.ilerleme)} · sana ${Math.round(kr.sana)}${G.hizmet&&G.hizmet.k===k?' · efendin':''}</span>`}}));if(k)gorusBaslat(k);return}
   if(e.hedef==='varis'){h=await secListe(e.ad,G.varisler.filter(v=>v.sag).map(v=>({v:v.id,html:`<b>${esc(v.ad)}</b><span>${v.yas} yaşında · ${esc(v.huy)}</span>`})));if(!h)return}
   const r=eylemYap(id,h);if(r)toast(r);ciz()}
 
@@ -155,7 +177,7 @@ function oySayimHTML(){const L=(G.eskiGundem||[]).filter(m=>m.sonuc);if(!L.lengt
       return`<span class="oyPip ${o==='evet'?'e':o==='hayir'?'h':'c'}" style="--i:${i}" title="${esc(kimAd(id))}: ${o==='evet'?'evet':o==='hayir'?'hayır':'çekimser'}">${portreKucuk(kim,11)}<i>${o==='evet'?'✓':o==='hayir'?'✗':'–'}</i></span>`}).join('');
     const [mt,rk]=r.veto?['Veto','#5a2a6a']:r.gecti?['Kabul','#2f6a3a']:['Ret','#8a2a24'];
     return`<div class="sayimSatir"><div class="sayimSol"><b>${esc(onBaslik(m))}</b><div class="pipler">${pip}</div><small class="alt">${r.ev} evet · ${r.ha} hayır · ${r.veto?'kral veto etti':r.gecti?'kabul edildi':'reddedildi'}</small></div><div class="damga" style="--g:${ids.length*110+150}ms">${muhurSvg(mt,rk)}</div></div>`}).join('')}</div>`}
-function sonaBak(){if(!G.son)return;const s=G.son;const iyi=['tac','naip','yapici','hizmet'].includes(s.tur);
+function sonaBak(){if(!G.son)return;const s=G.son;const iyi=['tac','naip','yapici','hizmet','birlik','efendi','ayrilik'].includes(s.tur);
   try{localStorage.removeItem(KAYIT)}catch(e){}
   const sh=sonSahne(s.tur);
   dlg(`<div class="son">${sh?`<div class="sahneKutu">${sh}</div>`:ic(iyi?'crown':'skull-crossed-bones','ic buyuk')}<h2>${esc(s.baslik)}</h2><p>${esc(s.m)}</p><p class="alt">${tarih()} · ${G.ay} ay sürdü</p><div class="puan">${f0(puan())} puan</div><div class="oy" style="justify-content:center"><button class="ana" data-yeni>Yeni oyun</button></div></div>`);
@@ -164,8 +186,8 @@ function sonaBak(){if(!G.son)return;const s=G.son;const iyi=['tac','naip','yapic
 /* ---- giriş ---- */
 const GI={ad:'Rowan',hane:'Merrow',renk:RENKLER[0],arma:ARMALAR[0],koltuk:'hazinedar',kadin:false};
 function girisGoster(){const kayit=yukle();
-  $('girisIc').innerHTML=`<div class="giris"><div class="sahneKutu">${girisSahne()}</div><h1>Taç ve Gölge</h1><p class="slogan">Valdren Krallığı'nın konsey masasında bir koltuk. Gerisi senin elinde.</p>
-  <p>Yaşlı Kral Aldric III'ün sağlığı bozuluyor, varisler birbirine benzemiyor, güneyde Carrow ordusu bekliyor. Konseye giren küçük bir hanenin reisisin. Oylar, sırlar ve savaşlarla yüksel. Belki Mühürdar, belki naip, belki de kral olursun.</p>
+  $('girisIc').innerHTML=`<div class="giris"><div class="sahneKutu">${girisSahne()}</div><h1>Taç ve Gölge</h1><p class="slogan">Altı krallığı tek tacın altında tutan Yüce Taç'ın konsey masasında bir koltuk. Gerisi senin elinde.</p>
+  <p>Yüce Kral Aldric III yaşlanıyor. Carrow, Thornwick, Saltmere, Varrow, Dunmere ve Ashcombe krallarının her birinin kendi hırsı var: biri tahtı, biri bağımsızlığı, biri ticaret tekelini istiyor. Kuzey denizinin ötesinde Draskar gemileri bekliyor. Konseye giren küçük bir hanenin reisisin. Krallara gizlice ya da açıkça hizmet edebilir, ya da Taç'a sadık kalıp birliği koruyabilirsin.</p>
   ${kayit?`<div class="oy" style="margin:10px 0"><button class="ana" data-devam>Devam et: ${esc(kayit.ben.ad)}, ${tarih(kayit.ay)}</button></div>`:''}
   <h3 style="margin-top:12px">Hanen</h3>
   <div class="form"><label>Adın<input id="gAd" maxlength="18" value="${esc(GI.ad)}"></label><label>Hanenin adı<input id="gHane" maxlength="18" value="${esc(GI.hane)}"></label>

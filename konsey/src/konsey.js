@@ -21,7 +21,7 @@ const ONERGE={
     b:()=>'Borcun bir kısmını öde',d:()=>'Saltmere\'ye 400 altın ödenir; faiz azalır, cumhuriyet memnun kalır.',
     eg:p=>(G.diyar.borc>600?15:0)+(G.diyar.hazine>900?15:-15)+(hz(p,'baris')?5:0),kral:0,
     uy:()=>{G.diyar.hazine-=400;G.diyar.borc=Math.max(0,G.diyar.borc-400);G.komsu.saltmere.iliski+=10}},
-  asker:{yetki:['serdar','muhurdar'],uygun:()=>G.diyar.hazine>=250,
+  asker:{yetki:['serdar','muhurdar'],uygun:()=>G.diyar.hazine>=250&&G.diyar.ordu<150,
     b:()=>'Asker topla',d:()=>'Hazineden 300 altınla ordu +20 güç. Bakımı ayda ~30 altın.',
     eg:p=>(G.savaslar.length?30:0)+(hz(p,'savas')?20:0)+(hz(p,'baris')?-15:0)-(G.diyar.hazine<500?20:0)+(G.komsu.carrow.iliski<-50?10:0),kral:1,
     uy:()=>{G.diyar.hazine-=300;G.diyar.ordu+=20}},
@@ -29,30 +29,26 @@ const ONERGE={
     b:()=>'Sınır kalelerini onar',d:()=>'400 altın. Savunmada cephe kaybı azalır, düşman savaş açmadan önce iki kez düşünür.',
     eg:p=>(hz(p,'savas')?12:4)+(G.komsu.carrow.iliski<-40?15:0)-(G.diyar.hazine<700?25:0),kral:1,
     uy:()=>{G.diyar.hazine-=400;G.diyar.kale++}},
-  savas_ilan:{yetki:['serdar','muhurdar'],hedefli:'komsu',uygun:m=>!savasta(m.k)&&m.k!=='saltmere'&&G.savaslar.length===0,
-    b:m=>`${G.komsu[m.k].k}'a savaş ilan et`,d:m=>`Ordumuz ${f0(G.diyar.ordu)}, ${G.komsu[m.k].k} ordusu ≈${f0(G.komsu[m.k].ordu)}. Zafer ganimet ve şan getirir; yenilgi toprak kaybettirir.`,
-    eg:(p,m)=>(hz(p,'savas')?30:-10)+(hz(p,'baris')?-30:0)+(orduOran(m.k)-1)*45+(G.komsu[m.k].iliski<-50?10:0),kral:0,
-    uy:m=>savasBaslat(m.k,'biz')},
+  savas_ilan:{yetki:['serdar','muhurdar'],hedefli:'komsu',uygun:m=>!savasta(m.k)&&G.savaslar.length===0&&!((G.bayrak['bitti_'+m.k]??-99)>G.ay-18)&&(G.komsu[m.k].dis||!G.komsu[m.k].bagli||G.komsu[m.k].iliski<-40),
+    b:m=>G.komsu[m.k].bagli?`${ek(G.komsu[m.k].k,'a')} cezalandırma seferi`:`${ek(G.komsu[m.k].k,'a')} savaş ilan et`,d:m=>`Ordumuz ${f0(G.diyar.ordu)}, ${G.komsu[m.k].k} ordusu ≈${f0(G.komsu[m.k].ordu)}. Zafer ganimet ve şan getirir; yenilgi toprak kaybettirir.`,
+    eg:(p,m)=>(hz(p,'savas')?30:-10)+(hz(p,'baris')?-30:0)+Math.min(1,orduOran(m.k)-1)*40+(G.komsu[m.k].iliski<-50?10:0)+(p.hane===m.k?-60:0)+(p.taraf===m.k?-40:0)+(m.k==='draskar'&&p.hane==='dunmere'?25:0),kral:0,
+    uy:m=>{savasBaslat(m.k,'biz');const w=savasta(m.k);if(w&&G.komsu[m.k].bagli)w.isyan=1}},
   baris:{yetki:['muhurdar','serdar','basrahip','kadi','hazinedar','gozcu'],hedefli:'savas',uygun:m=>!!savasta(m.k),
     b:m=>`${G.komsu[m.k].k} ile barış`,d:m=>{const w=savasta(m.k);return w?`Cephe ${w.cephe>0?'+':''}${Math.round(w.cephe)}. ${w.cephe>=20?'Lehimize şartlarla: tazminat alırız.':w.cephe<=-20?'Aleyhimize şartlarla: tazminat öderiz.':'Beyaz barış: herkes yerine.'}`:''},
     eg:(p,m)=>{const w=savasta(m.k)||{cephe:0};return(w.cephe<-20?30:0)+(w.cephe>40?-25:0)+(hz(p,'baris')?25:0)+(hz(p,'savas')?-25:0)+(G.diyar.hazine<200?20:0)},kral:0,
     uy:m=>barisYap(m.k)},
-  harac:{yetki:['hazinedar','muhurdar','basrahip'],uygun:()=>!G.diyar.haraç&&!savasta('thornwick'),
-    b:()=>'Thornwick\'e haraç öde',d:()=>'Ayda 60 altına kuzey akınları durur. Şanlı değil, ama ucuz.',
-    eg:p=>(hz(p,'baris')?15:-10)+((G.bayrak.akin||0)>0?15:0)+(hz(p,'savas')?-15:0),kral:-1,
-    uy:()=>{G.diyar.haraç=1;G.komsu.thornwick.iliski+=25}},
   kilise:{yetki:['basrahip','muhurdar'],uygun:()=>G.diyar.hazine>=300,
     b:()=>'Kandil Kilisesi\'ne bağış',d:()=>'300 altın. İnanç +12, huzur +4.',
     eg:p=>(p.din?40:0)+(G.diyar.inanc<45?15:0)-(G.diyar.hazine<600?20:0)+(hz(p,'taht')?5:0),kral:1,
     uy:()=>{G.diyar.hazine-=300;G.diyar.inanc+=12;G.diyar.huzur+=4}},
   evlilik:{yetki:['muhurdar','basrahip','kadi'],uygun:()=>!G.bayrak.evlilik&&G.varisler.some(v=>v.id==='edmund'&&v.sag)&&!savasta('carrow'),
-    b:()=>'Prens Edmund\'u Carrow prensesiyle evlendir',d:()=>'Carrow ile ilişki +40. Varrow yanlıları ve savaş yanlıları sevmez.',
+    b:()=>'Prens Edmund\'u Carrow prensesiyle evlendir',d:()=>'Carrow\'un Taç\'a bağlılığı +40, toprak hırsı −15. Varrow yanlıları ve savaş yanlıları sevmez.',
     eg:p=>(hz(p,'baris')?25:-5)+(hz(p,'varrow')?-15:0)+(hz(p,'savas')?-15:0)+(hz(p,'taht')?10:0),kral:1,
-    uy:()=>{G.bayrak.evlilik=1;G.komsu.carrow.iliski+=40}},
-  el_koy:{yetki:['hazinedar','kadi','muhurdar'],uygun:()=>!G.bayrak.elkoy&&G.haneler.varrow.sadakat<50,
-    b:()=>'Varrow topraklarına el koy',d:()=>'Hazineye 500 altın; Varrow hanesi öfkelenir (sadakat −35). İsyan çıkabilir.',
+    uy:()=>{G.bayrak.evlilik=1;const c=G.komsu.carrow;c.iliski=kis(c.iliski+40,-100,100);ilerle('carrow',-15)}},
+  el_koy:{yetki:['hazinedar','kadi','muhurdar'],uygun:()=>!G.bayrak.elkoy&&bagliMi('varrow')&&G.komsu.varrow.iliski<0&&!savasta('varrow'),
+    b:()=>'Varrow\'un Taç\'taki mülklerine el koy',d:()=>'Hazineye 500 altın; Varrow öfkelenir (bağlılığı −35, hırsı +10). Ayaklanma çıkabilir.',
     eg:p=>(hz(p,'taht')?18:0)+(hz(p,'varrow')?-90:0)+(p.acgoz>60?10:0)-8,kral:1,
-    uy:()=>{G.bayrak.elkoy=1;G.diyar.hazine+=500;G.haneler.varrow.sadakat-=35;if(G.kisi.cedric)G.kisi.cedric.kin+=30}},
+    uy:()=>{G.bayrak.elkoy=1;G.diyar.hazine+=500;const v=G.komsu.varrow;v.iliski=kis(v.iliski-35,-100,100);ilerle('varrow',10);if(G.kisi.cedric)G.kisi.cedric.kin+=30}},
   varis_maud:{yetki:['muhurdar','kadi','basrahip'],uygun:()=>G.varisler[0].id==='edmund'&&G.varisler[0].sag&&G.varisler[1].sag&&!G.bayrak.varisDegisti,
     b:()=>'Veraset sırasını değiştir: Maud önce',d:()=>'Prenses Maud, Edmund\'un önüne geçer. Kral bu kadar kolay razı olmaz.',
     eg:p=>(hz(p,'baris')?12:0)+(hz(p,'taht')?-12:0)+(hz(p,'savas')?-15:0)+(p.zeka>65?8:0),kral:-1,
@@ -83,7 +79,7 @@ function egilim(id,m){const p=G.kisi[id];if(!p)return 0;
   if(m.oneren===id)return 99;if(m.tip==='suclama'&&m.h===id)return -99;
   if(m.sir[id])return m.sir[id];
   let e=ONERGE[m.tip].eg(p,m)+m.gurultu[id]+(m.lobi[id]||0);
-  if(m.oneren==='ben')e+=p.iliski*.35-p.kin*.3;
+  if(m.oneren==='ben'){e+=p.iliski*.35-p.kin*.3;const h=G.hizmet;if(h&&h.tur==='acik'&&(p.hane===h.k||p.taraf===h.k))e+=15}
   else if(m.oneren==='kral')e+=p.sadakat*.3-8;
   else if(G.kisi[m.oneren]){const q=G.kisi[m.oneren];e+=(p.rakip===q.id?-22:0)+(q.rakip===p.id?-12:0)+(q.hizip===p.hizip?14:0)}
   e+=(ONERGE[m.tip].kral||0)*p.sadakat*.15;
@@ -95,7 +91,7 @@ const egilimAd=e=>e>15?'evet':e<-15?'hayır':'kararsız';
 /* oyuncunun gündeme getirebileceği önergeler */
 function verilebilir(){const k=G.ben.koltuk,out=[];
   for(const [tip,o] of Object.entries(ONERGE)){if(!o.yetki.includes(k))continue;
-    if(o.hedefli==='komsu'){for(const kk of Object.keys(G.komsu)){const m={tip,k:kk};if(o.uygun(m))out.push(m)}}
+    if(o.hedefli==='komsu'||o.hedefli==='krallik'){for(const kk of o.hedefli==='krallik'?KRALLIKLAR:Object.keys(G.komsu)){const m={tip,k:kk};if(o.uygun(m))out.push(m)}}
     else if(o.hedefli==='savas'){for(const w of G.savaslar){if(tip==='strateji'){for(const s of Object.keys(STRAT))if(s!==w.strat)out.push({tip,k:w.dusman,s})}else out.push({tip,k:w.dusman})}}
     else if(o.hedefli==='kisi'){for(const id of uyeler()){if(id==='ben')continue;const p=G.kisi[id];const sr=G.ben.sirlar.find(s=>s.kim===id);
       if(sr||k==='kadi')out.push({tip,h:id,kanit:sr?sr.tur:null})}}
@@ -156,7 +152,7 @@ function gundemKur(){const d=G.diyar;G.gundem=[];
 }
 function yzSecenek(id){const p=G.kisi[id];const k=p.koltuk;let en=null,ep=-1e9;
   for(const [tip,o] of Object.entries(ONERGE)){if(!o.yetki.includes(k))continue;
-    const adaylar=o.hedefli==='komsu'?Object.keys(G.komsu).map(kk=>({tip,k:kk})):o.hedefli==='savas'?G.savaslar.map(w=>tip==='strateji'?{tip,k:w.dusman,s:pick(Object.keys(STRAT))}:{tip,k:w.dusman}):o.hedefli==='kisi'?(p.rakip&&(p.rakip==='ben'||G.kisi[p.rakip]?.koltuk)&&R()<.25?[{tip,h:p.rakip,kanit:R()<.4?pick(SIR_ADAY[p.rakip]||['zimmet']):null}]:[]):[{tip}];
+    const adaylar=o.hedefli==='komsu'?Object.keys(G.komsu).map(kk=>({tip,k:kk})):o.hedefli==='krallik'?KRALLIKLAR.map(kk=>({tip,k:kk})):o.hedefli==='savas'?G.savaslar.map(w=>tip==='strateji'?{tip,k:w.dusman,s:pick(Object.keys(STRAT))}:{tip,k:w.dusman}):o.hedefli==='kisi'?(p.rakip&&(p.rakip==='ben'||G.kisi[p.rakip]?.koltuk)&&R()<.25?[{tip,h:p.rakip,kanit:R()<.4?pick(SIR_ADAY[p.rakip]||['zimmet']):null}]:[]):[{tip}];
     for(const a of adaylar){if(!o.uygun(a))continue;const m=onergeYap(tip,id,a);const e=o.eg(p,m)+R()*15;if(e>ep){ep=e;en=a}}}
   return ep>8?en:null}
 

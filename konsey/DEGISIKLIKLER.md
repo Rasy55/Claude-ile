@@ -1,5 +1,36 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.4: Yüce Taç ve altı krallık
+- **Dünya:** Aldric III artık Yüce Kral. Carrow, Thornwick, Saltmere, Varrow, Dunmere ve Ashcombe Yüce Taç'a bağlı krallıklar; her birinin bir hükümdarı (taçlı portre), ordusu, serveti, Taç'a bağlılığı ve sana ilişkisi var. Pell ve Kestrel Taç'a doğrudan bağlı haneler olarak kaldı. Dışarıdan yeni bir tehdit geldi: kuzey denizinin ötesinden **Draskar Ordası**.
+- **Hırslar** (`src/krallik.js`): her krallık kendi hedefini kovalar; ilerleme her ay artar (bağlılığı düşük olan daha hızlı) ve 100 olunca gerçekleşir:
+  - Varrow, **yüce taht**: Highmarch'a yürür. Kazanırsa Varrow tahta oturur (sen ona hizmet ettiysen "Yeni efendi" sonu, etmediysen yenilgi).
+  - Thornwick, **bağımsızlık**: ayaklanır; kazanırsa kopar.
+  - Carrow, **toprak**: Pell'in nehir kalelerini ister; ordumuz zayıfsa verilir (gelir −40), güçlüyse savaş.
+  - Saltmere, **ticaret tekeli**: gelir −60.
+  - Dunmere, **büyük sefer**: diyarı Draskar'a karşı savaşa sürükler (ordu +30).
+  - Ashcombe, **konseye hâkim olmak**: Mühürdarlık bir Ashcombe adamına geçer. Sen Ashcombe'a hizmet ediyorsan o adam sensin; Mühürdar sensen koltuğun elinden gider.
+- **Krallıkların davranışı:** ayda bir hırs ilerlemesi; zengin krallıklar açgözlü üyeleri satın alır; rakip krallıklar sınırda çatışır (Taç'ın hakemliği olayı); bağlılığı dibe vuran krallık ayaklanır, Taç'a küskün krallıklar asilere asker gönderir, Taç'a sadık krallıklar bize yardım eder. Bastırılan krallığın veliahdı üç yıl Highmarch'ta rehine kalır.
+- **Hizmet:** Krallıklar sekmesinde ya da "Krallıkla görüş" eylemiyle bir hükümdarla görüşürsün (eylem puanı yalnız bir seçenek seçersen harcanır):
+  - **Gizlice hizmet:** ayda maaş, ara sıra istekler (bir önerge ver, bir oylamada belli yönde oy ver, bir sır ver). İstek yerine gelirse güven, altın ve hırs ilerlemesi; gelmezse güven düşer, sıfırlanınca efendi seni bırakır ve mektuplarını sızdırabilir. Şüphe artar ve mektupların ele geçebilir ("Ele geçen mektup" olayı).
+  - **Açık hizmet:** daha yüksek maaş, o krallığın adamları önergelerine destek verir, ama kralın gözü her ay düşer.
+  - **Taç'a sadık:** teklifi krala bildir (kralın gözü +6, hırs −7), hükümdarı bağlılığa davet et (4 nüfuz), armağan gönder. Konseyde rehine, Taç payı ve armağan önergeleri.
+  - Krallık elçileri kendiliğinden de gelir ("… elçisi" olayı).
+- **Yeni önergeler:** her krallığın hırsını ilerleten bir önerge (Varrow'un veraset hakkı, Thornwick'e özerklik, Carrow'a nehir kalesi, Saltmere'e muafiyet, Draskar seferi, Ashcombe'a danışman sandalyesi) ve Taç'ı koruyanlar (Taç payını artır, veliahdı rehine al, Taç'tan armağan). Bağlı bir krallığa "cezalandırma seferi" açılabilir. Thornwick'e haraç önergesi kalktı; yerine özerklik geldi. Asker toplama ordu 150'yi geçince durur.
+- **Yeni sonlar:** Birliğin bekçisi (12 yıl boyunca altı krallık bağlı, en çok bir hırs gerçekleşmiş, kralın gözü 60+), Yeni efendi, Bağımsız krallığın Mühürdarı (hizmet ettiğin krallık koparsa daveti kabul edersin), Parçalanma (üç krallık koparsa). Her birinin son tablosu var.
+- **Arayüz:** yeni "Krallıklar" sekmesi (hükümdar portreleri, hırs çubuğu, Taç'a bağlılık, hizmet kartı ve güncel istek), "Krallık" sekmesi "Yüce Taç" oldu. Harita krallıkları, bağlılığı ve hırs yüzdesini, kopan ya da ayaklanan krallığı (tarama, alev), efendinin toprağını (altın kesik çizgi) ve Draskar gemilerini gösterir.
+- **Türkçe ekler:** özel adlara ek getiren `ek()` yardımcısı (Carrow'un, Thornwick'ten, Kral Leofric'in, Carrow Krallığının). Eski metinlerdeki "Prens Edmund'in" gibi hatalar da düzeldi.
+- **Kayıt uyumu:** 0.1–0.3 kayıtları (`v:1`) açılınca `gocV2` ile dönüştürülür: komşular ve Varrow, Dunmere, Ashcombe haneleri krallığa çevrilir (hane desteği hükümdarın sana ilişkisi olur), süren Varrow isyanı Varrow krallığının ayaklanması olur, ödenen haraç Thornwick özerkliğine döner.
+- **Ölçüm** (`node tools/sim.js 30 …`, her biri 30 oyun, hata yok, ayda en çok 2 isteğe bağlı pencere):
+
+  | Politika | Sonlar | Gerçekleşen hırs (30 oyunda) |
+  |---|---|---|
+  | dengeli (Taç'a sadık) | birlik 16, kral yapıcı 6, sürgün 8 | 0 |
+  | hirsli (gizli hizmete açık) | sürgün 13, kral yapıcı 5, idam 5, taç 4, birlik 2, uzun hizmet 1 | 11 |
+  | rastgele | sürgün 22, kral yapıcı 6, idam 1, birlik 1 | 4 |
+  | hizmetkar (yeni: baştan bir krallığa hizmet) | sürgün 13, uzun hizmet 6, birlik 6, kral yapıcı 3, ayrılık 2 | 13 |
+
+  Varrow'un tahtı simülasyonlarda hiç düşmedi; "Yeni efendi" sonu yalnız zorlanmış bir durumla denendi (`efendi` ve `yenilgi` yolları çalışıyor).
+
 ## 0.3: Elit görünüm
 - **Portreler 2.0** (`src/portre.js`):
   - Yaş görünür: 48'den sonra saç ağarır, 50'den sonra kırışıklar, 55'ten sonra bazı erkeklerde kel; çocuk varisin yüzü daha küçük.

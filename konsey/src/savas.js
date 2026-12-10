@@ -3,15 +3,15 @@ function savasBaslat(k,kim){const kom=G.komsu[k];
   const cmd=G.koltuk.serdar;
   G.savaslar.push({dusman:k,cephe:0,strat:'savun',odenek:1,komutan:cmd,ay:0,kim});
   kom.iliski=Math.min(kom.iliski,-60);
-  gunluk(kim==='biz'?`Valdren, ${kom.k}'a savaş ilan etti.`:`${kom.ad} Valdren'e savaş ilan etti!`)}
+  gunluk(kim==='biz'?`Yüce Taç, ${ek(kom.k,'a')} savaş ilan etti.`:`${kom.ad} Yüce Taç'a savaş ilan etti!`)}
 const komutanYetenek=id=>id==='ben'?50+Math.min(30,G.ben.orduSad/2):G.kisi[id]?G.kisi[id].zeka*.5+(G.kisi[id].hizip==='savas'?20:0):30;
 
 function savasAyi(rapor){const d=G.diyar;
   for(const w of [...G.savaslar]){const kom=G.komsu[w.dusman];w.ay++;
     if(!w.komutan||(w.komutan!=='ben'&&!(G.kisi[w.komutan]&&G.kisi[w.komutan].sag)))w.komutan=G.koltuk.serdar;
     const yet=komutanYetenek(w.komutan);
-    const biz=d.ordu*(0.8+yet/250)*[0.75,1,1.2][w.odenek]*(w.strat==='savun'?1+d.kale*.08:1);
-    const onlar=kom.ordu*(0.85+R()*.3);
+    const biz=(d.ordu+sadikYardim(w))*(0.8+yet/250)*[0.75,1,1.2][w.odenek]*(w.strat==='savun'?1+d.kale*.08:1);
+    const onlar=kom.ordu*(0.85+R()*.3)*(w.isyan?1.3:1)*(G.hizmet&&G.hizmet.k===w.dusman?1.2:1);
     let fark=(biz/onlar-1)*38+(R()-.5)*18;
     let kayipBiz=.03,kayipOnlar=.03;
     if(w.strat==='savun'){fark=fark>0?fark*.45:fark*.5;kayipBiz=.015;kayipOnlar=.02}
@@ -26,18 +26,36 @@ function savasAyi(rapor){const d=G.diyar;
   }
 }
 function savasBitir(w,zafer,rapor){const kom=G.komsu[w.dusman],d=G.diyar,b=G.ben;
-  G.savaslar=G.savaslar.filter(x=>x!==w);
+  G.savaslar=G.savaslar.filter(x=>x!==w);G.bayrak['bitti_'+w.dusman]=G.ay;
+  if(w.isyan)return isyanBitti(w,zafer,rapor);
   if(zafer){const g=200+Math.round(kom.ordu*2);d.hazine+=g;d.huzur+=8;kom.ordu*=.7;kom.iliski=-40;
     const pay=b.koltuk==='serdar'||w.komutan==='ben';ekle('sohret',pay?14:5);ekle('goz',pay?10:3);if(pay)b.orduSad=Math.min(100,b.orduSad+15);
     if(w.komutan&&w.komutan!=='ben'&&G.kisi[w.komutan])G.kisi[w.komutan].hirs+=5;
+    if(KRALLIK[w.dusman]&&!kom.bagli){kom.bagli=1;kom.tamam=0;kom.ilerleme=10;kom.iliski=-30;rapor.push(`${kom.ad} yeniden Yüce Taç'a bağlandı.`)}
+    if(w.dusman==='draskar')ilerle('dunmere',5);
     rapor.push(`🏆 ${kom.ad} karşısında zafer! Ganimet: ${f0(g)} altın.`);gunluk(`${kom.ad} karşısında zafer kazanıldı.`)}
   else{const kayip=250+Math.round(kom.ordu*2);d.hazine-=kayip;d.huzur-=14;kom.iliski=-30;
     if(b.koltuk==='serdar'||w.komutan==='ben'){ekle('goz',-12);ekle('sohret',-8)}
     rapor.push(`☠ ${kom.ad} karşısında yenilgi. Tazminat ve toprak kaybı: ${f0(kayip)} altın, huzur −14.`);gunluk(`${kom.ad} karşısında yenilgi.`);
-    if(w.dusman==='carrow'&&d.ordu<25){G.bayrak.baskentDustu=1}}
+    if((w.dusman==='carrow'||w.dusman==='draskar')&&d.ordu<25){G.bayrak.baskentDustu=1}}
 }
+/* ayaklanan krallıkla savaşın sonu */
+function isyanBitti(w,zafer,rapor){const k=w.dusman,kr=G.komsu[k],d=G.diyar,b=G.ben,h=G.hizmet;
+  if(zafer){kr.ordu*=.6;kr.iliski=0;kr.ilerleme=w.hirsla?5:Math.round(kr.ilerleme*.6);kr.rehine=G.ay+36;d.huzur+=6;const pay=b.koltuk==='serdar'||w.komutan==='ben';ekle('sohret',pay?12:4);ekle('goz',pay?10:4);
+    if(h&&h.k===k){if(h.tur==='gizli')ekle('suphe',18);else{ekle('goz',-10);}rapor.push(`${ek(kr.k,'in')} yenilgisi senin de yenilgin: efendinin adamları seni anıyor.`)}
+    rapor.push(`🏆 ${kr.ad} ayaklanması bastırıldı. Veliahdı rehine olarak Highmarch'a geldi.`);gunluk(`${kr.ad} ayaklanması bastırıldı.`);return}
+  d.huzur-=12;kr.iliski=20;
+  if(kr.hirs==='taht'){gunluk(`${kr.ad} Highmarch'ı aldı.`);
+    if(h&&h.k===k)G.son={tur:'efendi',baslik:'Yeni efendi',m:`${kr.huk.ad} Yüce Taht'a oturdu ve ilk işi, ona yıllarca ${h.tur==='gizli'?'gölgeden':'açıkça'} hizmet eden ${b.ad} ${b.hane}'i Mühürdar yapmak oldu.`};
+    else G.son={tur:'yenilgi',baslik:'Kuzgun taht',m:`Varrow ordusu Highmarch kapılarını kırdı. ${kr.huk.ad} Yüce Taht'a oturdu; ${ek(G.kral.ad,'in')} konseyi dağıtıldı, sen de malikânene sürüldün.`};return}
+  kr.bagli=0;kr.tamam=1;rapor.push(`☠ ${kr.ad} Yüce Taç'tan koptu: artık bağımsız bir krallık.`);gunluk(`${kr.ad} bağımsızlığını kazandı.`);
+  if(kr.hirs==='toprak'){d.toprakKaybi=1;if(G.haneler.pell)G.haneler.pell.sadakat-=20}
+  if(h&&h.k===k)G.bayrak.ayrilik=k}
 function barisYap(k){const w=savasta(k);if(!w)return;const d=G.diyar,kom=G.komsu[k];
-  G.savaslar=G.savaslar.filter(x=>x!==w);
+  G.savaslar=G.savaslar.filter(x=>x!==w);G.bayrak['bitti_'+k]=G.ay;
+  if(w.isyan){if(w.cephe>=20){kom.iliski=-5;kom.ilerleme=20;gunluk(`${kom.k} diz çöktü ve yeniden bağlılık yemini etti.`)}
+    else if(w.cephe<=-20&&kom.hirs!=='taht'){kom.bagli=0;kom.tamam=1;gunluk(`${kom.k} ile barış: bağımsızlığı tanındı.`);if(G.hizmet&&G.hizmet.k===k)G.bayrak.ayrilik=k}
+    else{kom.iliski=-20;kom.ilerleme=55;gunluk(`${kom.k} ile ateşkes; hırsı sönmedi.`)}return}
   if(w.cephe>=20){const g=Math.round(w.cephe*4);d.hazine+=g;gunluk(`${kom.k} ile barış: ${f0(g)} altın tazminat aldık.`)}
   else if(w.cephe<=-20){const g=Math.round(-w.cephe*4);d.hazine-=g;d.huzur-=4;gunluk(`${kom.k} ile barış: ${f0(g)} altın tazminat ödedik.`)}
   else gunluk(`${kom.k} ile beyaz barış.`);
@@ -45,19 +63,21 @@ function barisYap(k){const w=savasta(k);if(!w)return;const d=G.diyar,kom=G.komsu
 
 function komsuAyi(rapor){const d=G.diyar;
   for(const [k,kom] of Object.entries(G.komsu)){
-    kom.ordu+=((KOMSU[k]||kom).ordu-kom.ordu)*.03;
-    kom.iliski=kis(kom.iliski+(R()-.55)*3,-100,100);
-    // savaş ilanı
-    if(!savasta(k)&&k!=='saltmere'&&G.savaslar.length<2&&kom.iliski<-55&&kom.ordu>d.ordu*(1+d.kale*.1)&&R()<.12){savasBaslat(k,'onlar');rapor.push(`⚔ ${kom.ad} savaş ilan etti!`)}
+    kom.ordu+=((KRALLIK[k]||DIS[k]||kom).ordu-kom.ordu)*.03;
+    if(kom.dis)kom.iliski=kis(kom.iliski+(DIS[k].iliski-kom.iliski)*.03+(R()-.55)*3,-100,100);
+    // dış düşman ya da kopmuş krallık savaş ilan edebilir
+    if((kom.dis||!kom.bagli)&&!savasta(k)&&G.savaslar.length<2&&kom.iliski<-55&&kom.ordu>d.ordu*(1+d.kale*.1)&&R()<.12){savasBaslat(k,'onlar');rapor.push(`⚔ ${kom.ad} savaş ilan etti!`)}
   }
-  // kuzey akınları
-  if(!d.haraç&&!savasta('thornwick')&&R()<.1){const z=RI(40,110);d.hazine-=z;d.huzur-=3;G.bayrak.akin=(G.bayrak.akin||0)+1;G.bayrak.akinAy=G.ay;rapor.push(`Thornwick akıncıları kuzey köylerini yağmaladı (−${z} altın).`)}
+  // kuzey akınları: Thornwick özerk değilse ya da koptuysa; Draskar kıyıya iner
+  const th=G.komsu.thornwick;
+  if(!th.ozerk&&!savasta('thornwick')&&R()<(th.bagli?.08:.12)){const z=RI(40,110);d.hazine-=z;d.huzur-=3;G.bayrak.akin=(G.bayrak.akin||0)+1;G.bayrak.akinAy=G.ay;rapor.push(`Thornwick akıncıları ${th.bagli?'Dunmere sınırını':'kuzey köylerini'} yağmaladı (−${z} altın).`);if(th.bagli)ilerle('dunmere',1)}
+  else if(!savasta('draskar')&&R()<.05){const z=RI(30,90);d.hazine-=z;G.bayrak.akinAy=G.ay;rapor.push(`Draskar gemileri doğu kıyısına çıktı (−${z} altın).`);ilerle('dunmere',1)}
   // Saltmere: borç çok büyürse ambargo
-  if(d.borc>1400&&R()<.15&&!(G.bayrak.ambargo>G.ay)){G.bayrak.ambargo=G.ay+6;G.komsu.saltmere.iliski-=20;rapor.push('Saltmere borç yüzünden limanlarını Valdren tüccarlarına kapattı (6 ay gelir −120).')}
-  // hane sadakati ve isyan
+  if(d.borc>1400&&R()<.15&&!(G.bayrak.ambargo>G.ay)){G.bayrak.ambargo=G.ay+6;G.komsu.saltmere.iliski-=20;ilerle('saltmere',8);rapor.push('Saltmere borç yüzünden limanlarını Taç tüccarlarına kapattı (6 ay gelir −120).')}
+  // Taç'a bağlı hanelerin sadakati
   for(const [k,h] of Object.entries(G.haneler)){h.sadakat=kis(h.sadakat+(HANELER[k].sadakat-h.sadakat)*.02+(d.huzur<35?-1:0),0,100);h.destek=kis(h.destek*.99,0,100)}
-  if(G.haneler.varrow.sadakat<15&&!G.bayrak.isyan&&R()<.2){G.bayrak.isyan=1;G.komsu.varrow_isyan={ad:'Varrow isyancıları',k:'Varrow isyancıları',i:'raven',r:'#9a5ad0',ordu:45+G.haneler.varrow.asker*.6,iliski:-100,d:'Tahtı isteyen Varrow hanesi ve yandaşları.'};savasBaslat('varrow_isyan','onlar');rapor.push('⚔ Varrow hanesi ayaklandı!')}
-  if(G.bayrak.isyan&&!savasta('varrow_isyan')&&G.komsu.varrow_isyan){delete G.komsu.varrow_isyan;G.haneler.varrow.sadakat=40}
+  for(const p of Object.values(G.kisi))if(p.taraf&&p.tarafAy<G.ay)p.taraf=null;
+  krallikAyi(rapor);
 }
 
 /* yapay zekâ konsey üyeleri: komplo, sır toplama, ölüm, emeklilik */
