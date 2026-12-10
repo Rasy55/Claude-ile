@@ -68,7 +68,9 @@ Oyuncu bir fark görmüyorsa `DEGISIKLIKLER.md`'ye tek satırlık bir "iç düze
   - `turn.js`'teki ölü `save`/`loadSave` gövdeleri boşaltıldı.
   - `ui.js`'teki `showStart` kayıt kısmı ve ölü `#contBtn` dinleyicisi silindi. `polish.js` artık `showStart`'ı baştan yazmıyor, sarıyor; kopya kod kalktı.
   - `polish.js`'teki iki `ask1` sarmalayıcısı birleşti.
-- **Sıradaki adaylar:**
-  - `war.js` `bDeal`/`bBest` ile `battle.js` asıllarını karşılaştır. `war.js` kullanılıyorsa `battle.js` gövdelerini boşalt; ama savaş simülasyonu (`tools/sim/savas.js`) önce ve sonra aynı sonucu vermeli.
-  - `core.js` `assault` ve `econ.js` `hireMerc` ölü gövdeleri.
-  - `armyTxt` (ui.js) ve `simBattle` (battle.js) adı başka yerde geçmiyor; kullanım ara, sonra sil.
+- **Yapıldı (1.3.2):**
+  - `battle.js` `bDeal`/`bBest`, `core.js` `assault` ve `econ.js` `hireMerc` asıl gövdeleri boşaltıldı; bildirimleri kaldı (`function f(){} /* asıl tanım … */`). Hepsi yalnız fonksiyon içinden çağrılıyordu, yükleme sırasında değil.
+  - Kullanılmayan `armyTxt` (ui.js) ve `simBattle` (battle.js) silindi.
+  - `tools/sadelik.py` boşaltılmış gövdeleri "(gövde boşaltılmış, tamam)" diye işaretliyor; 3. bölüm (kullanılmayan fonksiyonlar) artık boş.
+  - Not: `tools/sim/savas.js` `Math.random` kullanır, iki koşu birebir aynı çıkmaz (300 savaşta ±%5–6 oynar). Boşaltılan gövdeler zaten çalışmadığı için davranış değişmez; simülasyon yalnız hata ve kaba sapma denetimidir.
+- **Sıradaki adaylar:** 2 katmanlı sarmalayıcı zincirleri (`mercTick`, `intrigueTick`, `showStart`, `econExtra`) tek dosyada toplanabilir; acil değil.

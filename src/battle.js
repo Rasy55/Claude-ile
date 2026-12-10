@@ -25,13 +25,8 @@ function aiCard(B,O,hand,bt,lastOpp){const w=hand.map(k=>{let v=1+cpow(k,B)/Math
   let x=R()*w.reduce((a,b)=>a+b,0),i=0;while(i<w.length-1&&x>w[i]){x-=w[i];i++}B.lastAi=hand[i];return hand[i]}
 function newBattle(a,d,terr,opts={}){const mk=x=>({...x,army:{...x.army},start:{...x.army},mor:x.mor||100,used:{}});
   const bt={A:mk(a),D:mk(d),terr:TERR[terr]?terr:'ova',round:1,maxR:5,hist:[],log:[],place:opts.place,front:0};bt.A.max=bt.A.mor;bt.D.max=bt.D.mor;SIDE[a.n]=a;SIDE[d.n]=d;return bt}
-function bDeal(bt){const me=bt.me;bt.hand=draw3(bt[me]);const O=me==='A'?'D':'A';bt.ohand=draw3(bt[O]);
-  const last=bt.hist.length?bt.hist[bt.hist.length-1][me]:null;bt.opick=aiCard(bt[O],bt[me],bt.ohand,bt,last);
-  let sk=bt.opick;if(R()>=.66){const o=bAvail(bt[O]).filter(k=>k!==bt.opick);if(o.length)sk=o[Math.floor(R()*o.length)]}bt.scout=sk;bt.sel=null}
-function bBest(bt){const me=bt.me,O=me==='A'?'D':'A';const others=bAvail(bt[O]);let best=null,bv=-1e9;
-  for(const k of bt.hand){let v=0;for(const ek of others){const pr=ek===bt.scout?.66:.34/Math.max(1,others.length-1);
-      const toO=chit(k,ek,bt[me],bt[O],bt),toM=chit(ek,k,bt[O],bt[me],bt);v+=pr*(mloss(toO,tot(bt[O].start),ek,k)-mloss(toM,tot(bt[me].start),k,ek))}
-    if(k==='komutan'&&bt[me].mor>70)v-=8;if(v>bv){bv=v;best=k}}return best}
+function bDeal(bt){} /* asıl tanım war.js; bildirim sarmalayıcılar için kalır */
+function bBest(bt){} /* asıl tanım war.js; bildirim sarmalayıcılar için kalır */
 function spread(army,cas,focus){const out={};UT.forEach(t=>out[t]=0);let left=Math.min(cas,tot(army));
   const take=(t,n)=>{n=Math.max(0,Math.min(n,army[t]-out[t],left));out[t]+=n;left-=n};
   const f=[...focus].filter(t=>army[t]>0);if(f.length){const per=Math.ceil(Math.round(left*.6)/f.length);for(const t of f)take(t,per)}
@@ -50,10 +45,6 @@ function bEnd(bt){const A=bt.A,D=bt.D;
   if(D.mor<=0||tot(D.army)<Math.max(6,tot(D.start)*.1)){bt.endWhy=brk(D);return'A'}if(A.mor<=0||tot(A.army)<Math.max(6,tot(A.start)*.1)){bt.endWhy=brk(A);return'D'}
   if(bt.round>=bt.maxR){bt.endWhy=`${bt.maxR} safha bitti; morali yüksek olan meydanı tuttu (${A.mor}–${D.mor}${A.mor===D.mor?', eşitlikte savunan kazanır':''})`;return A.mor>D.mor?'A':'D'}/* eşitlikte savunan tutar */
   return null}
-function simBattle(bt){/* yapay zekâ ↔ yapay zekâ */
-  let res=null;for(let i=0;i<8&&!res;i++){const ha=draw3(bt.A),hd=draw3(bt.D),la=bt.hist.length?bt.hist[bt.hist.length-1]:null;
-    res=bResolve(bt,aiCard(bt.A,bt.D,ha,bt,la&&la.D),aiCard(bt.D,bt.A,hd,bt,la&&la.A))}
-  return res||'D'}
 function applyBattle(bt,win){const flee=B=>{for(const t of UT)B.army[t]=Math.round(B.army[t]*.85)};if(win==='A')flee(bt.D);else flee(bt.A);
   const lost=s=>tot(bt[s].start)-tot(bt[s].army);return{lA:lost('A'),lD:lost('D')}}
 

@@ -1,5 +1,10 @@
 # Değişiklik notları
 
+## Sürüm 1.3.2: Temizlik
+- Yeni olay metinleri gözden geçirildi; 13 düzeltme. Örnekler: "Kralın hazinedarı" → "Kralın müfettişleri", "Hoş geldiler" → "Kervanı karşıla", seçenek adları emir kipine çekildi ("Meydana çeşme yaptır", "Oruç ve dua ilan et").
+- Hacı kafilesi penceresi saray içi yerine yol sahnesiyle açılıyor.
+- Kod: başka dosyada yeniden yazılan dört fonksiyonun ölü asıl gövdeleri boşaltıldı (`bDeal`, `bBest`, `assault`, `hireMerc`); hiç kullanılmayan `armyTxt` ve `simBattle` silindi. Oyun davranışı değişmedi.
+
 ## Sürüm 1.3.1: Daha az tekrar
 - Aynı saray olayı ya da entrika olayı en sık 5 yılda bir çıkar (önce 3 ve 2,5 yıldı). "Vasalın yardım istiyor" daha seyrek.
 - Hata düzeltmesi: savaş kötü giderken düşmanın teslimiyet şartlarını reddedersen pencere artık her tur yeniden açılmıyor; en erken 4 tur sonra gelir. "Beyaz barış önerisi" için de aynısı geçerli. Bir ölçümde bu pencere 200 turda 20 kez açılmıştı.

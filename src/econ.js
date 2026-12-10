@@ -15,7 +15,7 @@ const worksGold=()=>(hasW('lonca')?14:0);
 /* paralı askerler */
 const MERC={n:20,cost:160,up:14,turns:8};
 function mercCost(){return Math.round(MERC.cost*(1+tot(G.army.u)/600))}
-function hireMerc(){const c=mercCost();if(G.pc.gold<c)return false;G.pc.gold-=c;G.mercs=G.mercs||[];G.mercs.push({n:MERC.n,until:G.turn+MERC.turns});G.army.u.M+=10;G.army.u.O+=6;G.army.u.H+=4;log(`Paralı askerler tutuldu: ${MERC.n} asker, ${MERC.turns} tur.`,'g');return true}
+function hireMerc(){} /* asıl tanım denge.js; bildirim sarmalayıcılar için kalır */
 const mercUpkeep=()=>(G.mercs||[]).reduce((s,m)=>s+MERC.up,0);
 function mercTick(){if(!G.mercs)return;for(const m of [...G.mercs]){if(G.turn<m.until)continue;G.mercs=G.mercs.filter(x=>x!==m);const take={M:10,O:6,H:4};for(const t in take)G.army.u[t]=Math.max(0,G.army.u[t]-take[t]);log('Paralı askerlerin sözleşmesi bitti; ayrıldılar.','r')}
   if(G.pc.gold<0&&G.mercs.length){G.mercs.pop();for(const [t,n] of [['M',10],['O',6],['H',4]])G.army.u[t]=Math.max(0,G.army.u[t]-n);log('Paralı askerlere ödeme yapılamadı: bir bölük seni terk etti.','r')}}

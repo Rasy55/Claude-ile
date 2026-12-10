@@ -363,13 +363,7 @@ async function myArmyTick(){const a=G.army;if(!tot(a.u))return;
     /* düşman ordusu burada mı? */
     for(const k in G.armies){const A=G.armies[k];if(A.loc===a.loc&&isEnemy(k,myK())&&tot(A.u)>0){const w=await fieldBattle(k,A,c,false);if(w!=='me')return}}
     if(isEnemy(myK(),c.k)&&!a.path.length){a.siege={city:c.id,prog:0};c.siege='me';log(`Ordun ${c.name} kuşatmasına başladı.`)}}}
-async function assault(){const a=G.army;if(!a.siege)return;const c=C(a.siege.city);
-  const gar=mixArmy(c.k,Math.max(8,Math.round(c.gar)));
-  const bt=newBattle(side('me',a.u),side(c.k,gar,{def:true,wall:c.walls}),c.terr,{place:c.name});bt.me='A';
-  const win=await UI.runBattle(bt,false);a.u={...bt.A.army};c.gar=tot(bt.D.army);
-  afterBattle(win==='A',c.k,false);
-  if(win==='A'){capture(c,myK(),'p');a.siege=null}else{a.siege.prog=Math.max(0,a.siege.prog-10);log(`${c.name} hücumu püskürtüldü.`,'r')}
-  UI.render()}
+async function assault(){} /* asıl tanım war.js; bildirim sarmalayıcılar için kalır */
 async function sallyHome(){/* evde kuşatmayı kır */const k=Object.keys(G.armies).find(x=>G.armies[x].siege&&G.armies[x].siege.city===0);if(!k||G.army.loc!==0)return;
   const A=G.armies[k];const bt=newBattle(side('me',G.army.u,{wall:0}),side(k,A.u),'ova',{place:'Blackwater önleri'});bt.me='A';
   const win=await UI.runBattle(bt,false);G.army.u={...bt.A.army};A.u={...bt.D.army};afterBattle(win==='A',k,true);
