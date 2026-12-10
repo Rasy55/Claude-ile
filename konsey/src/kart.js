@@ -116,3 +116,13 @@ function elHTML(){const D=G.deste,b=G.ben;if(!D)return'';
   P.querySelectorAll('[data-kart]').forEach(b=>b.onclick=()=>eylemBaslat(b.dataset.id,+b.dataset.kart));
   P.querySelectorAll('[data-odul]').forEach(b=>b.onclick=()=>{const i=+b.dataset.odul;kartOdulAl(i);if(i>=0)toast('Kart destene eklendi.');ciz()})}}
 {const _f=ustCiz;ustCiz=function(){_f();const t=document.querySelector('#sekme [data-s="eylem"]');if(t){t.classList.toggle('rozet',!!(G.deste&&G.deste.odul))}}}
+
+/* ilk-kez ipucu: Elin sekmesi ilk açıldığında; ilk kart oynanınca kaybolur (kayıttan ayrı: tg_ilkEl) */
+const ilkEl=()=>{try{return!localStorage.getItem('tg_ilkEl')}catch(e){return false}};
+{const _f=elHTML;elHTML=function(){const o=_f();if(!ilkEl()||!G.deste)return o;
+  return`<div class="kart ipucu ilkEl"><h3>${ic('open-book')} İlk elin</h3><ul class="rapor">
+   <li>Bir kart oynamak 1 eylem puanı ister (sol üst köşedeki sayı). <b>0</b> yazanlar bedavadır.</li>
+   <li>Bazı kartlar ötekini güçlendirir: önce <b>Ziyafet</b>, sonra <b>Görüş</b>; önce <b>Fısıltı</b> ya da <b>Söylenti</b>, sonra Gündem'de <b>İkna</b>.</li>
+   <li>Ay bitince oynamadığın kartlar atığa gider ve yeni bir el çekersin. Gece yalnız <b>mor</b> gölge kartları oynanır.</li></ul>
+   <p class="alt">Bir kart oynayınca bu not kaybolur.</p></div>`+o}}
+{const _f=kartOyna;kartOyna=function(i,h){const r=_f(i,h);if(r)try{localStorage.setItem('tg_ilkEl','1')}catch(e){}return r}}

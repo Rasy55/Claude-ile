@@ -8,6 +8,7 @@ const KALKAN=[['Klasik','M6 4H94V52C94 84 72 104 50 116C28 104 6 84 6 52Z'],['Yu
 const BOLME=[['Düz',''],['Dikey','M50 0H100V120H50Z'],['Yatay','M0 60H100V120H0Z'],['Çapraz','M0 0H100V120Z'],['Kuşak','M0 44H100V76H0Z'],['Ok','M0 120L50 52 100 120Z'],['Dörtlü','M50 0H100V60H50ZM0 60H50V120H0Z']];
 const ARMA_RENK=[['Kızıl','#9a2a2a'],['Lacivert','#284a86'],['Yeşil','#2f6a3c'],['Mor','#5d3a78'],['Kara','#23201f'],['Kiremit','#a4552c'],['Altın','#d2a640'],['Gümüş','#dcd8cc']];
 const ARMA_MADEN=[['Altın','#ecc75e'],['Gümüş','#eeede6'],['Kara','#1d1a18'],['Kızıl','#a82e2a']];
+const FIGUR_AD={lion:'Aslan','eagle-emblem':'Kartal','stag-head':'Geyik','wolf-head':'Kurt','bear-head':'Ayı',boar:'Yaban domuzu',raven:'Kuzgun','fox-head':'Tilki',ram:'Koç',bull:'Boğa','horse-head':'At',swan:'Kuğu',owl:'Baykuş','griffin-symbol':'Grifon',unicorn:'Tek boynuzlu at','dragon-head':'Ejder',rose:'Gül',oak:'Meşe',key:'Anahtar','tower-flag':'Kule',anchor:'Çapa',sun:'Güneş',moon:'Ay',crown:'Taç'};
 const ARMA_FIGUR=['lion','eagle-emblem','stag-head','wolf-head','bear-head','boar','raven','fox-head','ram','bull','horse-head','swan','owl','griffin-symbol','unicorn','dragon-head','rose','oak','key','tower-flag','anchor','sun','moon','crown'];
 const KOKEN={
   soylu:{ad:'Eski soylu',i:'family-tree',d:'Adın eskidir, kesen incedir.',e:'Şöhret +10, hanelerin desteği +8, altın −60',k:'soyKutugu',
@@ -87,7 +88,7 @@ function adimHTML(){const a=GI.armaD;
     <h4>Bölme</h4><div class="gSecim gKalkan">${BOLME.map((k,i)=>`<button data-bolme="${i}" class="${a.bolme===i?'sec':''}" aria-label="${k[0]}" title="${k[0]}">${armaSvg({...a,bolme:i,figur:''},30)}<small>${k[0]}</small></button>`).join('')}</div>
     <div class="gIkili"><div><h4>Zemin</h4><div class="renkler">${ARMA_RENK.map(([n,r])=>renkBtn('r1',r,a.r1===r,n)).join('')}</div></div>
     <div><h4>İkinci renk</h4><div class="renkler">${ARMA_RENK.map(([n,r])=>renkBtn('r2',r,a.r2===r,n)).join('')}</div></div></div>
-    <h4>Figür</h4><div class="gFigur">${ARMA_FIGUR.map(f=>`<button data-figur="${f}" class="${a.figur===f?'sec':''}" aria-label="${f}">${ic(f)}</button>`).join('')}</div>
+    <h4>Figür</h4><div class="gFigur">${ARMA_FIGUR.map(f=>`<button data-figur="${f}" class="${a.figur===f?'sec':''}" aria-label="${FIGUR_AD[f]}" title="${FIGUR_AD[f]}" aria-pressed="${a.figur===f}">${ic(f)}</button>`).join('')}</div>
     <div class="gIkili"><div><h4>Figür rengi</h4><div class="renkler">${ARMA_MADEN.map(([n,r])=>renkBtn('maden',r,a.maden===r,n)).join('')}</div></div>
     <div><h4>&nbsp;</h4><button class="kucuk" data-zar>${ic('card-random')} Rastgele arma</button></div></div>`;
   case 2:return`<div class="gIkili"><div><h4>Portre</h4><div class="oy">${secBtn('cins',0,!GI.kadin,'','Erkek')}${secBtn('cins',1,GI.kadin,'','Kadın')}</div></div>
@@ -118,7 +119,7 @@ function kurHTML(){const son=U.gAdim===ADIM.length-1,A=ADIM[U.gAdim];
    <footer class="gAlt"><button data-geri>← ${U.gAdim?'Geri':'Başlık'}</button><span class="gBos"></span>${son?'':`<button data-ileri>İleri →</button>`}<button class="${son?'ana':'ince'}" data-basla>Konseye gir</button></footer></div>`}
 
 function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
-  I.className=U.gEkran==='kur'?'kur':'baslik';I.innerHTML=U.gEkran==='kur'?kurHTML():baslikHTML(kayit);$('giris').classList.add('on');
+  const yeniEkran=U.gSon!==U.gEkran;U.gSon=U.gEkran;I.className=(U.gEkran==='kur'?'kur':'baslik')+(yeniEkran?' gir':'');I.innerHTML=U.gEkran==='kur'?kurHTML():baslikHTML(kayit);$('giris').classList.add('on');
   const tut=()=>{const v=id=>{const e=$(id);return e?e.value.trim():null};const a=v('gAd'),h=v('gHane'),s=v('gSoz');if(a!=null)GI.ad=a||'Rowan';if(h!=null)GI.hane=h||'Merrow';if(s!=null)GI.soz=s};
   const yenile=()=>{tut();girisGoster()};
   const on=(sel,f)=>I.querySelectorAll(sel).forEach(b=>b.onclick=()=>{tut();f(b);girisGoster()});
@@ -141,11 +142,11 @@ function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
   on('[data-zorluk]',b=>{GI.zorluk=b.dataset.zorluk});
   on('[data-krals]',b=>{GI.kralS=b.dataset.krals});
   for(const id of['gAd','gHane','gSoz']){const e=$(id);if(e)e.oninput=()=>{tut();const o=I.querySelector('.gOnizle');if(o)o.outerHTML=onizleHTML()}}
-  const dv=I.querySelector('[data-devam]');if(dv)dv.onclick=()=>{G=kayit;kartGoc();$('giris').classList.remove('on');ciz()};
+  const dv=I.querySelector('[data-devam]');if(dv)dv.onclick=()=>{G=kayit;kartGoc();$('giris').classList.remove('on');U.gSon=null;ciz()};
   I.querySelectorAll('[data-basla]').forEach(b=>b.onclick=()=>{tut();if(GI.ozellik.length<2)GI.ozellik=[...new Set([...GI.ozellik,'kurnaz','hatip'])].slice(0,2);
     const t=new URLSearchParams(location.search).get('tohum');
     yeniOyun({ad:GI.ad,hane:GI.hane,renk:GI.armaD.r1,arma:GI.armaD.figur,koltuk:GI.koltuk,tohum:t?+t:undefined});tempoKur(GI.tempo);kurulum();
-    $('giris').classList.remove('on');U.sekme='gundem';U.gEkran='baslik';U.gAdim=0;ciz();kaydet();
+    $('giris').classList.remove('on');U.sekme='gundem';U.gEkran='baslik';U.gAdim=0;U.gSon=null;ciz();kaydet();
     bilgi('İlk oturum',`<p>Masanın başında kral, çevresinde altı koltuk. Sen <b>${KOLTUK[G.ben.koltuk].ad}</b> koltuğundasın.</p><ul class="rapor"><li><b>Gündem:</b> önergelere oyunu ver, üyeleri ikna et.</li><li><b>Elin:</b> ${G.tempo==='mevsim'?'her mevsim':'her ay'} destenden ${elBoyu()} kart çekersin ve ${G.ben.ep} tanesini oynayabilirsin. Kartlar birbirini besler: Ziyafet görüşmeleri, Fısıltı ve Söylenti iknayı güçlendirir; bulduğun sırlar Şantaj'a dönüşür.</li>${TEMPO[G.tempo].ogret}</ul><p class="alt">Bir portreye dokunursan o kişiyi tanırsın.</p>`)})}
 
 /* oyun içinde arma: üst çubuk ve kendi kartın */
@@ -154,3 +155,9 @@ function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
   bilgi(`${esc(b.ad)} ${esc(b.hane)}`,`<div class="olayBas"><div class="portreBuyuk">${armaSvg(armaBen(),70,'arma')}</div><div class="portreBuyuk">${portreKucuk('ben',46)}</div></div>
    ${b.soz?`<p class="gSoz">“${esc(b.soz)}”</p>`:''}<p>${KOLTUK[b.koltuk]?KOLTUK[b.koltuk].ad+'. '+KOLTUK[b.koltuk].d:'Konsey dışı.'}</p>
    <p class="alt">${b.koken&&KOKEN[b.koken]?KOKEN[b.koken].ad+' kökenli':''}${(b.ozellik||[]).length?' · '+b.ozellik.map(o=>OZELLIK[o].ad).join(', '):''}<br>Ordunun sana sadakati ${b.orduSad}. Hane askerin ${b.asker}.</p>`)}}
+
+/* son ekranı: hanenin arması, portresi ve sözü (oyuncunun baştan kurduğu kimlik) */
+{const _f=sonaBak;sonaBak=function(){const r=_f();const h=$('dlgIc')&&$('dlgIc').querySelector('.son h2');
+  if(h&&G&&G.ben&&!$('dlgIc').querySelector('.sonHane')){const b=G.ben;
+    h.insertAdjacentHTML('beforebegin',`<div class="sonHane">${armaSvg(armaBen(),56,'arma')}<div class="sonKim">${portreKucuk('ben',30)}<div><b>${esc(b.ad)} ${esc(b.hane)}</b><small>${KOLTUK[b.koltuk]?KOLTUK[b.koltuk].ad:'Konsey dışı'}${b.koken&&KOKEN[b.koken]?' · '+KOKEN[b.koken].ad:''}</small>${b.soz?`<i>“${esc(b.soz)}”</i>`:''}</div></div></div>`)}
+  return r}}

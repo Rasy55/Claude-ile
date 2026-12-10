@@ -239,7 +239,7 @@ button:active:not(:disabled){transform:translateY(1px)}
 @keyframes gToz{0%{opacity:0;transform:translate(0,0)}15%{opacity:.55}85%{opacity:.35}100%{opacity:0;transform:translate(30px,-90px)}}
 #gIc{position:relative;z-index:1;width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}
 #gIc.kur{align-items:flex-start}
-.gBaslik{max-width:620px;text-align:center;animation:gir .8s ease both}
+.gBaslik{max-width:620px;text-align:center}#gIc.gir .gBaslik{animation:gir .8s ease both}
 .gTac .ic{width:54px;height:54px;fill:var(--altin2);filter:drop-shadow(0 0 14px #f0cf7e88)}
 .gBaslik h1{font-size:clamp(2.8rem,8vw,4.6rem);color:var(--altin2);letter-spacing:.06em;text-shadow:0 3px 0 #000,0 0 40px #d9b25c55;line-height:1}
 .gBaslik h1::after{content:'';display:block;width:260px;height:16px;margin:8px auto 0;background:var(--sus) center/contain no-repeat}
@@ -250,7 +250,8 @@ button:active:not(:disabled){transform:translateY(1px)}
 .gDugmeler button:not(.ana){background:#151926cc;border-color:#7a6430}
 button.ince{background:transparent;border-color:#7a643088;color:#d8caa6}
 .gSurum{display:block;margin-top:16px;color:#8c8370;letter-spacing:.1em}
-.gPanel{width:100%;max-width:1060px;margin:auto;background:linear-gradient(#1c2130f2,#141824f2);border:1px solid #8a6c32;border-radius:6px;box-shadow:0 30px 80px #000c,inset 0 0 0 4px #0b0d14,inset 0 0 0 5px #8a6c3255;animation:dlgGir .4s cubic-bezier(.2,.8,.3,1);position:relative}
+.gPanel{width:100%;max-width:1060px;margin:auto;background:linear-gradient(#1c2130f2,#141824f2);border:1px solid #8a6c32;border-radius:6px;box-shadow:0 30px 80px #000c,inset 0 0 0 4px #0b0d14,inset 0 0 0 5px #8a6c3255;position:relative}#gIc.gir .gPanel{animation:dlgGir .4s cubic-bezier(.2,.8,.3,1)}
+.gIcerik{animation:none}#gIc .gIcerik>*{animation:none}
 .gPanel::before,.gPanel::after{content:'';position:absolute;width:22px;height:22px;border:2px solid var(--altin);opacity:.7}
 .gPanel::before{top:6px;left:6px;border-right:0;border-bottom:0}.gPanel::after{bottom:6px;right:6px;border-left:0;border-top:0}
 .gAdimlar{display:flex;gap:4px;padding:12px 14px 0;overflow-x:auto;border-bottom:1px solid #3a3326}
@@ -333,6 +334,11 @@ svg.arma.mini{vertical-align:middle;flex:none}
 #sesBtn{min-width:40px;font-size:1.1rem}
 .gSes{position:fixed;top:12px;right:12px;z-index:2}
 @media(prefers-reduced-motion:reduce){.ucan{display:none}}
+.sonHane{display:flex;align-items:center;justify-content:center;gap:14px;margin:-4px 0 10px}
+.sonKim{display:flex;align-items:center;gap:10px;text-align:left}.sonKim b{font-family:'Cormorant SC',serif;font-size:1.2rem;display:block}.sonKim small{color:var(--soluk);display:block}.sonKim i{color:#e6d3a0;font-family:'Cormorant SC',serif}
+@media(max-width:640px){#sesBtn{order:3;min-height:40px}}
+@media(max-width:760px){.gOnizle{gap:4px 10px;padding:8px 10px}.gOnizle .gArma svg{width:48px;height:58px}.gOnizle .gKisi svg{width:52px;height:52px}.gOnizle .gCipler,.gOnizle .gDunya{display:none}.gOnizle .gSoz{font-size:.9rem}.gKisi b{font-size:1.05rem}}
+@media(max-width:760px){#gIc.kur .gSes{display:none}}
 
 </style>
 </head>
@@ -2200,11 +2206,12 @@ function donemSonu(o={}){const T=tempo(),parca=[];let olaylar=[],eskiG=null;
   const n=parca.length;
   return{parca,olaylar,n,baslik:T==='mevsim'?`${MEVSIM(G.ay)} başladı`:n>1?`${n} ay geçti · ${tarih()}`:`${tarih()} başladı`}}
 function sessizDonem(D,olaylar,oy){return!olaylar.length&&!G.bayrak.terfi&&!G.son&&!D.parca.some(p=>p.r.some(onemliMi))&&!(G.eskiGundem||[]).some(m=>m.sonuc&&(m.oneren==='ben'||m.oyum))&&(akisHaber(D),true)}
-function mansetHTML(D){const L=[];for(const p of D.parca)for(const s of p.r)if(onemliMi(s)&&L.length<2&&!L.includes(s))L.push(s);if(!L.length)return'';
+function mansetListe(D){const L=[];for(const p of D.parca)for(const s of p.r)if(onemliMi(s)&&L.length<2&&!L.includes(s))L.push(s);return L}
+function mansetHTML(D){const L=mansetListe(D);if(!L.length)return'';
   const ik=s=>/öldü|yas/.test(s)?'candle-light':/savaş|ayaklan|isyan|Draskar|Highmarch|zafer|yenil/i.test(s)?'crossed-swords':/yemin/.test(s)?'raven':/istiyor/.test(s)?'tied-scroll':'scroll-unfurled';
   return`<div class="manset">${L.map(s=>`<div class="mansetOge">${ic(ik(s))}<b>${esc(s.replace(/^\S+ (?=[A-ZÇĞİÖŞÜ])/u,m=>/[\p{L}]/u.test(m)?m:''))}</b></div>`).join('')}</div>`}
-function raporHTML(D,oyVar){const temiz=r=>(oyVar?r.filter(s=>!/^[✔✘] /.test(s)):r);
-  if(D.parca.length===1)return`<ul class="rapor">${temiz(D.parca[0].r).map(s=>`<li>${esc(s)}</li>`).join('')||'<li>Sakin bir ay.</li>'}</ul>`;
+function raporHTML(D,oyVar){const M=new Set(mansetListe(D)),bos=M.size?'':'<li>Sakin bir ay.</li>';const temiz=r=>(oyVar?r.filter(s=>!/^[✔✘] /.test(s)):r).filter(s=>!M.has(s)); // manşetteki haber listede tekrarlanmaz
+  if(D.parca.length===1){const L=temiz(D.parca[0].r);return L.length||bos?`<ul class="rapor">${L.map(s=>`<li>${esc(s)}</li>`).join('')||bos}</ul>`:''}
   return D.parca.map((p,i)=>{const L=temiz(p.r);const son=i===D.parca.length-1;
     return`<details class="ayRapor"${son?' open':''}><summary>${tarih(p.ay)}${L.length?` · ${L.length} haber`:' · sakin'}</summary><ul class="rapor">${L.map(s=>`<li>${esc(s)}</li>`).join('')||'<li>Sakin bir ay.</li>'}</ul></details>`}).join('')}
 /* akan zamanda sessiz ayın küçük haberi */
@@ -2374,6 +2381,16 @@ function elHTML(){const D=G.deste,b=G.ben;if(!D)return'';
   P.querySelectorAll('[data-odul]').forEach(b=>b.onclick=()=>{const i=+b.dataset.odul;kartOdulAl(i);if(i>=0)toast('Kart destene eklendi.');ciz()})}}
 {const _f=ustCiz;ustCiz=function(){_f();const t=document.querySelector('#sekme [data-s="eylem"]');if(t){t.classList.toggle('rozet',!!(G.deste&&G.deste.odul))}}}
 
+/* ilk-kez ipucu: Elin sekmesi ilk açıldığında; ilk kart oynanınca kaybolur (kayıttan ayrı: tg_ilkEl) */
+const ilkEl=()=>{try{return!localStorage.getItem('tg_ilkEl')}catch(e){return false}};
+{const _f=elHTML;elHTML=function(){const o=_f();if(!ilkEl()||!G.deste)return o;
+  return`<div class="kart ipucu ilkEl"><h3>${ic('open-book')} İlk elin</h3><ul class="rapor">
+   <li>Bir kart oynamak 1 eylem puanı ister (sol üst köşedeki sayı). <b>0</b> yazanlar bedavadır.</li>
+   <li>Bazı kartlar ötekini güçlendirir: önce <b>Ziyafet</b>, sonra <b>Görüş</b>; önce <b>Fısıltı</b> ya da <b>Söylenti</b>, sonra Gündem'de <b>İkna</b>.</li>
+   <li>Ay bitince oynamadığın kartlar atığa gider ve yeni bir el çekersin. Gece yalnız <b>mor</b> gölge kartları oynanır.</li></ul>
+   <p class="alt">Bir kart oynayınca bu not kaybolur.</p></div>`+o}}
+{const _f=kartOyna;kartOyna=function(i,h){const r=_f(i,h);if(r)try{localStorage.setItem('tg_ilkEl','1')}catch(e){}return r}}
+
 /* =============== 0.7 başlangıç: tam ekran sahne + adım adım hane kurulumu ===============
    Başlık ekranı (Devam et / Haneni kur / Hızlı başla) ve altı adımlı kurulum: Hane, Arma, Portre, Köken, Koltuk, Dünya.
    Solda canlı önizleme (arma, portre, ad, söz). Seçimler G.ben'e (armaD, soz, koken, ozellik, ten, sac, stil, sakal, yas)
@@ -2384,6 +2401,7 @@ const KALKAN=[['Klasik','M6 4H94V52C94 84 72 104 50 116C28 104 6 84 6 52Z'],['Yu
 const BOLME=[['Düz',''],['Dikey','M50 0H100V120H50Z'],['Yatay','M0 60H100V120H0Z'],['Çapraz','M0 0H100V120Z'],['Kuşak','M0 44H100V76H0Z'],['Ok','M0 120L50 52 100 120Z'],['Dörtlü','M50 0H100V60H50ZM0 60H50V120H0Z']];
 const ARMA_RENK=[['Kızıl','#9a2a2a'],['Lacivert','#284a86'],['Yeşil','#2f6a3c'],['Mor','#5d3a78'],['Kara','#23201f'],['Kiremit','#a4552c'],['Altın','#d2a640'],['Gümüş','#dcd8cc']];
 const ARMA_MADEN=[['Altın','#ecc75e'],['Gümüş','#eeede6'],['Kara','#1d1a18'],['Kızıl','#a82e2a']];
+const FIGUR_AD={lion:'Aslan','eagle-emblem':'Kartal','stag-head':'Geyik','wolf-head':'Kurt','bear-head':'Ayı',boar:'Yaban domuzu',raven:'Kuzgun','fox-head':'Tilki',ram:'Koç',bull:'Boğa','horse-head':'At',swan:'Kuğu',owl:'Baykuş','griffin-symbol':'Grifon',unicorn:'Tek boynuzlu at','dragon-head':'Ejder',rose:'Gül',oak:'Meşe',key:'Anahtar','tower-flag':'Kule',anchor:'Çapa',sun:'Güneş',moon:'Ay',crown:'Taç'};
 const ARMA_FIGUR=['lion','eagle-emblem','stag-head','wolf-head','bear-head','boar','raven','fox-head','ram','bull','horse-head','swan','owl','griffin-symbol','unicorn','dragon-head','rose','oak','key','tower-flag','anchor','sun','moon','crown'];
 const KOKEN={
   soylu:{ad:'Eski soylu',i:'family-tree',d:'Adın eskidir, kesen incedir.',e:'Şöhret +10, hanelerin desteği +8, altın −60',k:'soyKutugu',
@@ -2463,7 +2481,7 @@ function adimHTML(){const a=GI.armaD;
     <h4>Bölme</h4><div class="gSecim gKalkan">${BOLME.map((k,i)=>`<button data-bolme="${i}" class="${a.bolme===i?'sec':''}" aria-label="${k[0]}" title="${k[0]}">${armaSvg({...a,bolme:i,figur:''},30)}<small>${k[0]}</small></button>`).join('')}</div>
     <div class="gIkili"><div><h4>Zemin</h4><div class="renkler">${ARMA_RENK.map(([n,r])=>renkBtn('r1',r,a.r1===r,n)).join('')}</div></div>
     <div><h4>İkinci renk</h4><div class="renkler">${ARMA_RENK.map(([n,r])=>renkBtn('r2',r,a.r2===r,n)).join('')}</div></div></div>
-    <h4>Figür</h4><div class="gFigur">${ARMA_FIGUR.map(f=>`<button data-figur="${f}" class="${a.figur===f?'sec':''}" aria-label="${f}">${ic(f)}</button>`).join('')}</div>
+    <h4>Figür</h4><div class="gFigur">${ARMA_FIGUR.map(f=>`<button data-figur="${f}" class="${a.figur===f?'sec':''}" aria-label="${FIGUR_AD[f]}" title="${FIGUR_AD[f]}" aria-pressed="${a.figur===f}">${ic(f)}</button>`).join('')}</div>
     <div class="gIkili"><div><h4>Figür rengi</h4><div class="renkler">${ARMA_MADEN.map(([n,r])=>renkBtn('maden',r,a.maden===r,n)).join('')}</div></div>
     <div><h4>&nbsp;</h4><button class="kucuk" data-zar>${ic('card-random')} Rastgele arma</button></div></div>`;
   case 2:return`<div class="gIkili"><div><h4>Portre</h4><div class="oy">${secBtn('cins',0,!GI.kadin,'','Erkek')}${secBtn('cins',1,GI.kadin,'','Kadın')}</div></div>
@@ -2494,7 +2512,7 @@ function kurHTML(){const son=U.gAdim===ADIM.length-1,A=ADIM[U.gAdim];
    <footer class="gAlt"><button data-geri>← ${U.gAdim?'Geri':'Başlık'}</button><span class="gBos"></span>${son?'':`<button data-ileri>İleri →</button>`}<button class="${son?'ana':'ince'}" data-basla>Konseye gir</button></footer></div>`}
 
 function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
-  I.className=U.gEkran==='kur'?'kur':'baslik';I.innerHTML=U.gEkran==='kur'?kurHTML():baslikHTML(kayit);$('giris').classList.add('on');
+  const yeniEkran=U.gSon!==U.gEkran;U.gSon=U.gEkran;I.className=(U.gEkran==='kur'?'kur':'baslik')+(yeniEkran?' gir':'');I.innerHTML=U.gEkran==='kur'?kurHTML():baslikHTML(kayit);$('giris').classList.add('on');
   const tut=()=>{const v=id=>{const e=$(id);return e?e.value.trim():null};const a=v('gAd'),h=v('gHane'),s=v('gSoz');if(a!=null)GI.ad=a||'Rowan';if(h!=null)GI.hane=h||'Merrow';if(s!=null)GI.soz=s};
   const yenile=()=>{tut();girisGoster()};
   const on=(sel,f)=>I.querySelectorAll(sel).forEach(b=>b.onclick=()=>{tut();f(b);girisGoster()});
@@ -2517,11 +2535,11 @@ function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
   on('[data-zorluk]',b=>{GI.zorluk=b.dataset.zorluk});
   on('[data-krals]',b=>{GI.kralS=b.dataset.krals});
   for(const id of['gAd','gHane','gSoz']){const e=$(id);if(e)e.oninput=()=>{tut();const o=I.querySelector('.gOnizle');if(o)o.outerHTML=onizleHTML()}}
-  const dv=I.querySelector('[data-devam]');if(dv)dv.onclick=()=>{G=kayit;kartGoc();$('giris').classList.remove('on');ciz()};
+  const dv=I.querySelector('[data-devam]');if(dv)dv.onclick=()=>{G=kayit;kartGoc();$('giris').classList.remove('on');U.gSon=null;ciz()};
   I.querySelectorAll('[data-basla]').forEach(b=>b.onclick=()=>{tut();if(GI.ozellik.length<2)GI.ozellik=[...new Set([...GI.ozellik,'kurnaz','hatip'])].slice(0,2);
     const t=new URLSearchParams(location.search).get('tohum');
     yeniOyun({ad:GI.ad,hane:GI.hane,renk:GI.armaD.r1,arma:GI.armaD.figur,koltuk:GI.koltuk,tohum:t?+t:undefined});tempoKur(GI.tempo);kurulum();
-    $('giris').classList.remove('on');U.sekme='gundem';U.gEkran='baslik';U.gAdim=0;ciz();kaydet();
+    $('giris').classList.remove('on');U.sekme='gundem';U.gEkran='baslik';U.gAdim=0;U.gSon=null;ciz();kaydet();
     bilgi('İlk oturum',`<p>Masanın başında kral, çevresinde altı koltuk. Sen <b>${KOLTUK[G.ben.koltuk].ad}</b> koltuğundasın.</p><ul class="rapor"><li><b>Gündem:</b> önergelere oyunu ver, üyeleri ikna et.</li><li><b>Elin:</b> ${G.tempo==='mevsim'?'her mevsim':'her ay'} destenden ${elBoyu()} kart çekersin ve ${G.ben.ep} tanesini oynayabilirsin. Kartlar birbirini besler: Ziyafet görüşmeleri, Fısıltı ve Söylenti iknayı güçlendirir; bulduğun sırlar Şantaj'a dönüşür.</li>${TEMPO[G.tempo].ogret}</ul><p class="alt">Bir portreye dokunursan o kişiyi tanırsın.</p>`)})}
 
 /* oyun içinde arma: üst çubuk ve kendi kartın */
@@ -2530,6 +2548,12 @@ function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
   bilgi(`${esc(b.ad)} ${esc(b.hane)}`,`<div class="olayBas"><div class="portreBuyuk">${armaSvg(armaBen(),70,'arma')}</div><div class="portreBuyuk">${portreKucuk('ben',46)}</div></div>
    ${b.soz?`<p class="gSoz">“${esc(b.soz)}”</p>`:''}<p>${KOLTUK[b.koltuk]?KOLTUK[b.koltuk].ad+'. '+KOLTUK[b.koltuk].d:'Konsey dışı.'}</p>
    <p class="alt">${b.koken&&KOKEN[b.koken]?KOKEN[b.koken].ad+' kökenli':''}${(b.ozellik||[]).length?' · '+b.ozellik.map(o=>OZELLIK[o].ad).join(', '):''}<br>Ordunun sana sadakati ${b.orduSad}. Hane askerin ${b.asker}.</p>`)}}
+
+/* son ekranı: hanenin arması, portresi ve sözü (oyuncunun baştan kurduğu kimlik) */
+{const _f=sonaBak;sonaBak=function(){const r=_f();const h=$('dlgIc')&&$('dlgIc').querySelector('.son h2');
+  if(h&&G&&G.ben&&!$('dlgIc').querySelector('.sonHane')){const b=G.ben;
+    h.insertAdjacentHTML('beforebegin',`<div class="sonHane">${armaSvg(armaBen(),56,'arma')}<div class="sonKim">${portreKucuk('ben',30)}<div><b>${esc(b.ad)} ${esc(b.hane)}</b><small>${KOLTUK[b.koltuk]?KOLTUK[b.koltuk].ad:'Konsey dışı'}${b.koken&&KOKEN[b.koken]?' · '+KOKEN[b.koken].ad:''}</small>${b.soz?`<i>“${esc(b.soz)}”</i>`:''}</div></div></div>`)}
+  return r}}
 
 /* =============== 0.7.1 his ve ses ===============
    Ses: Web Audio ile anında üretilir, dosya yok, ezgiler özgün. SES.on localStorage 'tg_ses' (oyun kaydından ayrı).
@@ -2572,7 +2596,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 {const _f=ikna;ikna=function(m,id){const r=_f(m,id);if(r!==null&&document.body)sfx(r?'evet':'hayir');return r}}
 {const _f=sirKullan;sirKullan=function(...a){const r=_f(...a);sfx('muhur');return r}}
 {const _f=sor;sor=function(o){sfx('sayfa');return _f(o)}}
-{const _f=ayiBitir;ayiBitir=async function(o){if(G&&!G.son)sfx('ay');return _f(o)}}
+{const _f=ayiBitir;ayiBitir=async function(o){if(G&&!G.son)sfx('ay');const T=$('toast');if(T)T.innerHTML='';return _f(o)}}
 {const _f=sonaBak;sonaBak=function(){if(G&&G.son&&!U.sonSes){U.sonSes=1;sfx(['tac','naip','yapici','hizmet','birlik','efendi','ayrilik'].includes(G.son.tur)?'zafer':'kotu')}return _f()}}
 /* kartı tıklanınca kaldır: hedef seçimi gerekmiyorsa hemen, gerekiyorsa pencere açılmadan önce hafifçe */
 {const _f=baglan;baglan=function(){_f();const P=$('pano');

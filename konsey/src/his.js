@@ -39,7 +39,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 {const _f=ikna;ikna=function(m,id){const r=_f(m,id);if(r!==null&&document.body)sfx(r?'evet':'hayir');return r}}
 {const _f=sirKullan;sirKullan=function(...a){const r=_f(...a);sfx('muhur');return r}}
 {const _f=sor;sor=function(o){sfx('sayfa');return _f(o)}}
-{const _f=ayiBitir;ayiBitir=async function(o){if(G&&!G.son)sfx('ay');return _f(o)}}
+{const _f=ayiBitir;ayiBitir=async function(o){if(G&&!G.son)sfx('ay');const T=$('toast');if(T)T.innerHTML='';return _f(o)}}
 {const _f=sonaBak;sonaBak=function(){if(G&&G.son&&!U.sonSes){U.sonSes=1;sfx(['tac','naip','yapici','hizmet','birlik','efendi','ayrilik'].includes(G.son.tur)?'zafer':'kotu')}return _f()}}
 /* kartı tıklanınca kaldır: hedef seçimi gerekmiyorsa hemen, gerekiyorsa pencere açılmadan önce hafifçe */
 {const _f=baglan;baglan=function(){_f();const P=$('pano');

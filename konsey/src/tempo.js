@@ -50,11 +50,12 @@ function donemSonu(o={}){const T=tempo(),parca=[];let olaylar=[],eskiG=null;
   const n=parca.length;
   return{parca,olaylar,n,baslik:T==='mevsim'?`${MEVSIM(G.ay)} başladı`:n>1?`${n} ay geçti · ${tarih()}`:`${tarih()} başladı`}}
 function sessizDonem(D,olaylar,oy){return!olaylar.length&&!G.bayrak.terfi&&!G.son&&!D.parca.some(p=>p.r.some(onemliMi))&&!(G.eskiGundem||[]).some(m=>m.sonuc&&(m.oneren==='ben'||m.oyum))&&(akisHaber(D),true)}
-function mansetHTML(D){const L=[];for(const p of D.parca)for(const s of p.r)if(onemliMi(s)&&L.length<2&&!L.includes(s))L.push(s);if(!L.length)return'';
+function mansetListe(D){const L=[];for(const p of D.parca)for(const s of p.r)if(onemliMi(s)&&L.length<2&&!L.includes(s))L.push(s);return L}
+function mansetHTML(D){const L=mansetListe(D);if(!L.length)return'';
   const ik=s=>/öldü|yas/.test(s)?'candle-light':/savaş|ayaklan|isyan|Draskar|Highmarch|zafer|yenil/i.test(s)?'crossed-swords':/yemin/.test(s)?'raven':/istiyor/.test(s)?'tied-scroll':'scroll-unfurled';
   return`<div class="manset">${L.map(s=>`<div class="mansetOge">${ic(ik(s))}<b>${esc(s.replace(/^\S+ (?=[A-ZÇĞİÖŞÜ])/u,m=>/[\p{L}]/u.test(m)?m:''))}</b></div>`).join('')}</div>`}
-function raporHTML(D,oyVar){const temiz=r=>(oyVar?r.filter(s=>!/^[✔✘] /.test(s)):r);
-  if(D.parca.length===1)return`<ul class="rapor">${temiz(D.parca[0].r).map(s=>`<li>${esc(s)}</li>`).join('')||'<li>Sakin bir ay.</li>'}</ul>`;
+function raporHTML(D,oyVar){const M=new Set(mansetListe(D)),bos=M.size?'':'<li>Sakin bir ay.</li>';const temiz=r=>(oyVar?r.filter(s=>!/^[✔✘] /.test(s)):r).filter(s=>!M.has(s)); // manşetteki haber listede tekrarlanmaz
+  if(D.parca.length===1){const L=temiz(D.parca[0].r);return L.length||bos?`<ul class="rapor">${L.map(s=>`<li>${esc(s)}</li>`).join('')||bos}</ul>`:''}
   return D.parca.map((p,i)=>{const L=temiz(p.r);const son=i===D.parca.length-1;
     return`<details class="ayRapor"${son?' open':''}><summary>${tarih(p.ay)}${L.length?` · ${L.length} haber`:' · sakin'}</summary><ul class="rapor">${L.map(s=>`<li>${esc(s)}</li>`).join('')||'<li>Sakin bir ay.</li>'}</ul></details>`}).join('')}
 /* akan zamanda sessiz ayın küçük haberi */

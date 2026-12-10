@@ -12,7 +12,7 @@ const GAME='file://'+path.resolve(process.env.GAME||path.join(__dirname,'..','..
    const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
    const T=e=>e?e.innerText.replace(/\n{3,}/g,'\n\n').trim():'';
    const giris=$('giris')&&$('giris').classList.contains('on'),dOpen=$('dlgOv')&&$('dlgOv').classList.contains('on');
-   const kok=dOpen?$('dlgIc'):giris?$('girisIc'):document;
+   const kok=dOpen?$('dlgIc'):giris?($('gIc')||$('girisIc')):document;
    const els=[...kok.querySelectorAll('button,[role=button],input,summary,#masa .koltuk')].filter(vis);
    window.__els=els;
    const items=els.map((e,i)=>{let t=(e.getAttribute('aria-label')||e.innerText||e.title||e.value||'').replace(/\s+/g,' ').trim().slice(0,100);
@@ -20,7 +20,7 @@ const GAME='file://'+path.resolve(process.env.GAME||path.join(__dirname,'..','..
      if(e.tagName==='INPUT')t='[yazı alanı: '+(e.closest('label')?.innerText||'').replace(/\s+/g,' ').trim()+' = '+e.value+']';
      return `${i}: ${t}${e.disabled?' (pasif)':''}`});
    const haber=$('akisHaber');
-   return{giris:giris?T($('girisIc')).slice(0,2500):undefined,
+   return{giris:giris?T($('gIc')||$('girisIc')).slice(0,2500):undefined,
      pencere:dOpen?T($('dlgIc')).slice(0,3000):undefined,
      ust:T($('ust')).replace(/\n/g,' · ').slice(0,400),
      masa:dOpen||giris?undefined:T($('ozet')).replace(/\n/g,' · ').slice(0,400),
