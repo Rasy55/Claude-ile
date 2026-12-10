@@ -51,7 +51,7 @@ function komsuAyi(rapor){const d=G.diyar;
     if(!savasta(k)&&k!=='saltmere'&&G.savaslar.length<2&&kom.iliski<-55&&kom.ordu>d.ordu*(1+d.kale*.1)&&R()<.12){savasBaslat(k,'onlar');rapor.push(`⚔ ${kom.ad} savaş ilan etti!`)}
   }
   // kuzey akınları
-  if(!d.haraç&&!savasta('thornwick')&&R()<.1){const z=RI(40,110);d.hazine-=z;d.huzur-=3;G.bayrak.akin=(G.bayrak.akin||0)+1;rapor.push(`Thornwick akıncıları kuzey köylerini yağmaladı (−${z} altın).`)}
+  if(!d.haraç&&!savasta('thornwick')&&R()<.1){const z=RI(40,110);d.hazine-=z;d.huzur-=3;G.bayrak.akin=(G.bayrak.akin||0)+1;G.bayrak.akinAy=G.ay;rapor.push(`Thornwick akıncıları kuzey köylerini yağmaladı (−${z} altın).`)}
   // Saltmere: borç çok büyürse ambargo
   if(d.borc>1400&&R()<.15&&!(G.bayrak.ambargo>G.ay)){G.bayrak.ambargo=G.ay+6;G.komsu.saltmere.iliski-=20;rapor.push('Saltmere borç yüzünden limanlarını Valdren tüccarlarına kapattı (6 ay gelir −120).')}
   // hane sadakati ve isyan

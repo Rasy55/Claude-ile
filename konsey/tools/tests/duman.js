@@ -5,7 +5,7 @@ const MOD=process.argv[2]||'telefon';const OUT=process.env.SHOTS||path.resolve(_
 (async()=>{const b=await chromium.launch();
 const p=await b.newPage(MOD==='telefon'?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:1366,height:860}});
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts|Failed to load resource/.test(m.text()))errs.push(m.text())});
-await p.route(/fonts\./,r=>r.abort());
+await p.route(/fonts\./,r=>r.abort());await p.emulateMedia({reducedMotion:'reduce'});
 await p.goto('file://'+path.resolve(__dirname,'..','..','index.html')+'?tohum=7');await p.evaluate(()=>localStorage.clear());await p.reload();
 const shot=async n=>p.screenshot({path:path.join(OUT,`${MOD}-${n}.png`)});
 await shot('1-giris');

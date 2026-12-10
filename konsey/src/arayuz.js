@@ -3,32 +3,6 @@ const ICONS=/*ICONS*/{};
 const ic=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 512 512" aria-hidden="true">${ICONS[n]||''}</svg>`;
 const $=id=>document.getElementById(id);
 const U={sekme:'gundem'};
-const KADIN=new Set(['brenna','ysolde','sabine','odile','maud','isolde']);
-const SAC=['#2b1d14','#6b4428','#a8743a','#c9b07a','#8a8a8a','#3b2a20'];
-const TEN=['#f0cfae','#d9a77f','#a8724c'];
-const hsh=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)>>>0;
-
-/* portre: kim = kişi nesnesi | 'ben' | 'kral' | varis */
-function portre(kim,r=26,ek=''){
-  let id,renk,kadin,din=false,tac=false,sac,ten,sakal;
-  if(kim==='ben'){const b=G.ben;id='ben';renk=b.renk;kadin=b.kadin;sac=b.sac??1;ten=b.ten??0;sakal=!kadin&&b.sakal}
-  else if(kim==='kral'){id='kral';renk='#7a1f2b';kadin=/Kraliçe/.test(G.kral.ad);tac=true;sac=4;ten=0;sakal=!kadin}
-  else{id=kim.id;renk=kim.hane&&HANELER[kim.hane]?HANELER[kim.hane].r:'#7a1f2b';kadin=KADIN.has(id);din=!!kim.din;tac=['edmund','maud','tobin'].includes(id);sac=kim.sac??hsh(id)%6;ten=hsh(id+'t')%3;sakal=!kadin&&hsh(id)%3===0&&(kim.yas||30)>25}
-  const s=SAC[sac%6],t=TEN[ten%3],cid='pc'+id+Math.round(r);
-  let o=`<defs><clipPath id="${cid}"><circle r="28"/></clipPath></defs><circle r="28" fill="${renk}" opacity=".35"/><g clip-path="url(#${cid})">`;
-  o+=`<path d="M-26 34C-24 15-13 11 0 11S24 15 26 34Z" fill="${renk}"/><path d="M-6 11L0 19 6 11" fill="none" stroke="#0005" stroke-width="2"/>`;
-  o+=`<rect x="-4" y="4" width="8" height="9" fill="${t}"/>`;
-  if(kadin&&!din)o+=`<path d="M-12 -6C-14 6-12 14-9 16L9 16C12 14 14 6 12 -6Z" fill="${s}"/>`;
-  o+=`<ellipse cy="-4" rx="9" ry="11" fill="${t}"/>`;
-  o+=`<circle cx="-3.4" cy="-5" r="1.1" fill="#2a1d14"/><circle cx="3.4" cy="-5" r="1.1" fill="#2a1d14"/><path d="M-2.5 2.5Q0 4 2.5 2.5" stroke="#8a4b3a" stroke-width="1" fill="none"/>`;
-  if(din)o+=`<path d="M-14 16C-15 0-12-16 0-17S15 0 14 16L9 16C10 4 8-8 0-8S-10 4-9 16Z" fill="#4a3f5c"/>`;
-  else if(kadin)o+=`<path d="M-10-6C-10-15-5-17 0-17S10-15 10-6C7-12 3-12 0-11-3-12-7-12-10-6Z" fill="${s}"/>`;
-  else o+=`<path d="M-9.5-5C-10-14-5-16 0-16S10-14 9.5-5C8-10 4-11 0-11S-8-10-9.5-5Z" fill="${s}"/>`;
-  if(sakal)o+=`<path d="M-8 0C-8 9-4 12 0 12S8 9 8 0C6 4 3 5 0 5S-6 4-8 0Z" fill="${s}"/>`;
-  if(tac)o+=`<path d="M-9-14L-9-21-5-17 0-23 5-17 9-21 9-14Z" fill="#e3b54a" stroke="#8a6a1c" stroke-width=".6"/>`;
-  o+=`</g><circle r="28" fill="none" class="cerceve" stroke="${ek==='ben'?'#f0cf7e':'#00000066'}" stroke-width="${ek==='ben'?3:1.5}"/>`;
-  return`<g transform="scale(${r/28})">${o}</g>`}
-const portreKucuk=(kim,r=15)=>`<svg width="${r*2+2}" height="${r*2+2}" viewBox="${-r-1} ${-r-1} ${r*2+2} ${r*2+2}" aria-hidden="true">${portre(kim,r,kim==='ben'?'ben':'')}</svg>`;
 
 /* konsey masası */
 /* konsey salonu çizimi: salon.js */
@@ -65,7 +39,8 @@ function onergeHTML(m){const say={evet:0,hayır:0,kararsız:0};
       `<button class="kucuk" data-soz="${m.id}|${id}" ${m.oyum?'':'disabled'}>Söz ver</button>`;
     return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}<small>${koltukAd(id)} · ilişki ${Math.round(p.iliski)}${G.ben.koltuk==='gozcu'?` · eğilim ${Math.round(e)}`:''}</small></div><div class="lobi"><span class="egilim ${ea}">${ea==='evet'?'✓ ':ea==='hayır'?'✗ ':'? '}${ea}</span>${lob}</div></div>`}).join('');
   const kimOn=m.oneren==='ben'?'Senin önergen':m.oneren==='kral'?`${G.kral.ad} önerdi`:`${esc(kimAd(m.oneren))} önerdi`;
-  return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}"><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
+  const mr=m.oneren==='ben'?G.ben.renk:m.oneren==='kral'?'#7a1f2b':(HANELER[(G.kisi[m.oneren]||{}).hane]||{}).r||'#7a1f2b';
+  return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}"><span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
     <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?' · <span class="etiket">kral karşı çıkabilir</span>':''}</div>
     <div>${esc(onDetay(m))}</div>
     <div class="uyeler">${satirlar}</div>
@@ -88,7 +63,7 @@ function eylemHTML(){const b=G.ben;const s=darbeSartlari();
 const cubuk=(v,m=100,c='')=>`<div class="cubuk ${c}"><i style="width:${kis(v/m*100,0,100)}%"></i></div>`;
 function diyarHTML(){const d=G.diyar,h=hazineAkisi(),k=G.kral;
   const st=[['Hazine',`${f0(d.hazine)} (${h.net>=0?'+':''}${f0(h.net)}/ay)`],...(d.hazine>1000?[['Saray masrafı',`${f0((d.hazine-1000)*.1)}/ay`]]:[]),['Saltmere borcu',f0(d.borc)],['Ordu gücü',f0(d.ordu)],['Vergi','%'+Math.round(d.vergi*100)],['Sınır kaleleri',d.kale+'/3']];
-  let o=`<div class="kart"><h3>${ic('castle')} Valdren</h3><div class="tablo">${st.map(([a,b])=>`<div class="satir"><span class="lb">${a}</span><b>${b}</b></div>`).join('')}
+  let o=`<div class="kart haritaKart">${haritaCiz()}</div><div class="kart"><h3>${ic('castle')} Valdren</h3><div class="tablo">${st.map(([a,b])=>`<div class="satir"><span class="lb">${a}</span><b>${b}</b></div>`).join('')}
     <div class="satir"><span class="lb">Huzur</span><b>${Math.round(d.huzur)}</b></div>${cubuk(d.huzur)}<div class="satir"><span class="lb">İnanç</span><b>${Math.round(d.inanc)}</b></div>${cubuk(d.inanc)}</div></div>`;
   o+=`<div class="kart"><h3>${ic('throne-king')} Hanedan</h3><div class="uye">${portreKucuk('kral')}<div class="ad">${esc(k.ad)}<small>${k.yas} yaşında · sağlık ${Math.round(k.saglik)}</small></div><div>${cubuk(k.saglik)}</div></div>
     ${G.varisler.map((v,i)=>`<div class="uye">${portreKucuk(v)}<div class="ad">${esc(v.ad)}${v.sag?'':' (öldü)'}<small>${v.yas} yaşında · ${esc(v.huy)} · sana ilişkisi ${Math.round(v.iliski)}</small></div><div>${G.ben.destek===v.id?'<span class="etiket">desteklediğin</span>':''}${v.sag&&i===G.varisler.findIndex(x=>x.sag)?' <span class="etiket">sıradaki</span>':''}</div></div>`).join('')}</div>`;
@@ -126,7 +101,7 @@ function baglan(){const P=$('pano');
 
 /* ---- pencereler ---- */
 let _dlgCoz=null;
-function dlg(html){$('dlgIc').innerHTML=html;$('dlgOv').classList.add('on');const f=$('dlgIc').querySelector('button:not(:disabled)');if(f)f.focus()}
+function dlg(html){$('dlgIc').innerHTML=html;const sk=$('dlgIc').querySelector('.sahneKutu');if(sk&&sk!==$('dlgIc').firstElementChild)$('dlgIc').prepend(sk);$('dlgOv').classList.add('on');const f=$('dlgIc').querySelector('button:not(:disabled)');if(f)f.focus()}
 function kapat(){$('dlgOv').classList.remove('on');$('dlgIc').innerHTML=''}
 function onay(b,m){return new Promise(res=>{dlg(`<h2>${esc(b)}</h2><p>${esc(m)}</p><div class="oy"><button class="ana" data-e>Evet</button><button data-h>Vazgeç</button></div>`);
   $('dlgIc').querySelector('[data-e]').onclick=()=>{kapat();res(true)};$('dlgIc').querySelector('[data-h]').onclick=()=>{kapat();res(false)}})}
@@ -134,7 +109,8 @@ function bilgi(b,html,dugme='Tamam'){return new Promise(res=>{dlg(`<h2>${b}</h2>
 /* olay penceresi: o={b,i,m,s:[{t,d,ok,f}]} */
 function sor(o){return new Promise(res=>{
   const s=o.s.map((x,i)=>({...x,dis:x.ok&&!x.ok()}));if(s.every(x=>x.dis))s[s.length-1].dis=false;
-  dlg(`<h2>${esc(o.b)}</h2><div class="olayBas">${ic(o.i,'ic buyuk')}<p>${esc(o.m)}</p></div>${s.map((x,i)=>`<button class="secenek" data-i="${i}" ${x.dis?'disabled':''}><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</button>`).join('')}`);
+  const sh=o.id?olaySahne(o.id):'';
+  dlg(`${sh?`<div class="sahneKutu">${sh}</div>`:''}<h2>${esc(o.b)}</h2><div class="olayBas">${sh?'':ic(o.i,'ic buyuk')}<p>${esc(o.m)}</p></div>${s.map((x,i)=>`<button class="secenek" data-i="${i}" ${x.dis?'disabled':''}><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</button>`).join('')}`);
   $('dlgIc').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{const r=s[+b.dataset.i].f();gunluk(`${o.b}: ${r}`);await bilgi(esc(o.b),`<p>${esc(r)}</p>`);res(r)})})}
 function toast(s){const T=$('toast');while(T.children.length>=2)T.firstChild.remove();const d=document.createElement('div');d.textContent=s;T.appendChild(d);setTimeout(()=>d.remove(),3000)}
 
@@ -154,11 +130,11 @@ async function eylemBaslat(id){const e=EYLEM[id];let h=null;
   const r=eylemYap(id,h);if(r)toast(r);ciz()}
 
 function kisiGoster(id){
-  if(id==='kral'){bilgi(esc(G.kral.ad),`<div class="olayBas">${portreKucuk('kral',30)}<p>${G.kral.yas} yaşında. Sağlığı ${Math.round(G.kral.saglik)}/100. Sana bakışı: kralın gözü ${Math.round(G.ben.goz)}.</p></div>`);return}
-  if(id==='ben'){const b=G.ben;bilgi(`${esc(b.ad)} ${esc(b.hane)}`,`<div class="olayBas">${portreKucuk('ben',30)}<p>${KOLTUK[b.koltuk].ad}. ${KOLTUK[b.koltuk].d}<br>Ordunun sana sadakati ${b.orduSad}. Hane askerin ${b.asker}.</p></div>`);return}
+  if(id==='kral'){bilgi(esc(G.kral.ad),`<div class="olayBas">${`<div class="portreBuyuk">${portreKucuk('kral',46)}</div>`}<p>${G.kral.yas} yaşında. Sağlığı ${Math.round(G.kral.saglik)}/100. Sana bakışı: kralın gözü ${Math.round(G.ben.goz)}.</p></div>`);return}
+  if(id==='ben'){const b=G.ben;bilgi(`${esc(b.ad)} ${esc(b.hane)}`,`<div class="olayBas">${`<div class="portreBuyuk">${portreKucuk('ben',46)}</div>`}<p>${KOLTUK[b.koltuk].ad}. ${KOLTUK[b.koltuk].d}<br>Ordunun sana sadakati ${b.orduSad}. Hane askerin ${b.asker}.</p></div>`);return}
   const p=G.kisi[id];if(!p)return;const sz=v=>v>70?'çok yüksek':v>55?'yüksek':v>40?'orta':'düşük';
   const sr=G.ben.sirlar.filter(s=>s.kim===id).map(s=>SIR[s.tur].ad).join(', ');
-  bilgi(esc(p.ad),`<div class="olayBas">${portreKucuk(p,30)}<div><b>${koltukAd(id)||'Konsey dışı'}</b> · ${HANELER[p.hane].ad} hanesi · ${p.yas} yaşında<br>${HIZIP[p.hizip].ad}<br><span class="alt">Hırs ${sz(p.hirs)} · krala sadakat ${sz(p.sadakat)} · açgözlülük ${sz(p.acgoz)} · zekâ ${sz(p.zeka)}</span></div></div>
+  bilgi(esc(p.ad),`<div class="olayBas">${`<div class="portreBuyuk">${portreKucuk(p,46)}</div>`}<div><b>${koltukAd(id)||'Konsey dışı'}</b> · ${HANELER[p.hane].ad} hanesi · ${p.yas} yaşında<br>${HIZIP[p.hizip].ad}<br><span class="alt">Hırs ${sz(p.hirs)} · krala sadakat ${sz(p.sadakat)} · açgözlülük ${sz(p.acgoz)} · zekâ ${sz(p.zeka)}</span></div></div>
    <div class="satir"><span class="lb">Sana ilişkisi</span><b>${Math.round(p.iliski)}</b></div>${p.kin>10?`<div class="satir"><span class="lb">Kin</span><b>${Math.round(p.kin)}</b></div>`:''}
    <div class="satir"><span class="lb">Rakibi</span><b>${p.rakip?esc(kimAd(p.rakip)):'—'}</b></div>${sr?`<div class="satir"><span class="lb">Bildiğin sırlar</span><b>${sr}</b></div>`:''}`)}
 
@@ -167,19 +143,28 @@ let _mesgul=false;
 async function ayiBitir(){if(_mesgul||!G||G.son)return;_mesgul=true;
   try{const rapor=aySonu();const olaylar=G.son?[]:olaySec();
     ciz();
-    await bilgi(`${tarih()} başladı`,`<ul class="rapor">${rapor.map(s=>`<li>${esc(s)}</li>`).join('')||'<li>Sakin bir ay.</li>'}</ul>`);
+    const oy=oySayimHTML(),r2=oy?rapor.filter(s=>!/^[✔✘] /.test(s)):rapor;
+    await bilgi(`${tarih()} başladı`,`<div class="sahneKutu ince">${aySerit()}</div>${oy}<ul class="rapor">${r2.map(s=>`<li>${esc(s)}</li>`).join('')||'<li>Sakin bir ay.</li>'}</ul>`);
     if(G.bayrak.terfi){const k=G.bayrak.terfi;G.bayrak.terfi=null;await bilgi('Yükseliş!',`<div class="olayBas">${ic(KOLTUK[k].i,'ic buyuk')}<p>Kral seni <b>${KOLTUK[k].ad}</b> olarak atadı. ${KOLTUK[k].d}</p></div>`)}
     for(const o of olaylar){if(G.son)break;await sor(o)}
     sonKontrol([]);kaydet();ciz();sonaBak()}finally{_mesgul=false}}
+/* ay sonu oylama sayımı: oylar tek tek düşer, sonunda mühür basılır */
+function oySayimHTML(){const L=(G.eskiGundem||[]).filter(m=>m.sonuc);if(!L.length)return'';
+  return`<div class="sayim">${L.map(m=>{const r=m.sonuc,ids=Object.keys(r.oylar);
+    const pip=ids.map((id,i)=>{const o=r.oylar[id],kim=id==='ben'?'ben':G.kisi[id];if(!kim)return'';
+      return`<span class="oyPip ${o==='evet'?'e':o==='hayir'?'h':'c'}" style="--i:${i}" title="${esc(kimAd(id))}: ${o==='evet'?'evet':o==='hayir'?'hayır':'çekimser'}">${portreKucuk(kim,11)}<i>${o==='evet'?'✓':o==='hayir'?'✗':'–'}</i></span>`}).join('');
+    const [mt,rk]=r.veto?['Veto','#5a2a6a']:r.gecti?['Kabul','#2f6a3a']:['Ret','#8a2a24'];
+    return`<div class="sayimSatir"><div class="sayimSol"><b>${esc(onBaslik(m))}</b><div class="pipler">${pip}</div><small class="alt">${r.ev} evet · ${r.ha} hayır · ${r.veto?'kral veto etti':r.gecti?'kabul edildi':'reddedildi'}</small></div><div class="damga" style="--g:${ids.length*110+150}ms">${muhurSvg(mt,rk)}</div></div>`}).join('')}</div>`}
 function sonaBak(){if(!G.son)return;const s=G.son;const iyi=['tac','naip','yapici','hizmet'].includes(s.tur);
   try{localStorage.removeItem(KAYIT)}catch(e){}
-  dlg(`<div class="son"><h2>${esc(s.baslik)}</h2>${ic(iyi?'crown':'skull-crossed-bones','ic buyuk')}<p>${esc(s.m)}</p><p class="alt">${tarih()} · ${G.ay} ay sürdü</p><div class="puan">${f0(puan())} puan</div><div class="oy" style="justify-content:center"><button class="ana" data-yeni>Yeni oyun</button></div></div>`);
+  const sh=sonSahne(s.tur);
+  dlg(`<div class="son">${sh?`<div class="sahneKutu">${sh}</div>`:ic(iyi?'crown':'skull-crossed-bones','ic buyuk')}<h2>${esc(s.baslik)}</h2><p>${esc(s.m)}</p><p class="alt">${tarih()} · ${G.ay} ay sürdü</p><div class="puan">${f0(puan())} puan</div><div class="oy" style="justify-content:center"><button class="ana" data-yeni>Yeni oyun</button></div></div>`);
   $('dlgIc').querySelector('[data-yeni]').onclick=()=>{kapat();girisGoster()}}
 
 /* ---- giriş ---- */
 const GI={ad:'Rowan',hane:'Merrow',renk:RENKLER[0],arma:ARMALAR[0],koltuk:'hazinedar',kadin:false};
 function girisGoster(){const kayit=yukle();
-  $('girisIc').innerHTML=`<div class="giris"><h1>Taç ve Gölge</h1><p class="slogan">Valdren Krallığı'nın konsey masasında bir koltuk. Gerisi senin elinde.</p>
+  $('girisIc').innerHTML=`<div class="giris"><div class="sahneKutu">${girisSahne()}</div><h1>Taç ve Gölge</h1><p class="slogan">Valdren Krallığı'nın konsey masasında bir koltuk. Gerisi senin elinde.</p>
   <p>Yaşlı Kral Aldric III'ün sağlığı bozuluyor, varisler birbirine benzemiyor, güneyde Carrow ordusu bekliyor. Konseye giren küçük bir hanenin reisisin. Oylar, sırlar ve savaşlarla yüksel. Belki Mühürdar, belki naip, belki de kral olursun.</p>
   ${kayit?`<div class="oy" style="margin:10px 0"><button class="ana" data-devam>Devam et: ${esc(kayit.ben.ad)}, ${tarih(kayit.ay)}</button></div>`:''}
   <h3 style="margin-top:12px">Hanen</h3>

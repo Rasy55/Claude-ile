@@ -84,4 +84,4 @@ function olaySec(){const out=[];
     const ad=OLAY.filter(o=>!o.zorunlu&&!out.includes(o)).map(o=>[o,o.w()||0]).filter(x=>x[1]>0);
     const top=ad.reduce((s,x)=>s+x[1],0);if(!top)break;let r=R()*top,sec=null;for(const [o,w] of ad){r-=w;if(r<=0){sec=o;break}}
     if(!sec)sec=ad[ad.length-1][0];out.push(sec);n++}
-  return out.map(o=>{G.bayrak['o_'+o.id]=G.ay;return o.run()})}
+  return out.map(o=>{G.bayrak['o_'+o.id]=G.ay;return{...o.run(),id:o.id}})}

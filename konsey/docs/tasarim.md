@@ -14,9 +14,10 @@ Krallığın konseyine giren bir hane reisi olarak entrika, oylama, savaş ve ve
 - Bütün çizimler koddan (SVG) yapılır; dosya yüklenmez.
 - **Sıra:**
   1. Konsey salonu: yapıldı, 0.2.
-  2. Portreler: yaş, kıyafet, ruh hali.
-  3. Olay ve son sahneleri.
-  4. Diyar haritası.
+  2. Portreler: yaş, kıyafet, ruh hali. Yapıldı, 0.3.
+  3. Olay ve son sahneleri: yapıldı, 0.3. Üslup "gölge oyunu": insanlar ışığa karşı kara siluet, yalnız ışık ve değerli ayrıntılar (taç, mühür, alev) renkli. Oyunun adındaki "gölge"ye bağlanır.
+  4. Diyar haritası: yapıldı, 0.3. Elle mürekkeplenmiş parşömen; koyu arayüzdeki tek açık renkli yüzey.
+  5. Arayüz cilası: yapıldı, 0.3. Süs yalnız bilgi taşıdığında: önergenin mührü önerenin hanesinin rengindedir, oylama sonucu mühürle basılır.
 - Sahnenin her parçası mümkünse oyunun durumunu gösterir:
   - mevsim
   - konseydeki haneler
