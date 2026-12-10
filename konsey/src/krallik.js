@@ -107,6 +107,7 @@ function gorusmeOlay(k,harca=true){const kr=G.komsu[k],h=G.hizmet,b=G.ben,H=HIRS
   if(!kr.bagli)return{b:kr.ad,i:kr.i,m:`${kr.huk.ad} artık Yüce Taç'a bağlı değil; elçin kapıdan çevrildi.`,s:[{t:'Geri dön',d:'',f:()=>'Görüşme olmadı.'}]};
   if(h&&h.k===k){
     s.push({t:'Konsey haberlerini aktar',d:`Güven +8, hırsları ilerler.${h.tur==='gizli'?' Şüphe +3.':''}`,f:ep(raporVer)});
+    b.sirlar.slice(0,3).forEach((x,i)=>{const p=G.kisi[x.kim];s.splice(1+i,0,{t:`Sır ver: ${p?p.ad:'bir üye'} (${SIR[x.tur].ad.toLowerCase()})`,d:`Sır elinden çıkar. Güven +12, hırsları ilerler.${h.istek&&h.istek.tip==='sir'?' İsteği yerine gelir: +50 altın.':''}`,f:ep(()=>sirVer(b.sirlar.indexOf(x)))})});
     if(h.tur==='gizli')s.push({t:'Açığa çık',d:'Açık hizmete geç: şüphe −12, kralın gözü −12. Konseydeki adamları sana ısınır.',f:ep(acigaCik)});
     s.push({t:'Hizmetten ayrıl',d:h.tur==='gizli'&&h.guven<45?'Güvenleri düşük: mektuplarını sızdırabilirler.':'İlişki −30.',f:ep(()=>hizmetiBirak())});
   }else{
@@ -133,7 +134,7 @@ function istekKur(){const h=G.hizmet;if(!h||h.istek||G.ay-h.sonIstek<3||R()>.55)
   const ot=HIRS_ONERGE[kr.hirs];if(ONERGE[ot]&&ONERGE[ot].uygun({})&&!G.gundem.some(m=>m.tip===ot)){h.istek={tip:'onerge',onerge:ot,son:G.ay+2};return}
   h.istek={tip:'sir',son:G.ay+3}}
 const istekMetni=i=>{if(!i)return'';const m=i.mid&&G.gundem.find(x=>x.id===i.mid);
-  return i.tip==='oy'?`Bu ay “${m?onBaslik(m):'önerge'}” için ${i.yon==='evet'?'evet':'hayır'} oyu ver.`:i.tip==='onerge'?`${tarih(i.son)} sonuna kadar “${ONERGE[i.onerge].b({})}” önergesini ver.`:`${tarih(i.son)} sonuna kadar bir konsey üyesinin sırrını ver.`};
+  return i.tip==='oy'?`Bu ay “${m?onBaslik(m):'önerge'}” için ${i.yon==='evet'?'evet':'hayır'} oyu ver.`:i.tip==='onerge'?`${tarih(i.son)} sonuna kadar “${ONERGE[i.onerge].b({})}” önergesini ver.`:`${tarih(i.son)} sonuna kadar bir konsey üyesinin sırrını ver (Krallıklar sekmesinde efendinle görüş).`};
 function istekKontrol(rapor){const h=G.hizmet;if(!h||!h.istek)return;const i=h.istek,kr=G.komsu[h.k];let ok=null;
   const gd=G.eskiGundem||[];
   if(i.tip==='oy'){const m=gd.find(x=>x.id===i.mid);ok=!!m&&(m.oyum||'cekimser')===i.yon;if(!m)ok=null}
@@ -155,9 +156,9 @@ Object.assign(ONERGE,{
     eg:p=>kEg('thornwick')(p)+(hz(p,'baris')?15:0)+((G.bayrak.akin||0)>0?10:0),kral:0,uy:()=>{const t=G.komsu.thornwick;t.ozerk=1;t.iliski=kis(t.iliski+15,-100,100);ilerle('thornwick',25)}},
   toprak_ver:{yetki:KOLTUKLAR,krallik:'carrow',uygun:()=>kAday('carrow'),b:()=>'Nehir kalelerinden birini Carrow\'a bırak',d:()=>'Carrow\'un toprak hırsı ilerler (+30), bağlılığı artar. Huzur −4, Pell hanesi küser.',
     eg:p=>kEg('carrow')(p)+(hz(p,'baris')?10:0)+(p.hane==='pell'?-40:0),kral:-1,uy:()=>{ilerle('carrow',30);const c=G.komsu.carrow;c.iliski=kis(c.iliski+12,-100,100);G.diyar.huzur-=4;if(G.haneler.pell)G.haneler.pell.sadakat-=12}},
-  muafiyet:{yetki:KOLTUKLAR,krallik:'saltmere',uygun:()=>kAday('saltmere')&&!G.komsu.saltmere.muaf,b:()=>'Saltmere tüccarlarına vergi muafiyeti',d:()=>'Taç\'ın geliri ayda −40; Saltmere\'nin ticaret hırsı ilerler (+25), bağlılığı artar.',
+  muafiyet:{yetki:KOLTUKLAR,krallik:'saltmere',uygun:()=>kAday('saltmere')&&!G.komsu.saltmere.muaf,b:()=>'Saltmere tüccarlarına vergi muafiyeti',d:()=>'Taç\'ın geliri ayda −40; Saltmere\'in ticaret hırsı ilerler (+25), bağlılığı artar.',
     eg:p=>kEg('saltmere')(p)+(p.acgoz>65?8:0)-(G.diyar.hazine<500?20:0),kral:0,uy:()=>{const s=G.komsu.saltmere;s.muaf=1;s.iliski=kis(s.iliski+10,-100,100);ilerle('saltmere',25)}},
-  sefer:{yetki:KOLTUKLAR,krallik:'dunmere',uygun:()=>!savasta('draskar')&&bagliMi('dunmere')&&!G.komsu.dunmere.tamam&&G.savaslar.length<2&&!((G.bayrak.seferAy??-99)>G.ay-24),b:()=>'Draskar\'a karşı büyük sefer',d:()=>`Draskar ile savaş başlar; Dunmere askeri yanımızda (ordu +20). Dunmere\'nin hırsı ilerler (+10). Draskar ordusu ≈${f0(G.komsu.draskar.ordu)}.`,
+  sefer:{yetki:KOLTUKLAR,krallik:'dunmere',uygun:()=>!savasta('draskar')&&bagliMi('dunmere')&&!G.komsu.dunmere.tamam&&G.savaslar.length<2&&!((G.bayrak.seferAy??-99)>G.ay-24),b:()=>'Draskar\'a karşı büyük sefer',d:()=>`Draskar ile savaş başlar; Dunmere askeri yanımızda (ordu +20). Dunmere\'in hırsı ilerler (+10). Draskar ordusu ≈${f0(G.komsu.draskar.ordu)}.`,
     eg:p=>kEg('dunmere')(p)+(hz(p,'savas')?30:0)+(hz(p,'baris')?-25:0)+Math.min(1,G.diyar.ordu/Math.max(1,G.komsu.draskar.ordu)-1)*30,kral:0,uy:()=>{savasBaslat('draskar','biz');G.diyar.ordu+=20;G.bayrak.seferAy=G.ay;ilerle('dunmere',10)}},
   danisman:{yetki:KOLTUKLAR,krallik:'ashcombe',uygun:()=>kAday('ashcombe')&&!G.komsu.ashcombe.danisman,b:()=>'Ashcombe\'a konseyde danışman sandalyesi',d:()=>'Ashcombe\'un bir kâtibi her toplantıda bulunur. Ashcombe\'un hırsı ilerler (+30); Mühürdar gölgelenir.',
     eg:p=>kEg('ashcombe')(p)+(p.koltuk==='muhurdar'?-30:0),kral:0,uy:()=>{G.komsu.ashcombe.danisman=1;ilerle('ashcombe',30)}},

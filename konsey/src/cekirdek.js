@@ -85,6 +85,7 @@ function aySonu(){
   hizmetAyi(rapor);
   // oyuncu
   b.nufuz=Math.min(30,b.nufuz+nufuzGeliri());
+  if(b.koltuk)b.altin+=benMuhurdar()?20:12; // koltuk ödeneği
   b.suphe=kis(b.suphe-1.5,0,100);
   b.goz=kis(b.goz+(50-b.goz)*.02,0,100);
   for(const p of Object.values(G.kisi)){p.iliski*=.98;p.kin=Math.max(0,p.kin-.5)}

@@ -35,7 +35,7 @@ function geceyeGec(sessiz){if(!G||G.son||G.gece)return;G.gece=1;G.ben.ep+=1;
   return`<div class="kart geceNot"><h3>${ic('moon')} Oylar mühürlendi</h3><p class="alt">Gece oldu; oylar ay sonunda sayılacak. Bu saatten sonra kimse ikna edilemez.</p></div>`+o}}
 
 /* ---- dönem sonu: tempoya göre bir ya da birkaç ay ---- */
-const ONEMLI_RE=/öldü|ayaklan|isyan|savaş|tahta|tahtı|kopt|bağımsız|Draskar|yemin|terfi|atadı|sürgün|azled|idam|veliaht|bir şey istiyor|Highmarch|düştü|zafer|yenil/i;
+const ONEMLI_RE=/öldü|ayaklan|isyan|savaş|tahta|tahtı|kopt|bağımsız|Draskar|yemin|terfi|atadı|sürgün|azled|idam|veliaht|bir şey istiyor|isteğini yerine getirmedin|bağını kopardı|Highmarch|düştü|zafer|yenil/i;
 const onemliMi=s=>!/^[✔✘] /.test(s)&&(ONEMLI_RE.test(s)||(typeof HIKAYE_ONEMLI!=='undefined'&&HIKAYE_ONEMLI.test(s)));
 function donemSonu(o={}){const T=tempo(),parca=[];let olaylar=[],eskiG=null;
   const max=T==='mevsim'?3:o.hizli?6:1;

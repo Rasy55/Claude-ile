@@ -211,7 +211,10 @@ button:active:not(:disabled){transform:translateY(1px)}
 #akisHaber.on{opacity:1;transform:none}
 #akisHaber ul{margin:4px 0 0;padding-left:16px}
 @media(max-width:640px){#akis{order:3;margin-left:0}.akisCubuk{width:70px}#akisHaber{left:8px;right:8px;bottom:96px;max-width:none}}
+.onerge.sanaKarsi{border-color:#c0503f;box-shadow:0 0 0 1px #c0503f66,0 0 18px #c0503f33}
+.karsiSerit{margin:-4px 0 8px;padding:5px 10px;border-radius:6px;background:#5a1f1a;color:#ffd6cc;font-weight:600;font-size:.88rem}
+.ipucuSatir{margin:6px 0 2px;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .onMuhur::before{content:'';position:absolute;left:6px;top:16px;width:12px;height:16px;background:var(--r);filter:brightness(.7);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:-1}
 .onMuhur::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid #0004;box-shadow:inset 1px 1px 0 #fff3}
-@media(max-width:640px){.haritaKart{overflow-x:auto}.harita{min-width:560px}}
+@media(max-width:640px){.haritaKart{overflow-x:auto}.harita{min-width:560px}.haritaKart::before{content:"← Haritayı yana kaydır →";display:block;position:sticky;left:0;text-align:center;font-size:.8rem;color:var(--muted,#b9a881);padding:2px 0 6px}}

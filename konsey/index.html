@@ -221,10 +221,13 @@ button:active:not(:disabled){transform:translateY(1px)}
 #akisHaber.on{opacity:1;transform:none}
 #akisHaber ul{margin:4px 0 0;padding-left:16px}
 @media(max-width:640px){#akis{order:3;margin-left:0}.akisCubuk{width:70px}#akisHaber{left:8px;right:8px;bottom:96px;max-width:none}}
+.onerge.sanaKarsi{border-color:#c0503f;box-shadow:0 0 0 1px #c0503f66,0 0 18px #c0503f33}
+.karsiSerit{margin:-4px 0 8px;padding:5px 10px;border-radius:6px;background:#5a1f1a;color:#ffd6cc;font-weight:600;font-size:.88rem}
+.ipucuSatir{margin:6px 0 2px;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .onMuhur::before{content:'';position:absolute;left:6px;top:16px;width:12px;height:16px;background:var(--r);filter:brightness(.7);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:-1}
 .onMuhur::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid #0004;box-shadow:inset 1px 1px 0 #fff3}
-@media(max-width:640px){.haritaKart{overflow-x:auto}.harita{min-width:560px}}
+@media(max-width:640px){.haritaKart{overflow-x:auto}.harita{min-width:560px}.haritaKart::before{content:"← Haritayı yana kaydır →";display:block;position:sticky;left:0;text-align:center;font-size:.8rem;color:var(--muted,#b9a881);padding:2px 0 6px}}
 
 </style>
 </head>
@@ -263,13 +266,13 @@ button:active:not(:disabled){transform:translateY(1px)}
 
 <script>
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.6.0',KAYIT='tacgolge1',YIL0=412;
+const SURUM='0.6.1',KAYIT='tacgolge1',YIL0=412;
 const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Hazan','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
 /* Konsey koltukları: oyuncu Mühürdar dışındakilerden birini seçer */
 const KOLTUK={
-  muhurdar:{ad:'Mühürdar',i:'wax-seal',sira:0,d:'Kralın sağ eli. Konseye başkanlık eder, gündemi belirler; eşitlikte onun oyu belirler.'},
+  muhurdar:{ad:'Mühürdar',i:'wax-seal',sira:0,d:'Kralın sağ eli. Konseye başkanlık eder, gündemi belirler; eşitlikte onun oyu belirler (azilde eşitlik sanığın lehinedir).'},
   hazinedar:{ad:'Hazinedar',i:'two-coins',sira:1,d:'Hazineyi, vergiyi ve Saltmere borcunu yönetir. Hesap denetimiyle başkalarının zimmetini bulur.',oyna:'Para ve borçla oynayan, sırları defterlerde arayan bir yol.'},
   serdar:{ad:'Serdar',i:'crossed-swords',sira:2,d:'Ordunun başı. Savaşta komutanı ve stratejiyi seçer, askerin sadakatini kazanır.',oyna:'Savaş kazanarak yükselen, gerekirse orduya yaslanan bir yol.'},
   gozcu:{ad:'Gözcübaşı',i:'spy',sira:3,d:'Casus ağının efendisi. Sır avında en güçlüsüdür, komploları önceden sezer.',oyna:'Sırlarla oynayan, herkesi bir şeyle tutan bir yol.'},
@@ -435,6 +438,7 @@ function aySonu(){
   hizmetAyi(rapor);
   // oyuncu
   b.nufuz=Math.min(30,b.nufuz+nufuzGeliri());
+  if(b.koltuk)b.altin+=benMuhurdar()?20:12; // koltuk ödeneği
   b.suphe=kis(b.suphe-1.5,0,100);
   b.goz=kis(b.goz+(50-b.goz)*.02,0,100);
   for(const p of Object.values(G.kisi)){p.iliski*=.98;p.kin=Math.max(0,p.kin-.5)}
@@ -526,7 +530,7 @@ const ONERGE={
     eg:p=>(G.diyar.hazine<300?30:-12)-(G.diyar.borc>800?30:0)+(p.id==='marten'?15:0),kral:0,
     uy:()=>{G.diyar.hazine+=500;G.diyar.borc+=550;G.komsu.saltmere.iliski+=5}},
   borc_ode:{yetki:['hazinedar','muhurdar'],uygun:()=>G.diyar.borc>=200&&G.diyar.hazine>=500,
-    b:()=>'Borcun bir kısmını öde',d:()=>'Saltmere\'ye 400 altın ödenir; faiz azalır, cumhuriyet memnun kalır.',
+    b:()=>'Borcun bir kısmını öde',d:()=>'Saltmere\'e 400 altın ödenir; faiz azalır, Saltmere memnun kalır.',
     eg:p=>(G.diyar.borc>600?15:0)+(G.diyar.hazine>900?15:-15)+(hz(p,'baris')?5:0),kral:0,
     uy:()=>{G.diyar.hazine-=400;G.diyar.borc=Math.max(0,G.diyar.borc-400);G.komsu.saltmere.iliski+=10}},
   asker:{yetki:['serdar','muhurdar'],uygun:()=>G.diyar.hazine>=250&&G.diyar.ordu<150,
@@ -628,11 +632,11 @@ function oylamalar(rapor){
       if(m.tip==='suclama'&&m.h===id)o=id==='ben'?'hayir':'hayir';
       oylar[id]=o;if(o==='evet')ev++;else if(o==='hayir')ha++}
     let gecti=ev>ha;
-    if(ev===ha){const mh=G.koltuk.muhurdar;gecti=oylar[mh]==='evet'}
+    if(ev===ha){const mh=G.koltuk.muhurdar;gecti=m.tip==='suclama'?false:oylar[mh]==='evet'} // azilde eşitlik sanığın lehine
     let veto=false;
     if(gecti&&m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h&&R()<(m.oneren==='ben'&&G.ben.goz>75?.25:.5)){veto=true;gecti=false}
     if(gecti&&ONERGE[m.tip].kral===-1){const vs=benMuhurdar()&&G.ben.goz>70?.3:.7;if(R()<vs){veto=true;gecti=false}}
-    m.sonuc={gecti,ev,ha,veto,oylar};
+    m.sonuc={gecti,ev,ha,veto,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
     else{rapor.push(`✘ ${ad}: ${veto?'kral veto etti':`ret (${ev}–${ha})`}.`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
@@ -653,7 +657,7 @@ function gundemKur(){const d=G.diyar;G.gundem=[];
   const say=G.gundem.length?1:RI(1,2);
   const uy=uyeler().filter(id=>id!=='ben');
   for(let i=0;i<say;i++){const id=pick(uy);const p=G.kisi[id];if(R()>.35+p.hirs/150)continue;
-    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h))G.gundem.push(onergeYap(sec.tip,id,sec))}
+    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h)&&!(G.ay-((G.bayrak.red||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<5))G.gundem.push(onergeYap(sec.tip,id,sec))}
   // oyuncuya karşı suçlama
   for(const id of uy){const p=G.kisi[id];if(p.sirOyuncu>=2&&(p.iliski<-20||p.hirs>75)&&R()<.4&&!G.gundem.some(m=>m.tip==='suclama'&&m.h==='ben')){
     G.gundem.push(onergeYap('suclama',id,{h:'ben',kanit:G.ben.suphe>50?'zimmet':null}));p.sirOyuncu=0;break}}
@@ -667,11 +671,11 @@ function yzSecenek(id){const p=G.kisi[id];const k=p.koltuk;let en=null,ep=-1e9;
 /* azil ve atama */
 function azlet(h,oneren){
   if(h==='ben'){for(const k of KOLTUKLAR)if(G.koltuk[k]==='ben')G.koltuk[k]=null;gunluk('Konsey seni azletti.');return}
-  const p=G.kisi[h];if(!p)return;const k=p.koltuk;p.koltuk=null;p.kin+=oneren==='ben'?60:20;if(oneren==='ben')p.iliski=-80;
+  const p=G.kisi[h];if(!p)return;const k=p.koltuk;p.koltuk=null;p.azilAy=G.ay;p.kin+=oneren==='ben'?60:20;if(oneren==='ben')p.iliski=-80;
   G.koltuk[k]=null;gunluk(`${p.ad} ${KOLTUK[k].ad} koltuğundan azledildi.`);
   atama(k)}
 function atama(k){
-  const b=G.ben;const adaylar=Object.values(G.kisi).filter(p=>p.sag&&!p.koltuk&&(k!=='basrahip'||p.din));
+  const b=G.ben;const adaylar=Object.values(G.kisi).filter(p=>p.sag&&!p.koltuk&&(k!=='basrahip'||p.din)&&!(p.azilAy!=null&&G.ay-p.azilAy<12));
   let en=null,ep=-1e9;
   for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)?15:0)+R()*20;if(s>ep){ep=s;en=p.id}}
   // oyuncu Mühürdarlığa doğal aday; başka koltuğa ancak aday olduysa
@@ -900,6 +904,7 @@ function gorusmeOlay(k,harca=true){const kr=G.komsu[k],h=G.hizmet,b=G.ben,H=HIRS
   if(!kr.bagli)return{b:kr.ad,i:kr.i,m:`${kr.huk.ad} artık Yüce Taç'a bağlı değil; elçin kapıdan çevrildi.`,s:[{t:'Geri dön',d:'',f:()=>'Görüşme olmadı.'}]};
   if(h&&h.k===k){
     s.push({t:'Konsey haberlerini aktar',d:`Güven +8, hırsları ilerler.${h.tur==='gizli'?' Şüphe +3.':''}`,f:ep(raporVer)});
+    b.sirlar.slice(0,3).forEach((x,i)=>{const p=G.kisi[x.kim];s.splice(1+i,0,{t:`Sır ver: ${p?p.ad:'bir üye'} (${SIR[x.tur].ad.toLowerCase()})`,d:`Sır elinden çıkar. Güven +12, hırsları ilerler.${h.istek&&h.istek.tip==='sir'?' İsteği yerine gelir: +50 altın.':''}`,f:ep(()=>sirVer(b.sirlar.indexOf(x)))})});
     if(h.tur==='gizli')s.push({t:'Açığa çık',d:'Açık hizmete geç: şüphe −12, kralın gözü −12. Konseydeki adamları sana ısınır.',f:ep(acigaCik)});
     s.push({t:'Hizmetten ayrıl',d:h.tur==='gizli'&&h.guven<45?'Güvenleri düşük: mektuplarını sızdırabilirler.':'İlişki −30.',f:ep(()=>hizmetiBirak())});
   }else{
@@ -926,7 +931,7 @@ function istekKur(){const h=G.hizmet;if(!h||h.istek||G.ay-h.sonIstek<3||R()>.55)
   const ot=HIRS_ONERGE[kr.hirs];if(ONERGE[ot]&&ONERGE[ot].uygun({})&&!G.gundem.some(m=>m.tip===ot)){h.istek={tip:'onerge',onerge:ot,son:G.ay+2};return}
   h.istek={tip:'sir',son:G.ay+3}}
 const istekMetni=i=>{if(!i)return'';const m=i.mid&&G.gundem.find(x=>x.id===i.mid);
-  return i.tip==='oy'?`Bu ay “${m?onBaslik(m):'önerge'}” için ${i.yon==='evet'?'evet':'hayır'} oyu ver.`:i.tip==='onerge'?`${tarih(i.son)} sonuna kadar “${ONERGE[i.onerge].b({})}” önergesini ver.`:`${tarih(i.son)} sonuna kadar bir konsey üyesinin sırrını ver.`};
+  return i.tip==='oy'?`Bu ay “${m?onBaslik(m):'önerge'}” için ${i.yon==='evet'?'evet':'hayır'} oyu ver.`:i.tip==='onerge'?`${tarih(i.son)} sonuna kadar “${ONERGE[i.onerge].b({})}” önergesini ver.`:`${tarih(i.son)} sonuna kadar bir konsey üyesinin sırrını ver (Krallıklar sekmesinde efendinle görüş).`};
 function istekKontrol(rapor){const h=G.hizmet;if(!h||!h.istek)return;const i=h.istek,kr=G.komsu[h.k];let ok=null;
   const gd=G.eskiGundem||[];
   if(i.tip==='oy'){const m=gd.find(x=>x.id===i.mid);ok=!!m&&(m.oyum||'cekimser')===i.yon;if(!m)ok=null}
@@ -948,9 +953,9 @@ Object.assign(ONERGE,{
     eg:p=>kEg('thornwick')(p)+(hz(p,'baris')?15:0)+((G.bayrak.akin||0)>0?10:0),kral:0,uy:()=>{const t=G.komsu.thornwick;t.ozerk=1;t.iliski=kis(t.iliski+15,-100,100);ilerle('thornwick',25)}},
   toprak_ver:{yetki:KOLTUKLAR,krallik:'carrow',uygun:()=>kAday('carrow'),b:()=>'Nehir kalelerinden birini Carrow\'a bırak',d:()=>'Carrow\'un toprak hırsı ilerler (+30), bağlılığı artar. Huzur −4, Pell hanesi küser.',
     eg:p=>kEg('carrow')(p)+(hz(p,'baris')?10:0)+(p.hane==='pell'?-40:0),kral:-1,uy:()=>{ilerle('carrow',30);const c=G.komsu.carrow;c.iliski=kis(c.iliski+12,-100,100);G.diyar.huzur-=4;if(G.haneler.pell)G.haneler.pell.sadakat-=12}},
-  muafiyet:{yetki:KOLTUKLAR,krallik:'saltmere',uygun:()=>kAday('saltmere')&&!G.komsu.saltmere.muaf,b:()=>'Saltmere tüccarlarına vergi muafiyeti',d:()=>'Taç\'ın geliri ayda −40; Saltmere\'nin ticaret hırsı ilerler (+25), bağlılığı artar.',
+  muafiyet:{yetki:KOLTUKLAR,krallik:'saltmere',uygun:()=>kAday('saltmere')&&!G.komsu.saltmere.muaf,b:()=>'Saltmere tüccarlarına vergi muafiyeti',d:()=>'Taç\'ın geliri ayda −40; Saltmere\'in ticaret hırsı ilerler (+25), bağlılığı artar.',
     eg:p=>kEg('saltmere')(p)+(p.acgoz>65?8:0)-(G.diyar.hazine<500?20:0),kral:0,uy:()=>{const s=G.komsu.saltmere;s.muaf=1;s.iliski=kis(s.iliski+10,-100,100);ilerle('saltmere',25)}},
-  sefer:{yetki:KOLTUKLAR,krallik:'dunmere',uygun:()=>!savasta('draskar')&&bagliMi('dunmere')&&!G.komsu.dunmere.tamam&&G.savaslar.length<2&&!((G.bayrak.seferAy??-99)>G.ay-24),b:()=>'Draskar\'a karşı büyük sefer',d:()=>`Draskar ile savaş başlar; Dunmere askeri yanımızda (ordu +20). Dunmere\'nin hırsı ilerler (+10). Draskar ordusu ≈${f0(G.komsu.draskar.ordu)}.`,
+  sefer:{yetki:KOLTUKLAR,krallik:'dunmere',uygun:()=>!savasta('draskar')&&bagliMi('dunmere')&&!G.komsu.dunmere.tamam&&G.savaslar.length<2&&!((G.bayrak.seferAy??-99)>G.ay-24),b:()=>'Draskar\'a karşı büyük sefer',d:()=>`Draskar ile savaş başlar; Dunmere askeri yanımızda (ordu +20). Dunmere\'in hırsı ilerler (+10). Draskar ordusu ≈${f0(G.komsu.draskar.ordu)}.`,
     eg:p=>kEg('dunmere')(p)+(hz(p,'savas')?30:0)+(hz(p,'baris')?-25:0)+Math.min(1,G.diyar.ordu/Math.max(1,G.komsu.draskar.ordu)-1)*30,kral:0,uy:()=>{savasBaslat('draskar','biz');G.diyar.ordu+=20;G.bayrak.seferAy=G.ay;ilerle('dunmere',10)}},
   danisman:{yetki:KOLTUKLAR,krallik:'ashcombe',uygun:()=>kAday('ashcombe')&&!G.komsu.ashcombe.danisman,b:()=>'Ashcombe\'a konseyde danışman sandalyesi',d:()=>'Ashcombe\'un bir kâtibi her toplantıda bulunur. Ashcombe\'un hırsı ilerler (+30); Mühürdar gölgelenir.',
     eg:p=>kEg('ashcombe')(p)+(p.koltuk==='muhurdar'?-30:0),kral:0,uy:()=>{G.komsu.ashcombe.danisman=1;ilerle('ashcombe',30)}},
@@ -984,7 +989,7 @@ const EYLEM={
     yap:p=>{const v=RI(6,12)+(p.hizip===G.bayrak.hizipim?4:0)+(benMuhurdar()?3:0);iliski(p.id,v);return`${p.ad} ile uzun bir sohbet. İlişki +${v}.`}},
   hediye:{ad:'Hediye',i:'gift-of-knowledge',hedef:'kisi',d:'Pahalı bir armağan: 60 altın. Açgözlüler daha çok sever.',uygun:()=>G.ben.altin>=60,
     yap:p=>{ekle('altin',-60);const v=Math.round(10+p.acgoz/5);iliski(p.id,v);p.kin=Math.max(0,p.kin-8);return`${p.ad} armağanını kabul etti. İlişki +${v}.`}},
-  sirAra:{ad:'Sır ara',i:'spy',hedef:'kisi',d:'Birinin geçmişini kurcala. Başarırsan elinde bir sır olur; yakalanırsan şüphe artar.',
+  sirAra:{ad:'Sır ara',i:'spy',hedef:'kisi',d:'Birinin geçmişini kurcala. Başarırsan elinde bir sır olur; yakalanırsan şüphe artar. Gece yakalanma olasılığı daha düşüktür.',
     sans:p=>sirAvSans(p),uygun:p=>!p||p.sirAday.length>0,
     yap:p=>{if(!p.sirAday.length)return`${p.ad} hakkında bulunacak bir şey kalmadı.`;
       if(R()<sirAvSans(p)){const tur=p.sirAday.splice(RI(0,p.sirAday.length-1),1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Bir sır buldun: ${p.ad} ${SIR[tur].d}.`}
@@ -1680,7 +1685,7 @@ function panoCiz(){
 /* ---- gündem ---- */
 function gundemHTML(){
   if(!G.gundem.length)return`<div class="kart"><h3>${ic('wax-seal')} Gündem boş</h3><p class="alt">Bu ay kimse önerge getirmedi. Sen bir önerge verebilirsin.</p>${onergeDugme()}</div>`;
-  return G.gundem.map(onergeHTML).join('')+`<div class="kart">${onergeDugme()}<p class="alt" style="margin:6px 0 0">Oylama ay sonunda yapılır. Çoğunluk geçirir; eşitlikte Mühürdar'ın oyu belirler.</p></div>`}
+  return G.gundem.map(onergeHTML).join('')+`<div class="kart">${onergeDugme()}<p class="alt" style="margin:6px 0 0">Oylama ay sonunda yapılır. Çoğunluk geçirir; eşitlikte Mühürdar'ın oyu belirler; azil önergelerinde eşitlik sanığın lehinedir.</p></div>`}
 function onergeDugme(){const ok=G.bayrak.onerdi!==G.ay&&G.ben.nufuz>=2;
   return`<button data-onergever ${ok?'':'disabled'}>${ic('quill-ink')} Önerge ver (2 nüfuz)</button>${G.bayrak.onerdi===G.ay?' <span class="alt">Bu ay önerge verdin.</span>':''}`}
 function onergeHTML(m){const say={evet:0,hayır:0,kararsız:0};
@@ -1692,10 +1697,11 @@ function onergeHTML(m){const say={evet:0,hayır:0,kararsız:0};
     return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}<small>${koltukAd(id)} · ilişki ${Math.round(p.iliski)}${G.ben.koltuk==='gozcu'?` · eğilim ${Math.round(e)}`:''}</small></div><div class="lobi"><span class="egilim ${ea}">${ea==='evet'?'✓ ':ea==='hayır'?'✗ ':'? '}${ea}</span>${lob}</div></div>`}).join('');
   const kimOn=m.oneren==='ben'?'Senin önergen':m.oneren==='kral'?`${G.kral.ad} önerdi`:`${esc(kimAd(m.oneren))} önerdi`;
   const mr=m.oneren==='ben'?G.ben.renk:m.oneren==='kral'?'#7a1f2b':(HANELER[(G.kisi[m.oneren]||{}).hane]||{}).r||'#7a1f2b';
-  return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}"><span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
+  const karsi=m.tip==='suclama'&&m.h==='ben';
+  return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}${karsi?' sanaKarsi':''}">${karsi?'<div class="karsiSerit">⚠ Sana karşı: bu önerge geçerse koltuğunu kaybedersin</div>':''}<span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
     <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?' · <span class="etiket">kral karşı çıkabilir</span>':''}</div>
     <div>${esc(onDetay(m))}</div>
-    <div class="uyeler">${satirlar}</div>
+    ${!m.oyum&&!karsi?'<div class="alt ipucuSatir">İkna etmek ya da söz vermek için önce aşağıdan oyunu ver.</div>':''}<div class="uyeler">${satirlar}</div>
     <div class="oy"><b>Senin oyun:</b>${m.tip==='suclama'&&m.h==='ben'?' <span class="alt">Kendi azlinde hayır oyu verirsin.</span>':['evet','hayir','cekimser'].map(o=>`<button class="kucuk ${(m.oyum||'cekimser')===o?'sec':''}" data-oy="${m.id}|${o}">${{evet:'Evet',hayir:'Hayır',cekimser:'Çekimser'}[o]}</button>`).join('')}
     <span class="alt">Tahmin: ${say.evet} evet · ${say.kararsız} kararsız · ${say.hayır} hayır</span></div></div>`}
 
@@ -1953,10 +1959,10 @@ function hikayeAyi(rapor){
 
 /* ---- konsey: iç savaşa son ---- */
 ONERGE.ic_baris={yetki:KOLTUKLAR,uygun:()=>!!(G.icSavas&&G.icSavas.length)&&G.diyar.hazine>=150,
-  b:()=>{const w=G.icSavas[0];return`${G.komsu[w.a].k} ile ${G.komsu[w.b].k} arasında Taç barışı`},
+  b:()=>{const w=(G.icSavas||[])[0];return w?`${G.komsu[w.a].k} ile ${G.komsu[w.b].k} arasında Taç barışı`:'Taç barışı (savaş kendiliğinden bitti)'},
   d:()=>'Hazineden 150 altınla iki krallığa barış dayatılır. İkisinin de Taç\'a bağlılığı +8.',
-  eg:p=>{const w=G.icSavas[0];return 10+(hz(p,'baris')?20:0)+(hz(p,'taht')?10:0)+((p.hane===w.a||p.taraf===w.a)&&w.c>20?-30:0)+((p.hane===w.b||p.taraf===w.b)&&w.c<-20?-30:0)},kral:1,
-  uy:()=>{const w=G.icSavas[0];if(!w)return;G.diyar.hazine-=150;for(const k of [w.a,w.b])G.komsu[k].iliski=kis(G.komsu[k].iliski+8,-100,100);G.icSavas=[];gunluk('Taç iki krallığa barış dayattı.')}};
+  eg:p=>{const w=(G.icSavas||[])[0];if(!w)return-40;return 10+(hz(p,'baris')?20:0)+(hz(p,'taht')?10:0)+((p.hane===w.a||p.taraf===w.a)&&w.c>20?-30:0)+((p.hane===w.b||p.taraf===w.b)&&w.c<-20?-30:0)},kral:1,
+  uy:()=>{const w=(G.icSavas||[])[0];if(!w)return;G.diyar.hazine-=150;for(const k of [w.a,w.b])G.komsu[k].iliski=kis(G.komsu[k].iliski+8,-100,100);G.icSavas=[];gunluk('Taç iki krallığa barış dayattı.')}};
 
 /* ---- entrika eylemleri ---- */
 Object.assign(EYLEM,{
@@ -2005,7 +2011,7 @@ Object.assign(OLAY_SAHNE,{kuzgunYemin:'kuzgun',borcKrizi:'hazine',cenaze:'gece'}
   kr.davetAy=G.ay;return kr.hirs==='taht'?r.replace(/, hırsı −5\./,'. Ama kan iddiası davetle silinmez.'):r}}
 
 /* ---- son ekranı: hikâyen ---- */
-const HIKAYE_ONEMLI=/konseye girdi|atadı|Mühürdar|tahta çıktı|öldü|ayaklan|bastırıldı|bağımsız|hırsına ulaştı|zafer|yenilgi|hizmet|anlaşma|ilan etti|azledildi|Highmarch|barış dayattı|savaş başladı/;
+const HIKAYE_ONEMLI=/konseye girdi|atadı|Mühürdar|tahta çıktı|öldü|ayaklan|bastırıldı|bağımsız|hırsına ulaştı|zafer|yenilgi|hizmet|anlaşma|ilan etti|azledildi|azletti|Highmarch|barış dayattı|savaş başladı/;
 function hikayeHTML(){const L=G.log.filter(s=>HIKAYE_ONEMLI.test(s)).reverse();if(!L.length)return'';
   const sec=L.length<=8?L:[...L.slice(0,3),...L.slice(-5)];
   return`<div class="hikaye"><h3>Hikâyen</h3><ol>${sec.map(s=>`<li>${esc(s.replace(/^(.+?) · \1: /,'$1 · '))}</li>`).join('')}</ol></div>`}
@@ -2074,7 +2080,7 @@ function geceyeGec(sessiz){if(!G||G.son||G.gece)return;G.gece=1;G.ben.ep+=1;
   return`<div class="kart geceNot"><h3>${ic('moon')} Oylar mühürlendi</h3><p class="alt">Gece oldu; oylar ay sonunda sayılacak. Bu saatten sonra kimse ikna edilemez.</p></div>`+o}}
 
 /* ---- dönem sonu: tempoya göre bir ya da birkaç ay ---- */
-const ONEMLI_RE=/öldü|ayaklan|isyan|savaş|tahta|tahtı|kopt|bağımsız|Draskar|yemin|terfi|atadı|sürgün|azled|idam|veliaht|bir şey istiyor|Highmarch|düştü|zafer|yenil/i;
+const ONEMLI_RE=/öldü|ayaklan|isyan|savaş|tahta|tahtı|kopt|bağımsız|Draskar|yemin|terfi|atadı|sürgün|azled|idam|veliaht|bir şey istiyor|isteğini yerine getirmedin|bağını kopardı|Highmarch|düştü|zafer|yenil/i;
 const onemliMi=s=>!/^[✔✘] /.test(s)&&(ONEMLI_RE.test(s)||(typeof HIKAYE_ONEMLI!=='undefined'&&HIKAYE_ONEMLI.test(s)));
 function donemSonu(o={}){const T=tempo(),parca=[];let olaylar=[],eskiG=null;
   const max=T==='mevsim'?3:o.hizli?6:1;

@@ -7,7 +7,7 @@ const EYLEM={
     yap:p=>{const v=RI(6,12)+(p.hizip===G.bayrak.hizipim?4:0)+(benMuhurdar()?3:0);iliski(p.id,v);return`${p.ad} ile uzun bir sohbet. İlişki +${v}.`}},
   hediye:{ad:'Hediye',i:'gift-of-knowledge',hedef:'kisi',d:'Pahalı bir armağan: 60 altın. Açgözlüler daha çok sever.',uygun:()=>G.ben.altin>=60,
     yap:p=>{ekle('altin',-60);const v=Math.round(10+p.acgoz/5);iliski(p.id,v);p.kin=Math.max(0,p.kin-8);return`${p.ad} armağanını kabul etti. İlişki +${v}.`}},
-  sirAra:{ad:'Sır ara',i:'spy',hedef:'kisi',d:'Birinin geçmişini kurcala. Başarırsan elinde bir sır olur; yakalanırsan şüphe artar.',
+  sirAra:{ad:'Sır ara',i:'spy',hedef:'kisi',d:'Birinin geçmişini kurcala. Başarırsan elinde bir sır olur; yakalanırsan şüphe artar. Gece yakalanma olasılığı daha düşüktür.',
     sans:p=>sirAvSans(p),uygun:p=>!p||p.sirAday.length>0,
     yap:p=>{if(!p.sirAday.length)return`${p.ad} hakkında bulunacak bir şey kalmadı.`;
       if(R()<sirAvSans(p)){const tur=p.sirAday.splice(RI(0,p.sirAday.length-1),1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Bir sır buldun: ${p.ad} ${SIR[tur].d}.`}

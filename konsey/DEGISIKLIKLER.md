@@ -1,5 +1,17 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.6.1: Oyun testi düzeltmeleri
+Üç yapay zekâ test oyuncusunun bulguları (özet: `docs/oyun-testleri/ozet_0_6.md`):
+- Hata: iç savaş bitince gündemde kalan "Taç barışı" önergesi konsol hatası veriyordu.
+- Hata: azledilen üye aynı ay aynı koltuğa yeniden atanabiliyordu; artık 12 ay atanamaz.
+- Hata: gizli hizmetin "sırrını ver" isteği arayüzden yerine getirilemiyordu; efendiyle görüşmede "Sır ver" seçenekleri eklendi.
+- Kural: azil önergelerinde eşitlik sanığın lehine (önceden Mühürdar'ın oyu belirliyordu). Oyuncuya karşı önerge kırmızı şeritle vurgulanır.
+- Denge: koltuk ödeneği ayda 12 altın (Mühürdar 20); Taç'a sadık oyuncunun başka kişisel geliri yoktu.
+- Reddedilen önerge 5 ay yeniden verilmez (aynı önerge üst üste geliyordu).
+- Arayüz: ikna/söz için "önce oyunu ver" satırı, telefonda harita kaydırma ipucu, gece sır aramanın daha güvenli olduğu açıklamada, kaçırılan istek manşette, kendi azlin "Hikâyen"de.
+- Metin: Saltmere ve Dunmere ekleri birleştirildi (okunuşa göre Saltmere'e, Saltmere'in); "cumhuriyet" kalıntısı silindi.
+- Araç: `tools/harness/` (Taç ve Gölge için test oyuncusu kumandası ve ortak talimat).
+
 ## 0.6: Tempo
 Oyunun başında üç tempodan biri seçilir (`src/tempo.js`, `G.tempo`):
 - **Aylık (varsayılan):** her ay iki evreli.

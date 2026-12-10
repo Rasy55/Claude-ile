@@ -40,6 +40,7 @@ node tools/sim.js 30 dengeli
 - `portre-galeri.js`, `sahne-galeri.js`, `harita-goruntu.js`, `cila-goruntu.js`: bütün portreleri, sahneleri, haritayı (barışta ve savaşta) ve pencereleri görsel denetim için çeker.
 - `krallik-goruntu.js`: Krallıklar sekmesi, görüşme penceresi, elçi olayı, harita ve yeni son tabloları.
 - `sim.js`: yapay oyuncuyla oyunları sonuna kadar oynatır. Politikalar: `dengeli` (Taç'a sadık), `hirsli`, `rastgele`, `hizmetkar` (baştan bir krallığa hizmet eder). Gerçekleşen hırsları, ayaklanmaları ve hizmet isteklerini de sayar; `iz` alanı hırs ilerlemesini kaynağına göre toplar.
+- `harness/server.js` ve `harness/ORTAK.md`: yapay zekâ test oyuncularının oyunu yalnız arayüzden oynaması için kumanda (`/look`, `/press?i=N`, `/shot`, `/errors`) ve ortak talimat. Raporlar `docs/oyun-testleri/` altında.
 - `tempo-goruntu.js`: dört tempo yolunu (gece, sakin aylar, akan zaman, mevsim) masa ve telefonda doğrular ve görüntüler.
 - `sim.js` için `TEMPO=eski|ay|mevsim` ortam değişkeni (eski: gece hamlesi yok); `GECEBOS=1` gece hamlesini boş geçer.
 - `hikaye-goruntu.js`: 0.5 ekranlarının (ipucu, iç savaş, yeni olaylar, kışkırtma listesi, Hikâyen) masa ve telefon görüntüleri.

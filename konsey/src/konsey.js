@@ -18,7 +18,7 @@ const ONERGE={
     eg:p=>(G.diyar.hazine<300?30:-12)-(G.diyar.borc>800?30:0)+(p.id==='marten'?15:0),kral:0,
     uy:()=>{G.diyar.hazine+=500;G.diyar.borc+=550;G.komsu.saltmere.iliski+=5}},
   borc_ode:{yetki:['hazinedar','muhurdar'],uygun:()=>G.diyar.borc>=200&&G.diyar.hazine>=500,
-    b:()=>'Borcun bir kısmını öde',d:()=>'Saltmere\'ye 400 altın ödenir; faiz azalır, cumhuriyet memnun kalır.',
+    b:()=>'Borcun bir kısmını öde',d:()=>'Saltmere\'e 400 altın ödenir; faiz azalır, Saltmere memnun kalır.',
     eg:p=>(G.diyar.borc>600?15:0)+(G.diyar.hazine>900?15:-15)+(hz(p,'baris')?5:0),kral:0,
     uy:()=>{G.diyar.hazine-=400;G.diyar.borc=Math.max(0,G.diyar.borc-400);G.komsu.saltmere.iliski+=10}},
   asker:{yetki:['serdar','muhurdar'],uygun:()=>G.diyar.hazine>=250&&G.diyar.ordu<150,
@@ -120,11 +120,11 @@ function oylamalar(rapor){
       if(m.tip==='suclama'&&m.h===id)o=id==='ben'?'hayir':'hayir';
       oylar[id]=o;if(o==='evet')ev++;else if(o==='hayir')ha++}
     let gecti=ev>ha;
-    if(ev===ha){const mh=G.koltuk.muhurdar;gecti=oylar[mh]==='evet'}
+    if(ev===ha){const mh=G.koltuk.muhurdar;gecti=m.tip==='suclama'?false:oylar[mh]==='evet'} // azilde eşitlik sanığın lehine
     let veto=false;
     if(gecti&&m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h&&R()<(m.oneren==='ben'&&G.ben.goz>75?.25:.5)){veto=true;gecti=false}
     if(gecti&&ONERGE[m.tip].kral===-1){const vs=benMuhurdar()&&G.ben.goz>70?.3:.7;if(R()<vs){veto=true;gecti=false}}
-    m.sonuc={gecti,ev,ha,veto,oylar};
+    m.sonuc={gecti,ev,ha,veto,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
     else{rapor.push(`✘ ${ad}: ${veto?'kral veto etti':`ret (${ev}–${ha})`}.`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
@@ -145,7 +145,7 @@ function gundemKur(){const d=G.diyar;G.gundem=[];
   const say=G.gundem.length?1:RI(1,2);
   const uy=uyeler().filter(id=>id!=='ben');
   for(let i=0;i<say;i++){const id=pick(uy);const p=G.kisi[id];if(R()>.35+p.hirs/150)continue;
-    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h))G.gundem.push(onergeYap(sec.tip,id,sec))}
+    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h)&&!(G.ay-((G.bayrak.red||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<5))G.gundem.push(onergeYap(sec.tip,id,sec))}
   // oyuncuya karşı suçlama
   for(const id of uy){const p=G.kisi[id];if(p.sirOyuncu>=2&&(p.iliski<-20||p.hirs>75)&&R()<.4&&!G.gundem.some(m=>m.tip==='suclama'&&m.h==='ben')){
     G.gundem.push(onergeYap('suclama',id,{h:'ben',kanit:G.ben.suphe>50?'zimmet':null}));p.sirOyuncu=0;break}}
@@ -159,11 +159,11 @@ function yzSecenek(id){const p=G.kisi[id];const k=p.koltuk;let en=null,ep=-1e9;
 /* azil ve atama */
 function azlet(h,oneren){
   if(h==='ben'){for(const k of KOLTUKLAR)if(G.koltuk[k]==='ben')G.koltuk[k]=null;gunluk('Konsey seni azletti.');return}
-  const p=G.kisi[h];if(!p)return;const k=p.koltuk;p.koltuk=null;p.kin+=oneren==='ben'?60:20;if(oneren==='ben')p.iliski=-80;
+  const p=G.kisi[h];if(!p)return;const k=p.koltuk;p.koltuk=null;p.azilAy=G.ay;p.kin+=oneren==='ben'?60:20;if(oneren==='ben')p.iliski=-80;
   G.koltuk[k]=null;gunluk(`${p.ad} ${KOLTUK[k].ad} koltuğundan azledildi.`);
   atama(k)}
 function atama(k){
-  const b=G.ben;const adaylar=Object.values(G.kisi).filter(p=>p.sag&&!p.koltuk&&(k!=='basrahip'||p.din));
+  const b=G.ben;const adaylar=Object.values(G.kisi).filter(p=>p.sag&&!p.koltuk&&(k!=='basrahip'||p.din)&&!(p.azilAy!=null&&G.ay-p.azilAy<12));
   let en=null,ep=-1e9;
   for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)?15:0)+R()*20;if(s>ep){ep=s;en=p.id}}
   // oyuncu Mühürdarlığa doğal aday; başka koltuğa ancak aday olduysa

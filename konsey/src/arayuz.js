@@ -28,7 +28,7 @@ function panoCiz(){
 /* ---- gündem ---- */
 function gundemHTML(){
   if(!G.gundem.length)return`<div class="kart"><h3>${ic('wax-seal')} Gündem boş</h3><p class="alt">Bu ay kimse önerge getirmedi. Sen bir önerge verebilirsin.</p>${onergeDugme()}</div>`;
-  return G.gundem.map(onergeHTML).join('')+`<div class="kart">${onergeDugme()}<p class="alt" style="margin:6px 0 0">Oylama ay sonunda yapılır. Çoğunluk geçirir; eşitlikte Mühürdar'ın oyu belirler.</p></div>`}
+  return G.gundem.map(onergeHTML).join('')+`<div class="kart">${onergeDugme()}<p class="alt" style="margin:6px 0 0">Oylama ay sonunda yapılır. Çoğunluk geçirir; eşitlikte Mühürdar'ın oyu belirler; azil önergelerinde eşitlik sanığın lehinedir.</p></div>`}
 function onergeDugme(){const ok=G.bayrak.onerdi!==G.ay&&G.ben.nufuz>=2;
   return`<button data-onergever ${ok?'':'disabled'}>${ic('quill-ink')} Önerge ver (2 nüfuz)</button>${G.bayrak.onerdi===G.ay?' <span class="alt">Bu ay önerge verdin.</span>':''}`}
 function onergeHTML(m){const say={evet:0,hayır:0,kararsız:0};
@@ -40,10 +40,11 @@ function onergeHTML(m){const say={evet:0,hayır:0,kararsız:0};
     return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}<small>${koltukAd(id)} · ilişki ${Math.round(p.iliski)}${G.ben.koltuk==='gozcu'?` · eğilim ${Math.round(e)}`:''}</small></div><div class="lobi"><span class="egilim ${ea}">${ea==='evet'?'✓ ':ea==='hayır'?'✗ ':'? '}${ea}</span>${lob}</div></div>`}).join('');
   const kimOn=m.oneren==='ben'?'Senin önergen':m.oneren==='kral'?`${G.kral.ad} önerdi`:`${esc(kimAd(m.oneren))} önerdi`;
   const mr=m.oneren==='ben'?G.ben.renk:m.oneren==='kral'?'#7a1f2b':(HANELER[(G.kisi[m.oneren]||{}).hane]||{}).r||'#7a1f2b';
-  return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}"><span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
+  const karsi=m.tip==='suclama'&&m.h==='ben';
+  return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}${karsi?' sanaKarsi':''}">${karsi?'<div class="karsiSerit">⚠ Sana karşı: bu önerge geçerse koltuğunu kaybedersin</div>':''}<span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
     <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?' · <span class="etiket">kral karşı çıkabilir</span>':''}</div>
     <div>${esc(onDetay(m))}</div>
-    <div class="uyeler">${satirlar}</div>
+    ${!m.oyum&&!karsi?'<div class="alt ipucuSatir">İkna etmek ya da söz vermek için önce aşağıdan oyunu ver.</div>':''}<div class="uyeler">${satirlar}</div>
     <div class="oy"><b>Senin oyun:</b>${m.tip==='suclama'&&m.h==='ben'?' <span class="alt">Kendi azlinde hayır oyu verirsin.</span>':['evet','hayir','cekimser'].map(o=>`<button class="kucuk ${(m.oyum||'cekimser')===o?'sec':''}" data-oy="${m.id}|${o}">${{evet:'Evet',hayir:'Hayır',cekimser:'Çekimser'}[o]}</button>`).join('')}
     <span class="alt">Tahmin: ${say.evet} evet · ${say.kararsız} kararsız · ${say.hayır} hayır</span></div></div>`}
 

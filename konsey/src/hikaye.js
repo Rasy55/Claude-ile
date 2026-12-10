@@ -84,10 +84,10 @@ function hikayeAyi(rapor){
 
 /* ---- konsey: iç savaşa son ---- */
 ONERGE.ic_baris={yetki:KOLTUKLAR,uygun:()=>!!(G.icSavas&&G.icSavas.length)&&G.diyar.hazine>=150,
-  b:()=>{const w=G.icSavas[0];return`${G.komsu[w.a].k} ile ${G.komsu[w.b].k} arasında Taç barışı`},
+  b:()=>{const w=(G.icSavas||[])[0];return w?`${G.komsu[w.a].k} ile ${G.komsu[w.b].k} arasında Taç barışı`:'Taç barışı (savaş kendiliğinden bitti)'},
   d:()=>'Hazineden 150 altınla iki krallığa barış dayatılır. İkisinin de Taç\'a bağlılığı +8.',
-  eg:p=>{const w=G.icSavas[0];return 10+(hz(p,'baris')?20:0)+(hz(p,'taht')?10:0)+((p.hane===w.a||p.taraf===w.a)&&w.c>20?-30:0)+((p.hane===w.b||p.taraf===w.b)&&w.c<-20?-30:0)},kral:1,
-  uy:()=>{const w=G.icSavas[0];if(!w)return;G.diyar.hazine-=150;for(const k of [w.a,w.b])G.komsu[k].iliski=kis(G.komsu[k].iliski+8,-100,100);G.icSavas=[];gunluk('Taç iki krallığa barış dayattı.')}};
+  eg:p=>{const w=(G.icSavas||[])[0];if(!w)return-40;return 10+(hz(p,'baris')?20:0)+(hz(p,'taht')?10:0)+((p.hane===w.a||p.taraf===w.a)&&w.c>20?-30:0)+((p.hane===w.b||p.taraf===w.b)&&w.c<-20?-30:0)},kral:1,
+  uy:()=>{const w=(G.icSavas||[])[0];if(!w)return;G.diyar.hazine-=150;for(const k of [w.a,w.b])G.komsu[k].iliski=kis(G.komsu[k].iliski+8,-100,100);G.icSavas=[];gunluk('Taç iki krallığa barış dayattı.')}};
 
 /* ---- entrika eylemleri ---- */
 Object.assign(EYLEM,{
@@ -136,7 +136,7 @@ Object.assign(OLAY_SAHNE,{kuzgunYemin:'kuzgun',borcKrizi:'hazine',cenaze:'gece'}
   kr.davetAy=G.ay;return kr.hirs==='taht'?r.replace(/, hırsı −5\./,'. Ama kan iddiası davetle silinmez.'):r}}
 
 /* ---- son ekranı: hikâyen ---- */
-const HIKAYE_ONEMLI=/konseye girdi|atadı|Mühürdar|tahta çıktı|öldü|ayaklan|bastırıldı|bağımsız|hırsına ulaştı|zafer|yenilgi|hizmet|anlaşma|ilan etti|azledildi|Highmarch|barış dayattı|savaş başladı/;
+const HIKAYE_ONEMLI=/konseye girdi|atadı|Mühürdar|tahta çıktı|öldü|ayaklan|bastırıldı|bağımsız|hırsına ulaştı|zafer|yenilgi|hizmet|anlaşma|ilan etti|azledildi|azletti|Highmarch|barış dayattı|savaş başladı/;
 function hikayeHTML(){const L=G.log.filter(s=>HIKAYE_ONEMLI.test(s)).reverse();if(!L.length)return'';
   const sec=L.length<=8?L:[...L.slice(0,3),...L.slice(-5)];
   return`<div class="hikaye"><h3>Hikâyen</h3><ol>${sec.map(s=>`<li>${esc(s.replace(/^(.+?) · \1: /,'$1 · '))}</li>`).join('')}</ol></div>`}

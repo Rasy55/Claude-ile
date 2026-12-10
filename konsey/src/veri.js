@@ -1,11 +1,11 @@
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.6.0',KAYIT='tacgolge1',YIL0=412;
+const SURUM='0.6.1',KAYIT='tacgolge1',YIL0=412;
 const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Hazan','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
 /* Konsey koltukları: oyuncu Mühürdar dışındakilerden birini seçer */
 const KOLTUK={
-  muhurdar:{ad:'Mühürdar',i:'wax-seal',sira:0,d:'Kralın sağ eli. Konseye başkanlık eder, gündemi belirler; eşitlikte onun oyu belirler.'},
+  muhurdar:{ad:'Mühürdar',i:'wax-seal',sira:0,d:'Kralın sağ eli. Konseye başkanlık eder, gündemi belirler; eşitlikte onun oyu belirler (azilde eşitlik sanığın lehinedir).'},
   hazinedar:{ad:'Hazinedar',i:'two-coins',sira:1,d:'Hazineyi, vergiyi ve Saltmere borcunu yönetir. Hesap denetimiyle başkalarının zimmetini bulur.',oyna:'Para ve borçla oynayan, sırları defterlerde arayan bir yol.'},
   serdar:{ad:'Serdar',i:'crossed-swords',sira:2,d:'Ordunun başı. Savaşta komutanı ve stratejiyi seçer, askerin sadakatini kazanır.',oyna:'Savaş kazanarak yükselen, gerekirse orduya yaslanan bir yol.'},
   gozcu:{ad:'Gözcübaşı',i:'spy',sira:3,d:'Casus ağının efendisi. Sır avında en güçlüsüdür, komploları önceden sezer.',oyna:'Sırlarla oynayan, herkesi bir şeyle tutan bir yol.'},
