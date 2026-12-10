@@ -176,6 +176,14 @@ button:active:not(:disabled){transform:translateY(1px)}
 .istek{margin:.5em 0 0}
 .etiket.kotu{color:var(--kotu);border-color:#8a3a2a}
 .secenek.vazgec{opacity:.8}
+/* ---- 0.5 ---- */
+.hikaye{text-align:left;margin:10px 0;padding:8px 12px;border:1px solid #4a402e;border-radius:8px;background:#00000022;max-height:220px;overflow:auto}
+.hikaye h3{margin:0 0 4px;font-size:1rem;color:var(--altin)}
+.hikaye ol{margin:0;padding-left:1.3em;font-size:.86rem;color:var(--soluk)}
+.hikaye li{margin:2px 0}
+.ipucu{border-left:4px solid var(--altin)}
+.ipucu p{margin:.3em 0 .5em}
+.icSavasKart{border-left:4px solid var(--kotu)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .onMuhur::before{content:'';position:absolute;left:6px;top:16px;width:12px;height:16px;background:var(--r);filter:brightness(.7);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:-1}
 .onMuhur::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid #0004;box-shadow:inset 1px 1px 0 #fff3}

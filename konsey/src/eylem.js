@@ -55,8 +55,8 @@ const EYLEM={
     yap:p=>{for(const m of G.gundem)m.sir[p.id]=99*yon(m);p.kin+=25;iliski(p.id,-15);ekle('suphe',4);return`${p.ad} bembeyaz kesildi. Bu ay senin dediğini oylayacak.`}},
   gundem:{ad:'Gündemden çek',i:'wax-seal',koltuk:'muhurdar',d:'Bir önergeyi bu ay oylamaya sunma.',uygun:()=>G.gundem.some(m=>m.oneren!=='ben'),
     yap:()=>{const m=G.gundem.find(m=>m.oneren!=='ben');G.gundem=G.gundem.filter(x=>x!==m);if(G.kisi[m.oneren])iliski(m.oneren,-8);return`“${onBaslik(m)}” gündemden çekildi.`}},
-  mektup:{ad:'Kral adına mektup',i:'scroll-unfurled',koltuk:'muhurdar',d:'Kral adına Taç\'a en gevşek bağlı krallığa yaz: bağlılığı +12, hırsı −4.',uygun:()=>bagliler().some(x=>!savasta(x)),
-    yap:()=>{const k=bagliler().filter(x=>!savasta(x)).sort((a,b)=>G.komsu[a].iliski-G.komsu[b].iliski)[0];const kr=G.komsu[k];kr.iliski=kis(kr.iliski+12,-100,100);ilerle(k,-4);return`${kr.huk.ad} mührünü öptü: ${ek(kr.k,'in')} Taç'a bağlılığı +12.`}}
+  mektup:{ad:'Kral adına mektup',i:'scroll-unfurled',koltuk:'muhurdar',d:'Kral adına Taç\'a en gevşek bağlı krallığa yaz: bağlılığı +8, hırsı −2.',uygun:()=>bagliler().some(x=>!savasta(x)),
+    yap:()=>{const k=bagliler().filter(x=>!savasta(x)).sort((a,b)=>G.komsu[a].iliski-G.komsu[b].iliski)[0];const kr=G.komsu[k];kr.iliski=kis(kr.iliski+8,-100,100);if(kr.hirs!=='taht')ilerle(k,-2);return`${kr.huk.ad} mührünü öptü: ${ek(kr.k,'in')} Taç'a bağlılığı +8.`}}
 };
 
 function eylemler(){const k=G.ben.koltuk;return Object.entries(EYLEM).filter(([id,e])=>!e.koltuk||e.koltuk===k).map(([id,e])=>({id,...e}))}

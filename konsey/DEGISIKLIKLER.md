@@ -1,5 +1,26 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.5: Hikâye, gerilim ve entrika
+- **Hükümdarlar yaşlanır ve ölür** (`src/hikaye.js`): 52 yaşından sonra her ay ölüm riski. Yerine mizacı farklı bir varis geçer (sert ya da ılımlı); hırs ilerlemesi %60'a, sana ilişkisi %30'a iner. Veliahdı Highmarch'ta rehine olan krallıkta Taç'a yakın büyümüş varis geçer (+25 bağlılık). Ardından "… için yas" olayı: cenazeye git, başsağlığı yaz ya da başka bir hak iddiacısını gizlice destekle.
+- **Krallıklar arası savaş:** çözülmeyen sınır çekişmesi ya da senin kışkırtman iki krallığı savaşa sokabilir (en çok 10 ay). İkisi de zayıflar, Taç her ay 20 altın ve huzur kaybeder; kazananın hırsı ilerler. Konseyde "Taç barışı" önergesi (150 altın) savaşı bitirir. Krallıklar sekmesinde savaş kartı, haritada kırmızı kesik çizgi ve çapraz kılıç.
+- **Varrow'un gizli yemini:** taht hırsı %55'i geçince Taç'a küskün krallar Varrow'a yemin eder. Varrow ayaklanınca yeminliler ordularının bir kısmıyla katılır ve Taç'a yardım etmez. "Kuzgunun yemini" olayı: krala bildir, (Varrow'a hizmet ediyorsan) yemine tanık ol, ya da duymamış ol. Gözcübaşı yeminleri raporlarda görür.
+- **Varrow artık gerçek tehdit:** taht ayaklanmasında Varrow ordusu en az Taç ordusunun %95'i olur; konsey bu savaşta barış yapamaz ("taht davası barışla bitmez"); cephe −60'a inerse Highmarch düşer; uzayan savaşta soylular üstün tarafa geçer. Hırslar biraz daha hızlı ilerler, rehine ve bağlılık vergisi önergeleri daha zor geçer, armağan ve Mühürdar mektubu zayıfladı, aynı krallığı 6 ay içinde ikinci kez bağlılığa davet etmek yarım etki eder.
+- **Saltmere borç krizi:** borç 1000'i geçince Saltmere ödeme ister: 300 öde, gümrüğü rehin ver (her ay −20 hazine, Saltmere memnun) ya da reddet (ambargo).
+- **Kin:** sana ilişkisi −40'ın altına düşen hükümdar konseyde senin aleyhine para döker.
+- **Yeni entrika eylemleri:** "İki krallığı kışkırt" (60 altın, 2 nüfuz; ikisinin de hırsı yavaşlar, %45 savaş çıkar, şüphe +4) ve "Saraya casus yerleştir" (80 altın, Gözcübaşı'na 40; 12 ay boyunca o krallığın satın aldığı üyeleri görürsün, hırsı yavaşlar, ara sıra sır gelir; %15 yakalanma).
+- **Sunum:** son ekranında "Hikâyen" (oyunun önemli anları), ilk aylarda Gündem'in başında kapatılabilir ipuçları. Sınır olayı 10 ay arayla gelir (önceden her ay çıkabiliyordu).
+- **Kayıt uyumu:** yeni alanların hepsi isteğe bağlı; 0.3 kaydı göçle, 0.4 kaydı doğrudan açılır (arayüzden "Devam et" ile denendi).
+- **Ölçüm:** zorla tetiklenen 40 Varrow taht ayaklanmasında (oyuncu edilgin) önce 0 Varrow zaferi / 39 yenilgi, şimdi 18 zafer / 8 yenilgi / 14'ü 24 ayda bitmedi. 30'ar oyunluk simler (hata yok, ayda en çok 2 isteğe bağlı pencere):
+
+  | Politika | Sonlar | Gerçekleşen hırs |
+  |---|---|---|
+  | dengeli | birlik 16, sürgün 8, kral yapıcı 4, yenilgi 2 | 4 |
+  | hirsli | sürgün 13, idam 4, yeni efendi 4, birlik 4, kral yapıcı 3, taç 2 | 18 |
+  | rastgele | sürgün 24, kral yapıcı 5, yenilgi 1 | 14 |
+  | hizmetkar | sürgün 12, uzun hizmet 7, birlik 6, kral yapıcı 2, yeni efendi 2, ayrılık 1 | 24 |
+
+  Simler her çalıştırmada biraz değişir (bir önceki hizmetkar koşusu: yeni efendi 5, birlik 2). Varrow'un tahtı alması artık sadık oyunda da görülüyor (dengeli: yenilgi 2).
+
 ## 0.4: Yüce Taç ve altı krallık
 - **Dünya:** Aldric III artık Yüce Kral. Carrow, Thornwick, Saltmere, Varrow, Dunmere ve Ashcombe Yüce Taç'a bağlı krallıklar; her birinin bir hükümdarı (taçlı portre), ordusu, serveti, Taç'a bağlılığı ve sana ilişkisi var. Pell ve Kestrel Taç'a doğrudan bağlı haneler olarak kaldı. Dışarıdan yeni bir tehdit geldi: kuzey denizinin ötesinden **Draskar Ordası**.
 - **Hırslar** (`src/krallik.js`): her krallık kendi hedefini kovalar; ilerleme her ay artar (bağlılığı düşük olan daha hızlı) ve 100 olunca gerçekleşir:

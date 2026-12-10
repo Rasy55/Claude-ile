@@ -112,6 +112,15 @@ Kullanıcının isteği: bütün krallıklar tek bir krallığa bağlansın, her
 - **Sonlar:** birlik, efendi, ayrılık, parçalanma (bkz. Sonlar).
 - **Bilinen eksik:** simülasyonlarda Varrow tahtı hiç düşmedi ve dengeli (sadık) oyuncu hırsları kolayca bastırıyor; birlik sonu sadık oyunda sık (16/30). Sonraki denge turunda bakılacak.
 
+## Hikâye, gerilim ve entrika (0.5, 2026-12-10, kullanıcıyla)
+Kullanıcının isteği: "oyun tatlı ama daha geliştirmemiz lazım". Seçilenler: dört yönün hepsi (denge ve gerilim, hikâye ve olaylar, oynanış derinliği, his ve sunum), orta boy (bir sürüm).
+- **Ölüm ve veraset:** 52 yaş üstü hükümdar her ay `(yaş−52)×0,0012` olasılıkla ölür. `VARISLER` tablosundan sıradaki varis gelir (`kr.varisSira`); rehine varsa ılımlı varis, +25 bağlılık. Hırs ilerlemesi ×0,6, `sana` ×0,3.
+- **İç savaş:** `G.icSavas=[{a,b,c,ay}]`, aynı anda bir tane, en çok 10 ay. Cephe ±100; Taç'a ayda 20 altın ve 1 huzur. Kazanan hırs +12; kaybeden ordu ×0,75. Kaynaklar: çözülmeyen çekişme (%40), kışkırtma (%45).
+- **Varrow'un yemini:** `G.bayrak.vYemin` (yeminli krallıklar), Varrow ilerlemesi 55+ iken bağlılığı 5'in altındaki krallıklar katılır, 25'i geçen ayrılır. Ayaklanmada yeminliler ordularının ×0,6'sını katar, `sadikYardim`a girmez.
+- **Taht ayaklanması:** Varrow ordusu `max(ordu+80, Taç ordusu×0,95)`; konsey barış önergesi bu savaşta yok; cephe −60'ta Highmarch düşer; 6. aydan sonra cephe üstün taraf yönünde ayda 2,5 kayar. Hedef: zorla tetiklenen ayaklanmada Varrow %30–50 kazansın (ölçüm 18/40 kazandı, 8 kaybetti, 14 sürdü).
+- **Entrika:** `kiskirt` (kHedef, ilerleme −6 ikisine, %45 iç savaş), `casus` (`kr.casus` bitiş ayı; ilerleme −0,25/ay, %8/ay sır, %15 yakalanma).
+- **Bilinen eksik:** taht ayaklanmalarının üçte biri 24 ayda bitmiyor; sadık oyunda birlik sonu hâlâ sık (16/30).
+
 ## Yükseliş
 - Mühürdar koltuğu boşalınca kral birini atar. Koltuk ölüm, azil ya da emeklilikle boşalır. Kral en yüksek puanlı üyeyi seçer: kralın gözü + ilişki + şöhret.
 - Bir üyeyi koltuğundan etmek için Kadı'ya dava açtırılabilir ya da sırla suçlama önergesi getirilebilir. Konsey kabul ederse üye düşer; boşalan koltuğa kral birini atar.

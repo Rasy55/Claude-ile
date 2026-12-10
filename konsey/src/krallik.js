@@ -12,15 +12,15 @@ const kopanlar=()=>KRALLIKLAR.filter(k=>G.komsu[k]&&!G.komsu[k].bagli);
 const tacaBaglilik=kr=>Math.round((kr.iliski+100)/2);
 function ilerle(k,v){const kr=G.komsu[k];if(!kr||!kr.bagli||kr.tamam)return;kr.ilerleme=kis(kr.ilerleme+v,0,100)}
 /* ayaklanmada Taç'a sadık krallıkların yardımı */
-const sadikYardim=w=>w.isyan?KRALLIKLAR.filter(k=>k!==w.dusman&&bagliMi(k)&&!savasta(k)&&G.komsu[k].iliski>40).reduce((s,k)=>s+G.komsu[k].ordu*.25,0):0;
+const sadikYardim=w=>w.isyan?KRALLIKLAR.filter(k=>k!==w.dusman&&bagliMi(k)&&!savasta(k)&&G.komsu[k].iliski>40&&!((G.bayrak.vYemin||[]).includes(k))).reduce((s,k)=>s+G.komsu[k].ordu*.25,0):0;
 /* hükümdar portresi için kişi nesnesi */
 const hukumdar=k=>{const kr=G.komsu[k];return{id:'h_'+k,ad:kr.huk.ad,yas:kr.huk.yas,kadin:kr.huk.kadin,iliski:kr.sana,renk:kr.r,huk:1}};
 
 /* aylık hırs ilerlemesi */
 function hirsHizi(k){const kr=G.komsu[k],d=G.diyar;if(!kr.bagli||kr.tamam)return 0;
-  let v=.32+(50-kr.iliski)/180;
+  let v=.45+(50-kr.iliski)/160;
   switch(kr.hirs){
-    case'taht':v+=(G.kral.saglik<40?.4:0)+(G.varisler.filter(x=>x.sag).length<2?.3:0)+(G.bayrak.varrowHak?.3:0);break;
+    case'taht':v+=.25+(G.kral.saglik<40?.4:0)+(G.varisler.filter(x=>x.sag).length<2?.3:0)+(G.bayrak.varrowHak?.3:0);break;
     case'bagimsizlik':v+=(G.savaslar.length?.3:0)+(d.huzur<40?.3:0)-(kr.ozerk?.15:0);break;
     case'toprak':v+=d.ordu<kr.ordu?.3:0;break;
     case'ticaret':v+=d.borc/1600;break;
@@ -55,7 +55,7 @@ function ayaklanma(k,rapor,neden,hirsla){const kr=G.komsu[k];kr.iliski=Math.min(
 
 function hirsGerceklesti(k,rapor){const kr=G.komsu[k],d=G.diyar,h=G.hizmet,benim=h&&h.k===k;
   switch(kr.hirs){
-    case'taht':case'bagimsizlik':kr.ilerleme=99;if(!savasta(k)&&G.savaslar.length<3){kr.ordu+=kr.hirs==='taht'?60:40;ayaklanma(k,rapor,HIRS[kr.hirs].son,1)}return;
+    case'taht':case'bagimsizlik':kr.ilerleme=99;if(!savasta(k)&&G.savaslar.length<3){kr.ordu=kr.hirs==='taht'?Math.max(kr.ordu+80,G.diyar.ordu*.95):kr.ordu+40;ayaklanma(k,rapor,HIRS[kr.hirs].son,1)}return;
     case'toprak':if(d.ordu<kr.ordu*1.15){kr.tamam=1;d.toprakKaybi=1;d.huzur=kis(d.huzur-8,0,100);if(G.haneler.pell)G.haneler.pell.sadakat-=20;kr.iliski=kis(kr.iliski+30,-100,100);
         rapor.push(`${kr.ad} Pell'in nehir kalelerini istedi; ordumuz zayıf olduğu için Taç razı oldu (gelir −40/ay, huzur −8).`)}
       else{kr.ilerleme=99;if(!savasta(k)&&G.savaslar.length<3)ayaklanma(k,rapor,'nehir kaleleri için',1);return}break;
@@ -162,11 +162,11 @@ Object.assign(ONERGE,{
   danisman:{yetki:KOLTUKLAR,krallik:'ashcombe',uygun:()=>kAday('ashcombe')&&!G.komsu.ashcombe.danisman,b:()=>'Ashcombe\'a konseyde danışman sandalyesi',d:()=>'Ashcombe\'un bir kâtibi her toplantıda bulunur. Ashcombe\'un hırsı ilerler (+30); Mühürdar gölgelenir.',
     eg:p=>kEg('ashcombe')(p)+(p.koltuk==='muhurdar'?-30:0),kral:0,uy:()=>{G.komsu.ashcombe.danisman=1;ilerle('ashcombe',30)}},
   bagli_vergi:{yetki:KOLTUKLAR,hedefli:'krallik',uygun:m=>bagliMi(m.k)&&!G.komsu[m.k].vergi&&!savasta(m.k),b:m=>`${ek(G.komsu[m.k].k,'dan')} alınan Taç payını artır`,d:m=>`Hazineye ayda +25. ${ek(G.komsu[m.k].k,'in')} bağlılığı düşer, hırsı geriler (−10).`,
-    eg:(p,m)=>-6+(hz(p,'taht')?14:0)+(p.hane===m.k?-60:0)+(p.taraf===m.k?-40:0)+(G.diyar.hazine<500?18:-4),kral:1,uy:m=>{const kr=G.komsu[m.k];kr.vergi++;kr.iliski=kis(kr.iliski-15,-100,100);ilerle(m.k,-10)}},
+    eg:(p,m)=>-16+(hz(p,'taht')?14:0)+(p.hane===m.k?-60:0)+(p.taraf===m.k?-40:0)+(G.diyar.hazine<500?18:-4),kral:1,uy:m=>{const kr=G.komsu[m.k];kr.vergi++;kr.iliski=kis(kr.iliski-15,-100,100);ilerle(m.k,-10)}},
   rehine:{yetki:KOLTUKLAR,hedefli:'krallik',uygun:m=>bagliMi(m.k)&&!rehineMi(G.komsu[m.k])&&G.komsu[m.k].ilerleme>40&&!savasta(m.k),b:m=>`${G.komsu[m.k].k} veliahdını saraya rehine al`,d:m=>`${ek(G.komsu[m.k].k,'in')} hırsı ciddi geriler (−25) ve üç yıl boyunca yarı hızda ilerler. Bağlılığı −10.`,
-    eg:(p,m)=>-16+(hz(p,'taht')?14:0)+(p.hane===m.k?-60:0)+(p.taraf===m.k?-40:0)+(G.komsu[m.k].ilerleme-55)*.4,kral:1,uy:m=>{const kr=G.komsu[m.k];kr.rehine=G.ay+36;kr.iliski=kis(kr.iliski-10,-100,100);ilerle(m.k,-25)}},
-  armagan:{yetki:KOLTUKLAR,hedefli:'krallik',uygun:m=>bagliMi(m.k)&&G.diyar.hazine>=400&&!((G.komsu[m.k].armaganAy??-99)>G.ay-12),b:m=>`${ek(G.komsu[m.k].k,'a')} Taç'tan armağan`,d:m=>`Hazineden 250 altın. ${ek(G.komsu[m.k].k,'in')} bağlılığı +20, hırsı −8.`,
-    eg:(p,m)=>-8+(hz(p,'baris')?14:0)+(p.hane===m.k?40:0)+(p.taraf===m.k?25:0)-(G.diyar.hazine<1200?25:0),kral:0,uy:m=>{const kr=G.komsu[m.k];kr.armaganAy=G.ay;G.diyar.hazine-=250;kr.iliski=kis(kr.iliski+20,-100,100);ilerle(m.k,-8)}}
+    eg:(p,m)=>-26+(hz(p,'taht')?14:0)+(p.hane===m.k?-60:0)+(p.taraf===m.k?-40:0)+(G.komsu[m.k].ilerleme-55)*.4,kral:1,uy:m=>{const kr=G.komsu[m.k];kr.rehine=G.ay+36;kr.iliski=kis(kr.iliski-10,-100,100);ilerle(m.k,-25)}},
+  armagan:{yetki:KOLTUKLAR,hedefli:'krallik',uygun:m=>bagliMi(m.k)&&G.diyar.hazine>=400&&!((G.komsu[m.k].armaganAy??-99)>G.ay-12),b:m=>`${ek(G.komsu[m.k].k,'a')} Taç'tan armağan`,d:m=>`Hazineden 250 altın. ${ek(G.komsu[m.k].k,'in')} bağlılığı +20, hırsı −4.`,
+    eg:(p,m)=>-8+(hz(p,'baris')?14:0)+(p.hane===m.k?40:0)+(p.taraf===m.k?25:0)-(G.diyar.hazine<1200?25:0),kral:0,uy:m=>{const kr=G.komsu[m.k];kr.armaganAy=G.ay;G.diyar.hazine-=250;kr.iliski=kis(kr.iliski+20,-100,100);ilerle(m.k,-4)}}
 });
 
 /* ---- eski kayıt (0.1–0.3) → Yüce Taç ---- */

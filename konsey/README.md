@@ -14,6 +14,7 @@ Tasarım notu: [docs/tasarim.md](docs/tasarim.md).
 | `src/konsey.js` | Önergeler, eğilim hesabı, lobi (ikna, sır, söz), oylama, azil ve atama |
 | `src/savas.js` | Konseyden yönetilen savaş ve ayaklanmalar, akınlar, yapay zekâ üyelerin komploları |
 | `src/krallik.js` | Bağlı krallıklar: hırslar, ayaklanma, rüşvet, hizmet (maaş, istekler, ifşa), krallık önergeleri, eski kayıt göçü |
+| `src/hikaye.js` | 0.5: hükümdar ölümü ve veraset, krallıklar arası savaş, Varrow'un gizli yemini, kin, kışkırtma ve casus eylemleri, borç krizi ve cenaze olayları, "Hikâyen" ve ipuçları (en son yüklenir, eski fonksiyonları sarmalar) |
 | `src/eylem.js` | Aylık eylemler (genel ve koltuğa özgü), darbe |
 | `src/olay.js` | Olaylar; ayda en çok 2 isteğe bağlı pencere |
 | `src/portre.js` | Portreler: yaş, koltuğa göre giysi, kraliyet, sana ilişkiye göre yüz ifadesi |
@@ -37,7 +38,8 @@ node tools/sim.js 30 dengeli
 - `salon-goruntu.js`: salonu dört mevsimde ve özel durumlarda (savaş, hasta kral, boş koltuk) görüntüler, çizim süresini yazar.
 - `portre-galeri.js`, `sahne-galeri.js`, `harita-goruntu.js`, `cila-goruntu.js`: bütün portreleri, sahneleri, haritayı (barışta ve savaşta) ve pencereleri görsel denetim için çeker.
 - `krallik-goruntu.js`: Krallıklar sekmesi, görüşme penceresi, elçi olayı, harita ve yeni son tabloları.
-- `sim.js`: yapay oyuncuyla oyunları sonuna kadar oynatır. Politikalar: `dengeli` (Taç'a sadık), `hirsli`, `rastgele`, `hizmetkar` (baştan bir krallığa hizmet eder). Gerçekleşen hırsları, ayaklanmaları ve hizmet isteklerini de sayar.
+- `sim.js`: yapay oyuncuyla oyunları sonuna kadar oynatır. Politikalar: `dengeli` (Taç'a sadık), `hirsli`, `rastgele`, `hizmetkar` (baştan bir krallığa hizmet eder). Gerçekleşen hırsları, ayaklanmaları ve hizmet isteklerini de sayar; `iz` alanı hırs ilerlemesini kaynağına göre toplar.
+- `hikaye-goruntu.js`: 0.5 ekranlarının (ipucu, iç savaş, yeni olaylar, kışkırtma listesi, Hikâyen) masa ve telefon görüntüleri.
 
 Arayüz cilasında Anthropic'in açık `frontend-design` becerisinin ilkeleri (Apache-2.0, [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official)) yol gösterici olarak okundu; kod ya da görsel kopyalanmadı. Bütün çizimler bu depoda koddan üretilir.
 

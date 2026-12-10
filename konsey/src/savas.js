@@ -18,11 +18,13 @@ function savasAyi(rapor){const d=G.diyar;
     if(w.strat==='akin'){fark*=.5;const g=Math.round(20+R()*50);d.hazine+=g;kayipBiz=.025}
     if(w.strat==='meydan'){fark*=1.8;kayipBiz=.06;kayipOnlar=.07}
     if(w.strat==='kusatma'){if(w.cephe>30)fark=Math.abs(fark)*1.3+6;else{fark-=6;kayipBiz=.05}}
+    if(w.isyan&&w.hirsla&&kom.hirs==='taht'&&w.ay>6)fark+=w.cephe>=0?2.5:-2.5; // uzayan taht davası: soylular kazanan tarafa geçer
     w.cephe=kis(w.cephe+fark,-100,100);
     d.ordu=Math.max(5,d.ordu*(1-kayipBiz*(fark<0?1.4:1)));kom.ordu=Math.max(5,kom.ordu*(1-kayipOnlar*(fark>0?1.4:1)));
     if(w.ay%3===0||Math.abs(fark)>20)rapor.push(`${kom.k} cephesi: ${fark>=0?'ilerledik':'geriledik'} (${w.cephe>0?'+':''}${Math.round(w.cephe)}).`);
     if(w.cephe>=100)savasBitir(w,true,rapor);
-    else if(w.cephe<=-100)savasBitir(w,false,rapor);
+    else if(w.cephe<=(w.isyan&&w.hirsla&&G.komsu[w.dusman].hirs==='taht'?-60:-100))savasBitir(w,false,rapor);
+    else if(w.isyan&&w.hirsla&&G.komsu[w.dusman].hirs==='taht'&&w.cephe<-30&&w.ay%2===0)rapor.push(`Kuzgun sancakları Highmarch surlarına yaklaşıyor! (cephe ${Math.round(w.cephe)}, −60'ta başkent düşer)`);
   }
 }
 function savasBitir(w,zafer,rapor){const kom=G.komsu[w.dusman],d=G.diyar,b=G.ben;
@@ -63,7 +65,7 @@ function barisYap(k){const w=savasta(k);if(!w)return;const d=G.diyar,kom=G.komsu
 
 function komsuAyi(rapor){const d=G.diyar;
   for(const [k,kom] of Object.entries(G.komsu)){
-    kom.ordu+=((KRALLIK[k]||DIS[k]||kom).ordu-kom.ordu)*.03;
+    {const w=savasta(k);if(!(w&&w.isyan))kom.ordu+=((KRALLIK[k]||DIS[k]||kom).ordu-kom.ordu)*.03}
     if(kom.dis)kom.iliski=kis(kom.iliski+(DIS[k].iliski-kom.iliski)*.03+(R()-.55)*3,-100,100);
     // dış düşman ya da kopmuş krallık savaş ilan edebilir
     if((kom.dis||!kom.bagli)&&!savasta(k)&&G.savaslar.length<2&&kom.iliski<-55&&kom.ordu>d.ordu*(1+d.kale*.1)&&R()<.12){savasBaslat(k,'onlar');rapor.push(`⚔ ${kom.ad} savaş ilan etti!`)}
