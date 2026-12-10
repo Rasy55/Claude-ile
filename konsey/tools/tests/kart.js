@@ -27,7 +27,7 @@ const r=await p.evaluate(()=>{const S={};const ok=(k,v)=>S[k]=v?'tamam':'HATA';
   // kurulum seçimleri
   Object.assign(GI,{koken:'tuccar',ozellik:['hirsli','sogukkanli'],zorluk:'zor',kralS:'zayif'});yeniOyun({ad:'K',hane:'K',koltuk:'hazinedar',tohum:9});const a0=G.ben.altin,s0=G.kral.saglik;kurulum();
   ok('tüccar altını',G.ben.altin===a0+180-80);ok('hasta kral',G.kral.saglik<s0);ok('hırslı el 6',G.deste.el.length===6);ok('köken kartı',[...G.deste.cek,...G.deste.el].includes('borcSenedi'));
-  const s1=G.ben.suphe;ekle('suphe',10);ok('soğukkanlı',G.ben.suphe===s1+7);
+  G.ayar.zorluk='olagan';const s1=G.ben.suphe;ekle('suphe',10);ok('soğukkanlı',G.ben.suphe===s1+7);G.ayar.zorluk='zor';const s2=G.ben.suphe;ekle('suphe',10);ok('zor: şüphe hızlı birikir',G.ben.suphe===s2+9);G.ayar.zorluk='kolay';const s3=G.ben.suphe;ekle('suphe',10);ok('kolay: şüphe yavaş',G.ben.suphe<=s3+6);
   ok('arma kaydı',G.ben.armaD&&G.ben.armaD.figur===GI.armaD.figur);
   return S});
 // arayüzden oynama: kart elden çıkmalı, bedava kart puan yememeli
@@ -37,7 +37,7 @@ await p.click('[data-id="borcSenedi"]');await p.waitForTimeout(300);const a1=awa
 r['arayüz: bedava kart puan yemez ve elden çıkar']=a1[0]===a0[0]&&a1[1]===a0[1]-1&&!a1[2]?'tamam':'HATA '+JSON.stringify([a0,a1]);
 await p.click('[data-id="kral"]');await p.waitForTimeout(300);const a2=await p.evaluate(()=>[G.ben.ep,G.deste.el.length]);
 r['arayüz: kart 1 puan ve elden çıkar']=a2[0]===a1[0]-1&&a2[1]===a1[1]-1?'tamam':'HATA '+JSON.stringify([a1,a2]);
-const hk=await p.evaluate(()=>{const i=G.deste.el.length;G.deste.el.push('kiskirt');G.ben.ep=3;ciz();return i});await p.click('[data-id="kiskirt"]');await p.waitForTimeout(150);
+const hk=await p.evaluate(()=>{const i=G.deste.el.filter(k=>k==='kiskirt').length;G.deste.el.push('kiskirt');G.ben.ep=3;ciz();return i});await p.click('[data-id="kiskirt"]');await p.waitForTimeout(150);
 const sec=await p.$('#dlgIc .secenek:not([disabled])');if(sec){await sec.click();await p.waitForTimeout(200)}
-r['arayüz: krallık hedefli kart elden çıkar']=sec&&!(await p.evaluate(()=>G.deste.el.includes('kiskirt')))?'tamam':'HATA';
+r['arayüz: krallık hedefli kart elden çıkar']=sec&&(await p.evaluate(()=>G.deste.el.filter(k=>k==='kiskirt').length))===hk?'tamam':'HATA';
 console.log(JSON.stringify(r,null,1));const bad=Object.values(r).filter(v=>v!=='tamam').length;console.log(bad?`HATA ${bad}`:'HEPSİ TAMAM');console.log('ERRS',errs.join('|')||'none');await b.close()})();

@@ -329,3 +329,6 @@ svg.arma.mini{vertical-align:middle;flex:none}
 @media(max-width:640px){#sesBtn{order:3;min-height:40px}}
 @media(max-width:760px){.gOnizle{gap:4px 10px;padding:8px 10px}.gOnizle .gArma svg{width:48px;height:58px}.gOnizle .gKisi svg{width:52px;height:52px}.gOnizle .gCipler,.gOnizle .gDunya{display:none}.gOnizle .gSoz{font-size:.9rem}.gKisi b{font-size:1.05rem}}
 @media(max-width:760px){#gIc.kur .gSes{display:none}}
+.kartEl::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:var(--kBL) bottom 5px left 5px/13px no-repeat,var(--kBR) bottom 5px right 5px/13px no-repeat}
+.kartEl b::after{content:'';display:block;width:46px;height:1px;margin:4px auto 0;background:linear-gradient(90deg,transparent,#a0803a,transparent)}
+.kartEl.t-golge b::after{background:linear-gradient(90deg,transparent,#8a7ab0,transparent)}

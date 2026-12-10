@@ -26,9 +26,9 @@ const OZELLIK={
   sogukkanli:{ad:'Soğukkanlı',i:'hidden',d:'Şüphe artışları %30 daha az.'},
   dindar:{ad:'Dindar',i:'holy-symbol',d:'Din adamlarıyla ilişki +12, diyarın inancı +3.',f:()=>{for(const p of Object.values(G.kisi))if(p.din)p.iliski=kis(p.iliski+12,-100,100);G.diyar.inanc=kis(G.diyar.inanc+3,0,100)}}
 };
-const ZORLUK={kolay:{ad:'Hoşgörülü',i:'dove',d:'Altın +100, kralın gözü +5. Krallıkların hırsı %20 yavaş ilerler.',c:.8,f:b=>{b.altin+=100;b.goz+=5}},
-  olagan:{ad:'Olağan',i:'scales',d:'Tasarlandığı gibi.',c:1},
-  zor:{ad:'Acımasız',i:'skull-crossed-bones',d:'Altın −80, şüphe +5. Krallıkların hırsı %20 hızlı ilerler.',c:1.2,f:b=>{b.altin-=80;b.suphe+=5}}};
+const ZORLUK={kolay:{ad:'Hoşgörülü',i:'dove',d:'Altın +100, kralın gözü +5, herkes sana biraz daha ılık. Şüphe daha yavaş birikir, ikna biraz kolay; krallıkların hırsı %20 yavaş.',c:.8,s:.85,k:.04,f:b=>{b.altin+=100;b.goz+=5;for(const p of Object.values(G.kisi))p.iliski=kis(p.iliski+6,-100,100)}},
+  olagan:{ad:'Olağan',i:'scales',d:'Tasarlandığı gibi.',c:1,s:1,k:0},
+  zor:{ad:'Acımasız',i:'skull-crossed-bones',d:'Altın −80, şüphe +5, konsey sana soğuk. Şüphe %30 hızlı birikir, ikna zorlaşır; krallıkların hırsı %25 hızlı.',c:1.25,s:1.3,k:-.08,f:b=>{b.altin-=80;b.suphe+=5;for(const p of Object.values(G.kisi))p.iliski=kis(p.iliski-8,-100,100)}}};
 const KRAL_S={guclu:{ad:'Dinç',i:'heart-plus',d:'Kralın sağlığı +15. Uzun bir saltanat.',f:()=>{G.kral.saglik=kis(G.kral.saglik+15,20,100)}},
   olagan:{ad:'Yaşlı',i:'throne-king',d:'Kral yaşlanıyor; ne zaman öleceği belirsiz.'},
   zayif:{ad:'Hasta',i:'candle-light',d:'Kralın sağlığı −25. Veraset kavgası erken başlar.',f:()=>{G.kral.saglik=kis(G.kral.saglik-25,20,100)}}};
@@ -56,7 +56,10 @@ function armaSvg(d,w=64,cls='arma'){const n=++_aN,K=(KALKAN[d.kalkan]||KALKAN[0]
 {const _f=portreBilgi;portreBilgi=function(kim){if(kim!=='onizleme')return _f(kim);
   return{id:'onizleme',renk:GI.armaD.r1,kadin:GI.kadin,sac:GI.sac,ten:GI.ten,sakal:!GI.kadin&&GI.sakal,yas:GI.yas,ruh:1,kol:GI.koltuk,tac:0,stil:GI.stil}}}
 
-/* zorluk: krallık hırsları */
+/* zorluk: krallık hırsları, şüphe birikimi ve ikna şansı */
+function zorAyar(){return G&&G.ayar&&ZORLUK[G.ayar.zorluk]||ZORLUK.olagan}
+{const _f=ekle;ekle=function(k,v){if(k==='suphe'&&v>0){const z=zorAyar().s;if(z!==1)v=Math.max(1,Math.round(v*z))}return _f(k,v)}}
+{const _f=kartIkna;kartIkna=function(id){return _f(id)+zorAyar().k}}
 {const _f=ilerle;ilerle=function(k,v){if(v>0&&G.ayar&&ZORLUK[G.ayar.zorluk])v*=ZORLUK[G.ayar.zorluk].c;return _f(k,v)}}
 
 function kurulum(){const b=G.ben;

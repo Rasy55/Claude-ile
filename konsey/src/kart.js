@@ -94,10 +94,21 @@ function kartGoc(){if(!G||!G.ben)return;if(!G.deste){desteKur();kartCek(elBoyu()
 {const _f=yukle;yukle=function(...a){const g=_f(...a);if(g){const eski=G;G=g;try{kartGoc()}finally{G=eski}}return g}}
 
 /* ---- el görünümü ---- */
+/* kartın üstündeki kısa metin; tam açıklama ipucunda (title) */
+const KART_KISA={gorus:'Bir üyeyle baş başa konuş: ilişki +6–12.',hediye:'60 altın: ilişki artar, kin azalır. Açgözlüler daha çok sever.',
+  sirAra:'Bir üyenin sırrını ara. Yakalanırsan şüphe +8; gece daha güvenli.',kral:'Kralın huzuruna çık: kralın gözü artar.',halk:'40 altın: şöhret +4–8.',
+  hane:'Bir büyük hanenin sana desteği +6–12.',varisDestek:'Bir varisin yanında dur; tahta çıkarsa unutmaz.',
+  kiskirt:'60 altın, 2 nüfuz: bir krallığı rakibine kışkırt. İkisinin hırsı yavaşlar. Şüphe +4.',casus:'80 altın: bir saraya bir yıllık casus. Hırsı yavaşlar, sır getirir.',
+  ziyafet:'40 altın. Bu ay Görüş ve Hediye fazladan +6 ilişki.',fisilti:'Bedava. Bu ay ikna +%12 ve bir kart çek.',soylenti:'Bu ay o üyeyi ikna şansın +%25. Şüphe +3.',
+  santaj:'Sırrını bildiğin üyeden +110 altın. Kin ve şüphe doğar.',gizliMektup:'İzlerini başka kapılara çek. Şüphe −8.',katip:'Destenden iki kart çek.',
+  borcSenedi:'Bedava. Eski bir alacak: +60 altın.',itiraf:'Bir üye içini döker: ilişki +6, %40 bir sır.',eskiYoldas:'Ordunun sadakati +8, hane askerin +5.',soyKutugu:'Şöhret +4, kralın gözü +3.',
+  aforoz:'Bir üye bu ay her oylamada senin gibi oy verir. Kin doğurur.',dava:'Bir üyeye dosya: bu ayki suçlama önergende oylar sana döner.',
+  mektup:'Taç\'a en gevşek bağlı krallığa yaz: bağlılık +8, hırs −2.',odenek:'Cephenin aylık ödeneğini değiştir (bol: 140 altın).',ag:'Üç ay boyunca sır arama şansı artar.',
+  yabanci:'Düşman sarayına göz: savaşta cephe +8.',hukum:'İki hanenin davasını birinin lehine bitir.',denetim:'Hazineye para kazandır; belki bir zimmet bulursun.'};
 function kartHTML(id,i,odul){const e=EYLEM[id],t=kartTur(id),ok=odul||kartOynanir(id);const gunduz=!odul&&G.gece&&!GOLGE.has(id);
-  return`<button class="kartEl t-${t}${gunduz?' gunduzIsi':''}" ${odul?'data-odul':'data-kart'}="${i}" data-id="${id}" data-golge="${GOLGE.has(id)?1:0}" ${ok?'':'disabled'} ${gunduz?'title="Gündüz işi"':''}>
+  return`<button class="kartEl t-${t}${gunduz?' gunduzIsi':''}" ${odul?'data-odul':'data-kart'}="${i}" data-id="${id}" data-golge="${GOLGE.has(id)?1:0}" ${ok?'':'disabled'} title="${gunduz?'Gündüz işi. ':''}${esc(e.d)}">
    <span class="kBas"><span class="kMal" title="Eylem puanı">${e.ep===0?'0':'1'}</span><span class="kTur">${t==='koltuk'?KOLTUK[e.koltuk].ad:KART_TUR[t]}</span></span>
-   <span class="kResim">${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${e.d}</span></button>`}
+   <span class="kResim">${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${KART_KISA[id]||e.d}</span></button>`}
 function etkiHTML(){const e=G.etki||{},L=[];if(e.ziyafet)L.push(['chalice-drops','Ziyafet: Görüş ve Hediye +6']);if(e.fisilti)L.push(['lips','Fısıltı: ikna +%12']);
   if(e.soylenti&&G.kisi[e.soylenti])L.push(['drama-masks',`Söylenti: ${G.kisi[e.soylenti].ad} ikna +%25`]);
   return L.length?`<div class="etkiler">${L.map(([i,t])=>`<span>${ic(i)} ${esc(t)}</span>`).join('')}</div>`:''}

@@ -339,6 +339,9 @@ svg.arma.mini{vertical-align:middle;flex:none}
 @media(max-width:640px){#sesBtn{order:3;min-height:40px}}
 @media(max-width:760px){.gOnizle{gap:4px 10px;padding:8px 10px}.gOnizle .gArma svg{width:48px;height:58px}.gOnizle .gKisi svg{width:52px;height:52px}.gOnizle .gCipler,.gOnizle .gDunya{display:none}.gOnizle .gSoz{font-size:.9rem}.gKisi b{font-size:1.05rem}}
 @media(max-width:760px){#gIc.kur .gSes{display:none}}
+.kartEl::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:var(--kBL) bottom 5px left 5px/13px no-repeat,var(--kBR) bottom 5px right 5px/13px no-repeat}
+.kartEl b::after{content:'';display:block;width:46px;height:1px;margin:4px auto 0;background:linear-gradient(90deg,transparent,#a0803a,transparent)}
+.kartEl.t-golge b::after{background:linear-gradient(90deg,transparent,#8a7ab0,transparent)}
 
 </style>
 </head>
@@ -2358,10 +2361,21 @@ function kartGoc(){if(!G||!G.ben)return;if(!G.deste){desteKur();kartCek(elBoyu()
 {const _f=yukle;yukle=function(...a){const g=_f(...a);if(g){const eski=G;G=g;try{kartGoc()}finally{G=eski}}return g}}
 
 /* ---- el görünümü ---- */
+/* kartın üstündeki kısa metin; tam açıklama ipucunda (title) */
+const KART_KISA={gorus:'Bir üyeyle baş başa konuş: ilişki +6–12.',hediye:'60 altın: ilişki artar, kin azalır. Açgözlüler daha çok sever.',
+  sirAra:'Bir üyenin sırrını ara. Yakalanırsan şüphe +8; gece daha güvenli.',kral:'Kralın huzuruna çık: kralın gözü artar.',halk:'40 altın: şöhret +4–8.',
+  hane:'Bir büyük hanenin sana desteği +6–12.',varisDestek:'Bir varisin yanında dur; tahta çıkarsa unutmaz.',
+  kiskirt:'60 altın, 2 nüfuz: bir krallığı rakibine kışkırt. İkisinin hırsı yavaşlar. Şüphe +4.',casus:'80 altın: bir saraya bir yıllık casus. Hırsı yavaşlar, sır getirir.',
+  ziyafet:'40 altın. Bu ay Görüş ve Hediye fazladan +6 ilişki.',fisilti:'Bedava. Bu ay ikna +%12 ve bir kart çek.',soylenti:'Bu ay o üyeyi ikna şansın +%25. Şüphe +3.',
+  santaj:'Sırrını bildiğin üyeden +110 altın. Kin ve şüphe doğar.',gizliMektup:'İzlerini başka kapılara çek. Şüphe −8.',katip:'Destenden iki kart çek.',
+  borcSenedi:'Bedava. Eski bir alacak: +60 altın.',itiraf:'Bir üye içini döker: ilişki +6, %40 bir sır.',eskiYoldas:'Ordunun sadakati +8, hane askerin +5.',soyKutugu:'Şöhret +4, kralın gözü +3.',
+  aforoz:'Bir üye bu ay her oylamada senin gibi oy verir. Kin doğurur.',dava:'Bir üyeye dosya: bu ayki suçlama önergende oylar sana döner.',
+  mektup:'Taç\'a en gevşek bağlı krallığa yaz: bağlılık +8, hırs −2.',odenek:'Cephenin aylık ödeneğini değiştir (bol: 140 altın).',ag:'Üç ay boyunca sır arama şansı artar.',
+  yabanci:'Düşman sarayına göz: savaşta cephe +8.',hukum:'İki hanenin davasını birinin lehine bitir.',denetim:'Hazineye para kazandır; belki bir zimmet bulursun.'};
 function kartHTML(id,i,odul){const e=EYLEM[id],t=kartTur(id),ok=odul||kartOynanir(id);const gunduz=!odul&&G.gece&&!GOLGE.has(id);
-  return`<button class="kartEl t-${t}${gunduz?' gunduzIsi':''}" ${odul?'data-odul':'data-kart'}="${i}" data-id="${id}" data-golge="${GOLGE.has(id)?1:0}" ${ok?'':'disabled'} ${gunduz?'title="Gündüz işi"':''}>
+  return`<button class="kartEl t-${t}${gunduz?' gunduzIsi':''}" ${odul?'data-odul':'data-kart'}="${i}" data-id="${id}" data-golge="${GOLGE.has(id)?1:0}" ${ok?'':'disabled'} title="${gunduz?'Gündüz işi. ':''}${esc(e.d)}">
    <span class="kBas"><span class="kMal" title="Eylem puanı">${e.ep===0?'0':'1'}</span><span class="kTur">${t==='koltuk'?KOLTUK[e.koltuk].ad:KART_TUR[t]}</span></span>
-   <span class="kResim">${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${e.d}</span></button>`}
+   <span class="kResim">${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${KART_KISA[id]||e.d}</span></button>`}
 function etkiHTML(){const e=G.etki||{},L=[];if(e.ziyafet)L.push(['chalice-drops','Ziyafet: Görüş ve Hediye +6']);if(e.fisilti)L.push(['lips','Fısıltı: ikna +%12']);
   if(e.soylenti&&G.kisi[e.soylenti])L.push(['drama-masks',`Söylenti: ${G.kisi[e.soylenti].ad} ikna +%25`]);
   return L.length?`<div class="etkiler">${L.map(([i,t])=>`<span>${ic(i)} ${esc(t)}</span>`).join('')}</div>`:''}
@@ -2419,9 +2433,9 @@ const OZELLIK={
   sogukkanli:{ad:'Soğukkanlı',i:'hidden',d:'Şüphe artışları %30 daha az.'},
   dindar:{ad:'Dindar',i:'holy-symbol',d:'Din adamlarıyla ilişki +12, diyarın inancı +3.',f:()=>{for(const p of Object.values(G.kisi))if(p.din)p.iliski=kis(p.iliski+12,-100,100);G.diyar.inanc=kis(G.diyar.inanc+3,0,100)}}
 };
-const ZORLUK={kolay:{ad:'Hoşgörülü',i:'dove',d:'Altın +100, kralın gözü +5. Krallıkların hırsı %20 yavaş ilerler.',c:.8,f:b=>{b.altin+=100;b.goz+=5}},
-  olagan:{ad:'Olağan',i:'scales',d:'Tasarlandığı gibi.',c:1},
-  zor:{ad:'Acımasız',i:'skull-crossed-bones',d:'Altın −80, şüphe +5. Krallıkların hırsı %20 hızlı ilerler.',c:1.2,f:b=>{b.altin-=80;b.suphe+=5}}};
+const ZORLUK={kolay:{ad:'Hoşgörülü',i:'dove',d:'Altın +100, kralın gözü +5, herkes sana biraz daha ılık. Şüphe daha yavaş birikir, ikna biraz kolay; krallıkların hırsı %20 yavaş.',c:.8,s:.85,k:.04,f:b=>{b.altin+=100;b.goz+=5;for(const p of Object.values(G.kisi))p.iliski=kis(p.iliski+6,-100,100)}},
+  olagan:{ad:'Olağan',i:'scales',d:'Tasarlandığı gibi.',c:1,s:1,k:0},
+  zor:{ad:'Acımasız',i:'skull-crossed-bones',d:'Altın −80, şüphe +5, konsey sana soğuk. Şüphe %30 hızlı birikir, ikna zorlaşır; krallıkların hırsı %25 hızlı.',c:1.25,s:1.3,k:-.08,f:b=>{b.altin-=80;b.suphe+=5;for(const p of Object.values(G.kisi))p.iliski=kis(p.iliski-8,-100,100)}}};
 const KRAL_S={guclu:{ad:'Dinç',i:'heart-plus',d:'Kralın sağlığı +15. Uzun bir saltanat.',f:()=>{G.kral.saglik=kis(G.kral.saglik+15,20,100)}},
   olagan:{ad:'Yaşlı',i:'throne-king',d:'Kral yaşlanıyor; ne zaman öleceği belirsiz.'},
   zayif:{ad:'Hasta',i:'candle-light',d:'Kralın sağlığı −25. Veraset kavgası erken başlar.',f:()=>{G.kral.saglik=kis(G.kral.saglik-25,20,100)}}};
@@ -2449,7 +2463,10 @@ function armaSvg(d,w=64,cls='arma'){const n=++_aN,K=(KALKAN[d.kalkan]||KALKAN[0]
 {const _f=portreBilgi;portreBilgi=function(kim){if(kim!=='onizleme')return _f(kim);
   return{id:'onizleme',renk:GI.armaD.r1,kadin:GI.kadin,sac:GI.sac,ten:GI.ten,sakal:!GI.kadin&&GI.sakal,yas:GI.yas,ruh:1,kol:GI.koltuk,tac:0,stil:GI.stil}}}
 
-/* zorluk: krallık hırsları */
+/* zorluk: krallık hırsları, şüphe birikimi ve ikna şansı */
+function zorAyar(){return G&&G.ayar&&ZORLUK[G.ayar.zorluk]||ZORLUK.olagan}
+{const _f=ekle;ekle=function(k,v){if(k==='suphe'&&v>0){const z=zorAyar().s;if(z!==1)v=Math.max(1,Math.round(v*z))}return _f(k,v)}}
+{const _f=kartIkna;kartIkna=function(id){return _f(id)+zorAyar().k}}
 {const _f=ilerle;ilerle=function(k,v){if(v>0&&G.ayar&&ZORLUK[G.ayar.zorluk])v*=ZORLUK[G.ayar.zorluk].c;return _f(k,v)}}
 
 function kurulum(){const b=G.ben;

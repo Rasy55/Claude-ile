@@ -1,14 +1,15 @@
 // Taç ve Gölge: yapay oyuncu simülasyonu. Kullanım: node tools/sim.js [oyun sayısı] [politika: dengeli|hirsli|rastgele|hizmetkar]
+// ZORLUK=kolay|olagan|zor KRAL=guclu|olagan|zayif: 0.7 kurulum ayarlarıyla oynar (köken soylu, huy kurnaz+hatip).
 // dengeli: Taç'a sadık (elçileri geri çevirir ya da ihbar eder); hirsli: gizli hizmete açık; hizmetkar: bir krallığa baştan hizmet eder ve isteklerini yerine getirir.
 // Her oyunu sonuna kadar (en çok 144 ay) oynar; son türü, süre, terfi ve hataları sayar.
 const {chromium}=require('playwright');const path=require('path');
 const N=+(process.argv[2]||40),POL=process.argv[3]||'dengeli',TEMPO=process.env.TEMPO||'ay'; // TEMPO=ay|mevsim|eski (eski: gece hamlesi yok, 0.5 gibi)
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+(process.env.HTML?path.resolve(process.env.HTML):path.resolve(__dirname,'..','index.html')));
-const r=await p.evaluate(async({N,POL,TEMPO,GECEBOS})=>{const IZ={};{const _i=ilerle;ilerle=function(k,v){const st=(new Error().stack.split('\n')[2]||'').trim().split(' ')[1];const key=k.slice(0,3)+':'+st;IZ[key]=(IZ[key]||0)+v/N;return _i(k,v)}}const out={son:{},ay:[],muhurdar:0,mAy:[],pencere:[],hata:[],koltuk:{},hirs:{},isyan:0,kopan:0,hizmetAy:0,istekOk:0,istekNo:0,ilerleme:{},baglilik:{}};
+const r=await p.evaluate(async({N,POL,TEMPO,GECEBOS,ZOR,KRALS})=>{const IZ={};{const _i=ilerle;ilerle=function(k,v){const st=(new Error().stack.split('\n')[2]||'').trim().split(' ')[1];const key=k.slice(0,3)+':'+st;IZ[key]=(IZ[key]||0)+v/N;return _i(k,v)}}const out={son:{},ay:[],muhurdar:0,mAy:[],pencere:[],hata:[],koltuk:{},hirs:{},isyan:0,kopan:0,hizmetAy:0,istekOk:0,istekNo:0,ilerleme:{},baglilik:{}};
   const KS=['hazinedar','serdar','gozcu','kadi','basrahip'];
   for(let i=0;i<N;i++){const koltuk=KS[i%5];
-    try{yeniOyun({ad:'Sim',hane:'Test',koltuk,tohum:1000+i});if(TEMPO==='mevsim')tempoKur('mevsim');
+    try{yeniOyun({ad:'Sim',hane:'Test',koltuk,tohum:1000+i});if(ZOR){Object.assign(GI,{zorluk:ZOR,kralS:KRALS||'olagan',koken:'soylu',ozellik:['kurnaz','hatip']});kurulum()}if(TEMPO==='mevsim')tempoKur('mevsim');
     let maksPencere=0;
     while(!G.son){
       if(POL==='hizmetkar'&&!G.hizmet&&G.ay>=2&&!G._h){G._h=1;hizmeteGir(KRALLIKLAR[i%6],i%2?'acik':'gizli')}
@@ -60,5 +61,5 @@ const r=await p.evaluate(async({N,POL,TEMPO,GECEBOS})=>{const IZ={};{const _i=il
     out.son[G.son.tur]=(out.son[G.son.tur]||0)+1;out.kralOlum=(out.kralOlum||0)+(G.log.some(l=>/Aldric III öldü/.test(l))?1:0);out.altin24=(out.altin24||0)+(G._a24||0)/N;out.ay.push(G.ay);out.pencere.push(maksPencere);if(G.ben.gecmis.includes('muhurdar'))out.muhurdar++;
     out.koltuk[koltuk]=out.koltuk[koltuk]||{};out.koltuk[koltuk][G.son.tur]=(out.koltuk[koltuk][G.son.tur]||0)+1;
     }catch(e){out.hata.push(koltuk+': '+e.message+' '+(e.stack||'').split('\n')[1])}}
-  for(const k in out.ilerleme){out.ilerleme[k]=Math.round(out.ilerleme[k]);out.baglilik[k]=Math.round(out.baglilik[k])}out.iz=Object.fromEntries(Object.entries(IZ).map(([k,v])=>[k,Math.round(v)]).sort((a,b)=>a[1]-b[1]));out.ay.sort((a,b)=>a-b);out.ortAy=Math.round(out.ay.reduce((s,x)=>s+x,0)/out.ay.length);out.medyanAy=out.ay[out.ay.length>>1];out.ay=undefined;out.mAy.sort((a,b)=>a-b);out.maksPencere=Math.max(...out.pencere);out.pencere=undefined;return out},{N,POL,TEMPO,GECEBOS:!!process.env.GECEBOS});
+  for(const k in out.ilerleme){out.ilerleme[k]=Math.round(out.ilerleme[k]);out.baglilik[k]=Math.round(out.baglilik[k])}out.iz=Object.fromEntries(Object.entries(IZ).map(([k,v])=>[k,Math.round(v)]).sort((a,b)=>a[1]-b[1]));out.ay.sort((a,b)=>a-b);out.ortAy=Math.round(out.ay.reduce((s,x)=>s+x,0)/out.ay.length);out.medyanAy=out.ay[out.ay.length>>1];out.ay=undefined;out.mAy.sort((a,b)=>a-b);out.maksPencere=Math.max(...out.pencere);out.pencere=undefined;return out},{N,POL,TEMPO,GECEBOS:!!process.env.GECEBOS,ZOR:process.env.ZORLUK||'',KRALS:process.env.KRAL||''});
 console.log(JSON.stringify(r,null,1));console.log('ERRS',errs.join('|')||'none');await b.close()})();
