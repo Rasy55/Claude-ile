@@ -1,5 +1,7 @@
 # Kervan ve Kılıç: Claude için proje rehberi
 
+> Depoda ikinci bir oyun var: `konsey/` (Taç ve Gölge). Orada çalışırken `konsey/CLAUDE.md`'yi de oku.
+
 Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ şehir ve krallık oyunu. Oyuncu Blackwater adlı nehir kentinin lordu olarak başlar. Oyunun ana konuları şehir kurmak, ticaret (kervan ve gemi), divan entrikası, bağımsızlık ve taç, kart savaşı ve kuşatma.
 
 ## Değişmez kurallar

@@ -64,3 +64,6 @@ Testlerin ve oyun testlerinin raporları `docs/oyun-testleri/` altındadır.
 
 ## Claude ile çalışmak
 `CLAUDE.md` proje kurallarını, `.claude/skills/` ise 21 proje becerisini içerir (liste ve kısa açıklamalar `CLAUDE.md`'de): yapım (`mekanik-tasarimi`, `olay-yazimi`, `hata-avi`, `kod-sadelestirme`, `gorsel-zenginlestirme`), denetim (`kalite-kapisi`, `derle-yayinla`, `oyun-testi`, `denge-olcumu`, `rakip-zekasi`, `kayit-uyumu`, `performans`, `ilk-on-dakika`, `erisilebilirlik`, `oyuncu-geri-bildirimi`) ve üslup (`turkce-metin`, `gorsel-dil`, `oyun-hissi`, `ses-tasarimi`, `dunya-bilgisi`, `ingilizce-surum`). Claude Code bu depoda açıldığında bunları kendiliğinden kullanır.
+
+## Aynı depodaki ikinci oyun
+[`konsey/`](konsey/README.md): **Taç ve Gölge**, krallık konseyinde entrika ve yükseliş oyunu (0.1, ilk oynanabilir sürüm).

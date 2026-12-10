@@ -1,0 +1,117 @@
+# Taç ve Gölge: tasarım notu
+
+Krallığın konseyine giren bir hane reisi olarak entrika, oylama, savaş ve veraset krizleri içinde yükselmeye çalıştığın tur bazlı bir oyun. Kervan ve Kılıç'tan ayrı bir oyundur. Kod sıfırdan yazılır; yalnızca test araçları, kalıplar ve simgeler oradan alınır.
+
+**Kararlar (2026-12-10, kullanıcıyla):**
+- Sıfırdan yeni oyun.
+- Yeri `konsey/` klasörü.
+- Oyuncu başlangıç koltuğunu kendisi seçer.
+- Savaşlar konseyden yönetilir; kart savaşı yok.
+
+## Özgünlük
+Tür ve tema tanıdık: hanedan entrikası, konsey, veraset. Ama dünya, adlar, kurumlar ve mekanikler bizimdir.
+- Var olan bir dizi ya da kitabın kıtası, hanesi, kişisi, unvanı veya arması kullanılmaz.
+- Konsey koltuklarının adları Türkçe ve tarihsel kökenlidir (Mühürdar, Hazinedar, Serdar, Gözcübaşı, Kadı, Başrahip).
+- Özel adlar İngilizcedir; Kervan'daki kural burada da geçerli.
+
+## Dünya: Valdren Krallığı
+- **Taht:** Highmarch'taki Kral Aldric III. Yaşlı ve hastalıklı.
+  - Kraliçe: Isolde.
+  - Varisler: Prens Edmund (büyük, atılgan), Prenses Maud (zeki, sevilen), küçük Prens Tobin.
+- **Büyük haneler** (krallığın lordları, her biri asker, servet ve tahta sadakatle tanımlanır):
+  - Ashcombe: zengin, batı.
+  - Dunmere: savaşçı, kuzey sınırı.
+  - Pell: nehir ve tahıl.
+  - Varrow: eski kan; tahtta hak iddia edebilir.
+  - Kestrel: yeni para.
+- **Komşular:**
+  - Carrow Krallığı (güney): büyük ordu, eski düşman.
+  - Thornwick Prensliği (kuzey): akıncılar.
+  - Saltmere Cumhuriyeti (doğu kıyısı): tüccar şehirler, borç verir.
+- **İnanç:** Kandil Kilisesi. Başrahip konseyde onun sesidir.
+
+## Konsey koltukları
+| Koltuk | Alanı | Koltuğa özgü eylemler |
+|---|---|---|
+| Mühürdar | Kralın sağ eli; gündemi belirler | Gündem koy/çek, oylamayı ertele, kralın adına konuş |
+| Hazinedar | Hazine, vergi, borç | Vergi ayarı, Saltmere'den borç, hesap denetimi (sır bulur) |
+| Serdar | Ordu ve savaş | Asker topla, komutan ata, savaş stratejisi |
+| Gözcübaşı | Casusluk | Sır avı (en güçlüsü), komplo bozma, yabancı saraya casus |
+| Kadı | Yasa ve yargı | Dava aç (suçlama), af, lord anlaşmazlığına hüküm |
+| Başrahip | İnanç | Vaaz (huzur), aforoz tehdidi, kutsama (meşruiyet) |
+
+Oyuncu Mühürdar dışındaki beş koltuktan birini seçer. Öteki koltuklarda yapay zekâ konsey üyeleri oturur. Her üyenin hırs, krala sadakat, açgözlülük ve hizip özellikleri ile kendi sırları vardır. Hizipler: Taht yanlısı, Varrow yanlısı, Savaş, Barış.
+
+## Oyuncunun durumu
+- **Altın:** kişisel servet. Hediye, rüşvet ve hane askeri için harcanır.
+- **Nüfuz:** her ay yenilenen siyasi güç. Lobi ve eylemler bununla yapılır.
+- **Kralın gözü (0–100):** atamalar ve veto buna bağlıdır.
+- **Şöhret (0–100):** halk ve lordlar arasında ad. Darbe ve veraset oylamasında işe yarar.
+- **Şüphe (0–100):** yüksekse soruşturma açılır, 100'de tutuklanırsın.
+- **İlişkiler:** her konsey üyesiyle ve kralla −100…+100.
+- **Sırlar:** başkaları hakkında kart gibi tutulan bilgiler. Lobide kesin oy kazandırır ya da suçlamada kanıt olur; ama kullanılınca o kişinin kini artar.
+- **Hane:** kendi hanenin adı, rengi ve küçük bir askeri.
+
+## Krallığın durumu
+- **Hazine ve borç:** borç Saltmere'ye.
+- **Ordu gücü.**
+- **Huzur:** halkın hoşnutluğu. Düşükse isyan çıkar.
+- **Komşularla ilişki.**
+- **Savaşlar.**
+
+## Bir ay (tur)
+1. **Haber:** dünyada olanlar (kralın sağlığı, sınır, hanelerin hareketleri).
+2. **Konsey oturumu:** 1–3 önerge. Bunlar kralın, üyelerin ya da senin önergelerindir.
+   - Oylamadan önce lobi yapılabilir:
+     - Nüfuz harca: olasılıklı ikna.
+     - Sır kullan: kesin oy, ama kin doğurur.
+     - Söz ver: ileride karşılık istenir.
+   - Oylama çoğunlukla geçer. Eşitlikte Mühürdar'ın oyu belirler. Kral kendi önergesi ya da tahtı ilgilendiren önergeler için veto edebilir.
+   - Önergeyi geçiren Nüfuz ve kralın gözünü kazanır.
+3. **Eylemler:** ayda 3 eylem puanı (Mühürdar 4). Koltuk eylemleri ve kişisel eylemler:
+   - Görüş, Hediye, Sır ara, Kralla görüş, Halkın arasına çık, Komplo kur.
+4. **Dünya:** savaşlar ilerler, komşular karar verir, kral yaşlanır, rastgele olaylar çıkar (turda en çok 2 pencere).
+
+## Savaş (konseyden yönetilir)
+- Her savaşın bir cephe çubuğu vardır: −100 yenilgi, +100 zafer.
+- Her ay ilerleme şunlara bağlıdır:
+  - Ordu gücü oranı.
+  - Komutanın yeteneği.
+  - Seçilen strateji: Savun, Akın, Meydan muharebesi, Kuşatma.
+  - Ödenek: hazineden aylık para.
+  - Rastgelelik.
+- Komutanı ve stratejiyi Serdar seçer. Diğerleri bunları konsey önergesiyle değiştirebilir.
+- Barış ve haraç teklifleri konseye önerge olarak gelir.
+- Yenilgi toprak, huzur ve hazine kaybettirir. Başkentin düşmesi oyunu bitirir.
+
+## Yükseliş
+- Mühürdar koltuğu boşalınca kral birini atar. Koltuk ölüm, azil ya da emeklilikle boşalır. Kral en yüksek puanlı üyeyi seçer: kralın gözü + ilişki + şöhret.
+- Bir üyeyi koltuğundan etmek için Kadı'ya dava açtırılabilir ya da sırla suçlama önergesi getirilebilir. Konsey kabul ederse üye düşer; boşalan koltuğa kral birini atar.
+- Oyuncu koltuk değiştirebilir: boşalan bir koltuğa aday olur, kral atar.
+
+## Sonlar
+- **Taç:** kral varissiz ölürse ya da varisler ortadan kalkarsa konsey ve lordlar yeni kralı oylar ve sen kazanırsın. Ya da şöhret yüksekken, ordu ve en az iki büyük hane yanındayken darbe yaparsın.
+- **Naip:** Mühürdar'sın ve desteklediğin varis küçük yaşta tahta çıkar. Krallığı onun adına sen yönetirsin.
+- **Kral yapıcı:** desteklediğin varis tahta çıkar ve sen Mühürdar'sın.
+- **Uzun hizmet:** 12 yıl konseyde kal; puanla biter.
+- **Kayıp:** idam (şüphe 100 ve suçlama kabul), sürgün (konseyden atılma), krallığın düşmesi.
+
+## İlk sürüm (0.1) kapsamı
+- Koltuk seçimi.
+- 6 kişilik konsey ve kral.
+- Önergeler, lobi ve oylama.
+- Eylemler ve sırlar.
+- Savaş: tek cephe, sonra çoklu.
+- Kralın sağlığı ve veraset.
+- Mühürdarlığa yükseliş ve bütün sonlar.
+- 12+ olay.
+- Kayıt ve devam.
+- Telefon düzeni.
+
+Sonraki sürümlere bırakılanlar: evlilik ve ittifak, hane yönetimi ayrıntısı, harita görseli, ses, İngilizce.
+
+## Ölçütler (doğrulama)
+- Yapay oyuncu simülasyonunda 120 ayda oyunların çoğu bir sonla bitmeli. Hedef dağılım: %30–50 kazanç, %20–40 kayıp, gerisi uzun hizmet.
+- Hiçbir oyun hatası olmamalı.
+- Ayda en çok 2 isteğe bağlı pencere çıkmalı.
+- Telefonda (390 px) kaydırmasız okunan oturum ekranı.
