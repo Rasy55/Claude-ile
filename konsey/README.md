@@ -16,6 +16,8 @@ Tasarım notu: [docs/tasarim.md](docs/tasarim.md).
 | `src/krallik.js` | Bağlı krallıklar: hırslar, ayaklanma, rüşvet, hizmet (maaş, istekler, ifşa), krallık önergeleri, eski kayıt göçü |
 | `src/hikaye.js` | 0.5: hükümdar ölümü ve veraset, krallıklar arası savaş, Varrow'un gizli yemini, kin, kışkırtma ve casus eylemleri, borç krizi ve cenaze olayları, "Hikâyen" ve ipuçları (en son yüklenir, eski fonksiyonları sarmalar) |
 | `src/tempo.js` | 0.6: tempo seçimi (aylık, akan zaman, mevsim), gündüz/gece evreleri, sakin ayları geçme, ay sonu manşetleri |
+| `src/kart.js` | 0.7: deste, el, kart etkileri ve birleşimleri, ödül kartı, gece gölge kartı, eski kayıt göçü |
+| `src/giris.js` | 0.7: tam ekran başlık ve altı adımlı hane kurulumu (arma tasarımcısı, portre, köken ve huy, koltuk, dünya ayarları) |
 | `src/eylem.js` | Aylık eylemler (genel ve koltuğa özgü), darbe |
 | `src/olay.js` | Olaylar; ayda en çok 2 isteğe bağlı pencere |
 | `src/portre.js` | Portreler: yaş, koltuğa göre giysi, kraliyet, sana ilişkiye göre yüz ifadesi |

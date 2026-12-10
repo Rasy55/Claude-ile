@@ -9,15 +9,19 @@ await p.route(/fonts\./,r=>r.abort());await p.emulateMedia({reducedMotion:'reduc
 await p.goto('file://'+path.resolve(__dirname,'..','..','index.html')+'?tohum=7');await p.evaluate(()=>localStorage.clear());await p.reload();
 const shot=async n=>p.screenshot({path:path.join(OUT,`${MOD}-${n}.png`)});
 await shot('1-giris');
-await p.fill('#gAd','Rowan');await p.click('[data-koltuk="gozcu"]');await p.click('[data-basla]');await p.waitForTimeout(150);
+await p.click('[data-kur]');await p.fill('#gAd','Rowan');await shot('1b-hane');
+for(const a of [1,2,3,5]){await p.click(`[data-adim="${a}"]`);await shot(`1c-adim${a}`)}
+await p.click('[data-adim="1"]');await p.click('[data-figur="owl"]');await p.click('[data-bolme="3"]');
+await p.click('[data-adim="4"]');await p.click('[data-koltuk="gozcu"]');await p.click('[data-basla]');await p.waitForTimeout(150);
 await shot('2-ilk');await p.click('#dlgIc [data-t]');
 await shot('3-gundem');
 // oy ver ve lobi
 const oy=await p.$('[data-oy$="|evet"]');if(oy){await oy.click();const ik=await p.$('[data-ikna]:not([disabled])');if(ik)await ik.click()}
 // eylemler
 await p.click('[data-s="eylem"]');await shot('4-eylem');
-await p.click('[data-eylem="kral"]');await p.click('[data-eylem="sirAra"]');await p.waitForTimeout(100);await shot('5-hedef');
-await p.click('#dlgIc .secenek:not([disabled])');
+const hk=await p.$('[data-kart]:not([disabled])[data-id="sirAra"],[data-kart]:not([disabled])[data-id="gorus"],[data-kart]:not([disabled])[data-id="hediye"]');
+if(hk)await hk.click();else{await p.click('[data-kart]:not([disabled])');await p.waitForTimeout(80);await p.click('[data-kart]:not([disabled])[data-id="sirAra"],[data-kart]:not([disabled])[data-id="gorus"],[data-kart]:not([disabled])[data-id="hediye"]').catch(()=>{})}await p.waitForTimeout(100);await shot('5-hedef');
+{const sc=await p.$('#dlgIc .secenek:not([disabled])');if(sc)await sc.click()}
 await p.click('[data-s="diyar"]');await shot('6-diyar');
 await p.click('#masa .koltuk[data-kisi="kral"]');await p.waitForTimeout(80);await p.click('#dlgIc [data-t]');
 let olay=0;

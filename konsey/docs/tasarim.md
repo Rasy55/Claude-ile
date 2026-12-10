@@ -163,3 +163,27 @@ Kullanıcının sorusu: "oynanış tur bazlı mı olmalı, farklı mı?". Üç s
 - **Akan zaman:** `U.akis={t,hiz,dur}`, `AY_MS=24000`. 250 ms'lik saat; pencere, giriş ekranı, `_mesgul` ya da gizli sekme saati durdurur. Yarıda `geceyeGec(true)` çağrılır. Sessiz ay (olay yok, önemli haber yok, oyuncunun oy verdiği önerge yok) `akisHaber` kartıyla geçer.
 - **Mevsim:** `donemSonu` 3 kez `aySonu` çağırır. `G.eskiGundem` ilk ayınki tutulur (oy sayımı ve istek kontrolü için); ara ayların zorunlu olayları toplanır, isteğe bağlılar sonda `olaySec` ile gelir. Eylem puanı `epTaban()` = 8 (Mühürdar 10).
 - **Bilinen eksik:** mevsim temposu sadık oyunda da zor (yenilgi 5/30, hırs 16). Ara ayların önergelerinde oyuncunun sesi yok. Akan zamanda telefonda üst çubuk iki satıra iniyor.
+
+## Kart eli ve hane kurulumu (0.7, 2026-12-10, kullanıcıyla)
+Kullanıcı "mekanik olarak değişsin, başlangıç ekranı özelleştirilebilir ve elit olsun" dedi. Seçenekler ve seçimler:
+- **Mekanik:** kart elinden entrika (önerilen) seçildi. Oylama, krallıklar ve tempo yerinde kaldı.
+- **Başlangıç:** dört özelleştirmenin hepsi seçildi: arma, portre, köken ve huy, zorluk ve dünya.
+- **Görünüş:** tam ekran sahne ve panel.
+
+**Neden kart?** Eski eylem listesinde her ay aynı en iyi eylem seçiliyordu. El, her ay farklı bir soru sorar: "bu beş karttan hangi üçü?" Destenin büyümesi (ödül, terfi) uzun oyuna bir ilerleme duygusu katar.
+
+**Kurallar:**
+- El boyu, eylem puanından 2 kart fazladır (mevsimde 3). Hırslı huyu 1 kart daha ekler.
+- Eylem puanı kaç kart oynanacağını sınırlar. 0 maliyetli kartlar sınıra dahil değildir.
+- Ay sonunda el atılır, yeni el çekilir. `G.etki` de sıfırlanır: Ziyafet, Fısıltı ve Söylenti yalnız o ay geçerlidir.
+- Koltuk kartları koltuğa bağlıdır. `koltukSenk` her ay sonunda desteyi koltukla eşitler.
+- Gece `geceKart` desteden ilk gölge kartını ele getirir; destede yoksa atıktan alır.
+- Ödül altı ayda bir gelir. Seçilmezse bir sonraki teklif onun yerini alır.
+
+**Kurulum:**
+- `kurulum()` köken, huy, zorluk ve kral ayarını uygular, sonra desteyi yeniden kurar.
+- Zorluk, krallık hırslarının artışını `ilerle` sarmalayıcısıyla ölçekler.
+
+**Açık sorular:**
+- Kart çıkarma ya da deste inceltme yok. Deste büyüdükçe ödül kartlarının seyrelip seyrelmediği uzun oyunda ölçülmeli.
+- Simülasyonda iyi son 19'dan 17'ye indi. Gerçek oyuncu testinden sonra el boyu 6'ya çıkarılabilir.

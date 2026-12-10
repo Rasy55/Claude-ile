@@ -106,7 +106,7 @@ function onergeVer(sec){if(G.bayrak.onerdi===G.ay||G.ben.nufuz<2)return false;G.
 /* lobi */
 const yon=m=>m.oyum==='hayir'?-1:1;
 function ikna(m,id){const p=G.kisi[id];if(!p||m.lobi[id]!=null||m.sir[id]||G.ben.nufuz<2)return null;G.ben.nufuz-=2;
-  const sans=kis(.45+p.iliski/200-(p.zeka-50)/250+(benMuhurdar()?.1:0),.1,.9);
+  const sans=kis(.45+p.iliski/200-(p.zeka-50)/250+(benMuhurdar()?.1:0)+(typeof kartIkna==='function'?kartIkna(id):0),.1,.9);
   if(R()<sans){m.lobi[id]=32*yon(m);iliski(id,1);return true}m.lobi[id]=0;iliski(id,-3);return false}
 function sirKullan(m,id){const i=G.ben.sirlar.findIndex(s=>s.kim===id);if(i<0||m.sir[id])return false;
   G.ben.sirlar.splice(i,1);m.sir[id]=99*yon(m);const p=G.kisi[id];p.kin+=30;iliski(id,-25);return true}

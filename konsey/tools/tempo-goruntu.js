@@ -9,7 +9,7 @@ const p=await b.newPage(mod==='telefon'?{viewport:{width:390,height:844},deviceS
 p.on('pageerror',e=>errs.push(e.message));await p.route(/fonts\./,r=>r.abort());
 const kapatHepsi=async()=>{for(let i=0;i<12&&await p.$('#dlgOv.on');i++){const x=await p.$('#dlgIc [data-t]')||await p.$('#dlgIc button');await x.click();await p.waitForTimeout(150)}};
 const ac=async t=>{await p.goto('file://'+path.resolve(__dirname,'..','index.html')+'?tohum=7');await p.evaluate(()=>localStorage.clear());await p.reload();
-  await p.click(`[data-tempo="${t}"]`);if(t==='ay'&&mod==='masa')await p.screenshot({path:path.join(OUT,'masa-giris-tempo.png'),fullPage:true});
+  await p.click('[data-kur]');await p.click('[data-adim="5"]');await p.click(`[data-tempo="${t}"]`);if(t==='ay'&&mod==='masa')await p.screenshot({path:path.join(OUT,'masa-giris-tempo.png'),fullPage:true});
   await p.click('[data-basla]');await p.click('#dlgIc [data-t]');await p.waitForTimeout(150)};
 const g=f=>p.evaluate(f);
 // --- aylık: gündüz → gece → ay
@@ -20,7 +20,7 @@ bekle(await g(()=>__K.G.gece===1)&&await g(()=>__K.G.ben.ep)===ep0+1,`${mod}: ge
 bekle(await p.$$eval('#pano [data-oy]',L=>L.length>0&&L.every(x=>x.disabled)),`${mod}: gece oylar kilitli`);
 await p.screenshot({path:path.join(OUT,`${mod}-gece-gundem.png`)});
 await p.click('[data-s="eylem"]');await p.waitForTimeout(150);
-bekle(await p.$eval('[data-eylem="kral"]',x=>x.disabled)&&!(await p.$eval('[data-eylem="sirAra"]',x=>x.disabled)),`${mod}: gece yalnız gölge eylemleri`);
+bekle(await p.$$eval('#pano [data-kart]',L=>L.every(x=>x.dataset.golge==='1'||x.disabled)&&L.some(x=>x.dataset.golge==='1'&&!x.disabled)),`${mod}: gece yalnız gölge kartları`);
 await p.screenshot({path:path.join(OUT,`${mod}-gece-eylem.png`)});
 await p.click('#bitir');await p.waitForTimeout(300);
 bekle(await g(()=>__K.G.ay)===ay0+1&&await g(()=>!__K.G.gece),`${mod}: ay bitti, sabah oldu`);

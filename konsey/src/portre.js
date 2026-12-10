@@ -12,7 +12,7 @@ const koyu=(h,f)=>{const n=parseInt(h.slice(1,7),16);return'#'+[n>>16,(n>>8)&255
 
 /* kim → çizim bilgisi */
 function portreBilgi(kim){
-  if(kim==='ben'){const b=G.ben;return{id:'ben',renk:b.renk,kadin:!!b.kadin,sac:b.sac??1,ten:b.ten??0,sakal:!b.kadin&&b.sakal!==false,yas:34,ruh:0,kol:b.koltuk,tac:0,stil:b.kadin?0:1}}
+  if(kim==='ben'){const b=G.ben;return{id:'ben',renk:b.renk,kadin:!!b.kadin,sac:b.sac??1,ten:b.ten??0,sakal:!b.kadin&&b.sakal!==false,yas:b.yas??34,ruh:0,kol:b.koltuk,tac:0,stil:b.stil??(b.kadin?0:1)}}
   if(kim==='kral'){const k=G.kral,kad=/Kraliçe/.test(k.ad),g=G.ben?G.ben.goz:50;
     return{id:'kral',renk:'#7a1f2b',kadin:kad,sac:kad?3:2,ten:0,sakal:!kad,yas:k.yas,ruh:g>65?1:g<30?-1:0,kol:'kral',tac:2,stil:kad?0:1}}
   if(kim.huk){const id=kim.id,il=kim.iliski??0;const o={id,renk:kim.renk,kadin:!!kim.kadin,din:false,sac:hsh(id)%6,ten:hsh(id+'t')%3,yas:kim.yas,ruh:il>30?1:il<-20?-1:0,kol:'hukumdar',tac:2,stil:hsh(id+'s')%3};o.sakal=!o.kadin&&hsh(id)%4!==1;return o}

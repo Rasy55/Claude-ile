@@ -1,5 +1,46 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7: Kart elinden entrika ve hane kurulumu
+**Mekanik: eylemler artık bir desteden gelir** (`src/kart.js`, `G.deste`, `G.etki`).
+- Her ay 5 kart çekilir (Mühürdar 6, mevsimde eylem puanı + 3). Eylem puanı kaç kart oynanacağını belirler. Oynanmayan kartlar atığa gider; deste bitince atık karılır.
+- Başlangıç destesi 12 temel kart, koltuğun kartları ve kökenin kartından oluşur. Terfide eski koltuğun kartları çıkar, yenileri girer.
+- Yeni kartlar: Ziyafet, Fısıltı, Söylenti, Şantaj, Gizli mektup, Kâtip ve dört köken kartı (Soy kütüğü, Alacak senedi, Eski yoldaşlar, İtiraf).
+- Kartlar birbirini besler:
+  - Ziyafet sonrası Görüş ve Hediye daha çok ilişki getirir.
+  - Fısıltı ve Söylenti ikna şansını artırır.
+  - Sır ara ile bulunan sır, sırrı harcamadan Şantaj'a dönüşür.
+- 0 maliyetli kartlar eylem puanı harcamaz.
+- Gece fazladan bir gölge kartı (mor) çekilir; gece yalnız gölge kartları oynanır.
+- Altı ayda bir "Destene bir kart ekle" teklifi gelir: üç karttan biri seçilir. Pencere açılmaz; sekmede bir işaret yanar.
+- "Krallıkla görüş" artık kart değil; Krallıklar sekmesinden yapılır.
+
+**Başlangıç: tam ekran sahne ve altı adımlı hane kurulumu** (`src/giris.js`).
+- Başlık ekranı: canlı taht salonu, Devam et, Haneni kur, Hızlı başla.
+- Kurulumda solda canlı önizleme (arma, portre, ad, hane sözü, huylar) var. Adımlar:
+  - **Hane:** ad, hane adı, hane sözü.
+  - **Arma:** 4 kalkan, 7 bölme, 8 renk, 24 figür, 4 figür rengi, rastgele arma. Arma üst çubukta ve kendi kartında görünür.
+  - **Portre:** cinsiyet, yaş, ten, saç rengi ve biçimi, sakal.
+  - **Köken ve huy:** 4 köken (eski soylu, tüccar, asker, din adamı); her birinin başlangıç etkisi ve kendi kartı var. 6 huydan 2'si seçilir (hırslı, kurnaz, hatip, cömert, soğukkanlı, dindar).
+  - **Koltuk:** koltuk seçimi, koltuğun kartları listelenir.
+  - **Dünya:** tempo; diyarın sertliği (Hoşgörülü, Olağan, Acımasız: altın ve krallık hırslarının hızı ±%20); kralın sağlığı (Dinç, Yaşlı, Hasta).
+
+**Ölçüm** (30 oyun, `tools/sim.js`, simülasyon da artık yalnız elindeki kartları oynar):
+- dengeli:
+  - 0.6.1: birlik 16, yapıcı 3, sürgün 9, yenilgi 2.
+  - 0.7: yapıcı 14, birlik 3, sürgün 12, yenilgi 1.
+  - İyi son 19'dan 17'ye indi. Kısıtlı el oyunu biraz zorlaştırıyor. Yapıcı sonunun artması, "Varisi destekle" kartının her çekilişte yeniden oynanabilmesinden.
+- hırslı: iyi sonlar (efendi, taç, birlik, hizmet) 0.6.1'de 7, 0.7'de 12.
+- Hiçbir politikada çalışma hatası yok.
+
+**Kayıt uyumu:**
+- Destesi olmayan eski kayıtlar açılırken deste kurulur.
+- Armasız kayıtlarda arma eski renk ve figürden türetilir.
+- 0.3 ve 0.5 kayıtlarıyla denendi.
+
+**Test:**
+- Yeni: `tools/tests/kart.js` (19 kontrol).
+- Duman ve tempo testleri yeni başlangıç ekranına ve kartlara uyarlandı.
+
 ## 0.6.1: Oyun testi düzeltmeleri
 Üç yapay zekâ test oyuncusunun bulguları (özet: `docs/oyun-testleri/ozet_0_6.md`):
 - Hata: iç savaş bitince gündemde kalan "Taç barışı" önergesi konsol hatası veriyordu.

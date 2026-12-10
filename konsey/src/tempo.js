@@ -24,12 +24,12 @@ function tempoKur(t){G.tempo=TEMPO[t]?t:'ay';G.gece=0;G.ben.ep=epTaban();U.akis=
 /* ---- gece: gölge eylemleri ---- */
 const GOLGE=new Set(['sirAra','kiskirt','casus','zimmet','ag','yabanci','dava','supheSil','krallik','aforoz']);
 function geceyeGec(sessiz){if(!G||G.son||G.gece)return;G.gece=1;G.ben.ep+=1;
-  if(!sessiz)toast('Gece çöktü: konsey dağıldı, oylar mühürlendi. Bir gece hamlesi kazandın.');ciz()}
+  if(!sessiz)toast('Gece çöktü: konsey dağıldı, oylar mühürlendi. Bir gece hamlesi ve bir gölge kartı kazandın.');ciz()}
 {const _f=aySonu;aySonu=function(...a){const r=_f(...a);G.gece=0;return r}}
 {const _f=eylemYap;eylemYap=function(id,...a){if(G&&G.gece&&!GOLGE.has(id))return null;return _f(id,...a)}}
 {const _f=eylemHTML;eylemHTML=function(){let o=_f();if(!G.gece)return o;
   o=o.replace(/<button class="eylem([^"]*)" data-eylem="([^"]+)"/g,(m,c,id)=>GOLGE.has(id)?m:`<button class="eylem${c} gunduzIsi" data-eylem="${id}" disabled title="Gündüz işi"`);
-  return`<div class="kart geceNot"><h3>${ic('moon')} Gece</h3><p class="alt">Konsey dağıldı. Gece yalnız gizli işler yapılır: sır aramak, casus, kışkırtma, gizli görüşme. Gündüz işleri yarın sabah.</p></div>`+o}}
+  return`<div class="kart geceNot"><h3>${ic('moon')} Gece</h3><p class="alt">Konsey dağıldı. Gece yalnız gölge kartları (mor) ve gizli koltuk işleri oynanır: sır aramak, söylenti, şantaj, casus. Gündüz kartları yarın sabah.</p></div>`+o}}
 {const _f=gundemHTML;gundemHTML=function(){let o=_f();if(!G.gece)return o;
   o=o.replace(/<button([^>]*?)(data-(?:oy|ikna|soz|sir|onergever)\b)/g,'<button disabled$1$2');
   return`<div class="kart geceNot"><h3>${ic('moon')} Oylar mühürlendi</h3><p class="alt">Gece oldu; oylar ay sonunda sayılacak. Bu saatten sonra kimse ikna edilemez.</p></div>`+o}}
