@@ -1,5 +1,10 @@
 # Değişiklik notları
 
+## Sürüm 1.3.3: Olay denetimi
+- Yaralı askerler penceresi saray salonu yerine ordugâh sahnesiyle açılıyor.
+- Usta taşçı daha sık geliyor: kasada eserin bedeli kadar altın olması yetiyor (önce bedelin yaklaşık iki katı gerekiyordu; 800 turluk ölçümde yalnız 1 kez çıkmıştı).
+- Ölçüm (4 tohum × 200 tur): yeni 20 olay bütün pencerelerin %24'ü; en sık yeni olay 44 turda bir. 20 olayın hepsinin telefon görüntüsüne bakıldı, hepsi kaydırmasız sığıyor.
+
 ## Sürüm 1.3.2: Temizlik
 - Yeni olay metinleri gözden geçirildi; 13 düzeltme. Örnekler: "Kralın hazinedarı" → "Kralın müfettişleri", "Hoş geldiler" → "Kervanı karşıla", seçenek adları emir kipine çekildi ("Meydana çeşme yaptır", "Oruç ve dua ilan et").
 - Hacı kafilesi penceresi saray içi yerine yol sahnesiyle açılıyor.

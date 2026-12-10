@@ -3216,7 +3216,7 @@ const komsuLord=()=>{const d=hops(0);const L=Object.values(G.lords).filter(l=>!l
 const lordAd=lo=>`${esc(lo.name)} (${esc(C(lo.city).name)})`;
 const evdeOrdu=n=>G.army.loc===0&&tot(G.army.u)>=n;
 Object.assign(SAHNE_TUR,{raining:'tarla',sheep:'tarla',windmill:'tarla','falling-leaf':'tarla','monk-face':'yol','open-book':'saray',
-  'two-coins':'kent','stone-bridge':'yol',sailboat:'yol',spears:'ordugah','heart-plus':'saray',key:'gece',hidden:'gece',trade:'yol','light-bulb':'gece'});
+  'two-coins':'kent','stone-bridge':'yol',sailboat:'yol',spears:'ordugah','barracks-tent':'ordugah','heart-plus':'saray',key:'gece',hidden:'gece',trade:'yol','light-bulb':'gece'});
 
 EV.push(
  /* --- doğa ve mevsim --- */
@@ -3264,7 +3264,7 @@ EV.push(
    {t:`Yazıhane kur (${a} altın)`,d:'Yönetim deneyimi +25, Diplomasi +15, din adamları +8 (6 tur).',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;gainXP('yon',25);gainXP('dip',15);addMod('sat_din',8,6);return'Yazıhanede kalemler cızırdıyor.'},c:'g'},
    {t:`Tek bir kitap kopyalat (${b} altın)`,d:'Yönetim deneyimi +8.',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;gainXP('yon',8);return'Kitap konağın rafında.'}},
    {t:'Reddet',d:'Din adamları −6 (4 tur).',f:()=>{addMod('sat_din',-6,4);return'Keşişler eli boş döndü.'},c:'r'}])}},
- {id:'heykel',w:()=>popTot()>700&&G.pc.gold>=bed(200)?1.5:0,run:()=>{const a=bed(120),b=bed(100);
+ {id:'heykel',w:()=>popTot()>700&&G.pc.gold>=bed(120)?1.5:0,run:()=>{const a=bed(120),b=bed(100);
    return choose('Usta taşçı','hammer-nails','Ünlü bir taş ustası şehrine geldi. Bir eser yapmaya razı, ama yalnızca bir tane.',[
    {t:`Konağa heykelini diktir (${a} altın)`,d:'Ün +15, soylular +10, köylüler −5 (6 tur).',ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;addUn(15);addMod('sat_soylu',10,6);addMod('sat_koylu',-5,6);return'Heykelin konağın avlusunda yükseliyor.'}},
    {t:`Meydana çeşme yaptır (${b} altın)`,d:'Köylüler +12, zanaatkârlar +6 (8 tur).',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;addMod('sat_koylu',12,8);addMod('sat_zanaat',6,8);return'Meydandaki çeşme şehrin buluşma yeri oldu.'},c:'g'},
@@ -3276,7 +3276,7 @@ EV.push(
    {t:`Para verip gönder (${b} altın)`,d:'Sorun biter.',ok:()=>G.pc.gold>=b,f:()=>{G.pc.gold-=b;return'Bölük başka diyarlara yürüdü.'}},
    {t:'Kılıçla kov',d:'Ordu şehirde ve en az 60 asker olmalı. Kayıplar olur; ün +10, köylüler +6.',ok:()=>evdeOrdu(60),f:()=>{G.army.u.H=Math.max(0,G.army.u.H-6);G.army.u.M=Math.max(0,G.army.u.M-6);addUn(10);gainXP('sav',12);addMod('sat_koylu',6,4);return'Bölük dağıtıldı.'},c:'g'}])}},
  {id:'yarali',w:()=>atWarAny(myK())&&tot(G.army.u)>=40?3:0,run:()=>{const a=bed(60),n=Math.max(4,Math.round(tot(G.army.u)*.06));
-   return choose('Yaralı askerler','heart-plus',`Cepheden ${n} kadar yaralı asker döndü. Bakılırlarsa iyileşip sancağa dönebilirler.`,[
+   return choose('Yaralı askerler','barracks-tent',`Cepheden ${n} kadar yaralı asker döndü. Bakılırlarsa iyileşip sancağa dönebilirler.`,[
    {t:`Şifahane kur (${a} altın)`,d:`${n} mızrakçı geri döner.`,ok:()=>G.pc.gold>=a,f:()=>{G.pc.gold-=a;G.army.u.M+=n;return'Yaralılar ayağa kalktı.'},c:'g'},
    {t:'Köylerine gönder',d:`+${n*2} köylü (aileleriyle); köylüler −3 (3 tur).`,f:()=>{G.pc.pop.koylu+=n*2;addMod('sat_koylu',-3,3);return'Yaralılar tarlalarına döndü.'}},
    {t:'Kendi hâllerine bırak',d:'Ün −5.',f:()=>{addUn(-5);return'Yaralılar sokaklarda dileniyor.'},c:'r'}])}},
