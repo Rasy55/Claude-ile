@@ -2,13 +2,13 @@
 // dengeli: Taç'a sadık (elçileri geri çevirir ya da ihbar eder); hirsli: gizli hizmete açık; hizmetkar: bir krallığa baştan hizmet eder ve isteklerini yerine getirir.
 // Her oyunu sonuna kadar (en çok 144 ay) oynar; son türü, süre, terfi ve hataları sayar.
 const {chromium}=require('playwright');const path=require('path');
-const N=+(process.argv[2]||40),POL=process.argv[3]||'dengeli';
+const N=+(process.argv[2]||40),POL=process.argv[3]||'dengeli',TEMPO=process.env.TEMPO||'ay'; // TEMPO=ay|mevsim|eski (eski: gece hamlesi yok, 0.5 gibi)
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+path.resolve(__dirname,'..','index.html'));
-const r=await p.evaluate(async({N,POL})=>{const IZ={};{const _i=ilerle;ilerle=function(k,v){const st=(new Error().stack.split('\n')[2]||'').trim().split(' ')[1];const key=k.slice(0,3)+':'+st;IZ[key]=(IZ[key]||0)+v/N;return _i(k,v)}}const out={son:{},ay:[],muhurdar:0,mAy:[],pencere:[],hata:[],koltuk:{},hirs:{},isyan:0,kopan:0,hizmetAy:0,istekOk:0,istekNo:0,ilerleme:{},baglilik:{}};
+const r=await p.evaluate(async({N,POL,TEMPO,GECEBOS})=>{const IZ={};{const _i=ilerle;ilerle=function(k,v){const st=(new Error().stack.split('\n')[2]||'').trim().split(' ')[1];const key=k.slice(0,3)+':'+st;IZ[key]=(IZ[key]||0)+v/N;return _i(k,v)}}const out={son:{},ay:[],muhurdar:0,mAy:[],pencere:[],hata:[],koltuk:{},hirs:{},isyan:0,kopan:0,hizmetAy:0,istekOk:0,istekNo:0,ilerleme:{},baglilik:{}};
   const KS=['hazinedar','serdar','gozcu','kadi','basrahip'];
   for(let i=0;i<N;i++){const koltuk=KS[i%5];
-    try{yeniOyun({ad:'Sim',hane:'Test',koltuk,tohum:1000+i});
+    try{yeniOyun({ad:'Sim',hane:'Test',koltuk,tohum:1000+i});if(TEMPO==='mevsim')tempoKur('mevsim');
     let maksPencere=0;
     while(!G.son){
       if(POL==='hizmetkar'&&!G.hizmet&&G.ay>=2&&!G._h){G._h=1;hizmeteGir(KRALLIKLAR[i%6],i%2?'acik':'gizli')}
@@ -41,8 +41,8 @@ const r=await p.evaluate(async({N,POL})=>{const IZ={};{const _i=ilerle;ilerle=fu
       if(!benMuhurdar())G.bayrak.aday='muhurdar';
       const ds=darbeSartlari();if(POL==='hirsli'&&ds.sohret&&ds.ordu&&ds.haneler&&ds.altin&&darbeSans()>.5){darbe();break}
       if(benMuhurdar()&&!G._m){G._m=1;out.mAy.push(G.ay)}
-      aySonu();if(G.son)break;
-      const ol=olaySec();maksPencere=Math.max(maksPencere,ol.filter(o=>!OLAY.find(x=>x.id===o.id).zorunlu).length);
+      if(TEMPO!=='eski'&&G.ben.suphe<30){G.gece=1;G.ben.ep=1;const t=konseyKisileri().filter(p=>p.sirAday.length&&(p.rakip==='ben'||p.iliski<0));if(t.length&&!GECEBOS)eylemYap('sirAra',t[0].id);G.ben.ep=0} // gece hamlesi
+      let ol;if(TEMPO==='mevsim'){const D=donemSonu();if(G.son)break;ol=D.olaylar}else{aySonu();if(G.son)break;ol=olaySec()}maksPencere=Math.max(maksPencere,ol.filter(o=>!OLAY.find(x=>x.id===o.id).zorunlu).length);
       for(const o of ol){const s=o.s.filter(x=>!x.ok||x.ok());let x=POL==='rastgele'?s[Math.floor(Math.random()*s.length)]:s.find(x=>!/Kabul et \(150/.test(x.t))||s[0];
         if(o.id==='elciKrallik'&&POL==='dengeli')x=s[G.ay%2?1:2];if(o.id==='elciKrallik'&&POL==='hizmetkar')x=s[2];if(o.id==='ayrilik'&&POL!=='hizmetkar')x=s[1];x.f()}
       sonKontrol([]);
@@ -51,5 +51,5 @@ const r=await p.evaluate(async({N,POL})=>{const IZ={};{const _i=ilerle;ilerle=fu
     out.son[G.son.tur]=(out.son[G.son.tur]||0)+1;out.ay.push(G.ay);out.pencere.push(maksPencere);if(G.ben.gecmis.includes('muhurdar'))out.muhurdar++;
     out.koltuk[koltuk]=out.koltuk[koltuk]||{};out.koltuk[koltuk][G.son.tur]=(out.koltuk[koltuk][G.son.tur]||0)+1;
     }catch(e){out.hata.push(koltuk+': '+e.message+' '+(e.stack||'').split('\n')[1])}}
-  for(const k in out.ilerleme){out.ilerleme[k]=Math.round(out.ilerleme[k]);out.baglilik[k]=Math.round(out.baglilik[k])}out.iz=Object.fromEntries(Object.entries(IZ).map(([k,v])=>[k,Math.round(v)]).sort((a,b)=>a[1]-b[1]));out.ay.sort((a,b)=>a-b);out.ortAy=Math.round(out.ay.reduce((s,x)=>s+x,0)/out.ay.length);out.medyanAy=out.ay[out.ay.length>>1];out.ay=undefined;out.mAy.sort((a,b)=>a-b);out.maksPencere=Math.max(...out.pencere);out.pencere=undefined;return out},{N,POL});
+  for(const k in out.ilerleme){out.ilerleme[k]=Math.round(out.ilerleme[k]);out.baglilik[k]=Math.round(out.baglilik[k])}out.iz=Object.fromEntries(Object.entries(IZ).map(([k,v])=>[k,Math.round(v)]).sort((a,b)=>a[1]-b[1]));out.ay.sort((a,b)=>a-b);out.ortAy=Math.round(out.ay.reduce((s,x)=>s+x,0)/out.ay.length);out.medyanAy=out.ay[out.ay.length>>1];out.ay=undefined;out.mAy.sort((a,b)=>a-b);out.maksPencere=Math.max(...out.pencere);out.pencere=undefined;return out},{N,POL,TEMPO,GECEBOS:!!process.env.GECEBOS});
 console.log(JSON.stringify(r,null,1));console.log('ERRS',errs.join('|')||'none');await b.close()})();

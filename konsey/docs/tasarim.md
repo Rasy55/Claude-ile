@@ -155,3 +155,11 @@ Sonraki sürümlere bırakılanlar: evlilik ve ittifak, hane yönetimi ayrıntı
 - Hiçbir oyun hatası olmamalı.
 - Ayda en çok 2 isteğe bağlı pencere çıkmalı.
 - Telefonda (390 px) kaydırmasız okunan oturum ekranı.
+
+## Tempo (0.6, 2026-12-10, kullanıcıyla)
+Kullanıcının sorusu: "oynanış tur bazlı mı olmalı, farklı mı?". Üç seçenek sunuldu: aylık turu canlandırmak, akan zaman ve mevsim hamleleri. Kullanıcı üçünü de istedi ("hepsi"). Hepsi oyun başında seçilen bir tempo olarak eklendi.
+- **Gündüz/gece:** `G.gece`. Gece `GOLGE` kümesindeki eylemler yapılabilir ve +1 eylem puanı gelir. Oy, ikna, söz, sır kullanma ve önerge düğmeleri kilitlenir. `aySonu` geceyi sıfırlar.
+- **Sakin aylar:** `donemSonu({hizli:1})` en çok 6 ay sürer. Ara aylarda yalnız zorunlu olay, önemli haber (`onemliMi`) ya da terfi durdurur; son ayda `olaySec` normal çalışır.
+- **Akan zaman:** `U.akis={t,hiz,dur}`, `AY_MS=24000`. 250 ms'lik saat; pencere, giriş ekranı, `_mesgul` ya da gizli sekme saati durdurur. Yarıda `geceyeGec(true)` çağrılır. Sessiz ay (olay yok, önemli haber yok, oyuncunun oy verdiği önerge yok) `akisHaber` kartıyla geçer.
+- **Mevsim:** `donemSonu` 3 kez `aySonu` çağırır. `G.eskiGundem` ilk ayınki tutulur (oy sayımı ve istek kontrolü için); ara ayların zorunlu olayları toplanır, isteğe bağlılar sonda `olaySec` ile gelir. Eylem puanı `epTaban()` = 8 (Mühürdar 10).
+- **Bilinen eksik:** mevsim temposu sadık oyunda da zor (yenilgi 5/30, hırs 16). Ara ayların önergelerinde oyuncunun sesi yok. Akan zamanda telefonda üst çubuk iki satıra iniyor.

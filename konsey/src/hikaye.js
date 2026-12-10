@@ -146,6 +146,7 @@ function hikayeHTML(){const L=G.log.filter(s=>HIKAYE_ONEMLI.test(s)).reverse();i
 const IPUCU=[
   'Gündemdeki önergelere oy ver. Bir üye kararsızsa "İkna et" ya da bildiğin bir sırla oyunu çevirebilirsin. Oylama ay sonunda.',
   'Her ay 3 eylem puanın var (Mühürdar 4). Kralla görüşmek kralın gözünü, halkın arasına çıkmak şöhretini artırır.',
+  'Gündüz işin bitince "Geceye geç": oylar mühürlenir, gece yalnız gizli işler yapılır ama bir hamle fazladan kazanırsın. Gece sır ararken daha zor yakalanırsın.',
   'Krallıklar sekmesine bak: her krallığın bir hırsı var. Birine gizlice hizmet edip altın kazanabilir ya da Taç\'a sadık kalıp hırslarını frenleyebilirsin.',
   'Mühürdarlık en büyük koltuk. Kral, koltuk boşalınca kralın gözü, şöhret ve ilişkiye bakarak atar.',
   'Şüphe 60\'ı geçerse soruşturma açılır, 100 olursa sonun gelir. Gözcübaşı izleri silebilir.',

@@ -184,6 +184,33 @@ button:active:not(:disabled){transform:translateY(1px)}
 .ipucu{border-left:4px solid var(--altin)}
 .ipucu p{margin:.3em 0 .5em}
 .icSavasKart{border-left:4px solid var(--kotu)}
+/* 0.6 tempo */
+.ep i.g{background:#3b4a7a;box-shadow:0 0 0 1px #9fb0e0 inset}
+#bitir .ic{width:1.05em;height:1.05em;vertical-align:-2px}
+#akis{display:flex;align-items:center;gap:6px;margin-left:auto}
+#akis+#bitir{margin-left:6px}
+#akis .kucuk{min-width:40px;min-height:36px;padding:4px 8px}
+#akis .kucuk .ic{width:18px;height:18px}
+#akis .hiz{font-weight:700;color:var(--gold,#e0ad48)}
+.akisCubuk{width:110px;height:8px;border-radius:5px;background:#00000055;border:1px solid #5a4a30;overflow:hidden}
+.akisCubuk i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8c46a,#c88a2a);transition:width .25s linear}
+.akisCubuk.gece i{background:linear-gradient(90deg,#c88a2a 50%,#5b6aa8 50%)}
+#masaKutu #masa{transition:filter .8s}
+#masaKutu.gece #masa{filter:brightness(.58) saturate(.75) hue-rotate(-12deg) contrast(1.05)}
+
+#masaKutu.gece::after{content:"Gece";position:absolute;top:10px;left:14px;font:600 .8rem Georgia,serif;letter-spacing:.08em;color:#c9d3f5;background:#141a33cc;border:1px solid #4b5788;border-radius:12px;padding:2px 10px}
+.geceNot{border-left:3px solid #5b6aa8;background:linear-gradient(90deg,#1b2140,transparent)}
+.eylem.gunduzIsi{opacity:.45}
+.manset{display:grid;gap:6px;margin:8px 0}
+.mansetOge{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid #6a5530;border-radius:8px;background:linear-gradient(90deg,#3a2c14,#00000020)}
+.mansetOge .ic{width:26px;height:26px;flex:none;color:var(--gold,#e0ad48)}
+.mansetOge b{font-weight:600;line-height:1.3}
+.ayRapor{margin:4px 0;border:1px solid #3f3426;border-radius:6px;padding:2px 8px}
+.ayRapor summary{cursor:pointer;padding:4px 0;color:var(--muted,#b9a881)}
+#akisHaber{position:fixed;left:14px;bottom:14px;max-width:340px;z-index:40;background:#211b14f2;border:1px solid #6a5530;border-radius:10px;padding:8px 12px;font-size:.86rem;box-shadow:0 6px 20px #0008;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+#akisHaber.on{opacity:1;transform:none}
+#akisHaber ul{margin:4px 0 0;padding-left:16px}
+@media(max-width:640px){#akis{order:3;margin-left:0}.akisCubuk{width:70px}#akisHaber{left:8px;right:8px;bottom:96px;max-width:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .onMuhur::before{content:'';position:absolute;left:6px;top:16px;width:12px;height:16px;background:var(--r);filter:brightness(.7);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:-1}
 .onMuhur::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid #0004;box-shadow:inset 1px 1px 0 #fff3}

@@ -11,7 +11,7 @@ const EYLEM={
     sans:p=>sirAvSans(p),uygun:p=>!p||p.sirAday.length>0,
     yap:p=>{if(!p.sirAday.length)return`${p.ad} hakkında bulunacak bir şey kalmadı.`;
       if(R()<sirAvSans(p)){const tur=p.sirAday.splice(RI(0,p.sirAday.length-1),1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Bir sır buldun: ${p.ad} ${SIR[tur].d}.`}
-      const yak=R()<.35;if(yak){ekle('suphe',8);iliski(p.id,-12);p.kin+=10;return`İzlerin fark edildi. ${p.ad} birinin onu araştırdığını biliyor. Şüphe +8.`}
+      const yak=R()<(G.gece?.2:.35);if(yak){ekle('suphe',8);iliski(p.id,-12);p.kin+=10;return`İzlerin fark edildi. ${p.ad} birinin onu araştırdığını biliyor. Şüphe +8.`}
       return`${p.ad} hakkında işe yarar bir şey bulamadın.`}},
   kral:{ad:'Kralla görüş',i:'throne-king',d:'Kralın huzuruna çık, öğüt ver. Kralın gözü artar.',
     yap:()=>{const v=Math.max(1,Math.round((RI(4,8)+(benMuhurdar()?3:0)+(G.kral.iliski>40?2:0))*(1-G.ben.goz/130)));ekle('goz',v);iliski('kral',3);return`${G.kral.ad} seni dinledi. Kralın gözü +${v}.`}},

@@ -1,5 +1,36 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.6: Tempo
+Oyunun başında üç tempodan biri seçilir (`src/tempo.js`, `G.tempo`):
+- **Aylık (varsayılan):** her ay iki evreli.
+  - **Gündüz:** oy, ikna, önerge, görüşme.
+  - **"Geceye geç":** konsey dağılır, oylar mühürlenir, sahne kararır. Gece yalnız gizli işler yapılır (sır ara, casus, kışkırt, gizli görüşme, zimmet…), ama bir gece hamlesi fazladan gelir. Gece sır ararken yakalanma olasılığı %35 yerine %20.
+  - **⏩ "Sakin ayları geç":** bir olay, önemli bir haber ya da terfi çıkana dek (en çok 6 ay) ayları kendiliğinden geçirir. Bu aylarda oy kullanılmaz, isteğe bağlı olaylar çıkmaz. 10 oyunda ölçülen ortalama 3,7 ay.
+- **Akan zaman:**
+  - Bir ay yaklaşık 24 saniye sürer; 1×, 2× ve 3× hız seçilebilir. Ayın yarısında gece kendiliğinden çöker.
+  - Bir pencere açıkken, oyun duraklatılmışken ya da sekme gizliyken zaman durur.
+  - Sessiz ayların raporu pencere yerine köşede küçük bir haber kartıyla geçer.
+  - Aylık tempoyla oyun içinde ▶ ve takvim düğmeleriyle karşılıklı geçilebilir.
+- **Mevsim:**
+  - Her tur üç ay sürer; eylem puanı mevsimliktir (8, Mühürdar 10).
+  - Oyun ilk ayın oylamasına sayılır; sonraki iki ayın önergeleri oyuncusuz oylanır.
+  - Zorunlu olaylar ara aylarda da gelir, isteğe bağlı olaylar mevsim sonunda en çok 2 tanedir.
+  - Daha zor bir tempodur.
+- **Ay sonu raporu:** en önemli bir iki gelişme simgeli "manşet" olarak en üstte durur. Birden çok ay geçtiyse her ay açılır bir başlık altında listelenir.
+- **Kayıt uyumu:** eski kayıtlar aylık tempoyla açılır. 0.3 kaydı (göçle) ve 0.5 kaydı (14 ay oynanmış) arayüzden "Devam et" ile açılıp gece ve ay geçişiyle denendi.
+- **Ölçüm** (`TEMPO=eski|ay|mevsim node tools/sim.js 30 …`; hiçbirinde hata yok, ayda en çok 2 isteğe bağlı pencere):
+
+  | Tempo, politika | Sonlar | Gerçekleşen hırs |
+  |---|---|---|
+  | eski (gece yok), dengeli | birlik 12–17, sürgün 5–10, kral yapıcı 3–7 | 4–5 |
+  | aylık, gece hamlesi boş, dengeli | birlik 14–18, sürgün 7–8 | 6–7 |
+  | aylık, her gece sır arayan, dengeli | birlik 3–11, sürgün 12–23 | 3–7 |
+  | mevsim, dengeli | birlik 10, sürgün 9, yenilgi 5, uzun hizmet 3, kral yapıcı 3 | 16 |
+  | mevsim, hirsli | sürgün 23, yeni efendi 2, yenilgi 1… | 18 |
+
+  Tempo kendi başına dengeyi değiştirmiyor. Simülasyondaki yapay oyuncu her gece körlemesine sır arayıp bulduğu sırları kullanmayınca düşman kazanıyor ve sürgün artıyor; gerçek oyuncu için gece hamlesi bir fırsat ve bir risk. Mevsim temposu belirgin biçimde zor (Varrow'un tahtı alması 5/30); eylem puanı 6 iken 12/30 idi, 8'e çıkarıldı.
+- Dosya 315,6 KB'tan 334,6 KB'a çıktı (yeni kod ve 7 yeni simge).
+
 ## 0.5: Hikâye, gerilim ve entrika
 - **Hükümdarlar yaşlanır ve ölür** (`src/hikaye.js`): 52 yaşından sonra her ay ölüm riski. Yerine mizacı farklı bir varis geçer (sert ya da ılımlı); hırs ilerlemesi %60'a, sana ilişkisi %30'a iner. Veliahdı Highmarch'ta rehine olan krallıkta Taç'a yakın büyümüş varis geçer (+25 bağlılık). Ardından "… için yas" olayı: cenazeye git, başsağlığı yaz ya da başka bir hak iddiacısını gizlice destekle.
 - **Krallıklar arası savaş:** çözülmeyen sınır çekişmesi ya da senin kışkırtman iki krallığı savaşa sokabilir (en çok 10 ay). İkisi de zayıflar, Taç her ay 20 altın ve huzur kaybeder; kazananın hırsı ilerler. Konseyde "Taç barışı" önergesi (150 altın) savaşı bitirir. Krallıklar sekmesinde savaş kartı, haritada kırmızı kesik çizgi ve çapraz kılıç.

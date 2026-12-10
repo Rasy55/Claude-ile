@@ -162,13 +162,13 @@ function kisiGoster(id){
 
 /* ---- ay sonu ---- */
 let _mesgul=false;
-async function ayiBitir(){if(_mesgul||!G||G.son)return;_mesgul=true;
-  try{const rapor=aySonu();const olaylar=G.son?[]:olaySec();
+async function ayiBitir(o={}){if(_mesgul||!G||G.son)return;_mesgul=true;
+  try{const D=donemSonu(o);const olaylar=G.son?[]:D.olaylar;
     ciz();
-    const oy=oySayimHTML(),r2=oy?rapor.filter(s=>!/^[✔✘] /.test(s)):rapor;
-    await bilgi(`${tarih()} başladı`,`<div class="sahneKutu ince">${aySerit()}</div>${oy}<ul class="rapor">${r2.map(s=>`<li>${esc(s)}</li>`).join('')||'<li>Sakin bir ay.</li>'}</ul>`);
+    const oy=oySayimHTML();
+    if(!(o.akan&&sessizDonem(D,olaylar,oy)))await bilgi(D.baslik,`<div class="sahneKutu ince">${aySerit()}</div>${mansetHTML(D)}${oy}${raporHTML(D,!!oy)}`);
     if(G.bayrak.terfi){const k=G.bayrak.terfi;G.bayrak.terfi=null;await bilgi('Yükseliş!',`<div class="olayBas">${ic(KOLTUK[k].i,'ic buyuk')}<p>Kral seni <b>${KOLTUK[k].ad}</b> olarak atadı. ${KOLTUK[k].d}</p></div>`)}
-    for(const o of olaylar){if(G.son)break;await sor(o)}
+    for(const x of olaylar){if(G.son)break;await sor(x)}
     sonKontrol([]);kaydet();ciz();sonaBak()}finally{_mesgul=false}}
 /* ay sonu oylama sayımı: oylar tek tek düşer, sonunda mühür basılır */
 function oySayimHTML(){const L=(G.eskiGundem||[]).filter(m=>m.sonuc);if(!L.length)return'';
@@ -184,7 +184,7 @@ function sonaBak(){if(!G.son)return;const s=G.son;const iyi=['tac','naip','yapic
   $('dlgIc').querySelector('[data-yeni]').onclick=()=>{kapat();girisGoster()}}
 
 /* ---- giriş ---- */
-const GI={ad:'Rowan',hane:'Merrow',renk:RENKLER[0],arma:ARMALAR[0],koltuk:'hazinedar',kadin:false};
+const GI={ad:'Rowan',hane:'Merrow',renk:RENKLER[0],arma:ARMALAR[0],koltuk:'hazinedar',kadin:false,tempo:'ay'};
 function girisGoster(){const kayit=yukle();
   $('girisIc').innerHTML=`<div class="giris"><div class="sahneKutu">${girisSahne()}</div><h1>Taç ve Gölge</h1><p class="slogan">Altı krallığı tek tacın altında tutan Yüce Taç'ın konsey masasında bir koltuk. Gerisi senin elinde.</p>
   <p>Yüce Kral Aldric III yaşlanıyor. Carrow, Thornwick, Saltmere, Varrow, Dunmere ve Ashcombe krallarının her birinin kendi hırsı var: biri tahtı, biri bağımsızlığı, biri ticaret tekelini istiyor. Kuzey denizinin ötesinde Draskar gemileri bekliyor. Konseye giren küçük bir hanenin reisisin. Krallara gizlice ya da açıkça hizmet edebilir, ya da Taç'a sadık kalıp birliği koruyabilirsin.</p>
@@ -195,19 +195,22 @@ function girisGoster(){const kayit=yukle();
   <div class="satir" style="margin-top:8px"><span class="lb">Renk</span><div class="renkler">${RENKLER.map(r=>`<button aria-label="renk ${r}" style="background:${r}" class="${GI.renk===r?'sec':''}" data-renk="${r}"></button>`).join('')}</div></div>
   <h3 style="margin-top:12px">Koltuğun</h3><div class="koltukSec">${KOLTUKLAR.slice(1).map(k=>`<button data-koltuk="${k}" class="${GI.koltuk===k?'sec':''}"><b>${ic(KOLTUK[k].i)} ${KOLTUK[k].ad}</b><small>${KOLTUK[k].oyna}</small></button>`).join('')}</div>
   <p class="alt">${KOLTUK[GI.koltuk].d}</p>
+  <h3 style="margin-top:12px">Tempo</h3><div class="koltukSec tempoSec">${Object.entries(TEMPO).map(([k,t])=>`<button data-tempo="${k}" class="${GI.tempo===k?'sec':''}"><b>${ic(t.i)} ${t.ad}</b><small>${t.k}</small></button>`).join('')}</div>
+  <p class="alt">${TEMPO[GI.tempo].d}</p>
   <div class="oy" style="justify-content:center;margin-top:12px"><button class="ana" data-basla>Konseye gir</button></div></div>`;
   $('giris').classList.add('on');
   const I=$('girisIc');const tut=()=>{GI.ad=$('gAd').value.trim()||'Rowan';GI.hane=$('gHane').value.trim()||'Merrow'};
   I.querySelectorAll('[data-koltuk]').forEach(b=>b.onclick=()=>{tut();GI.koltuk=b.dataset.koltuk;girisGoster()});
   I.querySelectorAll('[data-renk]').forEach(b=>b.onclick=()=>{tut();GI.renk=b.dataset.renk;girisGoster()});
+  I.querySelectorAll('[data-tempo]').forEach(b=>b.onclick=()=>{tut();GI.tempo=b.dataset.tempo;girisGoster()});
   I.querySelectorAll('[data-cins]').forEach(b=>b.onclick=()=>{tut();GI.kadin=b.dataset.cins==='1';girisGoster()});
   const dv=I.querySelector('[data-devam]');if(dv)dv.onclick=()=>{G=kayit;$('giris').classList.remove('on');ciz()};
   I.querySelector('[data-basla]').onclick=()=>{tut();const t=new URLSearchParams(location.search).get('tohum');
-    yeniOyun({...GI,tohum:t?+t:undefined});G.ben.kadin=GI.kadin;G.ben.sac=GI.kadin?3:1;G.ben.sakal=!GI.kadin;$('giris').classList.remove('on');U.sekme='gundem';ciz();kaydet();
-    bilgi('İlk oturum',`<p>Masanın başında kral, çevresinde altı koltuk. Sen <b>${KOLTUK[G.ben.koltuk].ad}</b> koltuğundasın.</p><ul class="rapor"><li><b>Gündem:</b> önergelere oyunu ver, üyeleri ikna et.</li><li><b>Eylemler:</b> her ay ${G.ben.ep} eylem puanın var: görüş, sır ara, kralla konuş.</li><li><b>Ayı bitir:</b> oylama yapılır, dünya ilerler.</li></ul><p class="alt">Bir portreye dokunursan o kişiyi tanırsın.</p>`)}}
+    yeniOyun({...GI,tohum:t?+t:undefined});tempoKur(GI.tempo);G.ben.kadin=GI.kadin;G.ben.sac=GI.kadin?3:1;G.ben.sakal=!GI.kadin;$('giris').classList.remove('on');U.sekme='gundem';ciz();kaydet();
+    bilgi('İlk oturum',`<p>Masanın başında kral, çevresinde altı koltuk. Sen <b>${KOLTUK[G.ben.koltuk].ad}</b> koltuğundasın.</p><ul class="rapor"><li><b>Gündem:</b> önergelere oyunu ver, üyeleri ikna et.</li><li><b>Eylemler:</b> ${G.tempo==='mevsim'?'her mevsim':'her ay'} ${G.ben.ep} eylem puanın var: görüş, sır ara, kralla konuş.</li>${TEMPO[G.tempo].ogret}</ul><p class="alt">Bir portreye dokunursan o kişiyi tanırsın.</p>`)}}
 
 document.querySelectorAll('#sekme button').forEach(b=>b.onclick=()=>{U.sekme=b.dataset.s;panoCiz()});
-$('bitir').onclick=ayiBitir;
+$('bitir').onclick=()=>bitirTikla();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dlgOv').classList.contains('on')){const v=$('dlgIc').querySelector('[data-v],[data-h]');if(v)v.click()}});
 globalThis.__K={get G(){return G},set G(g){G=g},ayiBitir,aySonu,olaySec,ciz};
-girisGoster();
+queueMicrotask(girisGoster); // sonraki dosyalar (hikaye, tempo) yüklendikten sonra
