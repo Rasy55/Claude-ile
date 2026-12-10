@@ -81,7 +81,7 @@ function sHekim(){return`<g transform="translate(356 70)"><path d="M-10 34Q-12 6
 
 function masaCiz(){try{
   const m=SALON_MEVSIM[MEVSIM(G.ay)]||SALON_MEVSIM['İlkbahar'];const k=G.kral;
-  let o=`<svg viewBox="0 0 600 368" role="img" aria-label="Konsey salonu: ${esc(k.ad)} tahtta; ${KOLTUKLAR.map(x=>KOLTUK[x].ad+' '+kimAd(G.koltuk[x]||'boş')).join(', ')}">`+salonDefs(m);
+  let o=`<svg viewBox="0 0 600 368" role="group" aria-label="Konsey salonu: ${esc(k.ad)} tahtta; ${KOLTUKLAR.map(x=>KOLTUK[x].ad+' '+kimAd(G.koltuk[x]||'boş')).join(', ')}">`+salonDefs(m);
   // duvar ve zemin
   o+=`<rect width="600" height="160" fill="url(#sDuvar)"/><rect width="600" height="160" fill="url(#sTas)"/>`;
   o+=`<path d="M0 150H600V368H0Z" fill="url(#sZemin)"/><path d="M0 150H600V368H0Z" fill="url(#sKarol)"/>`;

@@ -47,15 +47,15 @@ function kartIkna(id){const e=G.etki||{};return(e.fisilti?.12:0)+(e.soylenti===i
 {const _f=ekle;ekle=function(k,v){if(k==='suphe'&&v>0&&ozellik('sogukkanli'))v=Math.max(1,Math.round(v*.7));return _f(k,v)}}
 
 /* ---- deste ---- */
-const KART_TEMEL=['gorus','gorus','hediye','sirAra','sirAra','kral','kral','halk','hane','varisDestek','fisilti','ziyafet'];
-const KART_ODUL=['ziyafet','fisilti','soylenti','santaj','gizliMektup','katip','gorus','sirAra','kral','hediye','hane','halk'];
+const KART_TEMEL=['gorus','gorus','hediye','sirAra','sirAra','kral','kral','halk','hane','varisDestek','fisilti','ziyafet','kiskirt','casus'];
+const KART_ODUL=['ziyafet','fisilti','soylenti','santaj','gizliMektup','katip','gorus','sirAra','kral','hediye','hane','halk','kiskirt','casus'];
 const KART_TUR={temel:'Temel',koltuk:'Koltuk',golge:'Gölge',koken:'Köken'};
 const kartTur=id=>{const e=EYLEM[id]||{};return e.koltuk?'koltuk':e.koken?'koken':GOLGE.has(id)?'golge':'temel'};
 const koltukKartlari=k=>Object.keys(EYLEM).filter(id=>k&&EYLEM[id].koltuk===k);
 function karistir(L){for(let i=L.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L}
 function desteKur(){const b=G.ben;const L=[...KART_TEMEL,...koltukKartlari(b.koltuk)];
   for(const [id,e] of Object.entries(EYLEM))if(e.koken&&e.koken===b.koken)L.push(id);
-  G.deste={cek:karistir(L),el:[],atik:[],odul:null,sonOdul:G.ay};G.etki={}}
+  G.deste={cek:karistir(L),el:[],atik:[],odul:null,sonOdul:G.ay,s:2};G.etki={}}
 const elBoyu=()=>(tempo()==='mevsim'?epTaban()+3:epTaban()+2)+(ozellik('hirsli')?1:0);
 function kartCek(n){const D=G.deste;let c=0;
   for(let i=0;i<n&&D.el.length<12;i++){if(!D.cek.length){D.cek=karistir(D.atik);D.atik=[]}if(!D.cek.length)break;D.el.push(D.cek.pop());c++}
@@ -81,7 +81,10 @@ function kartOdulAl(i){const D=G.deste;if(!D||!D.odul)return;const id=D.odul[i];
 const kartOynanir=(id)=>{const e=EYLEM[id];if(!e||G.son)return false;if(G.gece&&!GOLGE.has(id))return false;if(G.ben.ep<1&&e.ep!==0)return false;
   return!e.uygun||!!e.hedef||!!e.uygun()};
 /* eski kayıt: destesi yoksa kur */
-function kartGoc(){if(!G||!G.ben)return;if(!G.deste){desteKur();kartCek(elBoyu())}G.etki=G.etki||{};G.ben.ozellik=G.ben.ozellik||[]}
+/* 0.7.0 destesinde krallık entrikaları (kışkırt, casus) yoktu: s=2 ile eklenir */
+function kartGoc(){if(!G||!G.ben)return;if(!G.deste){desteKur();kartCek(elBoyu())}
+  if(!G.deste.s){G.deste.s=2;const hep=[...G.deste.cek,...G.deste.el,...G.deste.atik];for(const k of['kiskirt','casus'])if(!hep.includes(k))G.deste.atik.push(k)}
+  G.etki=G.etki||{};G.ben.ozellik=G.ben.ozellik||[]}
 
 /* ---- akış kancaları ---- */
 {const _f=yeniOyun;yeniOyun=function(...a){const r=_f(...a);desteKur();kartCek(elBoyu());return r}}

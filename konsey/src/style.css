@@ -306,3 +306,20 @@ svg.arma.mini{vertical-align:middle;flex:none}
 @media(max-height:900px){.kMetin{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}}
 .gBaslik{padding:28px 22px;border-radius:50%/40%;background:radial-gradient(ellipse at 50% 50%,#05060ad0 0,#05060a99 45%,#05060a00 72%)}
 @media(max-width:640px){.gBaslik{background:radial-gradient(ellipse at 50% 50%,#05060ae0 0,#05060ab0 60%,#05060a00 85%);padding:20px 12px}.gHikaye{font-size:.95rem}}
+/* ===== 0.7.1: his ===== */
+.kartEl.oynandi{animation:kartOyna .2s ease-in forwards;pointer-events:none}
+@keyframes kartOyna{to{transform:translateY(-26px) scale(1.06) rotate(-2deg);opacity:0}}
+.el.yeni .kartEl{animation:kartGir .38s cubic-bezier(.2,.8,.3,1) both}
+@keyframes kartGir{from{opacity:0;transform:translateY(18px) rotate(3deg) scale(.96)}}
+.kartEl:active:not(:disabled){transform:scale(.97)}
+#deger .d{position:relative}
+#deger .d.degisti b{animation:degerPar .9s ease}
+#deger .d.artti b{color:var(--iyi)}#deger .d.azaldi b{color:var(--kotu)}
+#deger .d.degisti b{transition:color 1.2s}
+@keyframes degerPar{0%{text-shadow:0 0 0 #f0cf7e00}30%{text-shadow:0 0 12px #f0cf7e}100%{text-shadow:0 0 0 #f0cf7e00}}
+.ucan{position:absolute;left:50%;top:-2px;font-weight:800;font-size:.85rem;pointer-events:none;animation:ucan 1.2s ease-out forwards;white-space:nowrap}
+.ucan.iyi{color:var(--iyi)}.ucan.kotu{color:var(--kotu)}
+@keyframes ucan{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-22px)}}
+#sesBtn{min-width:40px;font-size:1.1rem}
+.gSes{position:fixed;top:12px;right:12px;z-index:2}
+@media(prefers-reduced-motion:reduce){.ucan{display:none}}

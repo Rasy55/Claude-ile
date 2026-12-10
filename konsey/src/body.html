@@ -17,14 +17,14 @@
 <main>
   <section id="masaKutu" aria-label="Konsey masası"><div id="masa"></div><div id="ozet"></div></section>
   <nav id="sekme" role="tablist">
-    <button data-s="gundem" class="on">Gündem</button>
-    <button data-s="eylem">Elin</button>
-    <button data-s="diyar">Yüce Taç</button>
-    <button data-s="krallik">Krallıklar</button>
-    <button data-s="sir">Sırlar</button>
-    <button data-s="gunluk">Günlük</button>
+    <button role="tab" data-s="gundem" class="on">Gündem</button>
+    <button role="tab" data-s="eylem">Elin</button>
+    <button role="tab" data-s="diyar">Yüce Taç</button>
+    <button role="tab" data-s="krallik">Krallıklar</button>
+    <button role="tab" data-s="sir">Sırlar</button>
+    <button role="tab" data-s="gunluk">Günlük</button>
   </nav>
-  <section id="pano"></section>
+  <section id="pano" role="tabpanel"></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="dlgOv" class="ov"><div class="dlg" role="dialog" aria-modal="true"><div id="dlgIc"></div></div></div>

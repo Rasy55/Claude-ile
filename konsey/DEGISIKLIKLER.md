@@ -1,5 +1,28 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.1: Kart düzeltmesi, ses ve his, erişilebilirlik
+- **Hata (0.7.0):**
+  - Eski bir sarmalayıcı (`hikaye.js` → `eylemBaslat`) kartın sıra numarasını düşürüyordu. Arayüzden oynanan kart elden çıkmıyor, 0 maliyetli kartlar da eylem puanı yiyordu.
+  - Krallık entrikaları (Kışkırt, Casus) desteye girmemişti.
+  - İkisi de düzeltildi. 0.7.0 kayıtlarına bu iki kart göçle eklenir (`G.deste.s=2`).
+  - `tools/tests/kart.js` artık kartları arayüzden de oynar (25 kontrol).
+- **Ses** (`src/his.js`, Web Audio, dosyasız, özgün):
+  - Kart oynama, kart dağıtma, ödül, gece çanı, ay sonu çanı.
+  - İkna evet/hayır, sır mührü, olay sayfası, iyi ve kötü son.
+  - Düğme tıkı yumuşak. Üst çubukta ve başlık ekranında ♪ düğmesi; tercih kayıttan ayrı saklanır (`tg_ses`).
+  - Tepe düzeyleri OfflineAudioContext ile ölçüldü: en yüksek 0,12, kırpılma yok. Sık sesler nadir seslerden alçak.
+- **His:**
+  - Oynanan kart kalkıp kaybolur; yeni el sırayla dağıtılır.
+  - Üst çubukta değişen değer parlar ve uçan bir +/− sayı bırakır.
+  - Hareketi azalt ayarında bunlar kapanır.
+- **Erişilebilirlik:**
+  - axe-core taraması (`tools/tests/erisim.js`): başlık, 6 kurulum adımı, 6 sekme ve ilk pencere.
+  - Sekmelere `role="tab"`, panoya `tabpanel` eklendi. Masa SVG'si "resim" yerine "grup" oldu, içindeki tıklanabilir koltuklar artık doğru okunuyor.
+  - Ciddi ya da kritik bulgu kalmadı. Yalnız klavyeyle oyuna 9 Tab ile girilebiliyor.
+- **Ölçüm** (30 oyun):
+  - dengeli: yapıcı 14, birlik 5, sürgün 11.
+  - hırslı: taç 2, yapıcı 5, birlik 4, hizmet 3, sürgün 15, yenilgi 1.
+
 ## 0.7: Kart elinden entrika ve hane kurulumu
 **Mekanik: eylemler artık bir desteden gelir** (`src/kart.js`, `G.deste`, `G.etki`).
 - Her ay 5 kart çekilir (Mühürdar 6, mevsimde eylem puanı + 3). Eylem puanı kaç kart oynanacağını belirler. Oynanmayan kartlar atığa gider; deste bitince atık karılır.

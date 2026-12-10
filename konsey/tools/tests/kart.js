@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const path=require('path');
 await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+path.resolve(__dirname,'..','..','index.html'));await p.evaluate(()=>localStorage.clear());
 const r=await p.evaluate(()=>{const S={};const ok=(k,v)=>S[k]=v?'tamam':'HATA';
   yeniOyun({ad:'T',hane:'T',koltuk:'gozcu',tohum:5});const D=G.deste;const top=()=>D.cek.length+D.el.length+D.atik.length;
-  ok('el 5 kart',D.el.length===5);ok('deste 15',top()===15);
+  ok('el 5 kart',D.el.length===5);ok('deste 17',top()===17);ok('krallık entrikaları destede',['kiskirt','casus'].every(k=>[...D.cek,...D.el].includes(k)));
   ok('gözcü kartları destede',['ag','yabanci','supheSil'].every(k=>[...D.cek,...D.el].includes(k)));
   // bedava kart
   D.el.push('fisilti');const ep=G.ben.ep,n=D.el.length;kartOyna(D.el.length-1);ok('fısıltı bedava ve kart çeker',G.ben.ep===ep&&D.el.length===n&&G.etki.fisilti===1);
@@ -21,6 +21,7 @@ const r=await p.evaluate(()=>{const S={};const ok=(k,v)=>S[k]=v?'tamam':'HATA';
   // ödül
   G.ay=D.sonOdul+6;aySonu();ok('ödül teklifi',Array.isArray(D.odul)&&D.odul.length===3);const t=top(),od=D.odul[0];kartOdulAl(0);ok('ödül desteye girer',top()===t+1&&D.el.includes(od)&&!D.odul);
   // eski kayıt göçü
+  const g0=JSON.parse(JSON.stringify(G));g0.deste.s=undefined;for(const y of['cek','el','atik'])g0.deste[y]=g0.deste[y].filter(k=>k!=='kiskirt'&&k!=='casus');localStorage.setItem(KAYIT,JSON.stringify(g0));const y0=yukle();ok('0.7.0 kaydı: entrika kartları eklenir',['kiskirt','casus'].every(k=>y0.deste.atik.includes(k)));
   const g=JSON.parse(JSON.stringify(G));delete g.deste;delete g.etki;delete g.ben.ozellik;localStorage.setItem(KAYIT,JSON.stringify(g));
   const y=yukle();ok('eski kayıt: deste kurulur',y.deste&&y.deste.el.length>0&&Array.isArray(y.ben.ozellik));
   // kurulum seçimleri
@@ -29,4 +30,14 @@ const r=await p.evaluate(()=>{const S={};const ok=(k,v)=>S[k]=v?'tamam':'HATA';
   const s1=G.ben.suphe;ekle('suphe',10);ok('soğukkanlı',G.ben.suphe===s1+7);
   ok('arma kaydı',G.ben.armaD&&G.ben.armaD.figur===GI.armaD.figur);
   return S});
+// arayüzden oynama: kart elden çıkmalı, bedava kart puan yememeli
+await p.evaluate(()=>{localStorage.clear()});await p.reload();await p.click('[data-basla]');await p.click('#dlgIc [data-t]');await p.click('[data-s="eylem"]');
+await p.evaluate(()=>{G.deste.el.push('borcSenedi','kral');ciz()});const a0=await p.evaluate(()=>[G.ben.ep,G.deste.el.length]);
+await p.click('[data-id="borcSenedi"]');await p.waitForTimeout(300);const a1=await p.evaluate(()=>[G.ben.ep,G.deste.el.length,G.deste.el.includes('borcSenedi')]);
+r['arayüz: bedava kart puan yemez ve elden çıkar']=a1[0]===a0[0]&&a1[1]===a0[1]-1&&!a1[2]?'tamam':'HATA '+JSON.stringify([a0,a1]);
+await p.click('[data-id="kral"]');await p.waitForTimeout(300);const a2=await p.evaluate(()=>[G.ben.ep,G.deste.el.length]);
+r['arayüz: kart 1 puan ve elden çıkar']=a2[0]===a1[0]-1&&a2[1]===a1[1]-1?'tamam':'HATA '+JSON.stringify([a1,a2]);
+const hk=await p.evaluate(()=>{const i=G.deste.el.length;G.deste.el.push('kiskirt');G.ben.ep=3;ciz();return i});await p.click('[data-id="kiskirt"]');await p.waitForTimeout(150);
+const sec=await p.$('#dlgIc .secenek:not([disabled])');if(sec){await sec.click();await p.waitForTimeout(200)}
+r['arayüz: krallık hedefli kart elden çıkar']=sec&&!(await p.evaluate(()=>G.deste.el.includes('kiskirt')))?'tamam':'HATA';
 console.log(JSON.stringify(r,null,1));const bad=Object.values(r).filter(v=>v!=='tamam').length;console.log(bad?`HATA ${bad}`:'HEPSİ TAMAM');console.log('ERRS',errs.join('|')||'none');await b.close()})();

@@ -104,10 +104,10 @@ Object.assign(EYLEM,{
       if(R()<.15){kr.sana=kis(kr.sana-20,-100,100);ekle('suphe',5);return`Casusun yakalandı! ${kr.huk.ad} öfkeli (−20), şüphe +5. Yine de içeride bir adamın kaldı.`}
       return`${kr.k} sarayında artık bir kulağın var.${al.length?` İlk haberi: ${al.join(', ')} ${kr.k} kesesinden besleniyor.`:''}`}}
 });
-{const _f=eylemBaslat;eylemBaslat=async function(id){const e=EYLEM[id];
+{const _f=eylemBaslat;eylemBaslat=async function(id,kartI){const e=EYLEM[id];
   if(e&&e.hedef==='kHedef'){const k=await secListe(e.ad,bagliler().map(k=>{const kr=G.komsu[k];return{v:k,dis:!e.uygun(k),html:`<b>${esc(kr.ad)}</b><span>${esc(kr.huk.ad)} · hırs: ${HIRS[kr.hirs].ad} %${Math.round(kr.ilerleme)}${id==='kiskirt'?` · rakibi ${G.komsu[kr.rakip].k}`:''}${kr.casus>G.ay?' · casusun var':''}</span>`}}));
-    if(!k)return;const r=eylemYap(id,k);if(r)toast(r);ciz();return}
-  return _f(id)}}
+    if(!k)return;const r=kartI!=null&&G.deste?kartOyna(kartI,k):eylemYap(id,k);if(r)toast(r);ciz();return}
+  return _f(id,kartI)}}
 
 /* ---- olaylar ---- */
 OLAY.push(
