@@ -6,7 +6,7 @@ import json, os, re, sys
 K = os.path.dirname(os.path.abspath(__file__))
 S = os.path.join(K, 'src')
 r = lambda f: open(os.path.join(S, f), encoding='utf-8').read()
-JS = ['veri.js', 'cekirdek.js', 'konsey.js', 'savas.js', 'eylem.js', 'olay.js', 'arayuz.js']
+JS = ['veri.js', 'cekirdek.js', 'konsey.js', 'savas.js', 'eylem.js', 'olay.js', 'salon.js', 'arayuz.js']
 js = '\n'.join(r(f) for f in JS)
 alt = os.path.join(K, 'icons_subset.json')
 tam = os.environ.get('ICONS_JSON')

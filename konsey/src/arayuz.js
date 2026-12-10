@@ -31,31 +31,7 @@ function portre(kim,r=26,ek=''){
 const portreKucuk=(kim,r=15)=>`<svg width="${r*2+2}" height="${r*2+2}" viewBox="${-r-1} ${-r-1} ${r*2+2} ${r*2+2}" aria-hidden="true">${portre(kim,r,kim==='ben'?'ben':'')}</svg>`;
 
 /* konsey masası */
-const YER={muhurdar:[392,122],hazinedar:[512,196],serdar:[432,300],gozcu:[168,300],kadi:[88,196],basrahip:[208,122]};
-function masaCiz(){
-  let o=`<svg viewBox="0 0 600 368" role="img" aria-label="Konsey masası: ${KOLTUKLAR.map(k=>KOLTUK[k].ad+' '+kimAd(G.koltuk[k]||'boş')).join(', ')}">
-  <defs><radialGradient id="ah" cx="50%" cy="40%"><stop offset="0" stop-color="#6b4a2c"/><stop offset="1" stop-color="#3a2616"/></radialGradient>
-  <linearGradient id="duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2232"/><stop offset="1" stop-color="#121621"/></linearGradient></defs>
-  <rect width="600" height="368" fill="url(#duvar)"/>
-  ${[150,450].map(x=>`<path d="M${x-26} 0h52v86l-26-14-26 14z" fill="#6e1c26"/><g transform="translate(${x-14} 22) scale(.055)" fill="#e3b54a">${ICONS.crown||''}</g>`).join('')}
-  <path d="M262 98V26q38-26 76 0v72z" fill="#3b2a1c" stroke="#8a6a1c" stroke-width="2"/>
-  <ellipse cx="300" cy="212" rx="186" ry="72" fill="#24180e"/><ellipse cx="300" cy="206" rx="182" ry="68" fill="url(#ah)" stroke="#a7843a" stroke-width="2.5"/>
-  <ellipse cx="300" cy="206" rx="150" ry="50" fill="none" stroke="#00000040" stroke-width="2"/>
-  <rect x="262" y="186" width="76" height="40" rx="3" fill="#d8c79a" transform="rotate(-4 300 206)"/><path d="M272 196h50M272 204h44M272 212h52" stroke="#7a6a48" stroke-width="1.4" transform="rotate(-4 300 206)"/>
-  <circle cx="330" cy="222" r="6" fill="#9c2f2f"/>
-  ${[[200,190],[400,190],[300,250]].map(([x,y])=>`<rect x="${x-3}" y="${y-14}" width="6" height="14" fill="#efe3c0"/><path d="M${x} ${y-22}q4 5 0 8q-4-3 0-8z" fill="#ffcf5a"/><circle cx="${x}" cy="${y-17}" r="10" fill="#ffcf5a" opacity=".12"/>`).join('')}`;
-  o+=`<g class="koltuk" tabindex="0" data-kisi="kral" transform="translate(300 60)">${portre('kral',30)}</g><text x="300" y="106" text-anchor="middle" fill="#f0cf7e" font-size="13" font-family="Cormorant SC,serif">${esc(G.kral.ad)}</text>`;
-  for(const k of KOLTUKLAR){const [x,y]=YER[k];const id=G.koltuk[k];
-    const kim=id==='ben'?'ben':id?G.kisi[id]:null;
-    o+=`<g class="koltuk" tabindex="0" data-kisi="${id||''}" transform="translate(${x} ${y})">`;
-    o+=kim?portre(kim,27,id==='ben'?'ben':''):`<circle r="27" fill="#ffffff10" stroke="#ffffff30" stroke-dasharray="4 3"/>`;
-    o+=`<circle cx="21" cy="-20" r="10" fill="#141824" stroke="#a7843a"/><g transform="translate(14 -27) scale(.027)" fill="#e3b54a">${ICONS[KOLTUK[k].i]||''}</g></g>`;
-    o+=`<text x="${x}" y="${y+42}" text-anchor="middle" fill="#d9b25c" font-size="11.5" font-family="Cormorant SC,serif">${KOLTUK[k].ad}</text>`;
-    o+=`<text x="${x}" y="${y+56}" text-anchor="middle" fill="${id==='ben'?'#f0cf7e':'#ece3cf'}" font-size="12.5" font-weight="${id==='ben'?700:400}">${esc(id==='ben'?G.ben.ad+' (sen)':kim?kim.ad:'boş')}</text>`}
-  $('masa').innerHTML=o+'</svg>';
-  for(const g of document.querySelectorAll('#masa .koltuk')){const f=()=>{const k=g.dataset.kisi;if(k)kisiGoster(k)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')f()}}
-}
-
+/* konsey salonu çizimi: salon.js */
 function ustCiz(){const b=G.ben;
   $('kim').innerHTML=`${portreKucuk('ben',17)}<div><b>${esc(b.ad)} ${esc(b.hane)}</b><small>${KOLTUK[b.koltuk]?KOLTUK[b.koltuk].ad:'Konsey dışı'}</small></div>`;
   $('tarih').textContent=`${tarih()} · ${MEVSIM(G.ay)}`;

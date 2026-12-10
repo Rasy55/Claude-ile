@@ -8,6 +8,23 @@ Krallığın konseyine giren bir hane reisi olarak entrika, oylama, savaş ve ve
 - Oyuncu başlangıç koltuğunu kendisi seçer.
 - Savaşlar konseyden yönetilir; kart savaşı yok.
 
+## Görsel yön (2026-12-10, kullanıcıyla)
+- Görsel güç oyunun ana hedefidir.
+- **Üslup: "mum ışığında tablo".** Koyu lacivert taş duvarlar ve sıcak mum ışığı. Işık ve gölge geçişleri, vitraydan düşen huzmeler. Ayrıntılı ama sade figürler. Altın çizgili koyu arayüz.
+- Bütün çizimler koddan (SVG) yapılır; dosya yüklenmez.
+- **Sıra:**
+  1. Konsey salonu: yapıldı, 0.2.
+  2. Portreler: yaş, kıyafet, ruh hali.
+  3. Olay ve son sahneleri.
+  4. Diyar haritası.
+- Sahnenin her parçası mümkünse oyunun durumunu gösterir:
+  - mevsim
+  - konseydeki haneler
+  - gündem
+  - savaş
+  - kralın sağlığı
+  - boş koltuk
+
 ## Özgünlük
 Tür ve tema tanıdık: hanedan entrikası, konsey, veraset. Ama dünya, adlar, kurumlar ve mekanikler bizimdir.
 - Var olan bir dizi ya da kitabın kıtası, hanesi, kişisi, unvanı veya arması kullanılmaz.

@@ -21,10 +21,17 @@ button.kucuk{min-height:32px;padding:4px 9px;font-size:.88rem}
 #deger .lb{color:var(--soluk)}
 #bitir{margin-left:auto}
 .ep{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.ep i{width:8px;height:8px;border-radius:50%;background:#1d1609;opacity:.25}.ep i.v{opacity:1}
-main{max-width:1180px;margin:0 auto;padding:10px 12px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-@media(min-width:980px){main{grid-template-columns:480px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}#masaKutu{grid-row:1/3;position:sticky;top:70px}}
+main{max-width:1260px;margin:0 auto;padding:10px 12px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:980px){main{grid-template-columns:560px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}#masaKutu{grid-row:1/3;position:sticky;top:70px}}
 #masa svg{width:100%;height:auto;display:block;border-radius:12px}
-#ozet{margin-top:8px}.ozet{display:grid;gap:4px;font-size:.92rem}
+#ozet{margin-top:8px}
+.sAlev{transform-box:fill-box;transform-origin:50% 100%;animation:sTitre 1.3s ease-in-out infinite alternate}
+.sIsik{animation:sNabiz 2.1s ease-in-out infinite alternate}
+@keyframes sTitre{0%{transform:scale(1,1) skewX(0)}40%{transform:scale(.92,1.08) skewX(3deg)}100%{transform:scale(1.04,.94) skewX(-2deg)}}
+
+.sToz{opacity:0;animation:sSuz 9s linear infinite}
+@keyframes sSuz{0%{opacity:0;transform:translate(0,0)}20%{opacity:.7}80%{opacity:.5}100%{opacity:0;transform:translate(6px,-28px)}}
+@keyframes sNabiz{from{opacity:.75}to{opacity:1}}.ozet{display:grid;gap:4px;font-size:.92rem}
 @media(max-width:979px){#ozet{display:none}}
 #masa .koltuk{cursor:pointer}
 #masa .koltuk:hover .cerceve,#masa .koltuk:focus .cerceve{stroke:var(--altin2);stroke-width:3}
