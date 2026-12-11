@@ -27,7 +27,7 @@ const r=await p.evaluate(()=>{const S={};const ok=(k,v)=>S[k]=v?'tamam':'HATA';
   // kurulum seçimleri
   Object.assign(GI,{koken:'tuccar',ozellik:['hirsli','sogukkanli'],zorluk:'zor',kralS:'zayif'});yeniOyun({ad:'K',hane:'K',koltuk:'hazinedar',tohum:9});const a0=G.ben.altin,s0=G.kral.saglik;kurulum();
   ok('tüccar altını',G.ben.altin===a0+180-80);ok('hasta kral',G.kral.saglik<s0);ok('hırslı el 6',G.deste.el.length===6);ok('köken kartı',[...G.deste.cek,...G.deste.el].includes('borcSenedi'));
-  G.ayar.zorluk='olagan';const s1=G.ben.suphe;ekle('suphe',10);ok('soğukkanlı',G.ben.suphe===s1+7);G.ayar.zorluk='zor';const s2=G.ben.suphe;ekle('suphe',10);ok('zor: şüphe hızlı birikir',G.ben.suphe===s2+9);G.ayar.zorluk='kolay';const s3=G.ben.suphe;ekle('suphe',10);ok('kolay: şüphe yavaş',G.ben.suphe<=s3+6);
+  G.ayar.zorluk='olagan';const s1=G.ben.suphe;ekle('suphe',10);ok('soğukkanlı',G.ben.suphe===s1+7);G.ayar.zorluk='zor';const s2=G.ben.suphe;ekle('suphe',10);ok('zor: şüphe hızlı birikir',G.ben.suphe===s2+10);G.ayar.zorluk='kolay';const s3=G.ben.suphe;ekle('suphe',10);ok('kolay: şüphe yavaş',G.ben.suphe<=s3+6);
   ok('arma kaydı',G.ben.armaD&&G.ben.armaD.figur===GI.armaD.figur);
   return S});
 // arayüzden oynama: kart elden çıkmalı, bedava kart puan yememeli

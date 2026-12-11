@@ -1,5 +1,5 @@
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.7.4',KAYIT='tacgolge1',YIL0=412;
+const SURUM='0.7.5',KAYIT='tacgolge1',YIL0=412;
 const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Kiraz','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
@@ -81,5 +81,18 @@ const SIR={
 };
 const SIR_ADAY={osric:['zimmet','ask'],brenna:['cinayet','borc'],cedric:['ihanet','cinayet'],ysolde:['ask','kafir'],marten:['zimmet','borc'],aldous:['kafir','ask'],gareth:['borc','cinayet'],sabine:['ihanet','ask'],hugh:['borc','zimmet'],odile:['kafir','zimmet']};
 
+/* kişiye özel sır ayrıntısı: aynı tür sır her üyede farklı cümleyle anlatılır */
+const SIR_DETAY={
+  osric_zimmet:'mühür vergilerinin bir kısmını kendi kasasına aktarıyor',osric_ask:'kralın baş nedimesiyle geceleri gizlice buluşuyor',
+  brenna_cinayet:'gençliğinde bir düello rakibini sırtından vurmuş',brenna_borc:'atlarını bile Saltmere tefecilerine rehin vermiş',
+  cedric_ihanet:'Carrow elçisine konsey tutanaklarını satıyor',cedric_cinayet:'eski efendisinin ölümünde parmağı var',
+  ysolde_ask:'yargıladığı bir davacının karısına mektuplar yazıyor',ysolde_kafir:'dolunay gecelerinde yasak bir ayine katılıyor',
+  marten_zimmet:'liman gümrüğünü iki deftere yazıyor',marten_borc:'zar masasında hanesinin yarısını kaybetmiş',
+  aldous_kafir:'Kandil\'in kitaplarını gizlice yakıp eski tanrılara dua ediyor',aldous_ask:'manastırdaki bir rahibeyle yıllardır görüşüyor',
+  gareth_borc:'turnuva bahislerinde batmış, alacaklılar kapısında',gareth_cinayet:'bir av kazası diye anlatılan ölümün faili',
+  sabine_ihanet:'Thornwick sarayına kral hakkında raporlar yolluyor',sabine_ask:'kocasının en yakın dostuyla ilişki yaşıyor',
+  hugh_borc:'şarap tüccarlarına ödenmemiş senetler bırakmış',hugh_zimmet:'erzak ambarından buğday kaçırıyor',
+  odile_kafir:'tarikat kayıtlarında adı bir sapkın tarikatın üyesi olarak geçiyor',odile_zimmet:'bağış sandığından altın eksiltiyor'};
+const sirD=(kim,tur)=>SIR_DETAY[kim+'_'+tur]||SIR[tur].d;
 const RENKLER=['#2f6fb0','#b0412f','#3f8f55','#8a4fb5','#c08a2a','#2f8f8f'];
 const ARMALAR=['tower-flag','stag-head','fox-head','eagle-emblem','rose','boar'];

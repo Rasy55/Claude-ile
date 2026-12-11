@@ -58,7 +58,7 @@ const ONERGE={
     eg:(p,m)=>(m.s==='savun'&&hz(p,'baris')?15:0)+((m.s==='meydan'||m.s==='kusatma')&&hz(p,'savas')?15:0),kral:0,
     uy:m=>{const w=savasta(m.k);if(w)w.strat=m.s}},
   suclama:{yetki:['kadi','muhurdar','gozcu','hazinedar','serdar','basrahip'],hedefli:'kisi',uygun:m=>m.h==='ben'?true:!!(G.kisi[m.h]&&G.kisi[m.h].koltuk),
-    b:m=>`${kimAd(m.h)} koltuğundan azledilsin`,d:m=>m.kanit?`Kanıt: ${SIR[m.kanit].ad.toLocaleLowerCase('tr')} (${SIR[m.kanit].d}).`:'Kanıt zayıf; söylentiye dayanıyor.',
+    b:m=>`${kimAd(m.h)} koltuğundan azledilsin`,d:m=>m.kanit?`Kanıt: ${SIR[m.kanit].ad.toLocaleLowerCase('tr')} (${sirD(m.h,m.kanit)}).`:'Kanıt zayıf; söylentiye dayanıyor.',
     eg:(p,m)=>-12+(p.rakip===m.h?28:0)+(m.kanit?SIR[m.kanit].g*16:0)+(m.h==='ben'?-G.ben.sohret*.2:(G.kisi[m.h]&&G.kisi[m.h].hizip===p.hizip?-20:0)),kral:0,
     uy:m=>azlet(m.h,m.oneren)}
 };

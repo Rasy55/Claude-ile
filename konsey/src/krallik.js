@@ -131,7 +131,7 @@ function istekKur(){const h=G.hizmet;if(!h||h.istek||G.ay-h.sonIstek<3||R()>.55)
   // gündemde efendinin çıkarına dokunan bir önerge varsa oy iste
   const ilgili=G.gundem.find(m=>m.oneren!=='ben'&&(m.tip===HIRS_ONERGE[kr.hirs]||(m.k===h.k&&['bagli_vergi','rehine','savas_ilan','armagan'].includes(m.tip))));
   if(ilgili){h.istek={tip:'oy',mid:ilgili.id,yon:ilgili.tip===HIRS_ONERGE[kr.hirs]||ilgili.tip==='armagan'?'evet':'hayir',son:G.ay};return}
-  const ot=HIRS_ONERGE[kr.hirs];if(ONERGE[ot]&&ONERGE[ot].uygun({})&&!G.gundem.some(m=>m.tip===ot)){h.istek={tip:'onerge',onerge:ot,son:G.ay+2};return}
+  const ot=HIRS_ONERGE[kr.hirs];if(ONERGE[ot]&&ONERGE[ot].uygun({})&&!G.gundem.some(m=>m.tip===ot)&&!(G.eskiGundem||[]).some(m=>m.oneren==='ben'&&m.tip===ot)){h.istek={tip:'onerge',onerge:ot,son:G.ay+2};return}
   h.istek={tip:'sir',son:G.ay+3}}
 const istekMetni=i=>{if(!i)return'';const m=i.mid&&G.gundem.find(x=>x.id===i.mid);
   return i.tip==='oy'?`Bu ay “${m?onBaslik(m):'önerge'}” için ${i.yon==='evet'?'evet':'hayır'} oyu ver.`:i.tip==='onerge'?`${tarih(i.son)} sonuna kadar “${ONERGE[i.onerge].b({})}” önergesini ver.`:`${tarih(i.son)} sonuna kadar bir konsey üyesinin sırrını ver (Krallıklar sekmesinde efendinle görüş).`};

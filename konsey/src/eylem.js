@@ -10,7 +10,7 @@ const EYLEM={
   sirAra:{ad:'Sır ara',i:'spy',hedef:'kisi',d:'Birinin geçmişini kurcala. Başarırsan elinde bir sır olur; yakalanırsan şüphe artar. Gece yakalanma olasılığı daha düşüktür.',
     sans:p=>sirAvSans(p),uygun:p=>!p||p.sirAday.length>0,
     yap:p=>{if(!p.sirAday.length)return`${p.ad} hakkında bulunacak bir şey kalmadı.`;
-      if(R()<sirAvSans(p)){const tur=p.sirAday.splice(RI(0,p.sirAday.length-1),1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Bir sır buldun: ${p.ad} ${SIR[tur].d}.`}
+      if(R()<sirAvSans(p)){const tur=p.sirAday.splice(RI(0,p.sirAday.length-1),1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Bir sır buldun: ${p.ad} ${sirD(p.id,tur)}.`}
       const yak=R()<(G.gece?.2:.35);if(yak){ekle('suphe',8);iliski(p.id,-12);p.kin+=10;return`İzlerin fark edildi. ${p.ad} birinin onu araştırdığını biliyor. Şüphe +8.`}
       return`${p.ad} hakkında işe yarar bir şey bulamadın.`}},
   kral:{ad:'Kralla görüş',i:'throne-king',d:'Kralın huzuruna çık, öğüt ver. Kralın gözü artar.',
@@ -33,8 +33,8 @@ const EYLEM={
     yap:()=>{G.ben.orduSad=Math.min(100,G.ben.orduSad+RI(6,10));G.diyar.ordu+=3;return`Askerler adını haykırıyor. Ordunun sadakati ${G.ben.orduSad}.`}},
   komuta:{ad:'Komutayı al',i:'mounted-knight',koltuk:'serdar',d:'Savaşta bir cephenin komutasını üstlen. Barışta sınır boyunca devriyeye çık: huzur +3, ordunun sadakati ve kralın gözü artar.',
     yap:()=>{const w=G.savaslar.find(w=>w.komutan!=='ben');if(w){w.komutan='ben';return`${G.komsu[w.dusman].k} cephesinin komutası artık sende.`}G.diyar.huzur=kis(G.diyar.huzur+3,0,100);G.ben.orduSad=Math.min(100,G.ben.orduSad+4);ekle('goz',2);return G.savaslar.length?'Cephelerin komutası zaten sende; sınır boylarını dolaştın. Huzur +3, kralın gözü +2.':'Sınır boylarında devriye: kaleler yoklandı, köylüler rahatladı. Huzur +3, kralın gözü +2.'}},
-  odenek:{ad:'Savaş ödeneği',i:'money-stack',koltuk:'serdar',d:'Savaşta cephenin ödeneğini bir basamak artır (az → olağan → bol → az; bol ayda 140 altın). Barışta kışla giderlerini kıs: hazine +60, ordunun sadakati −3.',
-    yap:()=>{const w=G.savaslar[0];if(!w){G.diyar.hazine+=60;G.ben.orduSad=Math.max(0,G.ben.orduSad-3);return'Kışla giderleri kısıldı: hazine +60. Askerler homurdanıyor (sadakat −3).'}w.odenek=(w.odenek+1)%3;return`${G.komsu[w.dusman].k} cephesinin ödeneği: ${['az','olağan','bol'][w.odenek]} (hazineye ayda ${[0,60,140][w.odenek]} altın; ordu gücü ×${[0.75,1,1.2][w.odenek]}).`}},
+  odenek:{ad:'Ordu bütçesi',i:'money-stack',koltuk:'serdar',d:'Savaşta cephenin ödeneğini bir basamak artır (az → olağan → bol → az; bol ayda 140 altın). Barışta kışla giderlerini kıs: hazine +60, sana 20 altın pay, ordunun sadakati −4.',
+    yap:()=>{const w=G.savaslar[0];if(!w){G.diyar.hazine+=60;ekle('altin',20);G.ben.orduSad=Math.max(0,G.ben.orduSad-4);return'Kışla giderleri kısıldı: hazine +60, kesenden 20 altın payın. Askerler homurdanıyor (sadakat −4).'}w.odenek=(w.odenek+1)%3;return`${G.komsu[w.dusman].k} cephesinin ödeneği: ${['az','olağan','bol'][w.odenek]} (hazineye ayda ${[0,60,140][w.odenek]} altın; ordu gücü ×${[0.75,1,1.2][w.odenek]}).`}},
   ag:{ad:'Casus ağı ör',i:'spider-web',koltuk:'gozcu',d:'Üç ay boyunca sır aramada başarı şansı artar.',
     yap:()=>{G.bayrak.ag=G.ay+3;return'Hizmetçiler, seyisler, saray aşçıları: artık hepsi senin kulağın.'}},
   yabanci:{ad:'Yabancı saraya casus',i:'hooded-assassin',koltuk:'gozcu',d:'Düşman sarayına göz yerleştir. Savaşta cephe +8; ilişki biraz bozulur.',

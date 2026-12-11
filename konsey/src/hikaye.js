@@ -69,7 +69,7 @@ function hikayeAyi(rapor){
   const c=G.bayrak.cekisme;if(c&&c.ay<G.ay-1){G.bayrak.cekisme=null;if(R()<.4)icSavasBaslat(c.a,c.b,rapor,'sınır çatışması çözülmedi')}
   // casuslar: hırsı yavaşlatır, ara sıra sır getirir
   for(const k of KRALLIKLAR){const kr=G.komsu[k];if(!(kr.casus>G.ay))continue;ilerle(k,-.25);
-    if(R()<.08){const p=pick(konseyKisileri().filter(x=>(x.hane===k||x.taraf===k)&&x.sirAday.length));if(p){const tur=p.sirAday.splice(0,1)[0];G.ben.sirlar.push({kim:p.id,tur});rapor.push(`${kr.k} sarayındaki casusun bir sır yolladı: ${p.ad} ${SIR[tur].d}.`)}}}
+    if(R()<.08){const p=pick(konseyKisileri().filter(x=>(x.hane===k||x.taraf===k)&&x.sirAday.length));if(p){const tur=p.sirAday.splice(0,1)[0];G.ben.sirlar.push({kim:p.id,tur});rapor.push(`${kr.k} sarayındaki casusun bir sır yolladı: ${p.ad} ${sirD(p.id,tur)}.`)}}}
 }
 {const _f=krallikAyi;krallikAyi=function(rapor){const r=_f(rapor);hikayeAyi(rapor);return r}}
 

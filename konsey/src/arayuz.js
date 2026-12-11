@@ -105,7 +105,7 @@ async function gorusBaslat(k){if(G.ben.ep<1)return;const o=gorusmeOlay(k,true);
 
 /* ---- sırlar ---- */
 function sirHTML(){const b=G.ben;
-  const ben=b.sirlar.length?b.sirlar.map(s=>{const p=G.kisi[s.kim];return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}: ${SIR[s.tur].ad}<small>${esc(p.ad)} ${SIR[s.tur].d}. Güç ${SIR[s.tur].g}/3</small></div><div></div></div>`}).join(''):'<p class="alt">Henüz kimsenin sırrını bilmiyorsun. Elindeki “Sır ara” kartını dene.</p>';
+  const ben=b.sirlar.length?b.sirlar.map(s=>{const p=G.kisi[s.kim];return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}: ${SIR[s.tur].ad}<small>${esc(p.ad)} ${sirD(s.kim,s.tur)}. Güç ${SIR[s.tur].g}/3</small></div><div></div></div>`}).join(''):'<p class="alt">Henüz kimsenin sırrını bilmiyorsun. Elindeki “Sır ara” kartını dene.</p>';
   const avci=Object.values(G.kisi).filter(p=>p.sag&&p.sirOyuncu>0);
   const tehdit=b.koltuk==='gozcu'?(avci.length?avci.map(p=>`<li>${esc(p.ad)}: hakkında ${p.sirOyuncu} şey biliyor.</li>`).join(''):'<li>Kimse seni kurcalamıyor.</li>'):(avci.length?`<li>Sarayda biri senin hakkında bilgi topluyor${b.suphe>40?'; şüpheler artıyor':''}.</li>`:'<li>Bildiğin kadarıyla kimse seni kurcalamıyor.</li>');
   return`<div class="kart"><h3>${ic('key')} Bildiğin sırlar</h3><p class="alt">Bir sır oylamada kesin oy kazandırır ya da azil önergesinde kanıt olur. Kullanınca biter ve kin doğurur.</p><div class="uyeler">${ben}</div></div>
@@ -116,7 +116,7 @@ function gunlukHTML(){return`<div class="kart"><h3>${ic('open-book')} Günlük</
 const mbul=id=>G.gundem.find(m=>m.id===id);
 function baglan(){const P=$('pano');
   P.querySelectorAll('[data-oy]').forEach(b=>b.onclick=()=>{const [id,o]=b.dataset.oy.split('|');const m=mbul(id);m.oyum=o==='cekimser'?null:o;panoCiz()});
-  P.querySelectorAll('[data-ikna]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.ikna.split('|');const r=ikna(mbul(id),k);toast(r?`${G.kisi[k].ad} ikna oldu.`:`${G.kisi[k].ad} ikna olmadı.`);ciz()});
+  P.querySelectorAll('[data-ikna]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.ikna.split('|');const m=mbul(id),once=egilimAd(egilim(k,m));const r=ikna(m,k);const sonra=egilimAd(egilim(k,m));toast(r?`${G.kisi[k].ad} ikna oldu: oyu sana döndü.`:`${G.kisi[k].ad} ikna olmadı; ısrarın canını sıktı (ilişki −3)${sonra!==once?`, artık ${sonra}`:`, hâlâ ${sonra}`}.`);ciz()});
   P.querySelectorAll('[data-sir]').forEach(b=>b.onclick=async()=>{const [id,k]=b.dataset.sir.split('|');const ok=await onay('Sırrı kullan',`${G.kisi[k].ad} bu oylamada senin gibi oy verecek; ama sır elinden çıkar, ilişki −25 ve kin doğar.`);if(ok){sirKullan(mbul(id),k);toast(`${G.kisi[k].ad} baskı altında.`);ciz()}});
   P.querySelectorAll('[data-soz]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.soz.split('|');sozVer(mbul(id),k);toast(`${G.kisi[k].ad} sözünü aldı; 3–6 ay içinde 80 altın isteyecek.`);panoCiz()});
   const ov=P.querySelector('[data-onergever]');if(ov)ov.onclick=onergeSec;
@@ -148,6 +148,8 @@ function secListe(baslik,ogeler){return new Promise(res=>{
 async function onergeSec(){const L=verilebilir();
   if(!L.length){toast('Koltuğunun yetkisiyle şu an verebileceğin bir önerge yok.');return}
   const v=await secListe('Önerge ver',L.map(m=>({v:m,html:`<b>${esc(ONERGE[m.tip].b(m))}</b><span>${esc(ONERGE[m.tip].d(m))}${m.tip==='suclama'&&!m.kanit?' (Kanıtsız; Kadı davası hazırladıysa güçlenir.)':''}</span>`})));
+  if(v&&v.tip==='suclama'){const p=G.kisi[v.h];const dost=p&&p.iliski>=20;
+    if(!await onay('Azil önergesi',`${p?p.ad:'Bu üye'} için azil önergesi vereceksin. Önerge herkesin önünde okunur ve geri çekilemez; ${p?p.ad:'o'} bunu unutmaz.${dost?' Dikkat: aranız iyi (ilişki '+Math.round(p.iliski)+').':''}`))return}
   if(v){const m=onergeVer(v);if(m){toast('Önergen gündemde.');ciz()}}}
 
 async function eylemBaslat(id,kartI){const e=EYLEM[id];let h=null;

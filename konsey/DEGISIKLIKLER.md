@@ -1,5 +1,15 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.5: Onay, gerçek şüphe, kişiye özel sırlar, Acımasız
+- **Azil önergesi onay ister.** Önerge geri alınamaz; arası iyi olan bir üyeyse uyarır. 0.7.3 testinde oyuncu yanlış satıra basıp bir dostuna azil önergesi vermişti.
+- **Şüphe bildirimi gerçek sayıyı yazar.** Soğukkanlı ya da zorluk artışı değiştirdiyse bildirimdeki "+8" gerçekte eklenen "+6" olur.
+- **Başarısız ikna ne olduğunu söyler:** "ısrarın canını sıktı (ilişki −3), artık hayır / hâlâ kararsız".
+- **Sırlar kişiye özel:** 20 sırrın her biri kendi cümlesiyle anlatılır; artık üç kişide aynı "gizli ilişki" cümlesi yok.
+- **Ordu bütçesi:** "Savaş ödeneği" kartının adı değişti. Barışta artık Serdar'a 20 altın pay da verir (sadakat −4).
+- Efendi krallık, son ay zaten verdiğin türden bir önergeyi istemez.
+- **Acımasız daha sert:** şüphe ×1,4, ikna −%10, ilişkiler −12, krallık hırsı ×1,3. Sim (dengeli, 2×100): kötü son Olağan %45,5, Acımasız %52 (önceden fark 2 puandı).
+- **İkna şansı ölçüldü:** 3000 denemede gösterilen ortalama %39,5, gerçekleşen %40,9. Ekrandaki yüzde doğru; 0.7.3 testindeki fark şanstı.
+
 ## 0.7.4: 0.7.3 oyun testinden düzeltmeler
 Bir yapay zekâ oyuncu 0.7.3'ü Serdar olarak 12 ay oynadı (`docs/oyun-testleri/rapor_073.md`, puan 7/10, "devam ederdim"). Veto gerekçesi, oy adları ve tahmin satırı iyi bulundu.
 - İkna ve Söz düğmeleri bedelini simgeyle gösteriyor (2 nüfuz, 80 altın); telefonda tek satıra sığıyor.

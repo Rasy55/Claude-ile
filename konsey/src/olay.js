@@ -39,7 +39,7 @@ const OLAY=[
       {t:'Gitme',d:'İlişki −6.',f:()=>{iliski(p.id,-6);return`${p.ad} yokluğunu fark etti.`}}]}}},
   {id:'muhbir',w:()=>konseyKisileri().some(p=>p.sirAday.length)&&son('muhbir',6)?1:0,run:()=>{const p=rkisi(x=>x.sirAday.length);
     return{b:'Muhbir',i:'hooded-figure',m:`Bir uşak, ${p.ad} hakkında satacak bir şeyi olduğunu söylüyor.`,s:[
-      {t:'Satın al (80 altın)',d:'Bir sır kazanırsın.',ok:()=>G.ben.altin>=80,f:()=>{if(!p.sirAday.length)return'Uşak gelmedi; anlaşılan sırrı başkasına satmış.';ekle('altin',-80);const tur=p.sirAday.splice(0,1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Sır: ${p.ad} ${SIR[tur].d}.`}},
+      {t:'Satın al (80 altın)',d:'Bir sır kazanırsın.',ok:()=>G.ben.altin>=80,f:()=>{if(!p.sirAday.length)return'Uşak gelmedi; anlaşılan sırrı başkasına satmış.';ekle('altin',-80);const tur=p.sirAday.splice(0,1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Sır: ${p.ad} ${sirD(p.id,tur)}.`}},
       {t:'Uşağı efendisine bildir',d:`${p.ad} ile ilişki +12.`,f:()=>{iliski(p.id,12);return`${p.ad} sana borçlu.`}},
       {t:'Kov',d:'',f:()=>'Uşak bir daha görünmedi.'}]}}},
   {id:'elciKrallik',w:()=>!G.hizmet&&son('elciKrallik',12)&&G.ay>2&&elciAday().length?1.3:0,run:()=>{const k=pick(elciAday()),kr=G.komsu[k],H=HIRS[kr.hirs];G.bayrak.elciK=k;
@@ -81,7 +81,7 @@ const OLAY=[
       {t:'Tribünden izle',d:'',f:()=>'Güzel bir gündü.'}]})},
   {id:'mektup',w:()=>konseyKisileri().some(p=>p.sirAday.length)&&son('mektup',18)?.6:0,run:()=>{const p=rkisi(x=>x.sirAday.length);
     return{b:'Düşürülmüş mektup',i:'scroll-unfurled',m:`Koridorda mühürlü bir mektup buldun. Mühür ${ek(p.ad,'in')}.`,s:[
-      {t:'Aç ve oku',d:'Bir sır kazanırsın; şüphe +4.',f:()=>{if(!p.sirAday.length)return'Mektupta bilmediğin bir şey yoktu.';const tur=p.sirAday.splice(0,1)[0];G.ben.sirlar.push({kim:p.id,tur});ekle('suphe',4);return`Sır: ${p.ad} ${SIR[tur].d}.`}},
+      {t:'Aç ve oku',d:'Bir sır kazanırsın; şüphe +4.',f:()=>{if(!p.sirAday.length)return'Mektupta bilmediğin bir şey yoktu.';const tur=p.sirAday.splice(0,1)[0];G.ben.sirlar.push({kim:p.id,tur});ekle('suphe',4);return`Sır: ${p.ad} ${sirD(p.id,tur)}.`}},
       {t:'Sahibine geri ver',d:'İlişki +10.',f:()=>{iliski(p.id,10);return`${p.ad} dürüstlüğünü takdir etti.`}}]}}},
   {id:'elci',w:()=>son('elci',20)&&G.ay>3?.7:0,run:()=>({b:'Saltmere elçisi',i:'anchor',m:'Saltmere\'li bir bankacı sana şahsen 200 altın borç önermeye geldi. Faizi yüksek, ama sorusu az.',s:[
       {t:'Kabul et',d:'+200 altın; 10 ay sonra 260 altın ödenir.',f:()=>{ekle('altin',200);G.bayrak.ozelBorc={ay:G.ay+10,tutar:260};return'Kesene ağır bir kese girdi.'}},

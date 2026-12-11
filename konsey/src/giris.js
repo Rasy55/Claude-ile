@@ -28,7 +28,7 @@ const OZELLIK={
 };
 const ZORLUK={kolay:{ad:'Hoşgörülü',i:'dove',d:'Altın +100, kralın gözü +5, herkes sana biraz daha ılık. Şüphe daha yavaş birikir, ikna biraz kolay; krallıkların hırsı %20 yavaş.',c:.8,s:.85,k:.04,f:b=>{b.altin+=100;b.goz+=5;for(const p of Object.values(G.kisi))p.iliski=kis(p.iliski+6,-100,100)}},
   olagan:{ad:'Olağan',i:'scales',d:'Tasarlandığı gibi.',c:1,s:1,k:0},
-  zor:{ad:'Acımasız',i:'skull-crossed-bones',d:'Altın −80, şüphe +5, konsey sana soğuk. Şüphe %30 hızlı birikir, ikna zorlaşır; krallıkların hırsı %25 hızlı.',c:1.25,s:1.3,k:-.08,f:b=>{b.altin-=80;b.suphe+=5;for(const p of Object.values(G.kisi))p.iliski=kis(p.iliski-8,-100,100)}}};
+  zor:{ad:'Acımasız',i:'skull-crossed-bones',d:'Altın −80, şüphe +5, konsey sana soğuk. Şüphe %40 hızlı birikir, ikna zorlaşır; krallıkların hırsı %30 hızlı.',c:1.3,s:1.4,k:-.1,f:b=>{b.altin-=80;b.suphe+=5;for(const p of Object.values(G.kisi))p.iliski=kis(p.iliski-12,-100,100)}}};
 const KRAL_S={guclu:{ad:'Dinç',i:'heart-plus',d:'Kralın sağlığı +15. Uzun bir saltanat.',f:()=>{G.kral.saglik=kis(G.kral.saglik+15,20,100)}},
   olagan:{ad:'Yaşlı',i:'throne-king',d:'Kral yaşlanıyor; ne zaman öleceği belirsiz.'},
   zayif:{ad:'Hasta',i:'candle-light',d:'Kralın sağlığı −25. Veraset kavgası erken başlar.',f:()=>{G.kral.saglik=kis(G.kral.saglik-25,20,100)}}};
@@ -164,3 +164,9 @@ function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
   if(h&&G&&G.ben&&!$('dlgIc').querySelector('.sonHane')){const b=G.ben;
     h.insertAdjacentHTML('beforebegin',`<div class="sonHane">${armaSvg(armaBen(),56,'arma')}<div class="sonKim">${portreKucuk('ben',30)}<div><b>${esc(b.ad)} ${esc(b.hane)}</b><small>${KOLTUK[b.koltuk]?KOLTUK[b.koltuk].ad:'Konsey dışı'}${b.koken&&KOKEN[b.koken]?' · '+KOKEN[b.koken].ad:''}</small>${b.soz?`<i>“${esc(b.soz)}”</i>`:''}</div></div></div>`)}
   return r}}
+/* bildirimde şüphe: huy ve zorluk artışı değiştirdiyse metindeki sayı gerçekte eklenenle değişir */
+{const _f=ekle;ekle=function(k,v){if(k!=='suphe'||!G||!G.ben)return _f(k,v);const o=G.ben.suphe;const r=_f(k,v);
+  if(v>0){U.supheSon=U.supheSon||[];U.supheSon.push([v,Math.round(G.ben.suphe-o)]);if(U.supheSon.length>6)U.supheSon.shift()}return r}}
+{const _f=toast;toast=function(s){const L=U.supheSon;
+  if(L&&L.length&&typeof s==='string')s=s.replace(/([Şş]üphe) \+(\d+)/g,(t,w,n)=>{const i=L.findIndex(x=>x[0]===+n);if(i<0)return t;const g=L.splice(i,1)[0][1];return g===+n?t:`${w} +${g}`});
+  if(U.supheSon)U.supheSon.length=0;return _f(s)}}
