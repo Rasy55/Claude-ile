@@ -58,7 +58,7 @@ main{max-width:1260px;margin:0 auto;padding:10px 12px 60px;display:grid;grid-tem
 .uye{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;background:#ffffff06}
 .uye .ad{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}
 .uye .ad small{display:block;color:var(--soluk);font-size:.78rem}
-.uye .lobi{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.uye .lobi{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center;min-height:32px}
 .egilim{font-size:.82rem;padding:1px 7px;border-radius:10px;border:1px solid;white-space:nowrap}
 .egilim.evet{color:var(--iyi)}.egilim.hayır{color:var(--kotu)}.egilim.kararsız{color:var(--orta)}
 .oy{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}
@@ -281,7 +281,7 @@ button.ince{background:transparent;border-color:#7a643088;color:#d8caa6}
 .gPortreBuyuk{display:flex;justify-content:center;margin-top:12px}
 .gKoken button,.gOz button{grid-template-columns:auto 1fr;align-items:start}.gKoken .ic,.gOz .ic{width:28px;height:28px;fill:var(--altin)}
 .gKoken button>small,.gOz button>small{grid-column:1/-1}.gKoken i{color:#cfe0a8;font-style:normal}
-.gAlt{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid #3a3326;position:sticky;bottom:0;background:#141824f5;border-radius:0 0 6px 6px}
+.gAlt{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid #3a3326;position:sticky;bottom:0;background:#141824f5;border-radius:0 0 6px 6px;z-index:1;padding-right:36px}
 .gBos{flex:1}
 svg.arma.mini{vertical-align:middle;flex:none}
 #kim svg.arma.mini{margin-right:-2px}
@@ -348,6 +348,24 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .bedel{opacity:.75;font-size:.85em;white-space:nowrap}.bedel .ic{width:1em;height:1em;vertical-align:-.12em;margin-left:1px}
 @media(max-width:640px){#deger{display:grid;grid-template-columns:repeat(5,1fr);gap:0 4px}#deger .d{flex-direction:column;gap:0;line-height:1.1}#deger .d .lb{display:block;font-size:.6rem;order:3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #toast .eski{display:none}#toast{bottom:auto;top:calc(var(--ustH,120px) + 4px)}#toast div{font-size:.85rem;padding:7px 11px}}
+/* 0.7.7 arayüz incelemesi: telefonda üst çubuk 4 satırdan 3 satıra (192px → ~140px) */
+@media(max-width:640px){
+#ust{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"kim tarih ses" "akis bitir bitir" "deger deger deger";gap:4px 8px;align-items:center}
+#kim{grid-area:kim;min-width:0}#kim b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#tarih{grid-area:tarih;font-size:.78rem;padding:3px 7px;white-space:nowrap}
+#sesBtn{grid-area:ses;min-height:36px;min-width:40px}
+#akis{grid-area:akis;margin:0}#bitir{grid-area:bitir;justify-self:end;min-height:40px}
+#deger{grid-area:deger}
+}
+/* tablet: masa sahnesi kartları ekran dışına itmesin */
+@media(min-width:641px) and (max-width:979px){#masa>svg{max-height:44vh;width:auto;max-width:100%;margin:0 auto;display:block}}
+/* kart eli: 5 kart tek sırada (geniş ekranda öksüz kart kalmasın) */
+@media(min-width:1200px){.el{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
+/* yana kayan sekme ve adım çubuklarında kaydırma ipucu */
+@media(max-width:640px){#sekme,.gAdimlar{-webkit-mask-image:linear-gradient(90deg,#000 85%,#0000);mask-image:linear-gradient(90deg,#000 85%,#0000);scroll-padding:0 40px}
+.gKalkan{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}}
+.kResim{position:relative}.kResim .ic{position:relative}.kGravur{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);fill:none;stroke:#8a6a2c;stroke-width:.4;opacity:.6;pointer-events:none}
+.kartEl.t-golge .kGravur{stroke:#a898d0;opacity:.45}.kartEl:not(:disabled):hover .kGravur{opacity:.85;transition:opacity .2s}
 
 </style>
 </head>
@@ -386,7 +404,7 @@ svg.arma.mini{vertical-align:middle;flex:none}
 
 <script>
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.7.6',KAYIT='tacgolge1',YIL0=412;
+const SURUM='0.7.7',KAYIT='tacgolge1',YIL0=412;
 const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Kiraz','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
@@ -775,7 +793,7 @@ function oylamalar(rapor){
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
     else{rapor.push(`✘ ${ad}: ${veto?`kral veto etti (${ev}–${ha} geçmişti). ${vetoNeden}`:`ret (${ev}–${ha}).`}`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
-    if(m.oneren==='ben'&&m.tip==='suclama'&&!gecti&&G.kisi[m.h]){iliski(m.h,-15);G.kisi[m.h].kin+=15;rapor.push(`${G.kisi[m.h].ad} azil girişimini unutmayacak (ilişki −15).`)}
+    if(m.oneren==='ben'&&m.tip==='suclama'&&!gecti&&G.kisi[m.h]){iliski(m.h,-10);G.kisi[m.h].kin+=10;rapor.push(`${G.kisi[m.h].ad} azil girişimini unutmayacak (ilişki −10).`)}
     if(m.oneren==='ben'){if(gecti){ekle('nufuz',2);ekle('goz',ONERGE[m.tip].kral===-1?-4:3);ekle('sohret',1)}else ekle('goz',-2)}
     else if(m.oyum&&G.kisi[m.oneren]){iliski(m.oneren,m.oyum==='evet'?4:-4)}
     else if(m.oneren==='kral'&&m.oyum){ekle('goz',m.oyum==='evet'?2:-4)}
@@ -1843,7 +1861,7 @@ function onergeHTML(m){const say={evet:0,hayır:0,kararsız:0};
   return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}${karsi?' sanaKarsi':''}">${karsi?'<div class="karsiSerit">⚠ Sana karşı: bu önerge geçerse koltuğunu kaybedersin</div>':''}<span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
     <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?` · <span class="etiket" title="Geçse bile kral veto edebilir">kral veto edebilir: %${benMuhurdar()&&G.ben.goz>70?30:70}</span>`:''}${m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h?` · <span class="etiket" title="Kral Mühürdarını korumak için veto edebilir">kral Mühürdarını koruyabilir: %${m.oneren==='ben'&&G.ben.goz>75?25:50}${m.oneren==='ben'&&G.ben.goz<=75?' (kralın gözü 75+ ise %25)':''}</span>`:''}</div>
     <div>${esc(onDetay(m))}</div>
-    ${!m.oyum&&!karsi?'<div class="alt ipucuSatir">İkna etmek ya da söz vermek için önce aşağıdan oyunu ver.</div>':''}<div class="uyeler">${satirlar}</div>
+    ${karsi?'':`<div class="alt ipucuSatir">${m.oyum?'Oyunu verdin. Kararsızları ikna et, söz ver ya da bir sırla çevir.':'İkna etmek ya da söz vermek için önce aşağıdan oyunu ver.'}</div>`}<div class="uyeler">${satirlar}</div>
     <div class="oy"><b>Senin oyun:</b>${m.tip==='suclama'&&m.h==='ben'?' <span class="alt">Kendi azlinde hayır oyu verirsin.</span>':['evet','hayir','cekimser'].map(o=>`<button class="kucuk ${(m.oyum||'cekimser')===o?'sec':''}" data-oy="${m.id}|${o}">${{evet:'Evet',hayir:'Hayır',cekimser:'Çekimser'}[o]}</button>`).join('')}
     <span class="alt">${(()=>{const t={evet:0,hayır:0,kararsız:0};for(const id of uyeler()){let a;if(id==='ben')a=m.tip==='suclama'&&m.h==='ben'?'hayır':m.oyum==='evet'?'evet':m.oyum==='hayir'?'hayır':null;else if(m.tip==='suclama'&&m.h===id)a='hayır';else a=egilimAd(egilim(id,m));if(a)t[a]++}return`Tahmin (senin oyun dahil): ${t.evet} evet · ${t.kararsız} kararsız · ${t.hayır} hayır`})()}</span></div></div>`}
 
@@ -1945,7 +1963,7 @@ async function onergeSec(){const L=verilebilir();
   if(v&&v.tip==='suclama'){const p=G.kisi[v.h];const dost=p&&p.iliski>=20;
     const t={evet:1,hayır:1,kararsız:0};for(const id of uyeler()){if(id==='ben'||id===v.h)continue;t[egilimAd(egilim(id,{...v,oneren:'ben',lobi:{},sir:{},gurultu:Object.fromEntries(Object.keys(G.kisi).map(k=>[k,0]))}))]++}
     const mh=G.koltuk.muhurdar===v.h,vr=mh?(G.ben.goz>75?25:50):0;
-    if(!await onay('Azil önergesi',`${p?p.ad:'Bu üye'} için azil önergesi vereceksin (2 nüfuz). Kanıt: ${v.kanit?SIR[v.kanit].ad+' (sır elinde kalır)':'yok'}. Tahmin: ${t.evet} evet · ${t.kararsız} kararsız · ${t.hayır} hayır (senin evet ve sanığın hayır oyu dahil).${mh?` Mühürdar azlinde kral %${vr} ihtimalle veto eder.`:''} Önerge geri çekilemez; düşerse ${p?p.ad:'o'} sana kin tutar (ilişki −15).${dost?' Dikkat: aranız iyi (ilişki '+Math.round(p.iliski)+').':''}`))return}
+    if(!await onay('Azil önergesi',`${p?p.ad:'Bu üye'} için azil önergesi vereceksin (2 nüfuz). Kanıt: ${v.kanit?SIR[v.kanit].ad+' (sır elinde kalır)':'yok'}. Tahmin: ${t.evet} evet · ${t.kararsız} kararsız · ${t.hayır} hayır (senin evet ve sanığın hayır oyu dahil).${mh?` Mühürdar azlinde kral %${vr} ihtimalle veto eder.`:''} Önerge geri çekilemez; düşerse ${p?p.ad:'o'} sana kin tutar (ilişki −10).${dost?' Dikkat: aranız iyi (ilişki '+Math.round(p.iliski)+').':''}`))return}
   if(v){const m=onergeVer(v);if(m){toast('Önergen gündemde.');ciz()}}}
 
 async function eylemBaslat(id,kartI){const e=EYLEM[id];let h=null;
@@ -1980,7 +1998,7 @@ function oySayimHTML(){const L=(G.eskiGundem||[]).filter(m=>m.sonuc);if(!L.lengt
     const pip=ids.map((id,i)=>{const o=r.oylar[id],kim=id==='ben'?'ben':G.kisi[id];if(!kim)return'';
       return`<span class="oyPip ${o==='evet'?'e':o==='hayir'?'h':'c'}" style="--i:${i}" title="${esc(kimAd(id))}: ${o==='evet'?'evet':o==='hayir'?'hayır':'çekimser'}">${portreKucuk(kim,11)}<i>${o==='evet'?'✓':o==='hayir'?'✗':'–'}</i></span>`}).join('');
     const [mt,rk]=r.veto?['Veto','#5a2a6a']:r.gecti?['Kabul','#2f6a3a']:['Ret','#8a2a24'];
-    return`<div class="sayimSatir"><div class="sayimSol"><b>${esc(onBaslik(m))}</b><div class="pipler">${pip}</div><small class="alt">${r.ev} evet · ${r.ha} hayır · ${r.veto?'kral veto etti':r.gecti?'kabul edildi':'reddedildi'}</small>${r.veto&&r.vetoNeden?`<small class="alt oyAdlar">${esc(r.vetoNeden)}</small>`:''}${r.esit?`<small class="alt oyAdlar">${esc(r.esit)}</small>`:''}<small class="alt oyAdlar">${['evet','hayir'].map(o=>{const a=ids.filter(id=>r.oylar[id]===o).map(id=>id==='ben'?'sen':(G.kisi[id]?G.kisi[id].ad.split(' ').find(w=>!/^(Rahip|Rahibe|Ser|Leydi|Lord|Usta|Dame)$/.test(w))||G.kisi[id].ad:'')).filter(Boolean);return a.length?`${o==='evet'?'Evet':'Hayır'}: ${esc(a.join(', '))}`:''}).filter(Boolean).join(' · ')}</small></div><div class="damga" style="--g:${ids.length*110+150}ms">${muhurSvg(mt,rk)}</div></div>`}).join('')}</div>`}
+    return`<div class="sayimSatir"><div class="sayimSol"><b>${esc(onBaslik(m))}</b><div class="pipler">${pip}</div><small class="alt">${r.ev} evet · ${r.ha} hayır · ${r.veto?ic('gavel')+' kral veto etti':r.gecti?'kabul edildi':'reddedildi'}</small>${r.veto&&r.vetoNeden?`<small class="alt oyAdlar">${esc(r.vetoNeden)}</small>`:''}${r.esit?`<small class="alt oyAdlar">${esc(r.esit)}</small>`:''}<small class="alt oyAdlar">${['evet','hayir'].map(o=>{const a=ids.filter(id=>r.oylar[id]===o).map(id=>id==='ben'?'sen':(G.kisi[id]?G.kisi[id].ad.split(' ').find(w=>!/^(Rahip|Rahibe|Ser|Leydi|Lord|Usta|Dame)$/.test(w))||G.kisi[id].ad:'')).filter(Boolean);return a.length?`${o==='evet'?'Evet':'Hayır'}: ${esc(a.join(', '))}`:''}).filter(Boolean).join(' · ')}</small></div><div class="damga" style="--g:${ids.length*110+150}ms">${muhurSvg(mt,rk)}</div></div>`}).join('')}</div>`}
 function sonaBak(){if(!G.son)return;const s=G.son;const iyi=['tac','naip','yapici','hizmet','birlik','efendi','ayrilik'].includes(s.tur);
   try{localStorage.removeItem(KAYIT)}catch(e){}
   const sh=sonSahne(s.tur);
@@ -2404,10 +2422,18 @@ const KART_KISA={gorus:'Bir üyeyle baş başa konuş: ilişki +6–12.',hediye:
   aforoz:'Bir üye bu ay her oylamada senin gibi oy verir. Kin doğurur.',dava:'Bir üyeye dosya: bu ayki suçlama önergende oylar sana döner.',
   mektup:'Taç\'a en gevşek bağlı krallığa yaz: bağlılık +8, hırs −2.',odenek:'Savaşta: ödeneği artır (az → olağan → bol). Barışta: hazine +60, sana 20 altın, sadakat −4.',komuta:'Savaşta: cepheyi sen yönet. Barışta: devriye, huzur +3, kralın gözü +2.',ag:'Üç ay boyunca sır arama şansı artar.',
   yabanci:'Düşman sarayına göz: savaşta cephe +8.',hukum:'İki hanenin davasını birinin lehine bitir.',denetim:'Hazineye para kazandır; belki bir zimmet bulursun.'};
+// Tohumlu gravür: kart kimliğinden üretilen guilloş halkası (algorithmic-art fikrinden). Oyun R()'sine dokunmaz.
+const GRAVUR={};function gravur(id){if(GRAVUR[id])return GRAVUR[id];let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
+  const r=()=>((h=Math.imul(h^h>>>15,2246822507)^Math.imul(h^h>>>13,3266489909))>>>0)/4294967296;
+  const k=9+Math.floor(r()*8),dn=r()*6.28,R=29.3,A=1.1+r()*.5;let d='';
+  for(let ring=0;ring<3;ring++){let p='';const f=dn+ring*2.094;
+    for(let j=0;j<=180;j++){const t=j/180*6.2832,rr=R+A*Math.sin(k*t+f);p+=(j?'L':'M')+(32+rr*Math.cos(t)).toFixed(1)+' '+(32+rr*Math.sin(t)).toFixed(1)}
+    d+=p+'Z'}
+  return GRAVUR[id]=`<svg class="kGravur" viewBox="0 0 64 64" aria-hidden="true"><path d="${d}"/></svg>`}
 function kartHTML(id,i,odul){const e=EYLEM[id],t=kartTur(id),ok=odul||kartOynanir(id);const gunduz=!odul&&G.gece&&!GOLGE.has(id);
   return`<button class="kartEl t-${t}${gunduz?' gunduzIsi':''}" ${odul?'data-odul':'data-kart'}="${i}" data-id="${id}" data-golge="${GOLGE.has(id)?1:0}" ${ok?'':'disabled'} title="${gunduz?'Gündüz işi. ':''}${esc(e.d)}">
    <span class="kBas"><span class="kMal" title="Eylem puanı">${e.ep===0?'0':'1'}</span><span class="kTur">${t==='koltuk'?KOLTUK[e.koltuk].ad:KART_TUR[t]}</span></span>
-   <span class="kResim">${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${KART_KISA[id]||e.d}</span></button>`}
+   <span class="kResim">${gravur(id)}${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${KART_KISA[id]||e.d}</span></button>`}
 function etkiHTML(){const e=G.etki||{},L=[];if(e.ziyafet)L.push(['chalice-drops','Ziyafet: Görüş ve Hediye +6']);if(e.fisilti)L.push(['lips','Fısıltı: ikna +%12']);
   if(e.soylenti&&G.kisi[e.soylenti])L.push(['drama-masks',`Söylenti: ${G.kisi[e.soylenti].ad} ikna +%25`]);
   return L.length?`<div class="etkiler">${L.map(([i,t])=>`<span>${ic(i)} ${esc(t)}</span>`).join('')}</div>`:''}
@@ -2417,7 +2443,7 @@ function elHTML(){const D=G.deste,b=G.ben;if(!D)return'';
   const odul=D.odul?`<div class="kart odul"><h3>${ic('card-pickup')} Destene bir kart ekle</h3><p class="alt">Altı ayda bir: aşağıdakilerden birini seç. Seçtiğin kart hemen eline gelir ve sonra destende kalır.</p>
     <div class="el odulEl">${D.odul.map((id,i)=>kartHTML(id,i,1)).join('')}</div><div class="oy"><button class="kucuk" data-odul="-1">Hiçbirini alma</button></div></div>`:'';
   return`${odul}<div class="kart elBas"><h3>${ic('stack')} Elin <span class="alt">· ${b.ep} eylem puanı</span></h3>
-   <p class="alt">Her kart 1 eylem puanı (köşedeki sayı). ${tempo()==='mevsim'?'Her mevsim':'Her ay'} elin yenilenir; oynamadığın kartlar atığa gider.</p>${etkiHTML()}
+   ${ilkEl()?'':`<p class="alt">Her kart 1 eylem puanı (köşedeki sayı). ${tempo()==='mevsim'?'Her mevsim':'Her ay'} elin yenilenir; oynamadığın kartlar atığa gider.</p>`}${etkiHTML()}
    <div class="desteSay"><span>${ic('card-draw')} Deste ${D.cek.length}</span><span>${ic('card-random')} Atık ${D.atik.length}</span></div></div>
   <div class="el">${D.el.map((id,i)=>kartHTML(id,i)).join('')||'<p class="alt">Elinde kart kalmadı.</p>'}</div>
   <details class="kart desteTum"><summary>${ic('card-pickup')} Destendeki bütün kartlar (${D.cek.length+D.el.length+D.atik.length})</summary><div class="dsListe">${desteSayim()}</div></details>`}
@@ -2558,7 +2584,7 @@ function baslikHTML(kayit){
 function kurHTML(){const son=U.gAdim===ADIM.length-1,A=ADIM[U.gAdim];
   return`<div class="gPanel"><nav class="gAdimlar" aria-label="Kurulum adımları">${ADIM.map((a,i)=>`<button data-adim="${i}" class="${i===U.gAdim?'on':i<U.gAdim?'gecti':''}" ${i===U.gAdim?'aria-current="step"':''}><span>${i+1}</span>${a[0]}</button>`).join('')}</nav>
    <div class="gGovde"><aside>${onizleHTML()}</aside><section class="gIcerik"><h2>${A[2]}</h2><p class="alt gAcik">${A[3]}</p>${adimHTML()}</section></div>
-   <footer class="gAlt"><button data-geri>← ${U.gAdim?'Geri':'Başlık'}</button><span class="gBos"></span>${son?'':`<button data-ileri>İleri →</button>`}<button class="${son?'ana':'ince'}" data-basla>Konseye gir</button></footer></div>`}
+   <footer class="gAlt"><button data-geri>← ${U.gAdim?'Geri':'Başlık'}</button><span class="gBos"></span>${son?'':`<button class="ana" data-ileri>İleri →</button>`}<button class="${son?'ana':'ince'}" data-basla>Konseye gir</button></footer></div>`}
 
 function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
   const yeniEkran=U.gSon!==U.gEkran;U.gSon=U.gEkran;I.className=(U.gEkran==='kur'?'kur':'baslik')+(yeniEkran?' gir':'');I.innerHTML=U.gEkran==='kur'?kurHTML():baslikHTML(kayit);$('giris').classList.add('on');
@@ -2643,6 +2669,19 @@ function sfx(k){const c=sesBaglam();if(!c)return;const t0=c.currentTime+.01;
   case'muhur':ton(140,0,.18,'sine',.5,70);gur(0,.08,.4,600);break;                                     // mumu bastırmak
   case'zafer':[392,523,659,784].forEach((f,i)=>ton(f,i*.14,.9,'sawtooth',.08));[392,523,659,784].forEach((f,i)=>ton(f,i*.14,.9,'triangle',.34));break;
   case'kotu':ton(220,0,1.2,'sawtooth',.08,165);ton(110,0,1.4,'sine',.3,98);break}}
+// ZzFXMicro v1.4.0, (c) 2019 Frank Force, MIT, github.com/KilledByAPixel/ZzFX. Uyarlama: yalnız örnek üretir; çalma SES.m üzerinden.
+const zzfxG=(p=1,k=.05,b=220,e=0,r=0,t=.1,q=0,D=1,u=0,y=0,v=0,z=0,l=0,E=0,A=0,F=0,c=0,w=1,m=0,B=0
+,N=0)=>{let M=Math,d=2*M.PI,R=44100,G=u*=500*d/R/R,C=b*=(1-k+2*k*M.random(k=[]))*d/R,
+g=0,H=0,a=0,n=1,I=0,J=0,f=0,h=N<0?-1:1,x=d*h*N*2/R,L=M.cos(x),Z=M.sin,K=Z(x)/4,O=1+K,
+X=-2*L/O,Y=(1-K)/O,P=(1+h*L)/2/O,Q=-(h+L)/O,S=P,T=0,U=0,V=0,W=0;e=R*e+9;m*=R;r*=R;t*=
+R;c*=R;y*=500*d/R**3;A*=d/R;v*=d/R;z*=R;l=R*l|0;p*=1;for(h=e+m+r+t+c|0;a<h;k[a++]
+=f*p)++J%(100*F|0)||(f=q?1<q?2<q?3<q?4<q?(g/d%1<D/2)*2-1:Z(g**3):M.max(M.min(M.tan(g)
+,1),-1):1-(2*g/d%2+2)%2:1-4*M.abs(M.round(g/d)-g/d):Z(g),f=(l?1-B+B*Z(d*a/l):1)*(4<q?
+f:(f<0?-1:1)*M.abs(f)**D)*(a<e?a/e:a<e+m?1-(a-e)/m*(1-w):a<e+m+r?w:a<h-c?(h-a-c)/t*w:
+0),f=c?f/2+(c>a?0:(a<h-c?1:(h-a)/c)*k[a-c|0]/2/p):f,N?f=W=S*T+Q*(T=U)+P*(U=f)-Y*V-X*(
+V=W):0),x=(b+=u+=y)*M.cos(A*H++),g+=x+x*E*(a*a*d%2-1),n&&++n>z&&(b+=v,C+=v,n=0),!l||++I%l
+||(b=C,u=G,n=n||1);return k};
+function zzfx(...a){const c=sesBaglam();if(!c)return;try{const k=zzfxG(...a),b=c.createBuffer(1,k.length,44100);b.getChannelData(0).set(k);const s=c.createBufferSource();s.buffer=b;s.connect(SES.m);s.start()}catch(e){}}
 function sesDugme(){return`<button id="sesBtn" class="kucuk ince" aria-pressed="${SES.on}" aria-label="Ses ${SES.on?'açık':'kapalı'}" title="Ses">${SES.on?'♪':'♪̸'}</button>`}
 function sesBagla(kok=document){const b=kok.querySelector('#sesBtn');if(b)b.onclick=e=>{e.stopPropagation();SES.on=!SES.on;localStorage.setItem('tg_ses',SES.on?'1':'0');b.outerHTML=sesDugme();sesBagla(kok);if(SES.on)sfx('tik')}}
 
@@ -2674,6 +2713,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(altin)sfx('altin')}}
 {const _f=ustCiz;ustCiz=function(){_f();const u=$('ust');if(u&&!u.querySelector('#sesBtn')){$('bitir').insertAdjacentHTML('beforebegin',sesDugme());sesBagla(u)}}}
 {const _f=girisGoster;girisGoster=function(){_f();const g=$('gIc');if(g&&!g.querySelector('#sesBtn')){g.insertAdjacentHTML('beforeend',`<div class="gSes">${sesDugme()}</div>`);sesBagla(g)}}}
+/* ZzFX ile anlık sesler: sır bulma, şüphe artışı, kral vetosu */
+const ZZ={tokmak:[.45,.05,120,0,.02,.1,1,1,-1,0,0,0,0,2,0,0,0,.5,.02,0,0],kalp:[.45,0,60,.005,.03,.15,0,1,0,0,0,0,0,0,0,0,0,.6,.04,0,0],
+  sir:[.5,.05,880,.05,.15,.4,0,1,0,0,320,.08,0,0,0,0,.12,.7,.1,.3,-2000]};
+function zz(k){const p=ZZ[k];if(!p)return;zzfx(...p);if(k==='tokmak')setTimeout(()=>zzfx(...p),150);if(k==='kalp')setTimeout(()=>zzfx(...p.map((v,i)=>i?v:v*.6)),190)}
+{const _f=kartOyna;kartOyna=function(...a){const b=G&&G.ben,s0=b?b.sirlar.length:0,u0=b?b.suphe:0;const r=_f(...a);
+  if(r&&b&&document.body){if(b.sirlar.length>s0)setTimeout(()=>zz('sir'),260);else if(b.suphe-u0>=3)setTimeout(()=>zz('kalp'),260)}return r}}
+{const _f=ayiBitir;ayiBitir=async function(...a){const r=await _f(...a);if(G&&!G.son&&(G.eskiGundem||[]).some(m=>m.sonuc&&m.sonuc.veto))setTimeout(()=>zz('tokmak'),500);return r}}
 
 </script>
 </body>

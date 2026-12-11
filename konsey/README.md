@@ -51,3 +51,5 @@ node tools/sim.js 30 dengeli
 Arayüz cilasında Anthropic'in açık `frontend-design` becerisinin ilkeleri (Apache-2.0, [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official)) yol gösterici olarak okundu; kod ya da görsel kopyalanmadı. Bütün çizimler bu depoda koddan üretilir.
 
 Simgeler [game-icons.net](https://game-icons.net) (CC BY 3.0; Lorc, Delapouite ve diğerleri). `icons_subset.json` yalnız kullanılanları içerir. Yeni simge eklemek için tam `icons.json` (npm `@iconify-json/game-icons`) yolunu `ICONS_JSON` ile ver.
+
+Bazı kısa sesler [ZzFX](https://github.com/KilledByAPixel/ZzFX) (MIT, © 2019 Frank Force) ile üretilir; ZzFXMicro 1.4.0 `src/his.js` içine gömülüdür ve çalma oyunun kendi ses düğümünden geçer. Kart madalyonlarındaki tohumlu gravür halkası, [anthropics/skills](https://github.com/anthropics/skills) `algorithmic-art` becerisindeki tohumlu üretken sanat fikrinden esinlenmiştir (kod alınmadı).

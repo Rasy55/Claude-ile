@@ -119,7 +119,7 @@ function baslikHTML(kayit){
 function kurHTML(){const son=U.gAdim===ADIM.length-1,A=ADIM[U.gAdim];
   return`<div class="gPanel"><nav class="gAdimlar" aria-label="Kurulum adımları">${ADIM.map((a,i)=>`<button data-adim="${i}" class="${i===U.gAdim?'on':i<U.gAdim?'gecti':''}" ${i===U.gAdim?'aria-current="step"':''}><span>${i+1}</span>${a[0]}</button>`).join('')}</nav>
    <div class="gGovde"><aside>${onizleHTML()}</aside><section class="gIcerik"><h2>${A[2]}</h2><p class="alt gAcik">${A[3]}</p>${adimHTML()}</section></div>
-   <footer class="gAlt"><button data-geri>← ${U.gAdim?'Geri':'Başlık'}</button><span class="gBos"></span>${son?'':`<button data-ileri>İleri →</button>`}<button class="${son?'ana':'ince'}" data-basla>Konseye gir</button></footer></div>`}
+   <footer class="gAlt"><button data-geri>← ${U.gAdim?'Geri':'Başlık'}</button><span class="gBos"></span>${son?'':`<button class="ana" data-ileri>İleri →</button>`}<button class="${son?'ana':'ince'}" data-basla>Konseye gir</button></footer></div>`}
 
 function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
   const yeniEkran=U.gSon!==U.gEkran;U.gSon=U.gEkran;I.className=(U.gEkran==='kur'?'kur':'baslik')+(yeniEkran?' gir':'');I.innerHTML=U.gEkran==='kur'?kurHTML():baslikHTML(kayit);$('giris').classList.add('on');

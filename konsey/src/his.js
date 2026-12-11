@@ -25,6 +25,19 @@ function sfx(k){const c=sesBaglam();if(!c)return;const t0=c.currentTime+.01;
   case'muhur':ton(140,0,.18,'sine',.5,70);gur(0,.08,.4,600);break;                                     // mumu bastırmak
   case'zafer':[392,523,659,784].forEach((f,i)=>ton(f,i*.14,.9,'sawtooth',.08));[392,523,659,784].forEach((f,i)=>ton(f,i*.14,.9,'triangle',.34));break;
   case'kotu':ton(220,0,1.2,'sawtooth',.08,165);ton(110,0,1.4,'sine',.3,98);break}}
+// ZzFXMicro v1.4.0, (c) 2019 Frank Force, MIT, github.com/KilledByAPixel/ZzFX. Uyarlama: yalnız örnek üretir; çalma SES.m üzerinden.
+const zzfxG=(p=1,k=.05,b=220,e=0,r=0,t=.1,q=0,D=1,u=0,y=0,v=0,z=0,l=0,E=0,A=0,F=0,c=0,w=1,m=0,B=0
+,N=0)=>{let M=Math,d=2*M.PI,R=44100,G=u*=500*d/R/R,C=b*=(1-k+2*k*M.random(k=[]))*d/R,
+g=0,H=0,a=0,n=1,I=0,J=0,f=0,h=N<0?-1:1,x=d*h*N*2/R,L=M.cos(x),Z=M.sin,K=Z(x)/4,O=1+K,
+X=-2*L/O,Y=(1-K)/O,P=(1+h*L)/2/O,Q=-(h+L)/O,S=P,T=0,U=0,V=0,W=0;e=R*e+9;m*=R;r*=R;t*=
+R;c*=R;y*=500*d/R**3;A*=d/R;v*=d/R;z*=R;l=R*l|0;p*=1;for(h=e+m+r+t+c|0;a<h;k[a++]
+=f*p)++J%(100*F|0)||(f=q?1<q?2<q?3<q?4<q?(g/d%1<D/2)*2-1:Z(g**3):M.max(M.min(M.tan(g)
+,1),-1):1-(2*g/d%2+2)%2:1-4*M.abs(M.round(g/d)-g/d):Z(g),f=(l?1-B+B*Z(d*a/l):1)*(4<q?
+f:(f<0?-1:1)*M.abs(f)**D)*(a<e?a/e:a<e+m?1-(a-e)/m*(1-w):a<e+m+r?w:a<h-c?(h-a-c)/t*w:
+0),f=c?f/2+(c>a?0:(a<h-c?1:(h-a)/c)*k[a-c|0]/2/p):f,N?f=W=S*T+Q*(T=U)+P*(U=f)-Y*V-X*(
+V=W):0),x=(b+=u+=y)*M.cos(A*H++),g+=x+x*E*(a*a*d%2-1),n&&++n>z&&(b+=v,C+=v,n=0),!l||++I%l
+||(b=C,u=G,n=n||1);return k};
+function zzfx(...a){const c=sesBaglam();if(!c)return;try{const k=zzfxG(...a),b=c.createBuffer(1,k.length,44100);b.getChannelData(0).set(k);const s=c.createBufferSource();s.buffer=b;s.connect(SES.m);s.start()}catch(e){}}
 function sesDugme(){return`<button id="sesBtn" class="kucuk ince" aria-pressed="${SES.on}" aria-label="Ses ${SES.on?'açık':'kapalı'}" title="Ses">${SES.on?'♪':'♪̸'}</button>`}
 function sesBagla(kok=document){const b=kok.querySelector('#sesBtn');if(b)b.onclick=e=>{e.stopPropagation();SES.on=!SES.on;localStorage.setItem('tg_ses',SES.on?'1':'0');b.outerHTML=sesDugme();sesBagla(kok);if(SES.on)sfx('tik')}}
 
@@ -56,3 +69,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(altin)sfx('altin')}}
 {const _f=ustCiz;ustCiz=function(){_f();const u=$('ust');if(u&&!u.querySelector('#sesBtn')){$('bitir').insertAdjacentHTML('beforebegin',sesDugme());sesBagla(u)}}}
 {const _f=girisGoster;girisGoster=function(){_f();const g=$('gIc');if(g&&!g.querySelector('#sesBtn')){g.insertAdjacentHTML('beforeend',`<div class="gSes">${sesDugme()}</div>`);sesBagla(g)}}}
+/* ZzFX ile anlık sesler: sır bulma, şüphe artışı, kral vetosu */
+const ZZ={tokmak:[.45,.05,120,0,.02,.1,1,1,-1,0,0,0,0,2,0,0,0,.5,.02,0,0],kalp:[.45,0,60,.005,.03,.15,0,1,0,0,0,0,0,0,0,0,0,.6,.04,0,0],
+  sir:[.5,.05,880,.05,.15,.4,0,1,0,0,320,.08,0,0,0,0,.12,.7,.1,.3,-2000]};
+function zz(k){const p=ZZ[k];if(!p)return;zzfx(...p);if(k==='tokmak')setTimeout(()=>zzfx(...p),150);if(k==='kalp')setTimeout(()=>zzfx(...p.map((v,i)=>i?v:v*.6)),190)}
+{const _f=kartOyna;kartOyna=function(...a){const b=G&&G.ben,s0=b?b.sirlar.length:0,u0=b?b.suphe:0;const r=_f(...a);
+  if(r&&b&&document.body){if(b.sirlar.length>s0)setTimeout(()=>zz('sir'),260);else if(b.suphe-u0>=3)setTimeout(()=>zz('kalp'),260)}return r}}
+{const _f=ayiBitir;ayiBitir=async function(...a){const r=await _f(...a);if(G&&!G.son&&(G.eskiGundem||[]).some(m=>m.sonuc&&m.sonuc.veto))setTimeout(()=>zz('tokmak'),500);return r}}

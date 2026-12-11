@@ -130,7 +130,7 @@ function oylamalar(rapor){
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
     else{rapor.push(`✘ ${ad}: ${veto?`kral veto etti (${ev}–${ha} geçmişti). ${vetoNeden}`:`ret (${ev}–${ha}).`}`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
-    if(m.oneren==='ben'&&m.tip==='suclama'&&!gecti&&G.kisi[m.h]){iliski(m.h,-15);G.kisi[m.h].kin+=15;rapor.push(`${G.kisi[m.h].ad} azil girişimini unutmayacak (ilişki −15).`)}
+    if(m.oneren==='ben'&&m.tip==='suclama'&&!gecti&&G.kisi[m.h]){iliski(m.h,-10);G.kisi[m.h].kin+=10;rapor.push(`${G.kisi[m.h].ad} azil girişimini unutmayacak (ilişki −10).`)}
     if(m.oneren==='ben'){if(gecti){ekle('nufuz',2);ekle('goz',ONERGE[m.tip].kral===-1?-4:3);ekle('sohret',1)}else ekle('goz',-2)}
     else if(m.oyum&&G.kisi[m.oneren]){iliski(m.oneren,m.oyum==='evet'?4:-4)}
     else if(m.oneren==='kral'&&m.oyum){ekle('goz',m.oyum==='evet'?2:-4)}

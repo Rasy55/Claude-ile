@@ -48,7 +48,7 @@ main{max-width:1260px;margin:0 auto;padding:10px 12px 60px;display:grid;grid-tem
 .uye{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;background:#ffffff06}
 .uye .ad{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}
 .uye .ad small{display:block;color:var(--soluk);font-size:.78rem}
-.uye .lobi{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.uye .lobi{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center;min-height:32px}
 .egilim{font-size:.82rem;padding:1px 7px;border-radius:10px;border:1px solid;white-space:nowrap}
 .egilim.evet{color:var(--iyi)}.egilim.hayır{color:var(--kotu)}.egilim.kararsız{color:var(--orta)}
 .oy{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}
@@ -271,7 +271,7 @@ button.ince{background:transparent;border-color:#7a643088;color:#d8caa6}
 .gPortreBuyuk{display:flex;justify-content:center;margin-top:12px}
 .gKoken button,.gOz button{grid-template-columns:auto 1fr;align-items:start}.gKoken .ic,.gOz .ic{width:28px;height:28px;fill:var(--altin)}
 .gKoken button>small,.gOz button>small{grid-column:1/-1}.gKoken i{color:#cfe0a8;font-style:normal}
-.gAlt{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid #3a3326;position:sticky;bottom:0;background:#141824f5;border-radius:0 0 6px 6px}
+.gAlt{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid #3a3326;position:sticky;bottom:0;background:#141824f5;border-radius:0 0 6px 6px;z-index:1;padding-right:36px}
 .gBos{flex:1}
 svg.arma.mini{vertical-align:middle;flex:none}
 #kim svg.arma.mini{margin-right:-2px}
@@ -338,3 +338,21 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .bedel{opacity:.75;font-size:.85em;white-space:nowrap}.bedel .ic{width:1em;height:1em;vertical-align:-.12em;margin-left:1px}
 @media(max-width:640px){#deger{display:grid;grid-template-columns:repeat(5,1fr);gap:0 4px}#deger .d{flex-direction:column;gap:0;line-height:1.1}#deger .d .lb{display:block;font-size:.6rem;order:3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #toast .eski{display:none}#toast{bottom:auto;top:calc(var(--ustH,120px) + 4px)}#toast div{font-size:.85rem;padding:7px 11px}}
+/* 0.7.7 arayüz incelemesi: telefonda üst çubuk 4 satırdan 3 satıra (192px → ~140px) */
+@media(max-width:640px){
+#ust{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"kim tarih ses" "akis bitir bitir" "deger deger deger";gap:4px 8px;align-items:center}
+#kim{grid-area:kim;min-width:0}#kim b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#tarih{grid-area:tarih;font-size:.78rem;padding:3px 7px;white-space:nowrap}
+#sesBtn{grid-area:ses;min-height:36px;min-width:40px}
+#akis{grid-area:akis;margin:0}#bitir{grid-area:bitir;justify-self:end;min-height:40px}
+#deger{grid-area:deger}
+}
+/* tablet: masa sahnesi kartları ekran dışına itmesin */
+@media(min-width:641px) and (max-width:979px){#masa>svg{max-height:44vh;width:auto;max-width:100%;margin:0 auto;display:block}}
+/* kart eli: 5 kart tek sırada (geniş ekranda öksüz kart kalmasın) */
+@media(min-width:1200px){.el{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
+/* yana kayan sekme ve adım çubuklarında kaydırma ipucu */
+@media(max-width:640px){#sekme,.gAdimlar{-webkit-mask-image:linear-gradient(90deg,#000 85%,#0000);mask-image:linear-gradient(90deg,#000 85%,#0000);scroll-padding:0 40px}
+.gKalkan{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}}
+.kResim{position:relative}.kResim .ic{position:relative}.kGravur{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);fill:none;stroke:#8a6a2c;stroke-width:.4;opacity:.6;pointer-events:none}
+.kartEl.t-golge .kGravur{stroke:#a898d0;opacity:.45}.kartEl:not(:disabled):hover .kGravur{opacity:.85;transition:opacity .2s}

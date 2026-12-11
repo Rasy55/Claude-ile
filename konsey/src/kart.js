@@ -105,10 +105,18 @@ const KART_KISA={gorus:'Bir üyeyle baş başa konuş: ilişki +6–12.',hediye:
   aforoz:'Bir üye bu ay her oylamada senin gibi oy verir. Kin doğurur.',dava:'Bir üyeye dosya: bu ayki suçlama önergende oylar sana döner.',
   mektup:'Taç\'a en gevşek bağlı krallığa yaz: bağlılık +8, hırs −2.',odenek:'Savaşta: ödeneği artır (az → olağan → bol). Barışta: hazine +60, sana 20 altın, sadakat −4.',komuta:'Savaşta: cepheyi sen yönet. Barışta: devriye, huzur +3, kralın gözü +2.',ag:'Üç ay boyunca sır arama şansı artar.',
   yabanci:'Düşman sarayına göz: savaşta cephe +8.',hukum:'İki hanenin davasını birinin lehine bitir.',denetim:'Hazineye para kazandır; belki bir zimmet bulursun.'};
+// Tohumlu gravür: kart kimliğinden üretilen guilloş halkası (algorithmic-art fikrinden). Oyun R()'sine dokunmaz.
+const GRAVUR={};function gravur(id){if(GRAVUR[id])return GRAVUR[id];let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
+  const r=()=>((h=Math.imul(h^h>>>15,2246822507)^Math.imul(h^h>>>13,3266489909))>>>0)/4294967296;
+  const k=9+Math.floor(r()*8),dn=r()*6.28,R=29.3,A=1.1+r()*.5;let d='';
+  for(let ring=0;ring<3;ring++){let p='';const f=dn+ring*2.094;
+    for(let j=0;j<=180;j++){const t=j/180*6.2832,rr=R+A*Math.sin(k*t+f);p+=(j?'L':'M')+(32+rr*Math.cos(t)).toFixed(1)+' '+(32+rr*Math.sin(t)).toFixed(1)}
+    d+=p+'Z'}
+  return GRAVUR[id]=`<svg class="kGravur" viewBox="0 0 64 64" aria-hidden="true"><path d="${d}"/></svg>`}
 function kartHTML(id,i,odul){const e=EYLEM[id],t=kartTur(id),ok=odul||kartOynanir(id);const gunduz=!odul&&G.gece&&!GOLGE.has(id);
   return`<button class="kartEl t-${t}${gunduz?' gunduzIsi':''}" ${odul?'data-odul':'data-kart'}="${i}" data-id="${id}" data-golge="${GOLGE.has(id)?1:0}" ${ok?'':'disabled'} title="${gunduz?'Gündüz işi. ':''}${esc(e.d)}">
    <span class="kBas"><span class="kMal" title="Eylem puanı">${e.ep===0?'0':'1'}</span><span class="kTur">${t==='koltuk'?KOLTUK[e.koltuk].ad:KART_TUR[t]}</span></span>
-   <span class="kResim">${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${KART_KISA[id]||e.d}</span></button>`}
+   <span class="kResim">${gravur(id)}${ic(e.i)}</span><b>${e.ad}</b><span class="kMetin">${KART_KISA[id]||e.d}</span></button>`}
 function etkiHTML(){const e=G.etki||{},L=[];if(e.ziyafet)L.push(['chalice-drops','Ziyafet: Görüş ve Hediye +6']);if(e.fisilti)L.push(['lips','Fısıltı: ikna +%12']);
   if(e.soylenti&&G.kisi[e.soylenti])L.push(['drama-masks',`Söylenti: ${G.kisi[e.soylenti].ad} ikna +%25`]);
   return L.length?`<div class="etkiler">${L.map(([i,t])=>`<span>${ic(i)} ${esc(t)}</span>`).join('')}</div>`:''}
@@ -118,7 +126,7 @@ function elHTML(){const D=G.deste,b=G.ben;if(!D)return'';
   const odul=D.odul?`<div class="kart odul"><h3>${ic('card-pickup')} Destene bir kart ekle</h3><p class="alt">Altı ayda bir: aşağıdakilerden birini seç. Seçtiğin kart hemen eline gelir ve sonra destende kalır.</p>
     <div class="el odulEl">${D.odul.map((id,i)=>kartHTML(id,i,1)).join('')}</div><div class="oy"><button class="kucuk" data-odul="-1">Hiçbirini alma</button></div></div>`:'';
   return`${odul}<div class="kart elBas"><h3>${ic('stack')} Elin <span class="alt">· ${b.ep} eylem puanı</span></h3>
-   <p class="alt">Her kart 1 eylem puanı (köşedeki sayı). ${tempo()==='mevsim'?'Her mevsim':'Her ay'} elin yenilenir; oynamadığın kartlar atığa gider.</p>${etkiHTML()}
+   ${ilkEl()?'':`<p class="alt">Her kart 1 eylem puanı (köşedeki sayı). ${tempo()==='mevsim'?'Her mevsim':'Her ay'} elin yenilenir; oynamadığın kartlar atığa gider.</p>`}${etkiHTML()}
    <div class="desteSay"><span>${ic('card-draw')} Deste ${D.cek.length}</span><span>${ic('card-random')} Atık ${D.atik.length}</span></div></div>
   <div class="el">${D.el.map((id,i)=>kartHTML(id,i)).join('')||'<p class="alt">Elinde kart kalmadı.</p>'}</div>
   <details class="kart desteTum"><summary>${ic('card-pickup')} Destendeki bütün kartlar (${D.cek.length+D.el.length+D.atik.length})</summary><div class="dsListe">${desteSayim()}</div></details>`}

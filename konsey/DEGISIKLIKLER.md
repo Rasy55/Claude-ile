@@ -1,5 +1,30 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.7: Ekran incelemesi, gravürlü kartlar, ZzFX sesleri
+Ekranlar UI Design Review ve frontend-design becerileriyle telefon (390), tablet (768) ve masaüstünde (1440) gözden geçirildi.
+- **Telefon üst çubuğu 192 px'ten 148 px'e indi:** ad, tarih ve ses bir satırda; oynat ve Geceye geç düğmeleri ikinci satırda; değerler altta.
+- **Tablet:** salon sahnesi ekranın en çok %44'ünü kaplar; sekmeler ilk bakışta görünür.
+- **Geniş ekran:** 5 kartlık el tek satıra sığar, son kart artık alt satırda tek kalmıyor.
+- **Başlangıç ekranı:**
+  - İleri ana düğme oldu.
+  - Köşe süsü "Konseye gir" düğmesinin üstüne binmiyor.
+  - Telefonda kayan sekmelerin kenarı soluyor.
+  - Bölme seçenekleri 4 sütunlu.
+- **İlk el:** "Her kart 1 eylem puanı" bilgisi iki kez yazılmıyor.
+- **Oy verirken düğmeler kaymıyor.** Ölçüm: önce masaüstünde 27 px, telefonda 36 px; şimdi 0. İpucu satırı yerinde kalır, yalnız metni değişir; "zaten seninle" satırı düğmeli satırla aynı yükseklikte.
+- **Kart madalyonlarında tohumlu gravür halkası:**
+  - Her kartın deseni kendi kimliğinden üretilir, her açılışta aynıdır.
+  - Fikir anthropics/skills `algorithmic-art` becerisinden alındı; kod alınmadı.
+- **Yeni sesler (ZzFX, MIT):**
+  - Sır bulunca ışıltı.
+  - Bir kart şüpheni 3+ artırınca kalp atışı.
+  - Ay sonunda kral veto ettiyse tokmak.
+  - Seviyeler eski seslerle aynı bantta (tepe 0.05–0.08). Ses kapalıysa çalmaz.
+- **Oy sayımında veto satırında tokmak simgesi.**
+- **Düşen azilde kin −15 → −10.** Sim (5×100):
+  - Dengeli: kötü son %54.6 → %47.0 (hedef %20–40'a yaklaştı).
+  - Hırslı (3×100): %54.0 → %54.3, değişmedi.
+
 ## 0.7.6: Telefon ve Acımasız oyun testinden düzeltmeler
 Bir yapay zekâ oyuncu 0.7.5'i telefonda, Acımasız zorlukta, Gözcübaşı olarak 12 ay oynadı (`docs/oyun-testleri/rapor_075_telefon.md`, puan 7/10, "devam ederdim"). Konseye 7 dokunuşta girdi, ilk kartını 11. dokunuşta oynadı, ilk "vay" anı 3. ayda geldi.
 - **Veto kuralı baştan görünür:** Önergede "kral veto edebilir: %70" ya da "kral Mühürdarını koruyabilir: %50 (kralın gözü 75+ ise %25)" yazar. Oyuncunun bırakmak istediği tek an, 5–1 kazandığı azlin sürpriz vetosuydu.
