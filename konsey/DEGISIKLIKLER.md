@@ -1,5 +1,24 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.6: Telefon ve Acımasız oyun testinden düzeltmeler
+Bir yapay zekâ oyuncu 0.7.5'i telefonda, Acımasız zorlukta, Gözcübaşı olarak 12 ay oynadı (`docs/oyun-testleri/rapor_075_telefon.md`, puan 7/10, "devam ederdim"). Konseye 7 dokunuşta girdi, ilk kartını 11. dokunuşta oynadı, ilk "vay" anı 3. ayda geldi.
+- **Veto kuralı baştan görünür:** Önergede "kral veto edebilir: %70" ya da "kral Mühürdarını koruyabilir: %50 (kralın gözü 75+ ise %25)" yazar. Oyuncunun bırakmak istediği tek an, 5–1 kazandığı azlin sürpriz vetosuydu.
+- **Şüphe sayıları zorluğa ve huya göre:**
+  - Seçmeden önce kart ve seçenek metinleri tahmini gerçek sayıyı gösterir.
+  - Seçtikten sonra sonuç metni gerçekte ekleneni yazar.
+- **Azil onayı ayrıntılı:** Bedel (2 nüfuz), kanıt, oy tahmini, Mühürdar vetosu ihtimali ve düşerse kin.
+- **Düşen azilde sanık kin tutar** (ilişki −15). Onaydaki "unutmaz" uyarısı artık gerçek.
+  - Sim (dengeli, 3×100): kötü son %51 (önceki ortalama ~%45).
+  - Hırslı: %59 (önceki aralık 51–65).
+- "Sır ara"da yüzde artık "bulma şansı" diye yazar.
+- Sırlar sekmesi şüphe yüksekken "kimse kurcalamıyor" demez.
+- **Telefon:**
+  - Üst çubukta değerlerin altında etiketler var (Altın, Nüfuz, Kralın gözü, Şöhret, Şüphe).
+  - Bildirim üstte ve tek; kart metnini kapatmaz.
+  - Masa özetinde "63 yaşında · sağlık".
+- Altın yetmeyince Hediye gibi hedefli kartlar elde kapalı görünür.
+- Başarısız iknadan sonra da söz verilebilir.
+
 ## 0.7.5: Onay, gerçek şüphe, kişiye özel sırlar, Acımasız
 - **Azil önergesi onay ister.** Önerge geri alınamaz; arası iyi olan bir üyeyse uyarır. 0.7.3 testinde oyuncu yanlış satıra basıp bir dostuna azil önergesi vermişti.
 - **Şüphe bildirimi gerçek sayıyı yazar.** Soğukkanlı ya da zorluk artışı değiştirdiyse bildirimdeki "+8" gerçekte eklenen "+6" olur.

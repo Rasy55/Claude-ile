@@ -79,7 +79,7 @@ function kartOyna(i,h){const D=G.deste,id=D&&D.el[i];if(!id)return null;const e=
   D.el.splice(i,1);D.atik.push(id);return r}
 function kartOdulAl(i){const D=G.deste;if(!D||!D.odul)return;const id=D.odul[i];if(id){D.el.push(id);gunluk(`Destene yeni bir kart: ${EYLEM[id].ad}.`)}D.odul=null}
 const kartOynanir=(id)=>{const e=EYLEM[id];if(!e||G.son)return false;if(G.gece&&!GOLGE.has(id))return false;if(G.ben.ep<1&&e.ep!==0)return false;
-  return!e.uygun||!!e.hedef||!!e.uygun()};
+  if(!e.uygun)return true;if(e.hedef==='kisi')return konseyKisileri().some(p=>e.uygun(p));return!!e.hedef||!!e.uygun()};
 /* eski kayıt: destesi yoksa kur */
 /* 0.7.0 destesinde krallık entrikaları (kışkırt, casus) yoktu: s=2 ile eklenir */
 function kartGoc(){if(!G||!G.ben)return;if(!G.deste){desteKur();kartCek(elBoyu())}

@@ -336,3 +336,5 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .oyAdlar{display:block;margin-top:2px;line-height:1.35}
 #toast .eski{opacity:.55;transform:scale(.96)}
 .bedel{opacity:.75;font-size:.85em;white-space:nowrap}.bedel .ic{width:1em;height:1em;vertical-align:-.12em;margin-left:1px}
+@media(max-width:640px){#deger{display:grid;grid-template-columns:repeat(5,1fr);gap:0 4px}#deger .d{flex-direction:column;gap:0;line-height:1.1}#deger .d .lb{display:block;font-size:.6rem;order:3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#toast .eski{display:none}#toast{bottom:auto;top:calc(var(--ustH,120px) + 4px)}#toast div{font-size:.85rem;padding:7px 11px}}

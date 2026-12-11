@@ -111,7 +111,7 @@ function ikna(m,id){const p=G.kisi[id];if(!p||m.lobi[id]!=null||m.sir[id]||G.ben
   if(R()<sans){m.lobi[id]=32*yon(m);iliski(id,1);return true}m.lobi[id]=0;iliski(id,-3);return false}
 function sirKullan(m,id){const i=G.ben.sirlar.findIndex(s=>s.kim===id);if(i<0||m.sir[id])return false;
   G.ben.sirlar.splice(i,1);m.sir[id]=99*yon(m);const p=G.kisi[id];p.kin+=30;iliski(id,-25);return true}
-function sozVer(m,id){if(m.lobi[id]!=null||m.sir[id])return false;m.lobi[id]=36*yon(m);G.ben.sozler.push({kim:id,ay:G.ay+RI(3,6)});return true}
+function sozVer(m,id){if((m.lobi[id]!=null&&m.lobi[id]!==0)||m.sir[id])return false;m.lobi[id]=36*yon(m);G.ben.sozler.push({kim:id,ay:G.ay+RI(3,6)});return true}
 
 /* ay sonu oylama */
 function oylamalar(rapor){
@@ -130,6 +130,7 @@ function oylamalar(rapor){
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
     else{rapor.push(`✘ ${ad}: ${veto?`kral veto etti (${ev}–${ha} geçmişti). ${vetoNeden}`:`ret (${ev}–${ha}).`}`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
+    if(m.oneren==='ben'&&m.tip==='suclama'&&!gecti&&G.kisi[m.h]){iliski(m.h,-15);G.kisi[m.h].kin+=15;rapor.push(`${G.kisi[m.h].ad} azil girişimini unutmayacak (ilişki −15).`)}
     if(m.oneren==='ben'){if(gecti){ekle('nufuz',2);ekle('goz',ONERGE[m.tip].kral===-1?-4:3);ekle('sohret',1)}else ekle('goz',-2)}
     else if(m.oyum&&G.kisi[m.oneren]){iliski(m.oneren,m.oyum==='evet'?4:-4)}
     else if(m.oneren==='kral'&&m.oyum){ekle('goz',m.oyum==='evet'?2:-4)}

@@ -167,6 +167,12 @@ function girisGoster(){const kayit=yukle();girisIskelet();const I=$('gIc');
 /* bildirimde şüphe: huy ve zorluk artışı değiştirdiyse metindeki sayı gerçekte eklenenle değişir */
 {const _f=ekle;ekle=function(k,v){if(k!=='suphe'||!G||!G.ben)return _f(k,v);const o=G.ben.suphe;const r=_f(k,v);
   if(v>0){U.supheSon=U.supheSon||[];U.supheSon.push([v,Math.round(G.ben.suphe-o)]);if(U.supheSon.length>6)U.supheSon.shift()}return r}}
-{const _f=toast;toast=function(s){const L=U.supheSon;
+function supheMetin(s){const L=U.supheSon;
   if(L&&L.length&&typeof s==='string')s=s.replace(/([Şş]üphe) \+(\d+)/g,(t,w,n)=>{const i=L.findIndex(x=>x[0]===+n);if(i<0)return t;const g=L.splice(i,1)[0][1];return g===+n?t:`${w} +${g}`});
-  if(U.supheSon)U.supheSon.length=0;return _f(s)}}
+  if(U.supheSon)U.supheSon.length=0;return s}
+/* seçmeden önce: metindeki şüphe artışını huy ve zorlukla çarpıp göster */
+function supheCarpan(n){let v=n;const z=zorAyar().s;if(z!==1)v=Math.max(1,Math.round(v*z));if(typeof ozellik==='function'&&ozellik('sogukkanli'))v=Math.max(1,Math.round(v*.7));return v}
+const supheTahmin=s=>typeof s==='string'&&G&&G.ben?s.replace(/([Şş]üphe) \+(\d+)/g,(t,w,n)=>`${w} +${supheCarpan(+n)}`):s;
+{const _f=toast;toast=function(s){return _f(supheMetin(s))}}
+{const _f=secenekNeden;secenekNeden=function(x){const r=_f(x);if(r.d)r.d=supheTahmin(r.d);return r}}
+{const _f=kartHTML;kartHTML=function(...a){return supheTahmin(_f(...a))}}

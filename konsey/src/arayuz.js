@@ -16,7 +16,7 @@ function ustCiz(){const b=G.ben;
   $('bitir').innerHTML=`Ayı bitir <span class="ep" aria-label="${b.ep} eylem puanı kaldı">${Array.from({length:benMuhurdar()?4:3},(_,i)=>`<i class="${i<b.ep?'v':''}"></i>`).join('')}</span>`}
 
 function ozetCiz(){const d=G.diyar,h=hazineAkisi(),k=G.kral;
-  $('ozet').innerHTML=`<div class="kart ozet"><div class="satir"><span class="lb">${ic('throne-king')} ${esc(k.ad)}, ${k.yas}</span><b>sağlık ${Math.round(k.saglik)}</b></div>${cubuk(k.saglik)}
+  $('ozet').innerHTML=`<div class="kart ozet"><div class="satir"><span class="lb">${ic('throne-king')} ${esc(k.ad)}, ${k.yas} yaşında</span> <b>sağlık ${Math.round(k.saglik)}</b></div>${cubuk(k.saglik)}
    <div class="satir"><span class="lb">${ic('two-coins')} Hazine</span><b>${f0(d.hazine)} <small class="alt">(${h.net>=0?'+':''}${f0(h.net)}/ay)</small></b></div>
    <div class="satir"><span class="lb">${ic('pitchfork')} Huzur</span><b>${Math.round(d.huzur)}</b></div>
    ${G.savaslar.map(w=>`<div class="satir"><span class="lb">${ic('crossed-swords')} ${G.komsu[w.dusman].k}</span><b>cephe ${w.cephe>0?'+':''}${Math.round(w.cephe)}</b></div>`).join('')||'<div class="satir"><span class="lb">'+ic('dove')+' Savaş yok</span></div>'}
@@ -35,19 +35,20 @@ function onergeDugme(){const ok=G.bayrak.onerdi!==G.ay&&G.ben.nufuz>=2;
   return`<button data-onergever ${ok?'':'disabled'}>${ic('quill-ink')} Önerge ver (2 nüfuz)</button>${G.bayrak.onerdi===G.ay?' <span class="alt">Bu ay önerge verdin.</span>':''}`}
 function onergeHTML(m){const say={evet:0,hayır:0,kararsız:0};
   const satirlar=uyeler().filter(id=>id!=='ben'&&id!==m.oneren&&!(m.tip==='suclama'&&m.h===id)).map(id=>{const p=G.kisi[id];const e=egilim(id,m),ea=egilimAd(e);say[ea]++;
+    const sozBtn=`<button class="kucuk" data-soz="${m.id}|${id}" title="Oyu sana döner; 3–6 ay sonra 80 altın ister." ${m.oyum?'':'disabled'} aria-label="Söz ver, 80 altın">Söz <span class="bedel">80${ic('two-coins')}</span></button>`;
     const sirBtn=G.ben.sirlar.some(s=>s.kim===id)?`<button class="kucuk" data-sir="${m.id}|${id}" ${m.oyum?'':'disabled'}>${ic('key')} Sır</button>`:'';
     const yanimda=m.oyum&&((m.oyum==='evet'&&ea==='evet')||(m.oyum==='hayir'&&ea==='hayır'));
-    const lob=m.sir[id]?'<span class="etiket">baskı altında</span>':m.lobi[id]!=null?`<span class="etiket">${m.lobi[id]?'ikna edildi':'ikna olmadı'}</span>`+(m.lobi[id]?'':sirBtn):
+    const lob=m.sir[id]?'<span class="etiket">baskı altında</span>':m.lobi[id]!=null?`<span class="etiket">${m.lobi[id]?'ikna edildi':'ikna olmadı'}</span>`+(m.lobi[id]?'':sirBtn+sozBtn):
       yanimda&&m.lobi[id]==null?'<span class="etiket">zaten seninle</span>':
       `<button class="kucuk" data-ikna="${m.id}|${id}" ${m.oyum&&G.ben.nufuz>=2?'':'disabled'} title="2 nüfuz harcar">İkna %${Math.round(iknaSans(id)*100)} <span class="bedel" aria-label="2 nüfuz">2${ic('public-speaker')}</span></button>`+
       (G.ben.sirlar.some(s=>s.kim===id)?`<button class="kucuk" data-sir="${m.id}|${id}" ${m.oyum?'':'disabled'}>${ic('key')} Sır</button>`:'')+
-      `<button class="kucuk" data-soz="${m.id}|${id}" title="Oyu sana döner; 3–6 ay sonra 80 altın ister." ${m.oyum?'':'disabled'} aria-label="Söz ver, 80 altın">Söz <span class="bedel">80${ic('two-coins')}</span></button>`;
+      sozBtn;
     return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}<small>${koltukAd(id)} · ilişki ${Math.round(p.iliski)}${G.ben.koltuk==='gozcu'?` · eğilim ${Math.round(e)}`:''}</small></div><div class="lobi"><span class="egilim ${ea}">${ea==='evet'?'✓ ':ea==='hayır'?'✗ ':'? '}${ea}</span>${lob}</div></div>`}).join('');
   const kimOn=m.oneren==='ben'?'Senin önergen':m.oneren==='kral'?`${G.kral.ad} önerdi`:`${esc(kimAd(m.oneren))} önerdi`;
   const mr=m.oneren==='ben'?G.ben.renk:m.oneren==='kral'?'#7a1f2b':(HANELER[(G.kisi[m.oneren]||{}).hane]||{}).r||'#7a1f2b';
   const karsi=m.tip==='suclama'&&m.h==='ben';
   return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}${karsi?' sanaKarsi':''}">${karsi?'<div class="karsiSerit">⚠ Sana karşı: bu önerge geçerse koltuğunu kaybedersin</div>':''}<span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
-    <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?' · <span class="etiket">kral karşı çıkabilir</span>':''}</div>
+    <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?` · <span class="etiket" title="Geçse bile kral veto edebilir">kral veto edebilir: %${benMuhurdar()&&G.ben.goz>70?30:70}</span>`:''}${m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h?` · <span class="etiket" title="Kral Mühürdarını korumak için veto edebilir">kral Mühürdarını koruyabilir: %${m.oneren==='ben'&&G.ben.goz>75?25:50}${m.oneren==='ben'&&G.ben.goz<=75?' (kralın gözü 75+ ise %25)':''}</span>`:''}</div>
     <div>${esc(onDetay(m))}</div>
     ${!m.oyum&&!karsi?'<div class="alt ipucuSatir">İkna etmek ya da söz vermek için önce aşağıdan oyunu ver.</div>':''}<div class="uyeler">${satirlar}</div>
     <div class="oy"><b>Senin oyun:</b>${m.tip==='suclama'&&m.h==='ben'?' <span class="alt">Kendi azlinde hayır oyu verirsin.</span>':['evet','hayir','cekimser'].map(o=>`<button class="kucuk ${(m.oyum||'cekimser')===o?'sec':''}" data-oy="${m.id}|${o}">${{evet:'Evet',hayir:'Hayır',cekimser:'Çekimser'}[o]}</button>`).join('')}
@@ -107,7 +108,7 @@ async function gorusBaslat(k){if(G.ben.ep<1)return;const o=gorusmeOlay(k,true);
 function sirHTML(){const b=G.ben;
   const ben=b.sirlar.length?b.sirlar.map(s=>{const p=G.kisi[s.kim];return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}: ${SIR[s.tur].ad}<small>${esc(p.ad)} ${sirD(s.kim,s.tur)}. Güç ${SIR[s.tur].g}/3</small></div><div></div></div>`}).join(''):'<p class="alt">Henüz kimsenin sırrını bilmiyorsun. Elindeki “Sır ara” kartını dene.</p>';
   const avci=Object.values(G.kisi).filter(p=>p.sag&&p.sirOyuncu>0);
-  const tehdit=b.koltuk==='gozcu'?(avci.length?avci.map(p=>`<li>${esc(p.ad)}: hakkında ${p.sirOyuncu} şey biliyor.</li>`).join(''):'<li>Kimse seni kurcalamıyor.</li>'):(avci.length?`<li>Sarayda biri senin hakkında bilgi topluyor${b.suphe>40?'; şüpheler artıyor':''}.</li>`:'<li>Bildiğin kadarıyla kimse seni kurcalamıyor.</li>');
+  const tehdit=b.koltuk==='gozcu'?(avci.length?avci.map(p=>`<li>${esc(p.ad)}: hakkında ${p.sirOyuncu} şey biliyor.</li>`).join(''):`<li>Şu an kimse senin hakkında sır toplamıyor.${G.ben.suphe>=30?' Ama şüphe yüksek: adın saray koridorlarında fısıldanıyor.':''}</li>`):(avci.length?`<li>Sarayda biri senin hakkında bilgi topluyor${b.suphe>40?'; şüpheler artıyor':''}.</li>`:'<li>Bildiğin kadarıyla kimse seni kurcalamıyor.</li>');
   return`<div class="kart"><h3>${ic('key')} Bildiğin sırlar</h3><p class="alt">Bir sır oylamada kesin oy kazandırır ya da azil önergesinde kanıt olur. Kullanınca biter ve kin doğurur.</p><div class="uyeler">${ben}</div></div>
   <div class="kart"><h3>${ic('hidden')} Sana karşı</h3><ul>${tehdit}</ul><p class="alt">Şüphe ${Math.round(b.suphe)}/100. 60'ı geçerse soruşturma açılır, 100'de tutuklanırsın.</p></div>`}
 function gunlukHTML(){return`<div class="kart"><h3>${ic('open-book')} Günlük</h3><ul class="gunluk">${G.log.slice(0,80).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`}
@@ -138,7 +139,7 @@ function sor(o){return new Promise(res=>{
   const s=o.s.map((x,i)=>secenekNeden({...x,dis:x.ok&&!x.ok()}));if(s.every(x=>x.dis))s[s.length-1].dis=false;
   const sh=o.id?olaySahne(o.id):'';
   dlg(`${sh?`<div class="sahneKutu">${sh}</div>`:''}<h2>${esc(o.b)}</h2><div class="olayBas">${sh?'':ic(o.i,'ic buyuk')}<p>${esc(o.m)}</p></div>${s.map((x,i)=>`<button class="secenek" data-i="${i}" ${x.dis?'disabled':''}><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</button>`).join('')}`);
-  $('dlgIc').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{const r=s[+b.dataset.i].f();gunluk(`${o.b}: ${r}`);await bilgi(esc(o.b),`<p>${esc(r)}</p>`);res(r)})})}
+  $('dlgIc').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{const r=supheMetin(s[+b.dataset.i].f());gunluk(`${o.b}: ${r}`);await bilgi(esc(o.b),`<p>${esc(r)}</p>`);res(r)})})}
 function toast(s){const T=$('toast');while(T.children.length>=2)T.lastChild.remove();for(const c of T.children)c.classList.add('eski');const d=document.createElement('div');d.textContent=s;T.prepend(d);setTimeout(()=>d.remove(),3500)}
 
 function secListe(baslik,ogeler){return new Promise(res=>{
@@ -149,11 +150,13 @@ async function onergeSec(){const L=verilebilir();
   if(!L.length){toast('Koltuğunun yetkisiyle şu an verebileceğin bir önerge yok.');return}
   const v=await secListe('Önerge ver',L.map(m=>({v:m,html:`<b>${esc(ONERGE[m.tip].b(m))}</b><span>${esc(ONERGE[m.tip].d(m))}${m.tip==='suclama'&&!m.kanit?' (Kanıtsız; Kadı davası hazırladıysa güçlenir.)':''}</span>`})));
   if(v&&v.tip==='suclama'){const p=G.kisi[v.h];const dost=p&&p.iliski>=20;
-    if(!await onay('Azil önergesi',`${p?p.ad:'Bu üye'} için azil önergesi vereceksin. Önerge herkesin önünde okunur ve geri çekilemez; ${p?p.ad:'o'} bunu unutmaz.${dost?' Dikkat: aranız iyi (ilişki '+Math.round(p.iliski)+').':''}`))return}
+    const t={evet:1,hayır:1,kararsız:0};for(const id of uyeler()){if(id==='ben'||id===v.h)continue;t[egilimAd(egilim(id,{...v,oneren:'ben',lobi:{},sir:{},gurultu:Object.fromEntries(Object.keys(G.kisi).map(k=>[k,0]))}))]++}
+    const mh=G.koltuk.muhurdar===v.h,vr=mh?(G.ben.goz>75?25:50):0;
+    if(!await onay('Azil önergesi',`${p?p.ad:'Bu üye'} için azil önergesi vereceksin (2 nüfuz). Kanıt: ${v.kanit?SIR[v.kanit].ad+' (sır elinde kalır)':'yok'}. Tahmin: ${t.evet} evet · ${t.kararsız} kararsız · ${t.hayır} hayır (senin evet ve sanığın hayır oyu dahil).${mh?` Mühürdar azlinde kral %${vr} ihtimalle veto eder.`:''} Önerge geri çekilemez; düşerse ${p?p.ad:'o'} sana kin tutar (ilişki −15).${dost?' Dikkat: aranız iyi (ilişki '+Math.round(p.iliski)+').':''}`))return}
   if(v){const m=onergeVer(v);if(m){toast('Önergen gündemde.');ciz()}}}
 
 async function eylemBaslat(id,kartI){const e=EYLEM[id];let h=null;
-  if(e.hedef==='kisi'){const L=konseyKisileri();h=await secListe(e.ad,L.map(p=>({v:p.id,dis:e.uygun&&!e.uygun(p),html:`<b>${esc(p.ad)}</b><span>${koltukAd(p.id)} · ilişki ${Math.round(p.iliski)}${e.sans?` · başarı %${Math.round(e.sans(p)*100)}`:''}${id==='sirAra'&&!p.sirAday.length?' · bulunacak sır kalmadı':''}</span>`})));if(!h)return}
+  if(e.hedef==='kisi'){const L=konseyKisileri();h=await secListe(e.ad,L.map(p=>({v:p.id,dis:e.uygun&&!e.uygun(p),html:`<b>${esc(p.ad)}</b><span>${koltukAd(p.id)} · ilişki ${Math.round(p.iliski)}${e.sans?` · ${id==='sirAra'?'bulma':'başarı'} şansı %${Math.round(e.sans(p)*100)}`:''}${id==='sirAra'&&!p.sirAday.length?' · bulunacak sır kalmadı':''}</span>`})));if(!h)return}
   if(e.hedef==='hane'){h=await secListe(e.ad,Object.entries(G.haneler).map(([k,x])=>({v:k,html:`<b>${x.ad}</b><span>${x.d} Sana destek ${Math.round(x.destek)}</span>`})));if(!h)return}
   if(e.hedef==='krallik'){const k=await secListe(e.ad,bagliler().map(k=>{const kr=G.komsu[k];return{v:k,dis:!!savasta(k),html:`<b>${esc(kr.huk.ad)}, ${esc(kr.ad)}</b><span>Hırs: ${HIRS[kr.hirs].ad} %${Math.round(kr.ilerleme)} · sana ${Math.round(kr.sana)}${G.hizmet&&G.hizmet.k===k?' · efendin':''}</span>`}}));if(k)gorusBaslat(k);return}
   if(e.hedef==='varis'){h=await secListe(e.ad,G.varisler.filter(v=>v.sag).map(v=>({v:v.id,html:`<b>${esc(v.ad)}</b><span>${v.yas} yaşında · ${esc(v.huy)}</span>`})));if(!h)return}
