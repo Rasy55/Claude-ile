@@ -182,7 +182,12 @@ function kayitSimdi(){return G&&G.ben?G:yukle()}
 function kayitMetni(){const g=kayitSimdi();return g?JSON.stringify({oyun:'tacgolge',surum:SURUM,tarih:new Date().toISOString().slice(0,10),kayit:g}):''}
 function kayitDosyaAdi(){const g=kayitSimdi();const t=s=>String(s||'').toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'})[c]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   return`tac-ve-golge_${t(g.ben.hane)||'kayit'}_${t(tarih(g.ay))}.json`}
-function kayitIndir(){const m=kayitMetni();if(!m)return false;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'application/json'}));a.download=kayitDosyaAdi();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true}catch(e){return false}}
+/* claude.ai görüntüleyicisinde 'downloads' izniyle, dosyadan açılınca bağlantıyla iner */
+let _indirNS;const indirNS=()=>_indirNS||(_indirNS=(window.claude&&typeof window.claude.use==='function'?window.claude.use('downloads').catch(()=>null):Promise.resolve(null)));
+async function kayitIndir(){const m=kayitMetni();if(!m)return'yok';const ad=kayitDosyaAdi();
+  const ns=await Promise.race([indirNS(),new Promise(r=>setTimeout(()=>r(null),4000))]);
+  if(ns){try{await ns.save({filename:ad,data:m});return'tamam'}catch(e){const c=e&&e.code;return c==='declined'?'vazgecti':c==='rate_limited'?'bekle':'engel'}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'application/json'}));a.download=ad;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return'tamam'}catch(e){return'engel'}}
 /* metinden kayıt: sarılı paket ya da çıplak G kabul edilir; eski sürüm göçleri yukle() içinden geçer */
 function kayitKontrol(s){let o;try{o=JSON.parse(String(s).trim())}catch(e){return{hata:'Bu bir kayıt dosyası değil (okunamadı).'}}
   const g=o&&o.oyun==='tacgolge'&&o.kayit?o.kayit:o;
@@ -204,7 +209,7 @@ function kayitPencere(){const var_=!!kayitSimdi(),oyunda=!!(G&&G.ben&&!$('giris'
   const D=$('dlgIc'),q=s=>D.querySelector(s),durum=t=>{q('.kayitDurum').textContent=t};
   let bekleyen=null;const uygula=s=>{const k=kayitKontrol(s);if(k.hata){durum(k.hata);return}if(oyunda&&bekleyen!==s){bekleyen=s;q('.kayitDurum').innerHTML='Şu anki oyunun yerine bu kayıt geçer; şu anki oyunu indirmediysen kaybolur. <button class="kucuk ana" data-kevet>Yine de yükle</button>'.replace('Şu anki oyunun yerine bu kayıt',`Şu anki oyunun yerine ${esc(k.g.ben.ad)} (${tarih(k.g.ay)})`);q('[data-kevet]').onclick=()=>uygula(s);return}
     const r=kayitCoz(s);if(r.hata){durum(r.hata);return}kayitAc(r.g)};
-  if(q('[data-kindir]'))q('[data-kindir]').onclick=()=>durum(kayitIndir()?`İndirildi: ${kayitDosyaAdi()}. İnmediyse aşağıdaki kayıt metnini kullan.`:'İndirme bu ortamda engellendi; aşağıdaki kayıt metnini kullan.');
+  if(q('[data-kindir]'))q('[data-kindir]').onclick=async()=>{durum('Hazırlanıyor…');const r=await kayitIndir();durum(r==='tamam'?`İndirildi: ${kayitDosyaAdi()}. İnmediyse aşağıdaki kayıt metnini kullan.`:r==='vazgecti'?'İndirmekten vazgeçtin.':r==='bekle'?'Bir indirme onayı zaten açık; biraz sonra yeniden dene.':'İndirme bu ortamda yapılamıyor; aşağıdaki kayıt metnini kopyala.')};
   const lab=q('label.dugme');if(lab)lab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();q('[data-kdosya]').click()}};
   q('[data-kdosya]').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>2e6){durum('Dosya çok büyük; bu bir kayıt değil.');return}const fr=new FileReader();fr.onload=()=>uygula(fr.result);fr.onerror=()=>durum('Dosya okunamadı.');fr.readAsText(f)};
   if(q('[data-kkopya]'))q('[data-kkopya]').onclick=async()=>{const t=q('[data-kmetin]');t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}durum(ok?'Kopyalandı.':'Kopyalanamadı; metni seçip elle kopyala.')};

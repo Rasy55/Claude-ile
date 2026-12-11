@@ -3,7 +3,7 @@
 ## 0.7.9: Kaydı indir / yükle
 Kayıt yalnız oynanan tarayıcıda duruyordu; başka bilgisayarda ya da telefonda devam edilemiyordu.
 - **Kayıt penceresi:** Başlık ekranında ("Kaydı indir / yükle") ve Günlük sekmesinin başında açılır.
-- **Kaydı indir:** Kayıt `tac-ve-golge_<hane>_<tarih>.json` dosyası olarak iner.
+- **Kaydı indir:** Kayıt `tac-ve-golge_<hane>_<tarih>.json` dosyası olarak iner. claude.ai görüntüleyicisinde bunun için sayfaya `downloads` izni tanımlandı; görüntüleyici önce bir onay gösterir.
 - **Kayıt dosyası yükle:** Seçilen dosya açılır ve oyun hemen kaldığı aydan sürer.
 - **Kayıt metni:** Dosya inmiyorsa kayıt metin olarak kopyalanır ve öbür cihazda yapıştırılarak yüklenir.
 - **Oyun ortasında yükleme:** Önce kaydın kime ve hangi aya ait olduğunu söyler, "Yine de yükle" onayı ister.
