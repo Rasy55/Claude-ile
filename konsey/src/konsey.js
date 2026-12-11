@@ -122,13 +122,13 @@ function oylamalar(rapor){
       oylar[id]=o;if(o==='evet')ev++;else if(o==='hayir')ha++}
     let gecti=ev>ha;
     if(ev===ha){const mh=G.koltuk.muhurdar;gecti=m.tip==='suclama'?false:oylar[mh]==='evet'} // azilde eşitlik sanığın lehine
-    let veto=false;
-    if(gecti&&m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h&&R()<(m.oneren==='ben'&&G.ben.goz>75?.25:.5)){veto=true;gecti=false}
-    if(gecti&&ONERGE[m.tip].kral===-1){const vs=benMuhurdar()&&G.ben.goz>70?.3:.7;if(R()<vs){veto=true;gecti=false}}
-    m.sonuc={gecti,ev,ha,veto,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
+    let veto=false,vetoNeden='';
+    if(gecti&&m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h&&R()<(m.oneren==='ben'&&G.ben.goz>75?.25:.5)){veto=true;gecti=false;vetoNeden='Kral kendi Mühürdarını korudu.'+(m.oneren==='ben'&&G.ben.goz<=75?' Kralın gözü 75\'i geçseydi şansın daha yüksekti.':'')}
+    if(gecti&&ONERGE[m.tip].kral===-1){const vs=benMuhurdar()&&G.ben.goz>70?.3:.7;if(R()<vs){veto=true;gecti=false;vetoNeden='Kral bu karara baştan karşıydı.'+(benMuhurdar()&&G.ben.goz>70?'':' Mühürdar olup kralın gözünü 70\'in üstüne çıkarırsan veto şansı %70\'ten %30\'a düşer.')}}
+    m.sonuc={gecti,ev,ha,veto,vetoNeden,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
-    else{rapor.push(`✘ ${ad}: ${veto?'kral veto etti':`ret (${ev}–${ha})`}.`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
+    else{rapor.push(`✘ ${ad}: ${veto?`kral veto etti (${ev}–${ha} geçmişti). ${vetoNeden}`:`ret (${ev}–${ha}).`}`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
     if(m.oneren==='ben'){if(gecti){ekle('nufuz',2);ekle('goz',ONERGE[m.tip].kral===-1?-4:3);ekle('sohret',1)}else ekle('goz',-2)}
     else if(m.oyum&&G.kisi[m.oneren]){iliski(m.oneren,m.oyum==='evet'?4:-4)}
     else if(m.oneren==='kral'&&m.oyum){ekle('goz',m.oyum==='evet'?2:-4)}

@@ -103,7 +103,7 @@ const KART_KISA={gorus:'Bir üyeyle baş başa konuş: ilişki +6–12.',hediye:
   santaj:'Sırrını bildiğin üyeden +110 altın. Kin ve şüphe doğar.',gizliMektup:'İzlerini başka kapılara çek. Şüphe −8.',katip:'Destenden iki kart çek.',
   borcSenedi:'Bedava. Eski bir alacak: +60 altın.',itiraf:'Bir üye içini döker: ilişki +6, %40 bir sır.',eskiYoldas:'Ordunun sadakati +8, hane askerin +5.',soyKutugu:'Şöhret +4, kralın gözü +3.',
   aforoz:'Bir üye bu ay her oylamada senin gibi oy verir. Kin doğurur.',dava:'Bir üyeye dosya: bu ayki suçlama önergende oylar sana döner.',
-  mektup:'Taç\'a en gevşek bağlı krallığa yaz: bağlılık +8, hırs −2.',odenek:'Cephenin aylık ödeneğini değiştir (bol: 140 altın).',ag:'Üç ay boyunca sır arama şansı artar.',
+  mektup:'Taç\'a en gevşek bağlı krallığa yaz: bağlılık +8, hırs −2.',odenek:'Savaşta: ödeneği artır (az → olağan → bol). Barışta: hazine +60, sadakat −3.',komuta:'Savaşta: cepheyi sen yönet. Barışta: devriye, huzur +3, kralın gözü +2.',ag:'Üç ay boyunca sır arama şansı artar.',
   yabanci:'Düşman sarayına göz: savaşta cephe +8.',hukum:'İki hanenin davasını birinin lehine bitir.',denetim:'Hazineye para kazandır; belki bir zimmet bulursun.'};
 function kartHTML(id,i,odul){const e=EYLEM[id],t=kartTur(id),ok=odul||kartOynanir(id);const gunduz=!odul&&G.gece&&!GOLGE.has(id);
   return`<button class="kartEl t-${t}${gunduz?' gunduzIsi':''}" ${odul?'data-odul':'data-kart'}="${i}" data-id="${id}" data-golge="${GOLGE.has(id)?1:0}" ${ok?'':'disabled'} title="${gunduz?'Gündüz işi. ':''}${esc(e.d)}">

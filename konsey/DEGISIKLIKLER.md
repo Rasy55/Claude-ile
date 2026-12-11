@@ -1,5 +1,12 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.3: Serdar barışta, veto gerekçesi, bildirim sırası, tahmin
+- **Serdar kartları barışta da oynanır:** Komutayı al barışta sınır devriyesi olur (huzur +3, kralın gözü +2, ordu sadakati +4). Savaş ödeneği barışta kışla giderlerini kısar (hazine +60, sadakat −3). Savaşta eskisi gibi; ödeneğin bir basamak arttığı artık metinde yazıyor.
+- **Veto gerekçesi:** Kral bir önergeyi veto edince sonuç penceresi ve ay raporu nedenini ve vetoyu nasıl azaltacağını söylüyor.
+- **Bildirim sırası:** Yeni bildirim en üstte, önceki soluk. Oyuncu "sonuç bir adım geriden geliyor" sanıyordu; aslında üstte eski bildirim duruyordu.
+- **Tahmin:** Gündemdeki tahmin senin oyunu, önerenin ve sanığın oyunu da sayıyor.
+- Sim (100 oyun, iki tekrar): hırslı kötü son 0.7.2'de 52–61, 0.7.3'te 51–65; dengeli 42 → 44. Fark gürültü içinde.
+
 ## 0.7.2: Oyun testi düzeltmeleri, zorluk, kart cilası
 Üç yapay zekâ oyuncu (yeni başlayan, kart ustası, telefonda Acımasız) 0.7.1'i oynadı. Ajanlar kullanım sınırına takılıp raporları bitiremeden durdu; notları (`out/oyun07_*_notlar.md`) kullanıldı.
 - **Oyun testinden:**
