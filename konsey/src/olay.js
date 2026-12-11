@@ -33,12 +33,12 @@ const OLAY=[
       {t:'Pell hanesinden tahıl iste',d:'Pell desteği −10, huzur +5.',f:()=>{G.haneler.pell.destek=kis(G.haneler.pell.destek-10,0,100);G.diyar.huzur+=5;return'Pell ambarları gönülsüzce açıldı.'}},
       {t:'Bekle',d:'Huzur −8.',f:()=>{G.diyar.huzur-=8;return'Kış uzun ve sessiz geçti; mezarlıklar doldu.'}}]})},
   {id:'dugun',w:()=>konseyKisileri().length&&son('dugun',9)?1:0,run:()=>{const p=rkisi();const h=G.haneler[p.hane]||{ad:G.komsu[p.hane].k,get destek(){return G.komsu[p.hane].sana},set destek(v){G.komsu[p.hane].sana=v}};
-    return{b:'Düğün daveti',i:'ring',m:`${p.ad} hanesinde bir düğün var; bütün saray davetli.`,s:[
+    return{b:'Düğün daveti',i:'ring',m:kez('dugun')>1?`Bu kez ${p.ad} hanesinin en küçük kızı evleniyor. Geçen düğünde kimin ne getirdiği hâlâ konuşuluyor.`:`${p.ad} hanesinde bir düğün var; bütün saray davetli.`,s:[
       {t:'Değerli bir armağanla git (60 altın)',d:`${p.ad} ile ilişki +15, ${h.ad} hanesinin desteği +8.`,ok:()=>G.ben.altin>=60,f:()=>{ekle('altin',-60);iliski(p.id,15);h.destek=kis(h.destek+8,0,100);return'Armağanın günlerce konuşuldu.'}},
       {t:'Git, ama eli boş',d:'İlişki +4.',f:()=>{iliski(p.id,4);return'Şarap güzeldi.'}},
       {t:'Gitme',d:'İlişki −6.',f:()=>{iliski(p.id,-6);return`${p.ad} yokluğunu fark etti.`}}]}}},
   {id:'muhbir',w:()=>konseyKisileri().some(p=>p.sirAday.length)&&son('muhbir',6)?1:0,run:()=>{const p=rkisi(x=>x.sirAday.length);
-    return{b:'Muhbir',i:'hooded-figure',m:`Bir uşak, ${p.ad} hakkında satacak bir şeyi olduğunu söylüyor.`,s:[
+    return{b:'Muhbir',i:'hooded-figure',m:kez('muhbir')>1?`Geçen sefer sırrını sattığın uşak değil bu; ${ek(p.ad,'in')} kâhyası. Efendisinden alacağı varmış, karşılığında konuşmaya hazır.`:`Bir uşak, ${p.ad} hakkında satacak bir şeyi olduğunu söylüyor.`,s:[
       {t:'Satın al (80 altın)',d:'Bir sır kazanırsın.',ok:()=>G.ben.altin>=80,f:()=>{if(!p.sirAday.length)return'Uşak gelmedi; anlaşılan sırrı başkasına satmış.';ekle('altin',-80);const tur=p.sirAday.splice(0,1)[0];G.ben.sirlar.push({kim:p.id,tur});return`Sır: ${p.ad} ${sirD(p.id,tur)}.`}},
       {t:'Uşağı efendisine bildir',d:`${p.ad} ile ilişki +12.`,f:()=>{iliski(p.id,12);return`${p.ad} sana borçlu.`}},
       {t:'Kov',d:'',f:()=>'Uşak bir daha görünmedi.'}]}}},
@@ -92,12 +92,25 @@ const OLAY=[
       {t:'Ödeyemiyorum',d:`Bankacı elindeki ${Math.min(G.ben.altin,o.tutar)} altına el koyar; şöhret −8, şüphe +10, Saltmere ilişkisi −10.`,f:()=>{ekle('altin',-Math.min(G.ben.altin,o.tutar));ekle('sohret',-8);ekle('suphe',10);G.komsu.saltmere.iliski-=10;return'Bankacı borcunu bütün saraya duyurdu.'}}]}}}
 ];
 
-/* ay sonunda gösterilecek olayları seç */
-function olaySec(){const out=[];
-  for(const o of OLAY)if(o.zorunlu&&o.w())out.push(o);
+/* ay sonunda gösterilecek olayları seç
+   0.8: isteğe bağlı bir olay oyun boyunca en çok o.maks (varsayılan 2) kez çıkar; vakti gelen zincir olayları
+   (G.zincir) rastgele olaylardan önce gelir; perdeye uymayan olaylar çıkmaz; Perde III'te olay şansı artar. */
+const OMAKS={muhbir:3,elciKrallik:3,kralHasta:3,isyanci:3,hakem:4,elci:2};
+const olayMaks=o=>o.maks??OMAKS[o.id]??2;
+const kez=id=>(G.oSay&&G.oSay[id])||0;
+function olaySec(){const out=[];G.oSay=G.oSay||{};G.zincir=G.zincir||[];
+  const P=typeof perde==='function'?perde():1;
+  for(const o of OLAY)if(o.zorunlu&&o.w())out.push({o});
   let n=0;const maks=2;
-  while(n<maks){if(R()>(n===0?.6:.25))break;
-    const ad=OLAY.filter(o=>!o.zorunlu&&!out.includes(o)).map(o=>[o,o.w()||0]).filter(x=>x[1]>0);
+  // vakti gelen zincir halkaları
+  for(const z of [...G.zincir]){if(z.ay>G.ay)continue;const o=OLAY.find(x=>x.id===z.id);
+    if(!o||G.ay-z.ay>6||(o.w&&!o.w(z.v))){G.zincir=G.zincir.filter(x=>x!==z);continue}
+    if(n>=maks)continue;G.zincir=G.zincir.filter(x=>x!==z);out.push({o,v:z.v});n++}
+  const sans=P===3?[.72,.35]:[.6,.25];
+  while(n<maks){if(R()>sans[n])break;
+    const ad=OLAY.filter(o=>!o.zorunlu&&!o.zincir&&!out.some(x=>x.o===o)&&kez(o.id)<olayMaks(o)&&(!o.perde||o.perde.includes(P))).map(o=>[o,o.w()||0]).filter(x=>x[1]>0);
     const top=ad.reduce((s,x)=>s+x[1],0);if(!top)break;let r=R()*top,sec=null;for(const [o,w] of ad){r-=w;if(r<=0){sec=o;break}}
-    if(!sec)sec=ad[ad.length-1][0];out.push(sec);n++}
-  return out.map(o=>{G.bayrak['o_'+o.id]=G.ay;return{...o.run(),id:o.id}})}
+    if(!sec)sec=ad[ad.length-1][0];out.push({o:sec});n++}
+  // seçimle gösterim arasında başka bir olay durumu değiştirmiş olabilir: her olayın koşulu gösterilmeden hemen önce yeniden sınanır
+  const L=[];for(const {o,v} of out){if(!o.zorunlu&&o.w&&!o.w(v))continue;G.bayrak['o_'+o.id]=G.ay;G.oSay[o.id]=kez(o.id)+1;L.push({...o.run(v),id:o.id})}
+  return L}

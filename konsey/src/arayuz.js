@@ -138,7 +138,7 @@ function bilgi(b,html,dugme='Tamam'){return new Promise(res=>{dlg(`<h2>${b}</h2>
 function sor(o){return new Promise(res=>{
   const s=o.s.map((x,i)=>secenekNeden({...x,dis:x.ok&&!x.ok()}));if(s.every(x=>x.dis))s[s.length-1].dis=false;
   const sh=o.id?olaySahne(o.id):'';
-  dlg(`${sh?`<div class="sahneKutu">${sh}</div>`:''}<h2>${esc(o.b)}</h2><div class="olayBas">${sh?'':ic(o.i,'ic buyuk')}<p>${esc(o.m)}</p></div>${s.map((x,i)=>`<button class="secenek" data-i="${i}" ${x.dis?'disabled':''}><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</button>`).join('')}`);
+  dlg(`${sh?`<div class="sahneKutu">${sh}</div>`:''}<h2>${esc(o.b)}</h2><div class="olayBas">${sh?'':o.kim&&G.kisi[o.kim]?`<div class="portreBuyuk">${portreKucuk(G.kisi[o.kim],46)}</div>`:ic(o.i,'ic buyuk')}<p>${esc(o.m)}</p></div>${s.map((x,i)=>`<button class="secenek" data-i="${i}" ${x.dis?'disabled':''}><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</button>`).join('')}`);
   $('dlgIc').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{const r=supheMetin(s[+b.dataset.i].f());gunluk(`${o.b}: ${r}`);await bilgi(esc(o.b),`<p>${esc(r)}</p>`);res(r)})})}
 function toast(s){const T=$('toast');while(T.children.length>=2)T.lastChild.remove();for(const c of T.children)c.classList.add('eski');const d=document.createElement('div');d.textContent=s;T.prepend(d);setTimeout(()=>d.remove(),3500)}
 
@@ -167,7 +167,7 @@ function kisiGoster(id){
   if(id==='ben'){const b=G.ben;bilgi(`${esc(b.ad)} ${esc(b.hane)}`,`<div class="olayBas">${`<div class="portreBuyuk">${portreKucuk('ben',46)}</div>`}<p>${KOLTUK[b.koltuk].ad}. ${KOLTUK[b.koltuk].d}<br>Ordunun sana sadakati ${b.orduSad}. Hane askerin ${b.asker}.</p></div>`);return}
   const p=G.kisi[id];if(!p)return;const sz=v=>v>70?'çok yüksek':v>55?'yüksek':v>40?'orta':'düşük';
   const sr=G.ben.sirlar.filter(s=>s.kim===id).map(s=>SIR[s.tur].ad).join(', ');
-  bilgi(esc(p.ad),`<div class="olayBas">${`<div class="portreBuyuk">${portreKucuk(p,46)}</div>`}<div><b>${koltukAd(id)||'Konsey dışı'}</b> · ${HANELER[p.hane].ad} hanesi · ${p.yas} yaşında<br>${HIZIP[p.hizip].ad}<br><span class="alt">Hırs ${sz(p.hirs)} · krala sadakat ${sz(p.sadakat)} · açgözlülük ${sz(p.acgoz)} · zekâ ${sz(p.zeka)}</span></div></div>
+  bilgi(esc(p.ad),`<div class="olayBas">${`<div class="portreBuyuk">${portreKucuk(p,46)}</div>`}<div><b>${koltukAd(id)||'Konsey dışı'}</b> · ${(HANELER[p.hane]||{ad:(KRALLIK[p.hane]||{}).k||p.hane}).ad} hanesi · ${p.yas} yaşında<br>${HIZIP[p.hizip].ad}<br><span class="alt">Hırs ${sz(p.hirs)} · krala sadakat ${sz(p.sadakat)} · açgözlülük ${sz(p.acgoz)} · zekâ ${sz(p.zeka)}</span></div></div>
    <div class="satir"><span class="lb">Sana ilişkisi</span><b>${Math.round(p.iliski)}</b></div>${p.kin>10?`<div class="satir"><span class="lb">Kin</span><b>${Math.round(p.kin)}</b></div>`:''}
    <div class="satir"><span class="lb">Rakibi</span><b>${p.rakip?esc(kimAd(p.rakip)):'—'}</b></div>${sr?`<div class="satir"><span class="lb">Bildiğin sırlar</span><b>${sr}</b></div>`:''}`)}
 

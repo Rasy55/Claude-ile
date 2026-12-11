@@ -363,3 +363,4 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .kayitMetin summary{cursor:pointer;color:var(--altin2,#e0ad48);margin:8px 0}.kayitDurum:empty{display:none}
 .kayitAcBtn{margin:10px auto 0;display:flex;align-items:center;gap:6px;font-size:.92rem}
 #dlgOv{z-index:25}
+.cubuk.kotu i{background:var(--kotu)}

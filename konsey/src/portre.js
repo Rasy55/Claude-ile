@@ -17,7 +17,7 @@ function portreBilgi(kim){
     return{id:'kral',renk:'#7a1f2b',kadin:kad,sac:kad?3:2,ten:0,sakal:!kad,yas:k.yas,ruh:g>65?1:g<30?-1:0,kol:'kral',tac:2,stil:kad?0:1}}
   if(kim.huk){const id=kim.id,il=kim.iliski??0;const o={id,renk:kim.renk,kadin:!!kim.kadin,din:false,sac:hsh(id)%6,ten:hsh(id+'t')%3,yas:kim.yas,ruh:il>30?1:il<-20?-1:0,kol:'hukumdar',tac:2,stil:hsh(id+'s')%3};o.sakal=!o.kadin&&hsh(id)%4!==1;return o}
   const id=kim.id,varis=['edmund','maud','tobin'].includes(id),il=kim.iliski??0;
-  const o={id,renk:varis?'#7a1f2b':(HANELER[kim.hane]||{}).r||'#7a1f2b',kadin:KADIN.has(id),din:!!kim.din,sac:kim.sac??hsh(id)%6,ten:hsh(id+'t')%3,
+  const o={id,renk:varis?'#7a1f2b':(HANELER[kim.hane]||KRALLIK[kim.hane]||{}).r||'#7a1f2b',kadin:KADIN.has(id)||!!kim.kadin,din:!!kim.din,sac:kim.sac??hsh(id)%6,ten:hsh(id+'t')%3,
     yas:kim.yas||30,ruh:il>30?1:il<-20?-1:0,kol:varis?'varis':(G&&G.koltuk?KOLTUKLAR.find(k=>G.koltuk[k]===id)||null:null),tac:varis?1:0,stil:hsh(id+'s')%3};
   o.sakal=!o.kadin&&!o.din&&o.yas>22&&hsh(id)%3!==1;
   return o}

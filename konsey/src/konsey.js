@@ -148,7 +148,7 @@ function gundemKur(){const d=G.diyar;G.gundem=[];
   const say=G.gundem.length?1:RI(1,2);
   const uy=uyeler().filter(id=>id!=='ben');
   for(let i=0;i<say;i++){const id=pick(uy);const p=G.kisi[id];if(R()>.35+p.hirs/150)continue;
-    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h)&&!(G.ay-((G.bayrak.red||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<5)&&!(G.ay-((G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<4)){(G.bayrak.onSon=G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]=G.ay;G.gundem.push(onergeYap(sec.tip,id,sec))}}
+    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h)&&!(G.ay-((G.bayrak.red||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<5)&&!(G.ay-((G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<4)){(G.bayrak.onSon=G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]=G.ay;const os=G.bayrak.onSay=G.bayrak.onSay||{};os[sec.tip]=(os[sec.tip]||0)+1;G.gundem.push(onergeYap(sec.tip,id,sec))}}
   // oyuncuya karşı suçlama
   for(const id of uy){const p=G.kisi[id];if(p.sirOyuncu>=2&&(p.iliski<-20||p.hirs>75)&&R()<.4&&!G.gundem.some(m=>m.tip==='suclama'&&m.h==='ben')){
     G.gundem.push(onergeYap('suclama',id,{h:'ben',kanit:G.ben.suphe>50?'zimmet':null}));p.sirOyuncu=0;break}}
@@ -156,19 +156,19 @@ function gundemKur(){const d=G.diyar;G.gundem=[];
 function yzSecenek(id){const p=G.kisi[id];const k=p.koltuk;let en=null,ep=-1e9;
   for(const [tip,o] of Object.entries(ONERGE)){if(!o.yetki.includes(k))continue;
     const adaylar=o.hedefli==='komsu'?Object.keys(G.komsu).map(kk=>({tip,k:kk})):o.hedefli==='krallik'?KRALLIKLAR.map(kk=>({tip,k:kk})):o.hedefli==='savas'?G.savaslar.map(w=>tip==='strateji'?{tip,k:w.dusman,s:pick(Object.keys(STRAT))}:{tip,k:w.dusman}):o.hedefli==='kisi'?(p.rakip&&(p.rakip==='ben'||G.kisi[p.rakip]?.koltuk)&&R()<.25?[{tip,h:p.rakip,kanit:R()<.4?pick(SIR_ADAY[p.rakip]||['zimmet']):null}]:[]):[{tip}];
-    for(const a of adaylar){if(!o.uygun(a))continue;const m=onergeYap(tip,id,a);const e=o.eg(p,m)+R()*15;if(e>ep){ep=e;en=a}}}
+    for(const a of adaylar){if(!o.uygun(a))continue;const m=onergeYap(tip,id,a);const e=o.eg(p,m)+R()*15-((G.bayrak.onSay||{})[tip]||0)*10;if(e>ep){ep=e;en=a}}}
   return ep>8?en:null}
 
 /* azil ve atama */
 function azlet(h,oneren){
   if(h==='ben'){for(const k of KOLTUKLAR)if(G.koltuk[k]==='ben')G.koltuk[k]=null;gunluk('Konsey seni azletti.');return}
-  const p=G.kisi[h];if(!p)return;const k=p.koltuk;p.koltuk=null;p.azilAy=G.ay;p.kin+=oneren==='ben'?60:20;if(oneren==='ben')p.iliski=-80;
+  const p=G.kisi[h];if(!p||!p.koltuk)return;const k=p.koltuk;p.koltuk=null;p.azilAy=G.ay;p.kin+=oneren==='ben'?60:20;if(oneren==='ben')p.iliski=-80;
   G.koltuk[k]=null;gunluk(`${p.ad} ${KOLTUK[k].ad} koltuğundan azledildi.`);
   atama(k)}
 function atama(k){
   const b=G.ben;const adaylar=Object.values(G.kisi).filter(p=>p.sag&&!p.koltuk&&(k!=='basrahip'||p.din)&&!(p.azilAy!=null&&G.ay-p.azilAy<12));
   let en=null,ep=-1e9;
-  for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)?15:0)+R()*20;if(s>ep){ep=s;en=p.id}}
+  for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)||p.yatkin===k?15:0)+(p.guc?Math.min(15,p.guc*.15):0)+R()*20;if(s>ep){ep=s;en=p.id}}
   // oyuncu Mühürdarlığa doğal aday; başka koltuğa ancak aday olduysa
   if(k==='muhurdar'||G.bayrak.aday===k){const s=b.goz*.75+b.sohret*.3+G.kral.iliski*.25+(G.bayrak.aday===k?10:0)-(G.ay<12?30:0)-(k==='muhurdar'&&b.gecmis.length===0&&G.ay<24?10:0);
     if(s>ep||!en){const eski=b.koltuk;G.koltuk[eski]=null;G.koltuk[k]='ben';b.koltuk=k;b.gecmis.push(k);gunluk(`Kral seni ${KOLTUK[k].ad} olarak atadı!`);G.bayrak.terfi=k;kiskanclik();atama(eski);return}}

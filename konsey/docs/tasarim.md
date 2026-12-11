@@ -187,3 +187,51 @@ Kullanıcı "mekanik olarak değişsin, başlangıç ekranı özelleştirilebili
 **Açık sorular:**
 - Kart çıkarma ya da deste inceltme yok. Deste büyüdükçe ödül kartlarının seyrelip seyrelmediği uzun oyunda ölçülmeli.
 - Simülasyonda iyi son 19'dan 17'ye indi. Gerçek oyuncu testinden sonra el boyu 6'ya çıkarılabilir.
+
+## 0.8: Kızışan dünya (2026-12-11, kullanıcıyla)
+Kullanıcının oyun sonrası yorumu: "çok tekrar ediyor, aynı kararlar hızlı geri geliyor; alttan başka krallıklar ve karakterler çıkmalı, ortalık kızışmalı". Seçilen yönler: C (tekrarı kır), A (alttan yükselenler), B (perdeler). Ek şart: en az 50 farklı olay.
+
+Ölçüm (0.7.9, 20 oyun × 40 ay):
+- 17 isteğe bağlı olay vardı. Muhbir oyun başına 4.7 kez, düğün 3.6, sınır 3.1.
+- Önergelerde kilise bağışı 4.5, armağan 4.0.
+- Simülasyonda konseye yeni kişi girmedi.
+
+Tasarım:
+- **Tekrar sınırı:**
+  - `G.oSay[id]`: isteğe bağlı bir olay oyun boyunca en çok `maks` kez çıkar (varsayılan 2). Muhbir 4, elçi teklifleri 3.
+  - Bekleme süreleri (`son()`) aynen kalır.
+- **Zincir:**
+  - `G.zincir=[{id,ay,v}]`. Bir seçenek `zincirEkle(id,enAz,enCok,v)` ile 2–5 ay sonrasına bir devam olayı koyar.
+  - Vakti gelen zincir olayı rastgele olaylardan önce gelir; aylık 2 isteğe bağlı pencere sınırına dahildir.
+  - 6 ay geçen zincir düşer.
+- **Perde ve gerilim:**
+  - `G.gerilim` 0–100.
+  - Aylık artış: +1.6, savaş başına +1.5, kral hastaysa +1, huzur <40 ise +1. Huzur >70 ise −0.8. Olaylar da oynatır.
+  - Perde I (Barış) <35, Perde II (Çatlaklar) <70, Perde III (Fırtına) ≥70.
+  - Her olayın `perde:[..]` listesi var. Perde geçişi zorunlu bir pencereyle duyurulur.
+  - Perde III'te ayda olay çıkma şansı yükselir (.6 → .72, ikinci olay .25 → .35).
+  - Masada bir gerilim çubuğu görünür.
+- **Yükselenler:**
+  - `YUKSELEN_HAVUZ`'da 12 özgün karakter var. "Saraya yeni bir yüz" olayıyla `G.kisi`'ye `yeni:1, guc` alanlarıyla girerler.
+  - `guc` her ay hırsla birlikte artar. Atamada `yatkin` koltuklarına +15, güce göre +15'e kadar puan alırlar.
+  - Güç 100'ü geçince "koltuğa göz dikti" olayı çıkar. Oyuncu destekler, karşı çıkar ya da pazarlık eder; konsey kendiliğinden değişir.
+  - Yaşlı üyenin emekliliği ve yeğenini sokması da olaydır.
+- **Taht kavgası:** Perde II ve sonrasında bir krallıkta gaspçı çıkar. Sonucu 2–4 ay sonra zincirle gelir; başarılı olursa hükümdar değişir. Hırs aynı kalır, ilerleme yarıya iner, sana bakışı desteğe göre belirlenir.
+- **Yedinci güç, Gullhaven Özgür Limanı:**
+  - Saltmere'den kopan liman kenti. Doğuş, gizli pay teklifi, korsan baskını ve Saltmere kuşatması olaylarından oluşan bir zincir.
+  - Durum `G.liman`. Haritaya konmaz, Krallıklar sekmesinde bir kart olarak görünür.
+- **Olay sayısı:** 22'den 60'a çıktı. 38 yeni olayın 8'i zincir devamı. Her olay bir ikilem sorar; Türkçe metin ve sayılar görünür.
+- **Kayıt uyumu:** `gerilim` alanı eski kayıtta aydan türetilir (`min(60, ay×1.4)`). `oSay`, `zincir` ve `liman` boş başlar.
+
+Sonuç ölçümü (0.8.0):
+- **Tekrar** (20 oyun × 40 ay):
+  - Oyun başına farklı olay 13.1 → 28.8.
+  - Bir olayın oyun içindeki en çok tekrarı ortalama 4.7 → 2.4.
+  - Ay dağılımı: Perde I %40, Perde II %37, Perde III %23.
+  - Oyun başına koltuk değişimi 0.9 → 1.9; saraya giren yeni kişi 2.5.
+- **Denge** (`SECIM=temkinli node tools/sim.js 120`, kötü son = sürgün + yenilgi + idam):
+  - Dengeli: %39 → %47.
+  - Hırslı: %60 → %52.
+  - Ortalama aynı kaldı; 120 oyunda fark ±5 puanlık gürültüye yakın.
+- **İlk seçenek botu:** Eski `sim.js` her olayda ilk seçeneği seçer. Bu bot yeni sürümde biraz daha çok kaybediyor (dengeli 49–59 → 58). Nedeni şu: varis sırası değişince desteğini taşımıyor, Mühürdar olduğu halde "kral yapıcı" sonunu kaçırıyor. `SECIM=temkinli` bunu düzeltir.
+- **Bilinen:** `gozDikti` bazı oyunlarda 4 kez çıkabiliyor; her seferinde başka bir kişi ve koltuk için.

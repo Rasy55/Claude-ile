@@ -1,5 +1,35 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.8.0: Kızışan dünya
+Oyuncu yorumu: "çok tekrar ediyor, aynı kararlar hızlı geri geliyor; alttan başka krallıklar ve karakterler çıkmalı, ortalık kızışmalı." Üç yön birlikte yapıldı; olay sayısı 22'den 71'e çıktı.
+- **Tekrar sınırı:**
+  - İsteğe bağlı bir olay bir oyunda en çok 2 kez çıkar (muhbir ve elçi 3 kez).
+  - İkinci kez çıkan düğün ve muhbir olaylarının metni farklı.
+  - Yapay zekâ üyeler aynı önergeyi tekrar tekrar getirmez; her tekrar o önergeyi biraz daha az çekici kılar.
+- **Zincir olaylar:** Bazı kararların devamı 1–9 ay sonra gelir. Örnekler: şifreli mektup çözülür, hekimin iksiri tutar ya da tutmaz, yeminin bedeli istenir, saklanan kayıp prens koz olur, darbenin sonucu belli olur.
+- **Perdeler:**
+  - Diyarın bir gerilimi var: savaşlar, hasta kral, öfkeli halk ve kopan krallıklar onu artırır.
+  - Perde I (Barış), Perde II (Çatlaklar), Perde III (Fırtına). Her perdenin kendi olayları var; Fırtına'da olay daha sık çıkar.
+  - Perde değişince bir pencere bunu duyurur.
+  - Gerilim masaüstünde özet kartında, telefonda Yüce Taç sekmesinin başında görünür.
+- **Yükselenler:**
+  - 12 yeni karakter oyun sırasında saraya girer: lonca başı, bankacı, paralı asker, vaiz ve başkaları.
+  - Onları himayene alabilir ya da önlerini kesebilirsin. Güçlendikçe bir koltuğa göz dikerler; bu senin koltuğun da olabilir.
+  - Yaşlı üyeler çekilir, üyeler yeğenlerini sokar. Konsey artık kendiliğinden değişiyor.
+- **Taht kavgası:** Perde II'den sonra bir krallıkta gaspçı çıkabilir. Gizlice ona yardım edebilir, hükümdara asker gönderebilir ya da uzak durabilirsin. Gaspçı kazanırsa hükümdar değişir ve sana bakışı senin seçimine göre belirlenir.
+- **Gullhaven Özgür Limanı:** Saltmere'den kopan bir liman kenti doğar. Onu tanıyabilir, ondan gizli pay alabilir, korsanlarıyla uğraşabilirsin. Saltmere kuşatmaya gelince hangi tarafta duracağını seçersin. Krallıklar sekmesinde kendi kartı var.
+- **Yeni olaylar:**
+  - Kral ve saray: av partisi, ozanın hicvi, şövalyenin yetimi, sahte kalıntı, düello.
+  - Şehir: taşçılar grevi, gezgin hekim, panayır, yangın, soyulan vergi arabası, salgın, gizli yemin, sahte sikke, kıyamet vaizi.
+  - Diplomasi ve Taç: ölü elçi, kralın vasiyeti, sınır kalesi, Gözcübaşı'nın listesi, Saltmere'nin alacağı, kışla isyanı, "kral öldü" söylentisi.
+  - Fırtına: suikast, ekmek isyanı, Draskar akını, hazineyle kaçan üye, kaçırılan varis, kayıp prens, Büyük Meclis.
+- **Ölçüm** (20 oyun × 40 ay, 0.7.9 → 0.8.0):
+  - Oyun başına farklı olay 13.1 → 28.8.
+  - Bir olayın bir oyunda en çok tekrarı ortalama 4.7 → 2.4.
+  - Muhbir oyun başına 4.7 → 1.3; kilise bağışı önergesi 4.8 → 3.5.
+  - Oyun başına saraya giren yeni kişi 0 → 2.5.
+- **Düzeltme:** Koltuğunu az önce kaybetmiş biri için gelen azil önergesi hata veriyordu.
+
 ## 0.7.9: Kaydı indir / yükle
 Kayıt yalnız oynanan tarayıcıda duruyordu; başka bilgisayarda ya da telefonda devam edilemiyordu.
 - **Kayıt penceresi:** Başlık ekranında ("Kaydı indir / yükle") ve Günlük sekmesinin başında açılır.
