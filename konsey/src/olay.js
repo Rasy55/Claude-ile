@@ -32,7 +32,7 @@ const OLAY=[
       {t:'Kraliyet ambarlarını aç',d:'Hazine −200, huzur +8.',f:()=>{G.diyar.hazine-=200;G.diyar.huzur+=8;ekle('sohret',2);return'Ekmek kuyrukları kısaldı.'}},
       {t:'Pell hanesinden tahıl iste',d:'Pell desteği −10, huzur +5.',f:()=>{G.haneler.pell.destek=kis(G.haneler.pell.destek-10,0,100);G.diyar.huzur+=5;return'Pell ambarları gönülsüzce açıldı.'}},
       {t:'Bekle',d:'Huzur −8.',f:()=>{G.diyar.huzur-=8;return'Kış uzun ve sessiz geçti; mezarlıklar doldu.'}}]})},
-  {id:'dugun',w:()=>konseyKisileri().length?1:0,run:()=>{const p=rkisi();const h=G.haneler[p.hane]||{ad:G.komsu[p.hane].k,get destek(){return G.komsu[p.hane].sana},set destek(v){G.komsu[p.hane].sana=v}};
+  {id:'dugun',w:()=>konseyKisileri().length&&son('dugun',9)?1:0,run:()=>{const p=rkisi();const h=G.haneler[p.hane]||{ad:G.komsu[p.hane].k,get destek(){return G.komsu[p.hane].sana},set destek(v){G.komsu[p.hane].sana=v}};
     return{b:'Düğün daveti',i:'ring',m:`${p.ad} hanesinde bir düğün var; bütün saray davetli.`,s:[
       {t:'Değerli bir armağanla git (60 altın)',d:`${p.ad} ile ilişki +15, ${h.ad} hanesinin desteği +8.`,ok:()=>G.ben.altin>=60,f:()=>{ekle('altin',-60);iliski(p.id,15);h.destek=kis(h.destek+8,0,100);return'Armağanın günlerce konuşuldu.'}},
       {t:'Git, ama eli boş',d:'İlişki +4.',f:()=>{iliski(p.id,4);return'Şarap güzeldi.'}},
@@ -89,7 +89,7 @@ const OLAY=[
   {id:'borcOde',zorunlu:1,w:()=>G.bayrak.ozelBorc&&G.bayrak.ozelBorc.ay<=G.ay,run:()=>{const o=G.bayrak.ozelBorc;G.bayrak.ozelBorc=null;
     return{b:'Bankacı kapıda',i:'two-coins',m:`Saltmere\'li bankacı ${o.tutar} altınını istiyor.`,s:[
       {t:`Öde (${o.tutar} altın)`,d:'',ok:()=>G.ben.altin>=o.tutar,f:()=>{ekle('altin',-o.tutar);return'Borç kapandı.'}},
-      {t:'Ödeyemiyorum',d:'Şöhret −8, şüphe +10; Saltmere ilişkisi −10.',f:()=>{ekle('sohret',-8);ekle('suphe',10);G.komsu.saltmere.iliski-=10;return'Bankacı borcunu bütün saraya duyurdu.'}}]}}}
+      {t:'Ödeyemiyorum',d:`Bankacı elindeki ${Math.min(G.ben.altin,o.tutar)} altına el koyar; şöhret −8, şüphe +10, Saltmere ilişkisi −10.`,f:()=>{ekle('altin',-Math.min(G.ben.altin,o.tutar));ekle('sohret',-8);ekle('suphe',10);G.komsu.saltmere.iliski-=10;return'Bankacı borcunu bütün saraya duyurdu.'}}]}}}
 ];
 
 /* ay sonunda gösterilecek olayları seç */

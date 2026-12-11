@@ -1,6 +1,6 @@
 /* =============== eylemler: ayda 3 eylem puanı (Mühürdar 4) =============== */
 const konseyKisileri=()=>uyeler().filter(id=>id!=='ben').map(id=>G.kisi[id]);
-const sirAvSans=p=>kis(.28+(G.ben.koltuk==='gozcu'?.32:0)+((G.ben.ozellik||[]).includes('kurnaz')?.08:0)+(G.bayrak.ag>G.ay?.15:0)-(p.zeka-50)/200,.08,.85);
+const sirAvSans=p=>kis(.36+(G.ben.koltuk==='gozcu'?.32:0)+((G.ben.ozellik||[]).includes('kurnaz')?.08:0)+(G.bayrak.ag>G.ay?.15:0)-(p.zeka-50)/200,.15,.85);
 
 const EYLEM={
   gorus:{ad:'Görüş',i:'conversation',hedef:'kisi',d:'Bir konsey üyesiyle baş başa konuş. İlişki artar.',

@@ -107,7 +107,7 @@ function gorusmeOlay(k,harca=true){const kr=G.komsu[k],h=G.hizmet,b=G.ben,H=HIRS
   if(!kr.bagli)return{b:kr.ad,i:kr.i,m:`${kr.huk.ad} artık Yüce Taç'a bağlı değil; elçin kapıdan çevrildi.`,s:[{t:'Geri dön',d:'',f:()=>'Görüşme olmadı.'}]};
   if(h&&h.k===k){
     s.push({t:'Konsey haberlerini aktar',d:`Güven +8, hırsları ilerler.${h.tur==='gizli'?' Şüphe +3.':''}`,f:ep(raporVer)});
-    b.sirlar.slice(0,3).forEach((x,i)=>{const p=G.kisi[x.kim];s.splice(1+i,0,{t:`Sır ver: ${p?p.ad:'bir üye'} (${SIR[x.tur].ad.toLowerCase()})`,d:`Sır elinden çıkar. Güven +12, hırsları ilerler.${h.istek&&h.istek.tip==='sir'?' İsteği yerine gelir: +50 altın.':''}`,f:ep(()=>sirVer(b.sirlar.indexOf(x)))})});
+    b.sirlar.slice(0,3).forEach((x,i)=>{const p=G.kisi[x.kim];s.splice(1+i,0,{t:`Sır ver: ${p?p.ad:'bir üye'} (${SIR[x.tur].ad.toLocaleLowerCase('tr')})`,d:`Sır elinden çıkar. Güven +12, hırsları ilerler.${h.istek&&h.istek.tip==='sir'?' İsteği yerine gelir: +50 altın.':''}`,f:ep(()=>sirVer(b.sirlar.indexOf(x)))})});
     if(h.tur==='gizli')s.push({t:'Açığa çık',d:'Açık hizmete geç: şüphe −12, kralın gözü −12. Konseydeki adamları sana ısınır.',f:ep(acigaCik)});
     s.push({t:'Hizmetten ayrıl',d:h.tur==='gizli'&&h.guven<45?'Güvenleri düşük: mektuplarını sızdırabilirler.':'İlişki −30.',f:ep(()=>hizmetiBirak())});
   }else{

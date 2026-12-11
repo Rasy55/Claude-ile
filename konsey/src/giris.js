@@ -79,7 +79,7 @@ function onizleHTML(){const d=GI.armaD;
    <div class="gKisi">${portreKucuk('onizleme',40)}<div><b>${esc(GI.ad)} ${esc(GI.hane)}</b><small>${KOLTUK[GI.koltuk].ad} · ${KOKEN[GI.koken].ad}</small></div></div>
    ${GI.soz?`<p class="gSoz">“${esc(GI.soz)}”</p>`:''}
    <div class="gCipler">${GI.ozellik.map(o=>`<span>${ic(OZELLIK[o].i)} ${OZELLIK[o].ad}</span>`).join('')}</div>
-   <small class="gDunya">${TEMPO[GI.tempo].ad} · ${ZORLUK[GI.zorluk].ad} · Kral ${KRAL_S[GI.kralS].ad.toLowerCase()}</small></div>`}
+   <small class="gDunya">${TEMPO[GI.tempo].ad} · ${ZORLUK[GI.zorluk].ad} · Kral ${KRAL_S[GI.kralS].ad.toLocaleLowerCase('tr')}</small></div>`}
 const secBtn=(attr,v,sec,ic_,ad,alt='')=>`<button data-${attr}="${v}" class="${sec?'sec':''}" aria-pressed="${sec}">${ic_||''}<b>${ad}</b>${alt?`<small>${alt}</small>`:''}</button>`;
 const renkBtn=(attr,r,sec,ad)=>`<button data-${attr}="${r}" class="renk ${sec?'sec':''}" style="--r:${r}" aria-label="${ad}" aria-pressed="${sec}" title="${ad}"></button>`;
 function adimHTML(){const a=GI.armaD;

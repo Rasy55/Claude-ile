@@ -12,7 +12,7 @@ Object.assign(EYLEM,{
   ziyafet:{ad:'Ziyafet',i:'chalice-drops',kart:1,d:'40 altın. Bu ay oynadığın Görüş ve Hediye kartları fazladan ilişki +6 verir.',uygun:()=>G.ben.altin>=40,
     yap:()=>{ekle('altin',-40);etki().ziyafet=1;return'Konağında ziyafet: şarap, ozan, uzun sofralar. Bu ayki görüşmelerin daha sıcak geçecek.'}},
   fisilti:{ad:'Fısıltı',i:'lips',kart:1,ep:0,d:'Eylem puanı harcamaz. Bu ay ikna şansın +%12 ve destenden bir kart çekersin.',
-    yap:()=>{etki().fisilti=1;const c=kartCek(1);return`Koridorlarda doğru kulaklara doğru sözler. Bu ay ikna şansın +%12${c?'; bir kart çektin':''}.`}},
+    yap:()=>{const gece=!!G.gece;if(gece)etki().yarin=1;else etki().fisilti=1;const c=kartCek(1);return`Koridorlarda doğru kulaklara doğru sözler. ${gece?'Gelecek ay':'Bu ay'} ikna şansın +%12${c?'; bir kart çektin':''}.`}},
   soylenti:{ad:'Söylenti',i:'drama-masks',kart:1,hedef:'kisi',d:'Bir üye hakkında söylenti yay: bu ay onu ikna etme şansın +%25. Şüphe +3.',
     yap:p=>{etki().soylenti=p.id;ekle('suphe',3);return`${p.ad} hakkında fısıltılar dolaşıyor. Bu ay kendini savunmakla meşgul; ikna etmesi kolay.`}},
   santaj:{ad:'Şantaj',i:'secret-book',kart:1,hedef:'kisi',d:'Sırrını bildiğin birinden para sızdır: +110 altın. Sır elinde kalır, ama kin ve şüphe doğar.',
@@ -65,9 +65,9 @@ function koltukSenk(){const D=G.deste,k=G.ben.koltuk;const iyi=id=>EYLEM[id]&&(!
   for(const y of['cek','el','atik'])D[y]=D[y].filter(iyi);
   const hepsi=[...D.cek,...D.el,...D.atik];const yeni=koltukKartlari(k).filter(id=>!hepsi.includes(id));
   if(yeni.length){D.cek.push(...yeni);karistir(D.cek)}return yeni}
-function yeniEl(){const D=G.deste;if(!D)return;D.atik.push(...D.el);D.el=[];G.etki={};
+function yeniEl(){const D=G.deste;if(!D)return;D.atik.push(...D.el);D.el=[];G.etki=G.etki&&G.etki.yarin?{fisilti:1}:{};
   const yeni=koltukSenk();
-  if(G.ay-D.sonOdul>=6&&G.ay>0){D.sonOdul=G.ay;const havuz=karistir(KART_ODUL.slice());D.odul=[...new Set(havuz)].slice(0,3)}
+  if(G.ay-D.sonOdul>=6&&G.ay>0){D.sonOdul=G.ay;const hep=[...D.cek,...D.el,...D.atik],say=id=>hep.filter(x=>x===id).length;const havuz=karistir(KART_ODUL.slice()).sort((a,b)=>say(a)-say(b));D.odul=[...new Set(havuz)].slice(0,3)}
   kartCek(elBoyu());return yeni}
 /* gece: bir gölge kartı daha */
 function geceKart(){const D=G.deste;if(!D)return;let i=D.cek.findIndex(id=>GOLGE.has(id));
@@ -99,7 +99,7 @@ const KART_KISA={gorus:'Bir üyeyle baş başa konuş: ilişki +6–12.',hediye:
   sirAra:'Bir üyenin sırrını ara. Yakalanırsan şüphe +8; gece daha güvenli.',kral:'Kralın huzuruna çık: kralın gözü artar.',halk:'40 altın: şöhret +4–8.',
   hane:'Bir büyük hanenin sana desteği +6–12.',varisDestek:'Bir varisin yanında dur; tahta çıkarsa unutmaz.',
   kiskirt:'60 altın, 2 nüfuz: bir krallığı rakibine kışkırt. İkisinin hırsı yavaşlar. Şüphe +4.',casus:'80 altın: bir saraya bir yıllık casus. Hırsı yavaşlar, sır getirir.',
-  ziyafet:'40 altın. Bu ay Görüş ve Hediye fazladan +6 ilişki.',fisilti:'Bedava. Bu ay ikna +%12 ve bir kart çek.',soylenti:'Bu ay o üyeyi ikna şansın +%25. Şüphe +3.',
+  ziyafet:'40 altın. Bu ay Görüş ve Hediye fazladan +6 ilişki.',fisilti:'Bedava. Bu ay ikna +%12 (gece oynarsan gelecek ay) ve bir kart çek.',soylenti:'Bu ay o üyeyi ikna şansın +%25. Şüphe +3.',
   santaj:'Sırrını bildiğin üyeden +110 altın. Kin ve şüphe doğar.',gizliMektup:'İzlerini başka kapılara çek. Şüphe −8.',katip:'Destenden iki kart çek.',
   borcSenedi:'Bedava. Eski bir alacak: +60 altın.',itiraf:'Bir üye içini döker: ilişki +6, %40 bir sır.',eskiYoldas:'Ordunun sadakati +8, hane askerin +5.',soyKutugu:'Şöhret +4, kralın gözü +3.',
   aforoz:'Bir üye bu ay her oylamada senin gibi oy verir. Kin doğurur.',dava:'Bir üyeye dosya: bu ayki suçlama önergende oylar sana döner.',

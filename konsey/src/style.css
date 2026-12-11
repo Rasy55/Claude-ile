@@ -332,3 +332,5 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .kartEl::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:var(--kBL) bottom 5px left 5px/13px no-repeat,var(--kBR) bottom 5px right 5px/13px no-repeat}
 .kartEl b::after{content:'';display:block;width:46px;height:1px;margin:4px auto 0;background:linear-gradient(90deg,transparent,#a0803a,transparent)}
 .kartEl.t-golge b::after{background:linear-gradient(90deg,transparent,#8a7ab0,transparent)}
+
+.oyAdlar{display:block;margin-top:2px;line-height:1.35}

@@ -58,7 +58,7 @@ const ONERGE={
     eg:(p,m)=>(m.s==='savun'&&hz(p,'baris')?15:0)+((m.s==='meydan'||m.s==='kusatma')&&hz(p,'savas')?15:0),kral:0,
     uy:m=>{const w=savasta(m.k);if(w)w.strat=m.s}},
   suclama:{yetki:['kadi','muhurdar','gozcu','hazinedar','serdar','basrahip'],hedefli:'kisi',uygun:m=>m.h==='ben'?true:!!(G.kisi[m.h]&&G.kisi[m.h].koltuk),
-    b:m=>`${kimAd(m.h)} koltuğundan azledilsin`,d:m=>m.kanit?`Kanıt: ${SIR[m.kanit].ad.toLowerCase()} (${SIR[m.kanit].d}).`:'Kanıt zayıf; söylentiye dayanıyor.',
+    b:m=>`${kimAd(m.h)} koltuğundan azledilsin`,d:m=>m.kanit?`Kanıt: ${SIR[m.kanit].ad.toLocaleLowerCase('tr')} (${SIR[m.kanit].d}).`:'Kanıt zayıf; söylentiye dayanıyor.',
     eg:(p,m)=>-12+(p.rakip===m.h?28:0)+(m.kanit?SIR[m.kanit].g*16:0)+(m.h==='ben'?-G.ben.sohret*.2:(G.kisi[m.h]&&G.kisi[m.h].hizip===p.hizip?-20:0)),kral:0,
     uy:m=>azlet(m.h,m.oneren)}
 };
@@ -83,7 +83,7 @@ function egilim(id,m){const p=G.kisi[id];if(!p)return 0;
   else if(m.oneren==='kral')e+=p.sadakat*.3-8;
   else if(G.kisi[m.oneren]){const q=G.kisi[m.oneren];e+=(p.rakip===q.id?-22:0)+(q.rakip===p.id?-12:0)+(q.hizip===p.hizip?14:0)}
   e+=(ONERGE[m.tip].kral||0)*p.sadakat*.15;
-  if(m.tip==='suclama'&&m.oneren==='ben'&&G.bayrak.dava===m.h&&G.bayrak.davaAy>=G.ay-1)e+=25;
+  if(m.tip==='suclama'&&m.oneren==='ben'&&G.bayrak.dava===m.h&&G.bayrak.davaAy>=G.ay-1)e+=14;
   if(m.tip==='suclama'&&m.h==='ben')e+=-p.iliski*.4+p.kin*.4+G.ben.suphe*.35;
   return e}
 const egilimAd=e=>e>15?'evet':e<-15?'hayır':'kararsız';
@@ -93,7 +93,7 @@ function verilebilir(){const k=G.ben.koltuk,out=[];
   for(const [tip,o] of Object.entries(ONERGE)){if(!o.yetki.includes(k))continue;
     if(o.hedefli==='komsu'||o.hedefli==='krallik'){for(const kk of o.hedefli==='krallik'?KRALLIKLAR:Object.keys(G.komsu)){const m={tip,k:kk};if(o.uygun(m))out.push(m)}}
     else if(o.hedefli==='savas'){for(const w of G.savaslar){if(tip==='strateji'){for(const s of Object.keys(STRAT))if(s!==w.strat)out.push({tip,k:w.dusman,s})}else out.push({tip,k:w.dusman})}}
-    else if(o.hedefli==='kisi'){for(const id of uyeler()){if(id==='ben')continue;const p=G.kisi[id];const sr=G.ben.sirlar.find(s=>s.kim===id);
+    else if(o.hedefli==='kisi'){for(const id of uyeler()){if(id==='ben')continue;const p=G.kisi[id];const sr=G.ben.sirlar.filter(s=>s.kim===id).sort((a,b)=>(SIR[b.tur].g||0)-(SIR[a.tur].g||0))[0];
       if(sr||k==='kadi')out.push({tip,h:id,kanit:sr?sr.tur:null})}}
     else if(o.uygun({}))out.push({tip})}
   return out.filter(m=>!G.gundem.some(x=>x.tip===m.tip&&x.k===m.k&&x.h===m.h&&x.s===m.s))}
@@ -105,8 +105,9 @@ function onergeVer(sec){if(G.bayrak.onerdi===G.ay||G.ben.nufuz<2)return false;G.
 
 /* lobi */
 const yon=m=>m.oyum==='hayir'?-1:1;
+function iknaSans(id){const p=G.kisi[id];return kis(.45+p.iliski/200-(p.zeka-50)/250+(benMuhurdar()?.1:0)+(typeof kartIkna==='function'?kartIkna(id):0),.1,.9)}
 function ikna(m,id){const p=G.kisi[id];if(!p||m.lobi[id]!=null||m.sir[id]||G.ben.nufuz<2)return null;G.ben.nufuz-=2;
-  const sans=kis(.45+p.iliski/200-(p.zeka-50)/250+(benMuhurdar()?.1:0)+(typeof kartIkna==='function'?kartIkna(id):0),.1,.9);
+  const sans=iknaSans(id);
   if(R()<sans){m.lobi[id]=32*yon(m);iliski(id,1);return true}m.lobi[id]=0;iliski(id,-3);return false}
 function sirKullan(m,id){const i=G.ben.sirlar.findIndex(s=>s.kim===id);if(i<0||m.sir[id])return false;
   G.ben.sirlar.splice(i,1);m.sir[id]=99*yon(m);const p=G.kisi[id];p.kin+=30;iliski(id,-25);return true}

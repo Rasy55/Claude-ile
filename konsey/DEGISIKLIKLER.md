@@ -1,5 +1,24 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.2: Oyun testi düzeltmeleri, zorluk, kart cilası
+Üç yapay zekâ oyuncu (yeni başlayan, kart ustası, telefonda Acımasız) 0.7.1'i oynadı. Ajanlar kullanım sınırına takılıp raporları bitiremeden durdu; notları (`out/oyun07_*_notlar.md`) kullanıldı.
+- **Oyun testinden:**
+  - Gösterilen ikna yüzdesi artık kart etkilerini (Fısıltı, Söylenti, Hatip, zorluk) içeriyor; gerçek şansla aynı.
+  - Zaten senin yönünde oy verecek üyede "İkna" yerine "zaten seninle" yazıyor; boşa nüfuz yanmıyor.
+  - Başarısız iknadan sonra "Sır" düğmesi kaybolmuyor.
+  - Azil önergesinde kanıt olarak eldeki en ağır sır seçiliyor (önceden ilk bulunan).
+  - "Kanıt: i̇hanet" yazım hatası (Türkçe küçük harf) düzeldi.
+  - Sır ara biraz daha güvenilir (taban %28 → %36, en düşük %8 → %15).
+  - Gece oynanan Fısıltı'nın ikna bonusu gelecek aya kalır.
+  - Altı aylık kart ödülü destede az olan kartları öne çıkarır.
+  - Oylama sonucunda kimin evet, kimin hayır dediği adlarıyla yazıyor.
+  - Söz verirken bedeli söyleniyor (3–6 ay sonra 80 altın); altını yetmeyen seçenek nedenini yazıyor.
+  - Düğün daveti en az 9 ay arayla gelir. Ödenmeyen bankacı borcunda bankacı eldeki altına el koyar.
+  - Dava hazırla'nın oy etkisi +25 → +14.
+- **Zorluk:** Hoşgörülü ve Acımasız artık şüphe birikimini, ikna şansını ve başlangıç ilişkilerini de değiştirir. 100 oyunluk sim (dengeli): kötü son kolay %39, olağan %47, zor %49. Zor ile olağan arasındaki fark botta küçük.
+- **Görünüş:** Kart köşe süsleri ve başlık çizgisi; kartta kısa metin, tam açıklama ipucunda. Son ekranında hane kimliği (arma, portre, söz). İlk el ipucu. Telefon cilası.
+- **Kayıt:** `tools/kayitlar/` altında 0.3, 0.5, 0.6.1, 0.7.0 örnek kayıtları ve `tools/tests/kayit.js`.
+
 ## 0.7.1: Kart düzeltmesi, ses ve his, erişilebilirlik
 - **Hata (0.7.0):**
   - Eski bir sarmalayıcı (`hikaye.js` → `eylemBaslat`) kartın sıra numarasını düşürüyordu. Arayüzden oynanan kart elden çıkmıyor, 0 maliyetli kartlar da eylem puanı yiyordu.
