@@ -18,7 +18,7 @@ const ONERGE={
     eg:p=>(G.diyar.hazine<300?30:-12)-(G.diyar.borc>800?30:0)+(p.id==='marten'?15:0),kral:0,
     uy:()=>{G.diyar.hazine+=500;G.diyar.borc+=550;G.komsu.saltmere.iliski+=5}},
   borc_ode:{yetki:['hazinedar','muhurdar'],uygun:()=>G.diyar.borc>=200&&G.diyar.hazine>=500,
-    b:()=>'Borcun bir kısmını öde',d:()=>'Saltmere\'e 400 altın ödenir; faiz azalır, Saltmere memnun kalır.',
+    b:()=>'Borcun bir kısmını öde',d:()=>'Saltmere\'ye 400 altın ödenir; faiz azalır, Saltmere memnun kalır.',
     eg:p=>(G.diyar.borc>600?15:0)+(G.diyar.hazine>900?15:-15)+(hz(p,'baris')?5:0),kral:0,
     uy:()=>{G.diyar.hazine-=400;G.diyar.borc=Math.max(0,G.diyar.borc-400);G.komsu.saltmere.iliski+=10}},
   asker:{yetki:['serdar','muhurdar'],uygun:()=>G.diyar.hazine>=250&&G.diyar.ordu<150,
@@ -125,7 +125,8 @@ function oylamalar(rapor){
     let veto=false,vetoNeden='';
     if(gecti&&m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h&&R()<(m.oneren==='ben'&&G.ben.goz>75?.25:.5)){veto=true;gecti=false;vetoNeden='Kral kendi Mühürdarını korudu.'+(m.oneren==='ben'&&G.ben.goz<=75?' Kralın gözü 75\'i geçseydi şansın daha yüksekti.':'')}
     if(gecti&&ONERGE[m.tip].kral===-1){const vs=benMuhurdar()&&G.ben.goz>70?.3:.7;if(R()<vs){veto=true;gecti=false;vetoNeden='Kral bu karara baştan karşıydı.'+(benMuhurdar()&&G.ben.goz>70?'':' Mühürdar olup kralın gözünü 70\'in üstüne çıkarırsan veto şansı %70\'ten %30\'a düşer.')}}
-    m.sonuc={gecti,ev,ha,veto,vetoNeden,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
+    const esit=ev===ha&&!veto?(m.tip==='suclama'?'Eşitlik: azilde eşitlik sanığın lehinedir.':`Eşitlik: Mühürdar ${oylar[G.koltuk.muhurdar]==='evet'?'evet':'hayır'} dediği için ${gecti?'geçti':'düştü'}.`):'';
+    m.sonuc={gecti,ev,ha,veto,vetoNeden,esit,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
     else{rapor.push(`✘ ${ad}: ${veto?`kral veto etti (${ev}–${ha} geçmişti). ${vetoNeden}`:`ret (${ev}–${ha}).`}`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}

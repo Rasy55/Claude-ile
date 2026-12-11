@@ -10,7 +10,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const tarih=(t=G.ay)=>`${AYLAR[t%12]} ${YIL0+Math.floor(t/12)}`;
 
 /* Türkçe ek: özel adın son sesine göre (İngilizce yazılışlar için düzeltmelerle). t: 'in' (ilgi), 'a' (yönelme), 'dan' (ayrılma) */
-const EK_SES={Saltmere:'i',Dunmere:'i',Ashcombe:'u',Varrow:'u',Carrow:'u',Krallığı:'ı+',Ordası:'ı+',Hugh:'u',Vane:'i',Isolde:'e'};
+const EK_SES={Varrow:'u',Carrow:'u',Krallığı:'ı+',Ordası:'ı+',Hugh:'u',Isolde:'e'};
 function ek(s,t){const w=String(s).trim().split(/\s+/).pop().replace(/[()]/g,'');let o=EK_SES[w],son,iyelik=false;
   if(o){son=o[0];iyelik=o[1]==='+'}else{const m=w.toLowerCase().match(/[aeıioöuü](?=[^aeıioöuü]*$)/);son=m?m[0]:'e'}
   const sesli=!o&&/[aeıioöuü]$/i.test(w),ince='eiöü'.includes(son),yuv='ouöü'.includes(son),sert=/[pçtkfhsşc]$/i.test(w)&&!sesli&&!iyelik;

@@ -1,6 +1,6 @@
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.7.3',KAYIT='tacgolge1',YIL0=412;
-const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Hazan','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
+const SURUM='0.7.4',KAYIT='tacgolge1',YIL0=412;
+const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Kiraz','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
 /* Konsey koltukları: oyuncu Mühürdar dışındakilerden birini seçer */

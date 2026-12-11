@@ -67,7 +67,7 @@ function hirsGerceklesti(k,rapor){const kr=G.komsu[k],d=G.diyar,h=G.hizmet,benim
 function hizmetOdul(k,rapor){const kr=G.komsu[k];const g=150+kr.servet*2;ekle('altin',g);ekle('sohret',6);G.hizmet.guven=kis(G.hizmet.guven+20,0,100);
   rapor.push(`${kr.huk.ad} hizmetini unutmadı: ${f0(g)} altın, şöhret +6.`)}
 
-/* Ashcombe hırsı: Mühürdarlık bir Ashcombe adamına geçer (oyuncu Ashcombe'a hizmet ediyorsa o adam sensin) */
+/* Ashcombe hırsı: Mühürdarlık bir Ashcombe adamına geçer (oyuncu Ashcombe'ye hizmet ediyorsa o adam sensin) */
 function ashcombeMuhur(rapor){const mh=G.koltuk.muhurdar,b=G.ben;
   if(G.hizmet&&G.hizmet.k==='ashcombe'&&Object.values(G.koltuk).includes('ben')&&!benMuhurdar()){
     const eski=b.koltuk;G.koltuk[eski]=mh||null;if(mh&&G.kisi[mh])G.kisi[mh].koltuk=eski;G.koltuk.muhurdar='ben';b.koltuk='muhurdar';b.gecmis.push('muhurdar');G.bayrak.terfi='muhurdar';
@@ -156,11 +156,11 @@ Object.assign(ONERGE,{
     eg:p=>kEg('thornwick')(p)+(hz(p,'baris')?15:0)+((G.bayrak.akin||0)>0?10:0),kral:0,uy:()=>{const t=G.komsu.thornwick;t.ozerk=1;t.iliski=kis(t.iliski+15,-100,100);ilerle('thornwick',25)}},
   toprak_ver:{yetki:KOLTUKLAR,krallik:'carrow',uygun:()=>kAday('carrow'),b:()=>'Nehir kalelerinden birini Carrow\'a bırak',d:()=>'Carrow\'un toprak hırsı ilerler (+30), bağlılığı artar. Huzur −4, Pell hanesi küser.',
     eg:p=>kEg('carrow')(p)+(hz(p,'baris')?10:0)+(p.hane==='pell'?-40:0),kral:-1,uy:()=>{ilerle('carrow',30);const c=G.komsu.carrow;c.iliski=kis(c.iliski+12,-100,100);G.diyar.huzur-=4;if(G.haneler.pell)G.haneler.pell.sadakat-=12}},
-  muafiyet:{yetki:KOLTUKLAR,krallik:'saltmere',uygun:()=>kAday('saltmere')&&!G.komsu.saltmere.muaf,b:()=>'Saltmere tüccarlarına vergi muafiyeti',d:()=>'Taç\'ın geliri ayda −40; Saltmere\'in ticaret hırsı ilerler (+25), bağlılığı artar.',
+  muafiyet:{yetki:KOLTUKLAR,krallik:'saltmere',uygun:()=>kAday('saltmere')&&!G.komsu.saltmere.muaf,b:()=>'Saltmere tüccarlarına vergi muafiyeti',d:()=>'Taç\'ın geliri ayda −40; Saltmere\'nin ticaret hırsı ilerler (+25), bağlılığı artar.',
     eg:p=>kEg('saltmere')(p)+(p.acgoz>65?8:0)-(G.diyar.hazine<500?20:0),kral:0,uy:()=>{const s=G.komsu.saltmere;s.muaf=1;s.iliski=kis(s.iliski+10,-100,100);ilerle('saltmere',25)}},
-  sefer:{yetki:KOLTUKLAR,krallik:'dunmere',uygun:()=>!savasta('draskar')&&bagliMi('dunmere')&&!G.komsu.dunmere.tamam&&G.savaslar.length<2&&!((G.bayrak.seferAy??-99)>G.ay-24),b:()=>'Draskar\'a karşı büyük sefer',d:()=>`Draskar ile savaş başlar; Dunmere askeri yanımızda (ordu +20). Dunmere\'in hırsı ilerler (+10). Draskar ordusu ≈${f0(G.komsu.draskar.ordu)}.`,
+  sefer:{yetki:KOLTUKLAR,krallik:'dunmere',uygun:()=>!savasta('draskar')&&bagliMi('dunmere')&&!G.komsu.dunmere.tamam&&G.savaslar.length<2&&!((G.bayrak.seferAy??-99)>G.ay-24),b:()=>'Draskar\'a karşı büyük sefer',d:()=>`Draskar ile savaş başlar; Dunmere askeri yanımızda (ordu +20). Dunmere\'nin hırsı ilerler (+10). Draskar ordusu ≈${f0(G.komsu.draskar.ordu)}.`,
     eg:p=>kEg('dunmere')(p)+(hz(p,'savas')?30:0)+(hz(p,'baris')?-25:0)+Math.min(1,G.diyar.ordu/Math.max(1,G.komsu.draskar.ordu)-1)*30,kral:0,uy:()=>{savasBaslat('draskar','biz');G.diyar.ordu+=20;G.bayrak.seferAy=G.ay;ilerle('dunmere',10)}},
-  danisman:{yetki:KOLTUKLAR,krallik:'ashcombe',uygun:()=>kAday('ashcombe')&&!G.komsu.ashcombe.danisman,b:()=>'Ashcombe\'a konseyde danışman sandalyesi',d:()=>'Ashcombe\'un bir kâtibi her toplantıda bulunur. Ashcombe\'un hırsı ilerler (+30); Mühürdar gölgelenir.',
+  danisman:{yetki:KOLTUKLAR,krallik:'ashcombe',uygun:()=>kAday('ashcombe')&&!G.komsu.ashcombe.danisman,b:()=>'Ashcombe\'ye konseyde danışman sandalyesi',d:()=>'Ashcombe\'nin bir kâtibi her toplantıda bulunur. Ashcombe\'nin hırsı ilerler (+30); Mühürdar gölgelenir.',
     eg:p=>kEg('ashcombe')(p)+(p.koltuk==='muhurdar'?-30:0),kral:0,uy:()=>{G.komsu.ashcombe.danisman=1;ilerle('ashcombe',30)}},
   bagli_vergi:{yetki:KOLTUKLAR,hedefli:'krallik',uygun:m=>bagliMi(m.k)&&!G.komsu[m.k].vergi&&!savasta(m.k),b:m=>`${ek(G.komsu[m.k].k,'dan')} alınan Taç payını artır`,d:m=>`Hazineye ayda +25. ${ek(G.komsu[m.k].k,'in')} bağlılığı düşer, hırsı geriler (−10).`,
     eg:(p,m)=>-16+(hz(p,'taht')?14:0)+(p.hane===m.k?-60:0)+(p.taraf===m.k?-40:0)+(G.diyar.hazine<500?18:-4),kral:1,uy:m=>{const kr=G.komsu[m.k];kr.vergi++;kr.iliski=kis(kr.iliski-15,-100,100);ilerle(m.k,-10)}},

@@ -119,7 +119,7 @@ OLAY.push(
   {id:'borcKrizi',w:()=>G.diyar.borc>=1000&&bagliMi('saltmere')&&son('borcKrizi',18)?2.2:0,run:()=>{const s=G.komsu.saltmere;
     return{b:'Saltmere alacağını istiyor',i:'anchor',m:`${s.huk.ad} borcun faizini artık beklemeyecek. Elçisi konseyin önünde defteri açtı: ya ödeme, ya teminat.`,s:[
       {t:'Hazineden 300 öde',d:'Borç −300, Saltmere bağlılığı +8.',ok:()=>G.diyar.hazine>=300,f:()=>{G.diyar.hazine-=300;G.diyar.borc=Math.max(0,G.diyar.borc-300);s.iliski=kis(s.iliski+8,-100,100);return'Defter kapandı, şimdilik.'}},
-      {t:'Limanların gümrüğünü teminat ver',d:'Borç −500, ama Saltmere\'in ticaret hırsı +20, Taç\'ın geliri ayda −20.',f:()=>{G.diyar.borc=Math.max(0,G.diyar.borc-500);ilerle('saltmere',20);G.bayrak.gumruk=1;return'Saltmere kâtipleri Taç limanlarına yerleşti.'}},
+      {t:'Limanların gümrüğünü teminat ver',d:'Borç −500, ama Saltmere\'nin ticaret hırsı +20, Taç\'ın geliri ayda −20.',f:()=>{G.diyar.borc=Math.max(0,G.diyar.borc-500);ilerle('saltmere',20);G.bayrak.gumruk=1;return'Saltmere kâtipleri Taç limanlarına yerleşti.'}},
       {t:'Reddet',d:'Saltmere bağlılığı −20, 6 ay ambargo.',f:()=>{s.iliski=kis(s.iliski-20,-100,100);G.bayrak.ambargo=G.ay+6;return'Saltmere gemileri limanlarımıza uğramıyor.'}}]}}},
   {id:'cenaze',w:()=>G.bayrak.cenaze&&G.bayrak.cenaze.ay>=G.ay-1?2.5:0,run:()=>{const c=G.bayrak.cenaze;G.bayrak.cenaze=null;const kr=G.komsu[c.k];
     return{b:`${c.eski} için yas`,i:'candle-light',m:`${kr.ad} karalar bağladı. Yeni hükümdar ${kr.huk.ad} tahtına yeni oturdu; ilk kimin elini sıkacağını herkes merak ediyor.`,s:[

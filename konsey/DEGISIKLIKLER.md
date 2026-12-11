@@ -1,5 +1,18 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.4: 0.7.3 oyun testinden düzeltmeler
+Bir yapay zekâ oyuncu 0.7.3'ü Serdar olarak 12 ay oynadı (`docs/oyun-testleri/rapor_073.md`, puan 7/10, "devam ederdim"). Veto gerekçesi, oy adları ve tahmin satırı iyi bulundu.
+- İkna ve Söz düğmeleri bedelini simgeyle gösteriyor (2 nüfuz, 80 altın); telefonda tek satıra sığıyor.
+- Eşit oyda sonuç penceresi nedeni yazıyor (azilde sanık lehine, diğerlerinde Mühürdar'ın oyu).
+- Savaş ödeneği değişince bildirim aylık maliyeti ve ordu gücünü söylüyor.
+- Türkçe ekler yazılışa göre: Saltmere'nin, Saltmere'ye, Dunmere'nin, Ashcombe'ye, Vane'nin.
+- Altıncı ayın adı "Hazan" (sonbahar demek) yaz mevsimine düşüyordu; "Kiraz" oldu.
+- **Açık kalanlar:**
+  - Soğukkanlı ve zorluk şüpheyi değiştirse de bildirim ham sayıyı yazıyor.
+  - Başarısız iknanın oyu bazen hayıra çevirmesi açıklanmıyor.
+  - Sırların bir kısmı aynı cümleyle tekrar ediyor.
+  - Düğmeler kaybolunca sıranın kayması onaysız azil önergesine yol açabiliyor.
+
 ## 0.7.3: Serdar barışta, veto gerekçesi, bildirim sırası, tahmin
 - **Serdar kartları barışta da oynanır:** Komutayı al barışta sınır devriyesi olur (huzur +3, kralın gözü +2, ordu sadakati +4). Savaş ödeneği barışta kışla giderlerini kısar (hazine +60, sadakat −3). Savaşta eskisi gibi; ödeneğin bir basamak arttığı artık metinde yazıyor.
 - **Veto gerekçesi:** Kral bir önergeyi veto edince sonuç penceresi ve ay raporu nedenini ve vetoyu nasıl azaltacağını söylüyor.
