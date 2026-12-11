@@ -352,7 +352,8 @@ svg.arma.mini{vertical-align:middle;flex:none}
 /* kart eli: 5 kart tek sırada (geniş ekranda öksüz kart kalmasın) */
 @media(min-width:1200px){.el{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
 /* yana kayan sekme ve adım çubuklarında kaydırma ipucu */
-@media(max-width:640px){#sekme,.gAdimlar{-webkit-mask-image:linear-gradient(90deg,#000 85%,#0000);mask-image:linear-gradient(90deg,#000 85%,#0000);scroll-padding:0 40px}
+@media(max-width:640px){.gAdimlar{-webkit-mask-image:linear-gradient(90deg,#000 85%,#0000);mask-image:linear-gradient(90deg,#000 85%,#0000);scroll-padding:0 40px}
 .gKalkan{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}}
 .kResim{position:relative}.kResim .ic{position:relative}.kGravur{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);fill:none;stroke:#8a6a2c;stroke-width:.4;opacity:.6;pointer-events:none}
 .kartEl.t-golge .kGravur{stroke:#a898d0;opacity:.45}.kartEl:not(:disabled):hover .kGravur{opacity:.85;transition:opacity .2s}
+@media(max-width:640px){#sekme button{font-size:.9rem;padding:8px 5px;letter-spacing:0;min-height:40px}#sekme{gap:0;justify-content:space-between}}

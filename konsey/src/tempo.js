@@ -84,7 +84,7 @@ async function hizliGec(){if(!G||G.son||tempo()!=='ay')return;
   else k.innerHTML=`<button class="kucuk" data-dur aria-label="${a.dur?'Devam':'Duraklat'}" title="${a.dur?'Devam':'Duraklat'}">${ic(a.dur?'play-button':'pause-button')}</button><button class="kucuk hiz" data-hiz aria-label="Hız">${a.hiz}×</button><div class="akisCubuk${gece?' gece':''}" role="progressbar" aria-label="Ayın ilerleyişi" aria-valuemin="0" aria-valuemax="100"><i></i></div><button class="kucuk" data-aylik title="Aylık tempoya dön" aria-label="Aylık tempoya dön">${ic('calendar')}</button>`;
   k.className=T;
   const q=s=>k.querySelector(s);
-  if(q('[data-akit]'))q('[data-akit]').onclick=()=>{G.tempo='akan';a.dur=false;ustCiz();toast('Zaman akıyor. Pencere açıkken durur.')};
+  if(q('[data-akit]'))q('[data-akit]').onclick=async()=>{if(!(await onay('Zamanı akıt',`Aylar kendiliğinden geçer: her ay yaklaşık ${AY_MS/1000} saniye, yarısında gece başlar. Pencere açıkken saat durur. ⏸ ile durdurabilir, aylık tempoya dönebilirsin.`)))return;G.tempo='akan';a.dur=false;a.t=G.gece?AY_MS/2:0;ustCiz();toast('Zaman akıyor. Pencere açıkken durur.')};
   if(q('[data-hizli]'))q('[data-hizli]').onclick=hizliGec;
   if(q('[data-dur]'))q('[data-dur]').onclick=()=>{a.dur=!a.dur;ustCiz()};
   if(q('[data-hiz]'))q('[data-hiz]').onclick=()=>{a.hiz=a.hiz>=3?1:a.hiz+1;ustCiz()};

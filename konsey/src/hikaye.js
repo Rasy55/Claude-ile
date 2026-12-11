@@ -136,8 +136,8 @@ Object.assign(OLAY_SAHNE,{kuzgunYemin:'kuzgun',borcKrizi:'hazine',cenaze:'gece'}
   kr.davetAy=G.ay;return kr.hirs==='taht'?r.replace(/, hırsı −5\./,'. Ama kan iddiası davetle silinmez.'):r}}
 
 /* ---- son ekranı: hikâyen ---- */
-const HIKAYE_ONEMLI=/konseye girdi|atadı|Mühürdar|tahta çıktı|öldü|ayaklan|bastırıldı|bağımsız|hırsına ulaştı|zafer|yenilgi|hizmet|anlaşma|ilan etti|azledildi|azletti|Highmarch|barış dayattı|savaş başladı/;
-function hikayeHTML(){const L=G.log.filter(s=>HIKAYE_ONEMLI.test(s)).reverse();if(!L.length)return'';
+const HIKAYE_ONEMLI=/⚑|kurtuldun|konseye girdi|atadı|Mühürdar|tahta çıktı|öldü|ayaklan|bastırıldı|bağımsız|hırsına ulaştı|zafer|yenilgi|hizmet|anlaşma|ilan etti|azledildi|azletti|Highmarch|barış dayattı|savaş başladı/;
+function hikayeHTML(){const gor=new Set();const L=G.log.filter(s=>HIKAYE_ONEMLI.test(s)&&!/halkı adını anıyor/.test(s)).reverse().filter(s=>{const g=s.replace(/^[^·]*· /,'').replace(/(ayaklandı|savaş ilan etti).*$/,'$1');if(gor.has(g))return false;gor.add(g);return true});if(!L.length)return'';
   const sec=L.length<=8?L:[...L.slice(0,3),...L.slice(-5)];
   return`<div class="hikaye"><h3>Hikâyen</h3><ol>${sec.map(s=>`<li>${esc(s.replace(/^(.+?) · \1: /,'$1 · '))}</li>`).join('')}</ol></div>`}
 {const _f=sonaBak;sonaBak=function(){const r=_f();const s=$('dlgIc')&&$('dlgIc').querySelector('.son .puan');if(s&&G&&G.son)s.insertAdjacentHTML('beforebegin',hikayeHTML());return r}}
@@ -167,3 +167,6 @@ const K_KONUM={thornwick:[300,48],carrow:[330,382],saltmere:[540,250]};
   return o}}
 {const _f=krallikHTML;krallikHTML=function(){let o=_f();for(const k of KRALLIKLAR){const kr=G.komsu[k];const ekler=[];if(kr.casus>G.ay)ekler.push('casusun var');if(G.bayrak.vYeminBilinir&&(G.bayrak.vYemin||[]).includes(k))ekler.push('Varrow\'a yeminli');if(icSavasta(k))ekler.push('savaşta');
   if(ekler.length)o=o.replace(`<button class="kucuk" data-gorus="${k}"`,`<span class="etiket">${ekler.join(' · ')}</span> <button class="kucuk" data-gorus="${k}"`)}return o}}
+
+/* büyük olaylar (sahneli) hikâyeye girer */
+{const _f=sor;sor=function(o){if(o&&o.id&&typeof OLAY_SAHNE!=='undefined'&&OLAY_SAHNE[o.id]&&o.b&&G&&!G.son)gunluk(`⚑ ${o.b}`);return _f(o)}}

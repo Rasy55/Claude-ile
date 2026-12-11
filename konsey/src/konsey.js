@@ -70,7 +70,7 @@ const STRAT={
 };
 
 let _mid=0;
-function onergeYap(tip,oneren,ek={}){const m={id:++_mid+'-'+G.ay,tip,oneren,oyum:oneren==='ben'?'evet':null,lobi:{},sir:{},gurultu:{},...ek};
+function onergeYap(tip,oneren,ek={}){const m={id:++_mid+'-'+G.ay,tip,oneren,oyum:oneren==='ben'?'evet':null,lobi:{},sir:{},gurultu:{},...ek};if(tip==='suclama'&&m.h==='ben')m.oyum='hayir';
   for(const id of Object.keys(G.kisi))m.gurultu[id]=Math.round((R()-.5)*20);return m}
 const onBaslik=m=>ONERGE[m.tip].b(m),onDetay=m=>ONERGE[m.tip].d(m);
 
@@ -104,7 +104,7 @@ function onergeVer(sec){if(G.bayrak.onerdi===G.ay||G.ben.nufuz<2)return false;G.
   G.gundem.push(m);return m}
 
 /* lobi */
-const yon=m=>m.oyum==='hayir'?-1:1;
+const yon=m=>m.oyum==='hayir'||(m.tip==='suclama'&&m.h==='ben')?-1:1;
 function iknaSans(id){const p=G.kisi[id];return kis(.45+p.iliski/200-(p.zeka-50)/250+(benMuhurdar()?.1:0)+(typeof kartIkna==='function'?kartIkna(id):0),.1,.9)}
 function ikna(m,id){const p=G.kisi[id];if(!p||m.lobi[id]!=null||m.sir[id]||G.ben.nufuz<2)return null;G.ben.nufuz-=2;
   const sans=iknaSans(id);
@@ -129,7 +129,7 @@ function oylamalar(rapor){
     m.sonuc={gecti,ev,ha,veto,vetoNeden,esit,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
     const ad=onBaslik(m);
     if(gecti){ONERGE[m.tip].uy(m,rapor);rapor.push(`✔ ${ad}: kabul (${ev}–${ha}).`);gunluk(`Konsey kabul etti: ${ad} (${ev}–${ha}).`)}
-    else{rapor.push(`✘ ${ad}: ${veto?`kral veto etti (${ev}–${ha} geçmişti). ${vetoNeden}`:`ret (${ev}–${ha}).`}`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`)}
+    else{rapor.push(`✘ ${ad}: ${veto?`kral veto etti (${ev}–${ha} geçmişti). ${vetoNeden}`:`ret (${ev}–${ha}).`}`);gunluk(`Konsey reddetti: ${ad}${veto?' (kral vetosu)':''}.`);if(m.tip==='suclama'&&m.h==='ben')gunluk(`Azil önergesinden kurtuldun (${ev}–${ha}).`)}
     if(m.oneren==='ben'&&m.tip==='suclama'&&!gecti&&G.kisi[m.h]){iliski(m.h,-10);G.kisi[m.h].kin+=10;rapor.push(`${G.kisi[m.h].ad} azil girişimini unutmayacak (ilişki −10).`)}
     if(m.oneren==='ben'){if(gecti){ekle('nufuz',2);ekle('goz',ONERGE[m.tip].kral===-1?-4:3);ekle('sohret',1)}else ekle('goz',-2)}
     else if(m.oyum&&G.kisi[m.oneren]){iliski(m.oneren,m.oyum==='evet'?4:-4)}
@@ -148,7 +148,7 @@ function gundemKur(){const d=G.diyar;G.gundem=[];
   const say=G.gundem.length?1:RI(1,2);
   const uy=uyeler().filter(id=>id!=='ben');
   for(let i=0;i<say;i++){const id=pick(uy);const p=G.kisi[id];if(R()>.35+p.hirs/150)continue;
-    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h)&&!(G.ay-((G.bayrak.red||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<5))G.gundem.push(onergeYap(sec.tip,id,sec))}
+    const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h)&&!(G.ay-((G.bayrak.red||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<5)&&!(G.ay-((G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<4)){(G.bayrak.onSon=G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]=G.ay;G.gundem.push(onergeYap(sec.tip,id,sec))}}
   // oyuncuya karşı suçlama
   for(const id of uy){const p=G.kisi[id];if(p.sirOyuncu>=2&&(p.iliski<-20||p.hirs>75)&&R()<.4&&!G.gundem.some(m=>m.tip==='suclama'&&m.h==='ben')){
     G.gundem.push(onergeYap('suclama',id,{h:'ben',kanit:G.ben.suphe>50?'zimmet':null}));p.sirOyuncu=0;break}}

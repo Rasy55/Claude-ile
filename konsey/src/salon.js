@@ -81,7 +81,7 @@ function sHekim(){return`<g transform="translate(356 70)"><path d="M-10 34Q-12 6
 
 function masaCiz(){try{
   const m=SALON_MEVSIM[MEVSIM(G.ay)]||SALON_MEVSIM['İlkbahar'];const k=G.kral;
-  let o=`<svg viewBox="0 0 600 368" role="group" aria-label="Konsey salonu: ${esc(k.ad)} tahtta; ${KOLTUKLAR.map(x=>KOLTUK[x].ad+' '+kimAd(G.koltuk[x]||'boş')).join(', ')}">`+salonDefs(m);
+  let o=`<svg viewBox="0 0 600 ${typeof innerWidth==="number"&&innerWidth<=640?374:368}" role="group" aria-label="Konsey salonu: ${esc(k.ad)} tahtta; ${KOLTUKLAR.map(x=>KOLTUK[x].ad+' '+kimAd(G.koltuk[x]||'boş')).join(', ')}">`+salonDefs(m);
   // duvar ve zemin
   o+=`<rect width="600" height="160" fill="url(#sDuvar)"/><rect width="600" height="160" fill="url(#sTas)"/>`;
   o+=`<path d="M0 150H600V368H0Z" fill="url(#sZemin)"/><path d="M0 150H600V368H0Z" fill="url(#sKarol)"/>`;
@@ -131,10 +131,10 @@ function masaCiz(){try{
     o+=`<g class="koltuk" tabindex="0" role="button" aria-label="${KOLTUK[kk].ad}: ${esc(kimAd(id||'boş'))}" data-kisi="${id||''}" transform="translate(${x} ${y})">`;
     o+=kim?portre(kim,27,id==='ben'?'ben':''):`<circle r="24" fill="#00000055" stroke="#c9a24a" stroke-opacity=".5" stroke-dasharray="4 3"/><text y="5" text-anchor="middle" font-size="13" fill="#c9a24a" opacity=".8">boş</text>`;
     o+=`<circle cx="21" cy="-20" r="10" fill="#141824" stroke="#a7843a"/><g transform="translate(14 -27) scale(.027)" fill="#e3b54a">${ICONS[KOLTUK[kk].i]||''}</g></g>`;
-    const ad=id==='ben'?G.ben.ad+' (sen)':kim?kim.ad:'boş';const w=Math.max(70,ad.length*6.4+14);
-    o+=`<rect x="${x-w/2}" y="${y+31}" width="${w}" height="29" rx="4" fill="#0d1017d9" stroke="${id==='ben'?'#f0cf7e':'#6c5a2c'}"/>`;
-    o+=`<text x="${x}" y="${y+43}" text-anchor="middle" fill="#d9b25c" font-size="10.5" font-family="Cormorant SC,serif">${KOLTUK[kk].ad}</text>`;
-    o+=`<text x="${x}" y="${y+55}" text-anchor="middle" fill="${id==='ben'?'#f0cf7e':'#ece3cf'}" font-size="11.5" font-weight="${id==='ben'?700:400}">${esc(ad)}</text>`}
+    const ad=id==='ben'?G.ben.ad+' (sen)':kim?kim.ad:'boş';const tel=typeof innerWidth==='number'&&innerWidth<=640,f1=tel?16:10.5,f2=tel?16:11.5,ph=tel?39:29;const w=Math.max(tel?86:70,ad.length*(tel?9:6.4)+14);
+    o+=`<rect x="${x-w/2}" y="${y+31}" width="${w}" height="${ph}" rx="4" fill="#0d1017d9" stroke="${id==='ben'?'#f0cf7e':'#6c5a2c'}"/>`;
+    o+=`<text x="${x}" y="${y+(tel?47:43)}" text-anchor="middle" fill="#d9b25c" font-size="${f1}" font-family="Cormorant SC,serif">${KOLTUK[kk].ad}</text>`;
+    o+=`<text x="${x}" y="${y+(tel?64:55)}" text-anchor="middle" fill="${id==='ben'?'#f0cf7e':'#ece3cf'}" font-size="${f2}" font-weight="${id==='ben'?700:400}">${esc(ad)}</text>`}
   // kenar karartması
   o+=`<rect width="600" height="368" fill="url(#sKenar)" pointer-events="none"/>`;
   $('masa').innerHTML=o+'</svg>';

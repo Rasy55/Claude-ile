@@ -76,3 +76,9 @@ function zz(k){const p=ZZ[k];if(!p)return;zzfx(...p);if(k==='tokmak')setTimeout(
 {const _f=kartOyna;kartOyna=function(...a){const b=G&&G.ben,s0=b?b.sirlar.length:0,u0=b?b.suphe:0;const r=_f(...a);
   if(r&&b&&document.body){if(b.sirlar.length>s0)setTimeout(()=>zz('sir'),260);else if(b.suphe-u0>=3)setTimeout(()=>zz('kalp'),260)}return r}}
 {const _f=ayiBitir;ayiBitir=async function(...a){const r=await _f(...a);if(G&&!G.son&&(G.eskiGundem||[]).some(m=>m.sonuc&&m.sonuc.veto))setTimeout(()=>zz('tokmak'),500);return r}}
+/* üst çubuğun gerçek yüksekliği: telefonda bildirim balonu onun altına iner */
+if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(e=>{const h=e[0]&&e[0].target.getBoundingClientRect().height;if(h)document.documentElement.style.setProperty('--ustH',Math.round(h)+'px')});const bak=()=>{const u=$('ust');if(u){ro.observe(u)}else setTimeout(bak,500)};bak()}
+/* Zimmet büyük şüphe getirir: onay iste */
+{const geri=()=>document.querySelectorAll('.kartEl.oynandi').forEach(x=>x.classList.remove('oynandi'));
+ const _f=eylemBaslat;eylemBaslat=async function(id,kartI){  if(id==='zimmet'&&!(await onay('Zimmete geçir',`Hazineden kendi kesene 120 altın. ${supheTahmin('Şüphe +12')} olur ve hazine açığı fark edilebilir.`))){geri();return}
+  return _f(id,kartI)}}

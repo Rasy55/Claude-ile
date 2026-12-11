@@ -35,7 +35,7 @@ bekle(ay2>ay1&&ay2<=ay1+6,`${mod}: sakin aylar geçti (${ay2-ay1} ay)`);
 if(mod==='masa')await p.screenshot({path:path.join(OUT,'masa-hizli-rapor.png')});
 await kapatHepsi();
 // --- akan zaman: ▶, yarıda gece, sonunda ay
-await p.click('[data-akit]');await p.waitForTimeout(100);
+await p.click('[data-akit]');await p.waitForTimeout(150);await p.click('#dlgIc [data-e]');await p.waitForTimeout(100);
 await g(()=>{U.akis.t=11900});await p.waitForTimeout(400);
 bekle(await g(()=>__K.G.gece===1),`${mod}: akan zamanda yarıda gece`);
 await p.screenshot({path:path.join(OUT,`${mod}-akan.png`)});

@@ -1,5 +1,5 @@
 /* =============== savaş (konseyden yönetilir), komşular, yapay zekâ üyeler =============== */
-function savasBaslat(k,kim){const kom=G.komsu[k];
+function savasBaslat(k,kim){if(G.son)return;const kom=G.komsu[k];
   const cmd=G.koltuk.serdar;
   G.savaslar.push({dusman:k,cephe:0,strat:'savun',odenek:1,komutan:cmd,ay:0,kim});
   kom.iliski=Math.min(kom.iliski,-60);
@@ -48,8 +48,8 @@ function isyanBitti(w,zafer,rapor){const k=w.dusman,kr=G.komsu[k],d=G.diyar,b=G.
     rapor.push(`🏆 ${kr.ad} ayaklanması bastırıldı. Veliahdı rehine olarak Highmarch'a geldi.`);gunluk(`${kr.ad} ayaklanması bastırıldı.`);return}
   d.huzur-=12;kr.iliski=20;
   if(kr.hirs==='taht'){gunluk(`${kr.ad} Highmarch'ı aldı.`);
-    if(h&&h.k===k)G.son={tur:'efendi',baslik:'Yeni efendi',m:`${kr.huk.ad} Yüce Taht'a oturdu ve ilk işi, ona yıllarca ${h.tur==='gizli'?'gölgeden':'açıkça'} hizmet eden ${b.ad} ${b.hane}'i Mühürdar yapmak oldu.`};
-    else G.son={tur:'yenilgi',baslik:'Kuzgun taht',m:`Varrow ordusu Highmarch kapılarını kırdı. ${kr.huk.ad} Yüce Taht'a oturdu; ${ek(G.kral.ad,'in')} konseyi dağıtıldı, sen de malikânene sürüldün.`};return}
+    if(h&&h.k===k)G.son={tur:'efendi',baslik:'Yeni efendi',m:`${kr.huk.ad} Yüce Taht'a oturdu ve ilk işi, ona yıllarca ${h.tur==='gizli'?'gölgeden':'açıkça'} hizmet eden ${b.ad} ${ek(b.hane,'i')} Mühürdar yapmak oldu.`};
+    else G.son={tur:'yenilgi',baslik:'Kuzgun taht',m:`${kr.k} ordusu Highmarch kapılarını kırdı. ${kr.huk.ad} Yüce Taht'a oturdu; ${ek(G.kral.ad,'in')} konseyi dağıtıldı, sen de malikânene sürüldün.`};return}
   kr.bagli=0;kr.tamam=1;rapor.push(`☠ ${kr.ad} Yüce Taç'tan koptu: artık bağımsız bir krallık.`);gunluk(`${kr.ad} bağımsızlığını kazandı.`);
   if(kr.hirs==='toprak'){d.toprakKaybi=1;if(G.haneler.pell)G.haneler.pell.sadakat-=20}
   if(h&&h.k===k)G.bayrak.ayrilik=k}

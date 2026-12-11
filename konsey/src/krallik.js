@@ -46,7 +46,7 @@ function krallikAyi(rapor){const d=G.diyar;
   // rakip krallıklar arasında sınır çatışması
   if(R()<.06){const k=pick(bagliler());const r=k&&G.komsu[k].rakip;if(r&&bagliMi(r)){G.bayrak.cekisme={a:k,b:r,ay:G.ay};d.huzur=kis(d.huzur-2,0,100);rapor.push(`${G.komsu[k].k} ile ${G.komsu[r].k} arasında sınır çatışması.`)}}
 }
-function ayaklanma(k,rapor,neden,hirsla){const kr=G.komsu[k];kr.iliski=Math.min(kr.iliski,-80);
+function ayaklanma(k,rapor,neden,hirsla){if(G.son)return;const kr=G.komsu[k];kr.iliski=Math.min(kr.iliski,-80);
   // Taç'a küskün krallıklar asi kardeşlerine asker gönderir
   const dost=KRALLIKLAR.filter(x=>x!==k&&bagliMi(x)&&!savasta(x)&&G.komsu[x].iliski<-30&&G.komsu[x].rakip!==k);for(const x of dost)kr.ordu+=G.komsu[x].ordu*.35;
   if(dost.length)rapor.push(`${dost.map(x=>G.komsu[x].k).join(' ve ')} asilere gizlice asker gönderdi.`);
@@ -84,7 +84,7 @@ function ashcombeMuhur(rapor){const mh=G.koltuk.muhurdar,b=G.ben;
 function hizmeteGir(k,tur){const kr=G.komsu[k];if(G.hizmet)hizmetiBirak(true);
   G.hizmet={k,tur,guven:35,bas:G.ay,istek:null,sonIstek:G.ay};G.bayrak.hizmetEtti=1;kr.sana=kis(kr.sana+15,-100,100);
   if(tur==='acik'){ekle('goz',-10);for(const p of Object.values(G.kisi))if(p.hane===k)iliski(p.id,10);gunluk(`${ek(kr.ad,'in')} konseydeki sesi olduğunu açıkça ilan ettin.`);return`Artık herkes biliyor: ${ek(kr.k,'in')} konseydeki sesisin. Kralın gözü −10.`}
-  ekle('suphe',5);gunluk(`${kr.ad} ile gizli bir anlaşma yaptın.`);return`${kr.huk.ad} ile mühürlü bir anlaşma yaptın. Bundan kimsenin haberi olmamalı.`}
+  ekle('suphe',5);gunluk(`${kr.ad} ile gizli bir anlaşma yaptın.`);return`${kr.huk.ad} ile mühürlü bir anlaşma yaptın. Bundan kimsenin haberi olmamalı. Şüphe +5.`}
 function hizmetiBirak(sessiz){const h=G.hizmet;if(!h)return'';const kr=G.komsu[h.k];G.hizmet=null;kr.sana=kis(kr.sana-30,-100,100);let s=`${ek(kr.ad,'in')} hizmetinden ayrıldın.`;
   if(h.tur==='gizli'&&h.guven<45&&R()<.5){ekle('suphe',20);s+=' Kırgın efendilerin mektuplarını saraya sızdırdı: şüphe +20.'}
   if(!sessiz)gunluk(s);return s}
@@ -131,7 +131,7 @@ function istekKur(){const h=G.hizmet;if(!h||h.istek||G.ay-h.sonIstek<3||R()>.55)
   // gündemde efendinin çıkarına dokunan bir önerge varsa oy iste
   const ilgili=G.gundem.find(m=>m.oneren!=='ben'&&(m.tip===HIRS_ONERGE[kr.hirs]||(m.k===h.k&&['bagli_vergi','rehine','savas_ilan','armagan'].includes(m.tip))));
   if(ilgili){h.istek={tip:'oy',mid:ilgili.id,yon:ilgili.tip===HIRS_ONERGE[kr.hirs]||ilgili.tip==='armagan'?'evet':'hayir',son:G.ay};return}
-  const ot=HIRS_ONERGE[kr.hirs];if(ONERGE[ot]&&ONERGE[ot].uygun({})&&!G.gundem.some(m=>m.tip===ot)&&!(G.eskiGundem||[]).some(m=>m.oneren==='ben'&&m.tip===ot)){h.istek={tip:'onerge',onerge:ot,son:G.ay+2};return}
+  const ot=HIRS_ONERGE[kr.hirs];if(ONERGE[ot]&&ONERGE[ot].uygun({})&&!G.gundem.some(m=>m.tip===ot)&&!(G.eskiGundem||[]).some(m=>m.oneren==='ben'&&m.tip===ot)&&h.sonOnergeIstek!==ot){h.sonOnergeIstek=ot;h.istek={tip:'onerge',onerge:ot,son:G.ay+2};return}h.sonOnergeIstek=null;
   h.istek={tip:'sir',son:G.ay+3}}
 const istekMetni=i=>{if(!i)return'';const m=i.mid&&G.gundem.find(x=>x.id===i.mid);
   return i.tip==='oy'?`Bu ay “${m?onBaslik(m):'önerge'}” için ${i.yon==='evet'?'evet':'hayır'} oyu ver.`:i.tip==='onerge'?`${tarih(i.son)} sonuna kadar “${ONERGE[i.onerge].b({})}” önergesini ver.`:`${tarih(i.son)} sonuna kadar bir konsey üyesinin sırrını ver (Krallıklar sekmesinde efendinle görüş).`};

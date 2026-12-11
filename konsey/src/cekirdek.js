@@ -16,6 +16,7 @@ function ek(s,t){const w=String(s).trim().split(/\s+/).pop().replace(/[()]/g,'')
   const sesli=!o&&/[aeıioöuü]$/i.test(w),ince='eiöü'.includes(son),yuv='ouöü'.includes(son),sert=/[pçtkfhsşc]$/i.test(w)&&!sesli&&!iyelik;
   const ap=iyelik?'':"'";
   if(t==='in'){const v=yuv?(ince?'ü':'u'):(ince?'i':'ı');return s+ap+(iyelik||sesli?'n':'')+v+'n'}
+  if(t==='i'){const v=yuv?(ince?'ü':'u'):(ince?'i':'ı');return s+ap+(iyelik?'n':sesli?'y':'')+v}
   if(t==='a'){const v=ince?'e':'a';return s+ap+(iyelik?'n':sesli?'y':'')+v}
   const v=ince?'e':'a';return s+ap+(iyelik?'n':'')+(sert?'t':'d')+v+'n'}
 
@@ -144,7 +145,7 @@ function sonKontrol(rapor){const b=G.ben,d=G.diyar;
   if(!Object.values(G.koltuk).includes('ben')){G.son={tur:'surgun',baslik:'Sürgün',m:'Konseydeki koltuğunu kaybettin. Saray kapıları sana kapandı; haneni de alıp sürgüne gittin.'};return}
   if(G.bayrak.baskentDustu){G.son={tur:'dusus',baslik:'Highmarch düştü',m:'Düşman orduları başkente girdi. Yüce Taç artık yok; konsey de onunla birlikte dağıldı.'};return}
   if(kopanlar().length>=3){G.son={tur:'parcalanma',baslik:'Parçalanma',m:`${kopanlar().map(k=>G.komsu[k].k).join(', ')} Yüce Taç'tan koptu. Highmarch artık birkaç vadinin efendisi; konsey bir gölgeye dönüştü.`};return}
-  if(G.ay>=144&&birlikMi()){G.son={tur:'birlik',baslik:'Birliğin bekçisi',m:`On iki yıl boyunca altı krallığı tek tacın altında tuttun. Hiçbir hırs Yüce Taht'ı sarsamadı; tarihçeler ${b.ad} ${b.hane}'i birliğin bekçisi diye anacak.`};return}
+  if(G.ay>=144&&birlikMi()){G.son={tur:'birlik',baslik:'Birliğin bekçisi',m:`On iki yıl boyunca altı krallığı tek tacın altında tuttun. Hiçbir hırs Yüce Taht'ı sarsamadı; tarihçeler ${b.ad} ${ek(b.hane,'i')} birliğin bekçisi diye anacak.`};return}
   if(G.ay>=144){G.son={tur:'hizmet',baslik:'Uzun hizmet',m:`On iki yıl konseyde kaldın. ${benMuhurdar()?'Mühürdar olarak':KOLTUK[b.koltuk].ad+' olarak'} adın tarihçelere yazıldı.`};return}
   void rapor;void d;
 }

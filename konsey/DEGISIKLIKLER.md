@@ -1,5 +1,32 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.8: Telefon oyun testinden (39 ay) düzeltmeler
+Bir yapay zekâ oyuncu 0.7.7'yi telefonda, Olağan zorlukta, Hazinedar olarak oyunun sonuna kadar 39 ay oynadı (`docs/oyun-testleri/rapor_077_telefon.md`). Oyun "Yeni efendi" sonuyla bitti, JS hatası çıkmadı.
+- **Azilde savunma:** Sana karşı açılan azil önergesinde ikna, söz ve sır düğmeleri artık açık. Oyun "hayır" sayılır, ikna oyları hayıra çeker. Önceden düğmelerin hepsi kilitliydi.
+- **Başkent düşünce oyun o ay biter:** Varrow aynı ay içinde yeniden "ayaklanmıyor", yeniden savaş ilan etmiyor.
+- **Yenilgi sonu metni** ayaklanan krallığın adını yazar; önceden hep "Varrow ordusu" diyordu.
+- **Hikâyen:**
+  - Aynı satır iki kez çıkmaz.
+  - Sahneli büyük olaylar (yemin, suikast teklifi gibi) ve azilden kurtuluş listeye girer.
+- **"Merrow'i" → "Merrow'u":** Türkçe belirtme durumu eki eklendi (`ek(ad,'i')`).
+- **İkna bildirimi dürüst:** Hayır diyen üye yalnız kararsıza dönerse "yumuşadı ama hâlâ karşı tarafa yakın" der.
+- **Tahmin satırı:**
+  - Kararsızların hangi yana yakın olduğunu gösterir.
+  - "Bugün oylansa: geçer/düşer/eşitlik" sonucunu verir; kral veto edebilecekse bunu da yazar.
+- **Tekrar sınırı:**
+  - Bir üye aynı önergeyi (aynı tür ve hedef) 4 ay içinde yeniden getirmez. Testte kilise bağışı 7 kez gelmişti.
+  - Efendinin istekleri art arda aynı önerge olmaz.
+- **▶ Zamanı akıt onay ister.** Gece akan zamana geçilince saat ayın ortasından başlar; önceden tam bir ay daha sayıyordu.
+- **Telefon:**
+  - Bildirim balonu üst çubuğun altına iner, sayıları örtmez.
+  - Salonda unvan ve adlar büyüdü (unvan 10,5 → 16).
+  - Alt levhalar kesilmez.
+  - Altı sekme tek satıra sığar.
+- **Gizli anlaşma** metni şüphe artışını yazar.
+- **Zimmete geçir** onay ister.
+- **Denge** (4×100, 0.7.7 → 0.7.8): dengeli kötü son %49.5 → %49.0, hırslı %55.8 → %55.0. Değişmedi.
+- **Çözülmeyen:** Kart oynanınca kalan kartlar sola kayıyor. Zaman bekleme ile denenen önlem testleri bozduğu için geri alındı.
+
 ## 0.7.7: Ekran incelemesi, gravürlü kartlar, ZzFX sesleri
 Ekranlar UI Design Review ve frontend-design becerileriyle telefon (390), tablet (768) ve masaüstünde (1440) gözden geçirildi.
 - **Telefon üst çubuğu 192 px'ten 148 px'e indi:** ad, tarih ve ses bir satırda; oynat ve Geceye geç düğmeleri ikinci satırda; değerler altta.
