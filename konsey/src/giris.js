@@ -176,3 +176,42 @@ const supheTahmin=s=>typeof s==='string'&&G&&G.ben?s.replace(/([Şş]üphe) \+(\
 {const _f=toast;toast=function(s){return _f(supheMetin(s))}}
 {const _f=secenekNeden;secenekNeden=function(x){const r=_f(x);if(r.d)r.d=supheTahmin(r.d);return r}}
 {const _f=kartHTML;kartHTML=function(...a){return supheTahmin(_f(...a))}}
+
+/* ---- kaydı indir / yükle: tarayıcılar ve cihazlar arasında taşımak için ---- */
+function kayitSimdi(){return G&&G.ben?G:yukle()}
+function kayitMetni(){const g=kayitSimdi();return g?JSON.stringify({oyun:'tacgolge',surum:SURUM,tarih:new Date().toISOString().slice(0,10),kayit:g}):''}
+function kayitDosyaAdi(){const g=kayitSimdi();const t=s=>String(s||'').toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'})[c]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return`tac-ve-golge_${t(g.ben.hane)||'kayit'}_${t(tarih(g.ay))}.json`}
+function kayitIndir(){const m=kayitMetni();if(!m)return false;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'application/json'}));a.download=kayitDosyaAdi();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true}catch(e){return false}}
+/* metinden kayıt: sarılı paket ya da çıplak G kabul edilir; eski sürüm göçleri yukle() içinden geçer */
+function kayitKontrol(s){let o;try{o=JSON.parse(String(s).trim())}catch(e){return{hata:'Bu bir kayıt dosyası değil (okunamadı).'}}
+  const g=o&&o.oyun==='tacgolge'&&o.kayit?o.kayit:o;
+  if(!g||typeof g!=='object'||!g.ben||typeof g.ay!=='number')return{hata:'Bu bir Taç ve Gölge kaydı değil.'};return{o,g}}
+function kayitCoz(s){const k=kayitKontrol(s);if(k.hata)return k;const {o,g}=k;
+  const eski=localStorage.getItem(KAYIT);
+  try{localStorage.setItem(KAYIT,JSON.stringify(g));const y=yukle();if(!y)throw 0;return{g:y,surum:o.surum||'?'}}
+  catch(e){try{if(eski!=null)localStorage.setItem(KAYIT,eski);else localStorage.removeItem(KAYIT)}catch(_){}return{hata:'Kayıt açılamadı: bu sürümle uyumsuz ya da bozuk.'}}}
+function kayitAc(g){G=g;kartGoc();kapat();$('giris').classList.remove('on');U.gSon=null;U.sekme='gundem';ciz();toast(`Kayıt yüklendi: ${G.ben.ad} ${G.ben.hane}, ${tarih(G.ay)}.`)}
+function kayitPencere(){const var_=!!kayitSimdi(),oyunda=!!(G&&G.ben&&!$('giris').classList.contains('on'));
+  dlg(`<h2>${ic('scroll-unfurled')} Kayıt</h2>
+   <p class="alt">Kayıt yalnız bu tarayıcıda durur. Başka bir cihazda ya da tarayıcıda devam etmek için indir, orada yükle.</p>
+   <div class="oy kayitDug">${var_?`<button class="ana" data-kindir>${ic('scroll-unfurled')} Kaydı indir</button>`:''}<label class="dugme" tabindex="0">${ic('open-book')} Kayıt dosyası yükle<input type="file" accept=".json,application/json,text/plain" data-kdosya hidden></label></div>
+   <p class="kayitDurum alt" role="status" aria-live="polite"></p>
+   <details class="kayitMetin"><summary>Dosya inmiyor ya da yüklenmiyorsa: kayıt metni</summary>
+    ${var_?`<p class="alt">Bu metni kopyala, kendine gönder; öbür cihazda aşağıdaki kutuya yapıştır.</p><textarea readonly rows="3" data-kmetin aria-label="Kayıt metni">${esc(kayitMetni())}</textarea><button class="kucuk" data-kkopya>Kopyala</button>`:''}
+    <p class="alt">Kayıt metnini buraya yapıştır:</p><textarea rows="3" data-kyapistir aria-label="Kayıt metnini yapıştır" placeholder='{"oyun":"tacgolge",…}'></textarea><button class="kucuk" data-kmetinyukle>Metinden yükle</button></details>
+   <div class="oy"><button data-kkapat>Kapat</button></div>`);
+  const D=$('dlgIc'),q=s=>D.querySelector(s),durum=t=>{q('.kayitDurum').textContent=t};
+  let bekleyen=null;const uygula=s=>{const k=kayitKontrol(s);if(k.hata){durum(k.hata);return}if(oyunda&&bekleyen!==s){bekleyen=s;q('.kayitDurum').innerHTML='Şu anki oyunun yerine bu kayıt geçer; şu anki oyunu indirmediysen kaybolur. <button class="kucuk ana" data-kevet>Yine de yükle</button>'.replace('Şu anki oyunun yerine bu kayıt',`Şu anki oyunun yerine ${esc(k.g.ben.ad)} (${tarih(k.g.ay)})`);q('[data-kevet]').onclick=()=>uygula(s);return}
+    const r=kayitCoz(s);if(r.hata){durum(r.hata);return}kayitAc(r.g)};
+  if(q('[data-kindir]'))q('[data-kindir]').onclick=()=>durum(kayitIndir()?`İndirildi: ${kayitDosyaAdi()}. İnmediyse aşağıdaki kayıt metnini kullan.`:'İndirme bu ortamda engellendi; aşağıdaki kayıt metnini kullan.');
+  const lab=q('label.dugme');if(lab)lab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();q('[data-kdosya]').click()}};
+  q('[data-kdosya]').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>2e6){durum('Dosya çok büyük; bu bir kayıt değil.');return}const fr=new FileReader();fr.onload=()=>uygula(fr.result);fr.onerror=()=>durum('Dosya okunamadı.');fr.readAsText(f)};
+  if(q('[data-kkopya]'))q('[data-kkopya]').onclick=async()=>{const t=q('[data-kmetin]');t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}durum(ok?'Kopyalandı.':'Kopyalanamadı; metni seçip elle kopyala.')};
+  q('[data-kmetinyukle]').onclick=()=>{const v=q('[data-kyapistir]').value;if(!v.trim()){durum('Önce kayıt metnini yapıştır.');return}uygula(v)};
+  q('[data-kkapat]').onclick=kapat}
+/* başlık ekranında ve Günlük sekmesinde giriş noktası */
+{const _f=baslikHTML;baslikHTML=function(k){return _f(k).replace('<small class="gSurum">','<button class="ince kayitAcBtn" data-kayit>'+ic('scroll-unfurled')+' Kaydı indir / yükle</button><small class="gSurum">')}}
+{const _f=girisGoster;girisGoster=function(...a){const r=_f(...a);const b=document.querySelector('#gIc [data-kayit]');if(b)b.onclick=kayitPencere;return r}}
+{const _f=gunlukHTML;gunlukHTML=function(){return`<div class="kart kayitKart"><h3>${ic('scroll-unfurled')} Kayıt</h3><p class="alt">Oyun her ay bu tarayıcıya kaydedilir. Başka cihazda devam etmek için indir, orada yükle.</p><button data-kayit>${ic('scroll-unfurled')} Kaydı indir / yükle</button></div>`+_f()}}
+{const _f=baglan;baglan=function(...a){const r=_f(...a);const b=document.querySelector('#pano [data-kayit]');if(b)b.onclick=kayitPencere;return r}}

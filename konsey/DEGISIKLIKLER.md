@@ -1,5 +1,16 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.7.9: Kaydı indir / yükle
+Kayıt yalnız oynanan tarayıcıda duruyordu; başka bilgisayarda ya da telefonda devam edilemiyordu.
+- **Kayıt penceresi:** Başlık ekranında ("Kaydı indir / yükle") ve Günlük sekmesinin başında açılır.
+- **Kaydı indir:** Kayıt `tac-ve-golge_<hane>_<tarih>.json` dosyası olarak iner.
+- **Kayıt dosyası yükle:** Seçilen dosya açılır ve oyun hemen kaldığı aydan sürer.
+- **Kayıt metni:** Dosya inmiyorsa kayıt metin olarak kopyalanır ve öbür cihazda yapıştırılarak yüklenir.
+- **Oyun ortasında yükleme:** Önce kaydın kime ve hangi aya ait olduğunu söyler, "Yine de yükle" onayı ister.
+- **Bozuk dosya:** Bozuk ya da başka oyuna ait dosya reddedilir; var olan kayıt bozulmaz.
+- **Eski kayıtlar:** Eski sürüm kayıtları (0.6.1 ile sınandı) aynı göçten geçer.
+- **Düzeltme:** Pencereler başlık ekranının arkasında kalabiliyordu, artık önde.
+
 ## 0.7.8: Telefon oyun testinden (39 ay) düzeltmeler
 Bir yapay zekâ oyuncu 0.7.7'yi telefonda, Olağan zorlukta, Hazinedar olarak oyunun sonuna kadar 39 ay oynadı (`docs/oyun-testleri/rapor_077_telefon.md`). Oyun "Yeni efendi" sonuyla bitti, JS hatası çıkmadı.
 - **Azilde savunma:** Sana karşı açılan azil önergesinde ikna, söz ve sır düğmeleri artık açık. Oyun "hayır" sayılır, ikna oyları hayıra çeker. Önceden düğmelerin hepsi kilitliydi.
