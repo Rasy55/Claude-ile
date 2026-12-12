@@ -1,5 +1,16 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.8.1: Hesaba kayıt
+Oyuncu: "oyun kayıt sistemi yok". Kayıt yalnız tarayıcı deposuna yazılıyordu. claude.ai oyunu yalıtılmış bir çerçevede açtığı için bu depo orada kalıcı olmayabiliyordu; sayfa kapanınca kayıt gidiyordu.
+- **Hesaba kayıt:**
+  - Oyun her ay claude.ai hesabına da kaydedilir; kayıt kişiye özeldir, yalnız sen okursun.
+  - Sayfayı kapatıp açınca ya da başka bir cihazdan girince başlıkta "Devam et" çıkar.
+  - İki kayıt varsa yeni olan seçilir.
+- **Kayıt durumu görünür:** İlk kayıtta bir bildirim çıkar. Başlık ekranında ve Günlük sekmesindeki Kayıt kartında kaydın nerede durduğu yazar.
+- **Sayfa kapanırken:** O aya kadarki hamleler de tarayıcıya yazılır.
+- **Oyun bitince** hesaptaki kayıt da silinir.
+- **Düzeltme:** Tarayıcı deposu tamamen kapalı bir ortamda oyun açılışta ses ayarını okurken çöküyordu.
+
 ## 0.8.0: Kızışan dünya
 Oyuncu yorumu: "çok tekrar ediyor, aynı kararlar hızlı geri geliyor; alttan başka krallıklar ve karakterler çıkmalı, ortalık kızışmalı." Üç yön birlikte yapıldı; olay sayısı 22'den 71'e çıktı.
 - **Tekrar sınırı:**

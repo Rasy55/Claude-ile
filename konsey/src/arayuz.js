@@ -189,7 +189,7 @@ function oySayimHTML(){const L=(G.eskiGundem||[]).filter(m=>m.sonuc);if(!L.lengt
     const [mt,rk]=r.veto?['Veto','#5a2a6a']:r.gecti?['Kabul','#2f6a3a']:['Ret','#8a2a24'];
     return`<div class="sayimSatir"><div class="sayimSol"><b>${esc(onBaslik(m))}</b><div class="pipler">${pip}</div><small class="alt">${r.ev} evet · ${r.ha} hayır · ${r.veto?ic('gavel')+' kral veto etti':r.gecti?'kabul edildi':'reddedildi'}</small>${r.veto&&r.vetoNeden?`<small class="alt oyAdlar">${esc(r.vetoNeden)}</small>`:''}${r.esit?`<small class="alt oyAdlar">${esc(r.esit)}</small>`:''}<small class="alt oyAdlar">${['evet','hayir'].map(o=>{const a=ids.filter(id=>r.oylar[id]===o).map(id=>id==='ben'?'sen':(G.kisi[id]?G.kisi[id].ad.split(' ').find(w=>!/^(Rahip|Rahibe|Ser|Leydi|Lord|Usta|Dame)$/.test(w))||G.kisi[id].ad:'')).filter(Boolean);return a.length?`${o==='evet'?'Evet':'Hayır'}: ${esc(a.join(', '))}`:''}).filter(Boolean).join(' · ')}</small></div><div class="damga" style="--g:${ids.length*110+150}ms">${muhurSvg(mt,rk)}</div></div>`}).join('')}</div>`}
 function sonaBak(){if(!G.son)return;const s=G.son;const iyi=['tac','naip','yapici','hizmet','birlik','efendi','ayrilik'].includes(s.tur);
-  try{localStorage.removeItem(KAYIT)}catch(e){}
+  kayitSil();
   const sh=sonSahne(s.tur);
   dlg(`<div class="son">${sh?`<div class="sahneKutu">${sh}</div>`:ic(iyi?'crown':'skull-crossed-bones','ic buyuk')}<h2>${esc(s.baslik)}</h2><p>${esc(s.m)}</p><p class="alt">${tarih()} · ${G.ay} ay sürdü</p><div class="puan">${f0(puan())} puan</div><div class="oy" style="justify-content:center"><button class="ana" data-yeni>Yeni oyun</button></div></div>`);
   $('dlgIc').querySelector('[data-yeni]').onclick=()=>{kapat();girisGoster()}}

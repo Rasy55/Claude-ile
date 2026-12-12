@@ -155,5 +155,10 @@ function puan(){const b=G.ben;const s={tac:1000,birlik:900,naip:800,efendi:750,y
   return Math.round(s+b.sohret*3+b.goz*2+(benMuhurdar()?150:0)+G.ay*2+b.altin/10)}
 
 /* kayıt */
-function kaydet(){try{localStorage.setItem(KAYIT,JSON.stringify(G))}catch(e){}}
-function yukle(){try{const s=localStorage.getItem(KAYIT);if(!s)return null;const g=JSON.parse(s);if(!g)return null;if(g.v===1)gocV2(g);if(g.v!==2)return null;return g}catch(e){return null}}
+/* kayıt: tarayıcı deposu (varsa) + bellek kopyası; bulut.js bunu claude.ai hesabına da yazar */
+let KAYIT_BELLEK=null;
+const yerelOku=()=>{try{return localStorage.getItem(KAYIT)}catch(e){return null}};
+const yerelYaz=s=>{try{if(s==null)localStorage.removeItem(KAYIT);else localStorage.setItem(KAYIT,s);return true}catch(e){return false}};
+function kaydet(){G.kayitT=Date.now();const s=JSON.stringify(G);KAYIT_BELLEK=s;yerelYaz(s)}
+function kayitSil(){KAYIT_BELLEK=null;yerelYaz(null)}
+function yukle(){try{const s=yerelOku()||KAYIT_BELLEK;if(!s)return null;const g=JSON.parse(s);if(!g)return null;if(g.v===1)gocV2(g);if(g.v!==2)return null;return g}catch(e){return null}}

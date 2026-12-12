@@ -2,7 +2,7 @@
    Ses: Web Audio ile anında üretilir, dosya yok, ezgiler özgün. SES.on localStorage 'tg_ses' (oyun kaydından ayrı).
    Ana kazanç .16; sık sesler (tık, kart) kısa ve alçak, nadir sesler (son, ödül) daha dolgun.
    His: oynanan kart kalkıp kaybolur; üst çubukta değişen değer parlar ve uçan bir +/− sayı bırakır. */
-const SES={on:localStorage.getItem('tg_ses')!=='0',ctx:null,m:null};
+const SES={on:(()=>{try{return localStorage.getItem('tg_ses')!=='0'}catch(e){return true}})(),ctx:null,m:null};
 function sesBaglam(){if(!SES.on)return null;try{if(!SES.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SES.ctx=new C();SES.m=SES.ctx.createGain();SES.m.gain.value=.16;SES.m.connect(SES.ctx.destination)}
   if(SES.ctx.state==='suspended'&&SES.ctx.resume)SES.ctx.resume().catch(()=>{});return SES.ctx}catch(e){return null}}
 function sfx(k){const c=sesBaglam();if(!c)return;const t0=c.currentTime+.01;
@@ -39,7 +39,7 @@ V=W):0),x=(b+=u+=y)*M.cos(A*H++),g+=x+x*E*(a*a*d%2-1),n&&++n>z&&(b+=v,C+=v,n=0),
 ||(b=C,u=G,n=n||1);return k};
 function zzfx(...a){const c=sesBaglam();if(!c)return;try{const k=zzfxG(...a),b=c.createBuffer(1,k.length,44100);b.getChannelData(0).set(k);const s=c.createBufferSource();s.buffer=b;s.connect(SES.m);s.start()}catch(e){}}
 function sesDugme(){return`<button id="sesBtn" class="kucuk ince" aria-pressed="${SES.on}" aria-label="Ses ${SES.on?'açık':'kapalı'}" title="Ses">${SES.on?'♪':'♪̸'}</button>`}
-function sesBagla(kok=document){const b=kok.querySelector('#sesBtn');if(b)b.onclick=e=>{e.stopPropagation();SES.on=!SES.on;localStorage.setItem('tg_ses',SES.on?'1':'0');b.outerHTML=sesDugme();sesBagla(kok);if(SES.on)sfx('tik')}}
+function sesBagla(kok=document){const b=kok.querySelector('#sesBtn');if(b)b.onclick=e=>{e.stopPropagation();SES.on=!SES.on;try{localStorage.setItem('tg_ses',SES.on?'1':'0')}catch(_){}b.outerHTML=sesDugme();sesBagla(kok);if(SES.on)sfx('tik')}}
 
 /* her düğmeye yumuşak tık (kartlar ve ses düğmesi kendi sesini çalar) */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||b.id==='sesBtn'||b.dataset.kart!=null||b.id==='bitir')return;sfx('tik')},true);

@@ -193,9 +193,9 @@ function kayitKontrol(s){let o;try{o=JSON.parse(String(s).trim())}catch(e){retur
   const g=o&&o.oyun==='tacgolge'&&o.kayit?o.kayit:o;
   if(!g||typeof g!=='object'||!g.ben||typeof g.ay!=='number')return{hata:'Bu bir Taç ve Gölge kaydı değil.'};return{o,g}}
 function kayitCoz(s){const k=kayitKontrol(s);if(k.hata)return k;const {o,g}=k;
-  const eski=localStorage.getItem(KAYIT);
-  try{localStorage.setItem(KAYIT,JSON.stringify(g));const y=yukle();if(!y)throw 0;return{g:y,surum:o.surum||'?'}}
-  catch(e){try{if(eski!=null)localStorage.setItem(KAYIT,eski);else localStorage.removeItem(KAYIT)}catch(_){}return{hata:'Kayıt açılamadı: bu sürümle uyumsuz ya da bozuk.'}}}
+  const eski=yerelOku()||KAYIT_BELLEK;
+  try{const js=JSON.stringify(g);KAYIT_BELLEK=js;yerelYaz(js);const y=yukle();if(!y)throw 0;return{g:y,surum:o.surum||'?'}}
+  catch(e){KAYIT_BELLEK=eski;yerelYaz(eski);return{hata:'Kayıt açılamadı: bu sürümle uyumsuz ya da bozuk.'}}}
 function kayitAc(g){G=g;kartGoc();kapat();$('giris').classList.remove('on');U.gSon=null;U.sekme='gundem';ciz();toast(`Kayıt yüklendi: ${G.ben.ad} ${G.ben.hane}, ${tarih(G.ay)}.`)}
 function kayitPencere(){const var_=!!kayitSimdi(),oyunda=!!(G&&G.ben&&!$('giris').classList.contains('on'));
   dlg(`<h2>${ic('scroll-unfurled')} Kayıt</h2>
