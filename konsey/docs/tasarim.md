@@ -235,3 +235,11 @@ Sonuç ölçümü (0.8.0):
   - Ortalama aynı kaldı; 120 oyunda fark ±5 puanlık gürültüye yakın.
 - **İlk seçenek botu:** Eski `sim.js` her olayda ilk seçeneği seçer. Bu bot yeni sürümde biraz daha çok kaybediyor (dengeli 49–59 → 58). Nedeni şu: varis sırası değişince desteğini taşımıyor, Mühürdar olduğu halde "kral yapıcı" sonunu kaçırıyor. `SECIM=temkinli` bunu düzeltir.
 - **Bilinen:** `gozDikti` bazı oyunlarda 4 kez çıkabiliyor; her seferinde başka bir kişi ve koltuk için.
+
+## 0.9: Kralın defteri (2026-12-15, kullanıcıyla)
+İstek: kral, kendisine karşı hareket edenlere karşı hamle yapsın; ülkede ve konseyde tutarlı olsun, rastgele olmasın. Seçimler: yalnız kralın kararları zarsız; kral uyarır, sonra düşürür (tutuklama oyunu bitirebilir, basamaklar önceden görünür); defter görünür.
+- **Defter (`G.defter`):** `{id:{p,n,b,s}}`. Kişiler için `ben` ya da üyenin kimliği, krallıklar için `k:<anahtar>`.
+  - `p` puan (0–100), `n` son üç neden, `b` atılan basamak, `s` son hamle ayı.
+- **Eşikler:** 20, 40, 60 ve 80. Kral ayda bir hamle yapar: eşiği en çok aşan kişiye. Eşitlikte önce oyuncu, sonra üye, sonra krallık gelir. Aynı kişiye iki ayda bir defadan sık dokunmaz.
+- **Kralda `R()` yok.** Veto kuralı `kralVetoFark`, Mühürdar koruması defter puanı 40'ın altında kaldıkça. Atama sadakat, zekâ, yatkınlık ve defter puanıyla hesaplanır.
+- **Rastgele kalanlar:** Olayların kendisi, üyelerin önergeleri, krallık yapay zekâsı ve kralın sağlığı.

@@ -374,6 +374,12 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .kayitAcBtn{margin:10px auto 0;display:flex;align-items:center;gap:6px;font-size:.92rem}
 #dlgOv{z-index:25}
 .cubuk.kotu i{background:var(--kotu)}
+.defterSatir{padding:6px 0;border-top:1px solid var(--cizgi)}
+.defterSatir.ben .lb{color:var(--altin2)}
+.defterCubuk{position:relative}
+.defterCubuk .esik{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--soluk);opacity:.5}
+.defterCubuk .esik.gecti{background:var(--kotu);opacity:.9}
+.defterSatir small b{color:var(--yazi)}
 
 </style>
 </head>
@@ -412,7 +418,7 @@ svg.arma.mini{vertical-align:middle;flex:none}
 
 <script>
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.8.1',KAYIT='tacgolge1',YIL0=412;
+const SURUM='0.9.0',KAYIT='tacgolge1',YIL0=412;
 const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Kiraz','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
@@ -800,8 +806,7 @@ function oylamalar(rapor){
     let gecti=ev>ha;
     if(ev===ha){const mh=G.koltuk.muhurdar;gecti=m.tip==='suclama'?false:oylar[mh]==='evet'} // azilde eşitlik sanığın lehine
     let veto=false,vetoNeden='';
-    if(gecti&&m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h&&R()<(m.oneren==='ben'&&G.ben.goz>75?.25:.5)){veto=true;gecti=false;vetoNeden='Kral kendi Mühürdarını korudu.'+(m.oneren==='ben'&&G.ben.goz<=75?' Kralın gözü 75\'i geçseydi şansın daha yüksekti.':'')}
-    if(gecti&&ONERGE[m.tip].kral===-1){const vs=benMuhurdar()&&G.ben.goz>70?.3:.7;if(R()<vs){veto=true;gecti=false;vetoNeden='Kral bu karara baştan karşıydı.'+(benMuhurdar()&&G.ben.goz>70?'':' Mühürdar olup kralın gözünü 70\'in üstüne çıkarırsan veto şansı %70\'ten %30\'a düşer.')}}
+    if(gecti){const k=kralVetoKarar(m,ev,ha);if(k.veto){veto=true;gecti=false;vetoNeden=k.neden}} // 0.9: kral zar atmaz, kural kral.js'de
     const esit=ev===ha&&!veto?(m.tip==='suclama'?'Eşitlik: azilde eşitlik sanığın lehinedir.':`Eşitlik: Mühürdar ${oylar[G.koltuk.muhurdar]==='evet'?'evet':'hayır'} dediği için ${gecti?'geçti':'düştü'}.`):'';
     m.sonuc={gecti,ev,ha,veto,vetoNeden,esit,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
     const ad=onBaslik(m);
@@ -845,7 +850,7 @@ function azlet(h,oneren){
 function atama(k){
   const b=G.ben;const adaylar=Object.values(G.kisi).filter(p=>p.sag&&!p.koltuk&&(k!=='basrahip'||p.din)&&!(p.azilAy!=null&&G.ay-p.azilAy<12));
   let en=null,ep=-1e9;
-  for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)||p.yatkin===k?15:0)+(p.guc?Math.min(15,p.guc*.15):0)+R()*20;if(s>ep){ep=s;en=p.id}}
+  for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)||p.yatkin===k?15:0)+(p.guc?Math.min(15,p.guc*.15):0)-defterP(p.id)*.4+p.zeka*.01;if(s>ep){ep=s;en=p.id}}
   // oyuncu Mühürdarlığa doğal aday; başka koltuğa ancak aday olduysa
   if(k==='muhurdar'||G.bayrak.aday===k){const s=b.goz*.75+b.sohret*.3+G.kral.iliski*.25+(G.bayrak.aday===k?10:0)-(G.ay<12?30:0)-(k==='muhurdar'&&b.gecmis.length===0&&G.ay<24?10:0);
     if(s>ep||!en){const eski=b.koltuk;G.koltuk[eski]=null;G.koltuk[k]='ben';b.koltuk=k;b.gecmis.push(k);gunluk(`Kral seni ${KOLTUK[k].ad} olarak atadı!`);G.bayrak.terfi=k;kiskanclik();atama(eski);return}}
@@ -1886,7 +1891,7 @@ function onergeHTML(m){if(m.tip==='suclama'&&m.h==='ben')m.oyum='hayir';const sa
   const mr=m.oneren==='ben'?G.ben.renk:m.oneren==='kral'?'#7a1f2b':(HANELER[(G.kisi[m.oneren]||{}).hane]||{}).r||'#7a1f2b';
   const karsi=m.tip==='suclama'&&m.h==='ben';
   return`<div class="kart onerge ${m.oneren==='ben'?'benim':''}${karsi?' sanaKarsi':''}">${karsi?'<div class="karsiSerit">⚠ Sana karşı: bu önerge geçerse koltuğunu kaybedersin</div>':''}<span class="onMuhur" style="--r:${mr}" aria-hidden="true"></span><h3>${ic(m.tip==='suclama'?'scales':m.tip.startsWith('savas')||m.tip==='asker'||m.tip==='strateji'?'crossed-swords':'scroll-unfurled')} ${esc(onBaslik(m))}</h3>
-    <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?` · <span class="etiket" title="Geçse bile kral veto edebilir">kral veto edebilir: %${benMuhurdar()&&G.ben.goz>70?30:70}</span>`:''}${m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h?` · <span class="etiket" title="Kral Mühürdarını korumak için veto edebilir">kral Mühürdarını koruyabilir: %${m.oneren==='ben'&&G.ben.goz>75?25:50}${m.oneren==='ben'&&G.ben.goz<=75?' (kralın gözü 75+ ise %25)':''}</span>`:''}</div>
+    <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?(f=>` · <span class="etiket" title="Kral bu karara karşı. Geçse bile, evet ile hayır arasındaki fark bu kadar ya da azsa veto eder.">${f<0?'kral veto etmez':`fark ${f} ya da azsa kral veto eder`}</span>`)(kralVetoFark(m)):''}${m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h?` · <span class="etiket" title="Kral Mühürdarını korumak için veto edebilir">kral Mühürdarını koruyabilir: %${m.oneren==='ben'&&G.ben.goz>75?25:50}${m.oneren==='ben'&&G.ben.goz<=75?' (kralın gözü 75+ ise %25)':''}</span>`:''}</div>
     <div>${esc(onDetay(m))}</div>
     ${karsi?'<div class="alt ipucuSatir">Kendini savun: evet diyecekleri ikna et, söz ver ya da bir sırla sustur.</div>':`<div class="alt ipucuSatir">${m.oyum?'Oyunu verdin. Kararsızları ikna et, söz ver ya da bir sırla çevir.':'İkna etmek ya da söz vermek için önce aşağıdan oyunu ver.'}</div>`}<div class="uyeler">${satirlar}</div>
     <div class="oy"><b>Senin oyun:</b>${m.tip==='suclama'&&m.h==='ben'?' <span class="alt">Kendi azlinde hayır oyu verirsin.</span>':['evet','hayir','cekimser'].map(o=>`<button class="kucuk ${(m.oyum||'cekimser')===o?'sec':''}" data-oy="${m.id}|${o}">${{evet:'Evet',hayir:'Hayır',cekimser:'Çekimser'}[o]}</button>`).join('')}
@@ -2582,12 +2587,12 @@ OLAY.push(
     return{b:'Yorgun bir üye',i:'hourglass',kim:p.id,m:`${p.ad} ${p.yas} yaşında ve yorgun. Kral ${KOLTUK[k].ad} koltuğunu bırakmasını önerdi; ${p.ad} senin ne düşündüğünü soruyor.`,s:[
       {t:'Çekilmesini öğütle',d:'Koltuğa kralın seçtiği biri geçer.',f:()=>{cek();iliski(p.id,-5);atama(k);const n=G.koltuk[k];return`${p.ad} çekildi; ${KOLTUK[k].ad} artık ${n==='ben'?'sensin':n?G.kisi[n].ad:'boş'}.`}},
       {t:'Kalmasını destekle',d:'İlişki +12, kralın gözü −3.',f:()=>{iliski(p.id,12);ekle('goz',-3);return`${p.ad} bir yıl daha kalacak.`}},
-      ...(y?[{t:`Yerine ${ek(y.ad,'i')} öner (3 nüfuz)`,d:`${y.tip}. Koltuğa geçer ve himayende olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{ekle('nufuz',-3);cek();const n=yukselenEkle(y,'ben');n.yatkin=k;G.koltuk[k]=n.id;n.koltuk=k;n.iliski=kis(n.iliski+20,-100,100);iliski(p.id,8);gunluk(`${n.ad} ${KOLTUK[k].ad} oldu.`);return`${n.ad} ${KOLTUK[k].ad} koltuğuna oturdu; ilk selamı sana verdi.`}}]:[])]}}},
+      ...(y?[{t:`Yerine ${ek(y.ad,'i')} öner (3 nüfuz)`,d:`${y.tip}. Koltuğa geçer ve himayende olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{const n=yukselenEkle(y,'ben')||(G.kisi[y.id]&&G.kisi[y.id].sag&&!G.kisi[y.id].koltuk?G.kisi[y.id]:null);if(!n){iliski(p.id,8);return`${y.ad} bu arada başka bir kapıya bağlanmış; ${p.ad} koltuğunda kaldı.`}ekle('nufuz',-3);cek();n.hami='ben';n.yatkin=k;G.koltuk[k]=n.id;n.koltuk=k;n.iliski=kis(n.iliski+20,-100,100);iliski(p.id,8);gunluk(`${n.ad} ${KOLTUK[k].ad} oldu.`);return`${n.ad} ${KOLTUK[k].ad} koltuğuna oturdu; ilk selamı sana verdi.`}}]:[])]}}},
 
   {id:'yegen',w:()=>G.ay>6&&yukselenAday().length&&konseyKisileri().length&&son('yegen',9)?.8:0,run:()=>{const p=rkisi(),y=pick(yukselenAday());
     return{b:'Bir himaye ricası',i:'scroll-quill',kim:p.id,m:`${p.ad}, ${ek(y.ad,'i')} saraya getirmek istiyor: ${y.tip}. Kralın onayı için senin de imzan gerekiyor.`,s:[
       {t:'İmzala',d:`${p.ad} ile ilişki +10. Yeni gelen onun adamı olur.`,f:()=>{iliski(p.id,10);yukselenEkle(y,p.id);return`${y.ad} ${ek(p.ad,'in')} himayesinde saraya girdi.`}},
-      {t:'Kendi himayene almak şartıyla imzala (3 nüfuz)',d:`${p.ad} ile ilişki +3; yeni gelen senin adamın olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{ekle('nufuz',-3);iliski(p.id,3);const n=yukselenEkle(y,'ben');n.iliski=kis(n.iliski+15,-100,100);return`${y.ad} saraya senin adınla girdi.`}},
+      {t:'Kendi himayene almak şartıyla imzala (3 nüfuz)',d:`${p.ad} ile ilişki +3; yeni gelen senin adamın olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{ekle('nufuz',-3);iliski(p.id,3);const n=yukselenEkle(y,'ben');if(!n)return`${y.ad} bu arada saraya kendi yolundan girmiş.`;n.iliski=kis(n.iliski+15,-100,100);return`${y.ad} saraya senin adınla girdi.`}},
       {t:'İmzalama',d:`${p.ad} ile ilişki −10.`,f:()=>{iliski(p.id,-10);return`${p.ad} kâğıdı buruşturdu.`}}]}}},
 
   {id:'yukselenSir',w:()=>yukselenler().some(p=>p.sirAday.length)&&son('yukselenSir',8)?.9:0,run:()=>{const p=pick(yukselenler().filter(p=>p.sirAday.length));
@@ -2634,6 +2639,134 @@ OLAY.push(
       {t:'Arabulucu ol (5 nüfuz)',d:'%60: liman kalır ve tanınır, Saltmere küçük bir pay alır. Değilse düşer.',ok:()=>G.ben.nufuz>=5,f:()=>{ekle('nufuz',-5);if(R()<.6){G.liman.tanindi=1;krI8('saltmere',-3);ekle('sohret',5);return'Senin masanda bir antlaşma imzalandı. Adın iki limanda da anılıyor.'}G.liman.durum=2;G.liman.pay=0;gunluk('Gullhaven Saltmere\'ye geri döndü.');return'Görüşmeler çöktü; Gullhaven düştü.'}}]}}}
 );
 
+/* =============== 0.9: Kralın defteri — kurala bağlı kral =============== */
+/* Kral zar atmaz. Kendisine karşı yapılanları kişi kişi deftere yazar; her ay defterdeki en tehlikeli kişiye karşı
+   bir basamak ilerler: uyarı (20) → ceza (40) → azil (60) → tutuklama (80). Puan her ay biraz azalır.
+   Veto, Mühürdar koruması, atama ve kralın ülke gündemi de aynı defterden ve diyarın durumundan hesaplanır;
+   aynı durumda kral hep aynı şeyi yapar. Oyuncu defteri Yüce Taç sekmesinde görür. */
+const DEFTER_ESIK=[20,40,60,80];
+const DEFTER_ADIM={
+  kisi:['Uyarı','Ceza ve gözetim','Azil önergesi','Tutuklama'],
+  krallik:['Azar mektubu','Rehine isteği','Sınıra garnizon','Savaş önergesi']};
+const defter=()=>(G.defter=G.defter||{});
+const defterKayit=id=>defter()[id]||(defter()[id]={p:0,n:[],b:0,s:-99});
+const defterP=id=>(G.defter&&G.defter[id]?G.defter[id].p:0);
+const defterKrallik=id=>id.startsWith('k:');
+function defterAd(id){if(id==='ben')return`${G.ben.ad} (sen)`;if(defterKrallik(id)){const kr=G.komsu[id.slice(2)];return kr?kr.k:id}return G.kisi[id]?G.kisi[id].ad:id}
+function defterEkle(id,v,neden){if(!G||G.son||!v)return;if(id!=='ben'&&!defterKrallik(id)&&!(G.kisi[id]&&G.kisi[id].sag))return;
+  const d=defterKayit(id);d.p=kis(d.p+v,0,100);if(neden&&v>0){d.n=[`${tarih()}: ${neden}`,...d.n.filter(x=>!x.endsWith(neden))].slice(0,3)}}
+
+/* ---- konsey oylarından deftere ---- */
+function defterOy(m){const r=m.sonuc;if(!r||!r.oylar)return;const K=m.oneren==='kral'?1:(ONERGE[m.tip]||{}).kral||0;if(!K)return;const ad=onBaslik(m);
+  for(const [id,o] of Object.entries(r.oylar)){if(m.tip==='suclama'&&m.h===id)continue;if(o!=='evet'&&o!=='hayir')continue;
+    if(K===-1&&o==='evet')defterEkle(id,7,`kralın istemediği "${ad}" kararına evet dedi`);
+    else if(K===1&&o==='hayir')defterEkle(id,5,`${m.oneren==='kral'?'kralın kendi önergesine':`kralın istediği "${ad}" kararına`} hayır dedi`);
+    else defterEkle(id,-2)}
+  if(K===-1&&m.oneren!=='kral')defterEkle(m.oneren,8,`kralın istemediği "${ad}" kararını önerdi`)}
+{const _f=oylamalar;oylamalar=function(rapor){const L=[...G.gundem];const r=_f(rapor);for(const m of L)defterOy(m);return r}}
+
+/* ---- aylık: kendiliğinden birikenler ve azalma ---- */
+function defterAyi(){const b=G.ben;
+  if(G.hizmet){const kr=G.komsu[G.hizmet.k];if(G.hizmet.tur==='acik')defterEkle('ben',3,`açıkça ${kr?kr.k:'bir kral'} hizmetinde`);else if(b.suphe>=50)defterEkle('ben',(b.suphe-40)/10,'yazışmaları şüpheli; şüphe '+Math.round(b.suphe))}
+  else if(b.suphe>=60)defterEkle('ben',(b.suphe-50)/10,'hakkında fısıltılar çok; şüphe '+Math.round(b.suphe));
+  for(const p of Object.values(G.kisi)){if(!p.sag||!p.koltuk)continue;
+    if(p.hizip==='varrow')defterEkle(p.id,1,'Varrow kanının yanında');
+    if(p.sadakat<35)defterEkle(p.id,.5,'kralın gözünde sadakati zayıf')}
+  for(const k of bagliler()){const kr=G.komsu[k];if(kr.tamam)continue;
+    if(kr.ilerleme>=60)defterEkle('k:'+k,kr.ilerleme>=80?4:2,`${HIRS[kr.hirs].ad.toLocaleLowerCase('tr')} hırsı %${Math.round(kr.ilerleme)}`);
+    if(kr.iliski<-40)defterEkle('k:'+k,1.5,`Taç'a bağlılığı düşük (${tacaBaglilik(kr)})`)}
+  for(const [id,d] of Object.entries(defter())){
+    if(defterKrallik(id)&&!bagliMi(id.slice(2))){delete G.defter[id];continue}
+    if(!defterKrallik(id)&&id!=='ben'&&!(G.kisi[id]&&G.kisi[id].sag)){delete G.defter[id];continue}
+    const az=id==='ben'?1+Math.max(0,(b.goz-60)/10):1;d.p=kis(d.p-az,0,100);
+    // puan bir alt eşiğin 10 altına inerse kral bir basamak geri çekilir
+    while(d.b>0&&d.p<DEFTER_ESIK[d.b-1]-10)d.b--}}
+
+/* sıradaki adım: oyuncuya da gösterilir */
+function defterSiradaki(id){const d=defterKayit(id);if(d.b>=4)return null;const tur=defterKrallik(id)?'krallik':'kisi';
+  let ad=DEFTER_ADIM[tur][d.b];if(tur==='krallik'&&d.b===1&&rehineMi(G.komsu[id.slice(2)]))ad='Rehineye sıkı gözetim';
+  return{ad,esik:DEFTER_ESIK[d.b]}}
+
+/* ---- kralın hamlesi: ayda bir, defterde eşiği en çok aşan; eşitlikte önce oyuncu, sonra konsey, sonra krallık ---- */
+function kralHamlesi(rapor){if(G.son)return;
+  const aday=Object.entries(defter()).filter(([id,d])=>d.b<4&&d.p>=DEFTER_ESIK[d.b]&&G.ay-d.s>=2)
+    .map(([id,d])=>({id,d,fark:d.p-DEFTER_ESIK[d.b],sira:id==='ben'?0:defterKrallik(id)?2:1}))
+    .sort((a,c)=>c.fark-a.fark||a.sira-c.sira||a.id.localeCompare(c.id));
+  if(!aday.length)return;const {id,d}=aday[0];d.b++;d.s=G.ay;const s=kralUygula(id,d.b);
+  if(s){const t='👑 '+s;rapor.push(t);gunluk(t)}}
+function kralUygula(id,adim){const kral=G.kral.ad;
+  if(id==='ben'){const b=G.ben;
+    if(adim===1){G.bayrak.kralUyari=1;return`${kral} seni huzuruna çağırdı. Defterinde adın var.`}
+    if(adim===2){G.bayrak.odenekKes=G.ay+6;ekle('suphe',8);ekle('goz',-5);return`${kral} koltuk ödeneğini altı ay kesti ve adamlarını peşine taktı (şüphe +8, kralın gözü −5).`}
+    if(adim===3){if(!b.koltuk||G.gundem.some(m=>m.tip==='suclama'&&m.h==='ben'))return`${kral} seni konseyden attırmak istiyor; azil önergesi gündemde.`;
+      G.gundem.push(onergeYap('suclama','kral',{h:'ben',kanit:b.suphe>=60?'ihanet':null}));return`${kral} senin azlin için konseye önerge getirdi. Oylamada kendini savun.`}
+    if(adim===4){G.bayrak.kralTutuklama=1;return`${kral} tutuklanman için ferman yazdırdı.`}}
+  if(defterKrallik(id)){const k=id.slice(2),kr=G.komsu[k];if(!kr)return null;
+    if(adim===1){ilerle(k,-4);kr.iliski=kis(kr.iliski-5,-100,100);return`${kral}, ${ek(kr.huk.ad,'a')} sert bir azar mektubu yolladı (${kr.k} hırsı −4).`}
+    if(adim===2){if(!rehineMi(kr)){kr.rehine=G.ay+24;ilerle(k,-10);kr.iliski=kis(kr.iliski-8,-100,100);return`${kral}, ${kr.k} sarayından bir rehine istedi; hükümdarın çocuğu Highmarch'a geldi (${kr.k} hırsı −10).`}
+      ilerle(k,-6);return`${kral}, ${kr.k} rehinesinin gözetimini sıklaştırdı (${kr.k} hırsı −6).`}
+    if(adim===3){G.diyar.hazine-=120;G.diyar.ordu+=4;ilerle(k,-12);return`${kral} ${kr.k} sınırına garnizon gönderdi (hazine −120, ${kr.k} hırsı −12).`}
+    if(adim===4){if(ONERGE.savas_ilan.uygun({tip:'savas_ilan',k})&&!G.gundem.some(m=>m.tip==='savas_ilan')){G.gundem.push(onergeYap('savas_ilan','kral',{k}));return`${kral}, ${ek(kr.k,'a')} savaş açılması için konseye önerge getirdi.`}
+      ilerle(k,-15);kr.iliski=kis(kr.iliski-10,-100,100);return`${kral} ${kr.k} ile ticareti kesti (hırs −15).`}}
+  const p=G.kisi[id];if(!p||!p.sag)return null;
+  if(adim===1){p.sadakat=Math.min(100,p.sadakat+5);return`${kral}, ${ek(p.ad,'i')} huzuruna çağırıp uyardı.`}
+  if(adim===2){p.sadakat=Math.min(100,p.sadakat+5);if(p.sirAday.length&&!p.kralSir){p.kralSir=p.sirAday[0];return`${kral}, ${ek(p.ad,'in')} peşine adam taktı ve bir sırrını öğrendi.`}return`${kral}, ${ek(p.ad,'in')} peşine adam taktı.`}
+  if(adim===3){if(p.koltuk&&!G.gundem.some(m=>m.tip==='suclama'&&m.h===p.id)){G.gundem.push(onergeYap('suclama','kral',{h:p.id,kanit:p.kralSir||null}));return`${kral}, ${ek(p.ad,'in')} azli için konseye önerge getirdi.`}
+    p.guc=0;p.azilAy=G.ay;return`${kral}, ${ek(p.ad,'i')} saraydan uzaklaştırdı; bir yıl koltuk alamaz.`}
+  if(adim===4){const k=p.koltuk;if(k){p.koltuk=null;G.koltuk[k]=null}p.guc=0;p.azilAy=G.ay+12;p.zindan=G.ay;defterKayit(p.id).p=30;defterKayit(p.id).b=1;
+    const s=`${kral}, ${ek(p.ad,'i')} tutuklattı${k?`; ${KOLTUK[k].ad} koltuğu boşaldı`:''}.`;gunluk(s);if(k)atama(k);return s}
+  return null}
+
+/* ---- kralın ülke gündemi: ayda en çok bir karar, önceliği belli ---- */
+function kralGundem(rapor){if(G.son||G.gundem.some(m=>m.oneren==='kral'))return;const d=G.diyar;
+  const onerge=(tip,ek)=>{if(!ONERGE[tip]||!ONERGE[tip].uygun({tip,...(ek||{})}))return false;G.gundem.push(onergeYap(tip,'kral',ek||{}));return true};
+  if(d.huzur<35&&d.hazine>=300){d.hazine-=150;d.huzur=kis(d.huzur+8,0,100);const s=`👑 ${G.kral.ad} kraliyet ambarlarını halka açtırdı (hazine −150, huzur +8).`;rapor.push(s);gunluk(s);return}
+  if(d.inanc<35&&onerge('kilise'))return;
+  if(d.borc>=700&&d.hazine>=1000&&onerge('borc_ode'))return;
+  if(G.savaslar.length&&d.ordu<80&&onerge('asker'))return}
+
+/* ---- veto ve Mühürdar koruması: kurala bağlı ---- */
+function kralVetoSkor(m){return 50+defterP(m.oneren)*.5-(benMuhurdar()&&G.ben.goz>70?35:0)}
+/* fark (evet − hayır) en çok kaç olursa kral veto eder; −1: hiç etmez */
+function kralVetoFark(m){const s=kralVetoSkor(m);return s<40?-1:1+Math.floor((s-40)/10)}
+function kralVetoKarar(m,ev,ha){
+  if(m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h){
+    if(defterP(m.h)>=40)return{veto:false};
+    if(m.oneren==='ben'&&G.ben.goz>75)return{veto:false};
+    return{veto:true,neden:`Kral kendi Mühürdarını korudu: defterinde adı temiz (${Math.round(defterP(m.h))}/40).${m.oneren==='ben'?' Kralın gözü 75\'i geçerse Mühürdarı sana bırakır.':''}`}}
+  if(ONERGE[m.tip].kral===-1){const f=kralVetoFark(m);if(f>=0&&ev-ha<=f)return{veto:true,neden:`Kral bu karara karşıydı ve fark ${ev-ha} oyda kaldı (fark ${f} ya da azsa veto eder).${benMuhurdar()&&G.ben.goz>70?'':' Mühürdar olup kralın gözünü 70\'in üstüne çıkarırsan veto etmesi zorlaşır.'}`};
+    return{veto:false}}
+  return{veto:false}}
+
+/* ---- ödenek kesintisi ---- */
+{const _f=aySonu;aySonu=function(...a){const odenek=G.ben.koltuk?(benMuhurdar()?20:12):0;const r=_f(...a);if(!r||G.son)return r;
+  if((G.bayrak.odenekKes||0)>=G.ay&&odenek)G.ben.altin=Math.max(0,G.ben.altin-odenek);
+  defterAyi();kralHamlesi(r);kralGundem(r);return r}}
+
+/* ---- oyuncuya karşı zorunlu pencereler ---- */
+OLAY.push(
+  {id:'kralUyari',zorunlu:1,w:()=>!!(G.bayrak&&G.bayrak.kralUyari),run:()=>{G.bayrak.kralUyari=0;const d=defterKayit('ben');
+    return{b:'Kralın huzurunda',i:'throne-king',kim:null,m:`${G.kral.ad} seni yalnız kabul etti. Önünde açık bir defter var; adının yanına yazılanları tek tek okudu: ${d.n.map(x=>x.replace(/^[^:]+: /,'')).join('; ')||'bir sürü şey'}. "Bir daha olursa," dedi, "ödeneğini keserim."`,s:[
+      {t:'Bağlılık yemini et (2 nüfuz)',d:'Defterdeki puanın −12.',ok:()=>G.ben.nufuz>=2,f:()=>{ekle('nufuz',-2);d.p=kis(d.p-12,0,100);return'Diz çöktün ve yeminini tazeledin. Kral defteri kapattı, ama kalemi elinde.'}},
+      {t:'Kendini savun',d:G.ben.sohret>=45?'Şöhretin 45 ve üstü: kral seni dinler, puanın −8.':'Şöhretin 45\'in altında: kral dinlemez, puanın +3 ve kralın gözü −3.',f:()=>{if(G.ben.sohret>=45){d.p=kis(d.p-8,0,100);return'Kral sözlerini tarttı ve başını salladı.'}d.p=kis(d.p+3,0,100);ekle('goz',-3);return'Kral sözünü kesti. "Seni dinleyenler halk değil, ben olmalıyım."'}},
+      {t:'Sessiz kal',d:'Kralın gözü −3.',f:()=>{ekle('goz',-3);return'Sessizliğin bir itiraf gibi durdu.'}}]}}},
+  {id:'kralTutuklama',zorunlu:1,w:()=>!!(G.bayrak&&G.bayrak.kralTutuklama),run:()=>{G.bayrak.kralTutuklama=0;const d=defterKayit('ben');
+    return{b:'Muhafızlar kapında',i:'castle',m:`Gece yarısı kapın çalındı. Kralın muhafız komutanı elinde mühürlü bir fermanla bekliyor: "${G.kral.ad} adına, ${G.ben.ad} ${G.ben.hane} tutuklanacak."`,s:[
+      {t:'Kefalet öde ve diz çök (300 altın, 5 nüfuz)',d:'Tutuklanmazsın; defterdeki puanın 45\'e iner. Kralın gözü −10.',ok:()=>G.ben.altin>=300&&G.ben.nufuz>=5,f:()=>{ekle('altin',-300);ekle('nufuz',-5);ekle('goz',-10);d.p=45;d.b=2;return'Kesen ve gururun boşaldı, ama özgürsün. Kral bir daha affetmeyecek.'}},
+      {t:'Gece kaç',d:'Oyun biter: hanenle birlikte sürgüne gidersin.',f:()=>{G.son={tur:'surgun',baslik:'Kaçak',m:`${G.kral.ad} tutuklama fermanını imzaladığında sen çoktan yoldaydın. Hanen de seninle sürgüne çıktı; Highmarch'ta adın artık hain diye anılıyor.`};return'Arka kapıdan, atınla, karanlığa.'}},
+      {t:'Teslim ol',d:'Oyun biter: kralın zindanına girersin.',f:()=>{G.son={tur:'zindan',baslik:'Kralın zindanı',m:`${G.kral.ad} defterindeki her satırı mahkemede okuttu. ${G.ben.ad} ${G.ben.hane}, kuzey kulesinin zindanında, kralın affını ya da ölümünü bekliyor.`};return'Kılıcını muhafıza uzattın.'}}]}}}
+);
+{const _f=sonSahne;sonSahne=function(tur){return _f(tur==='zindan'?'surgun':tur)}}
+
+/* ---- Yüce Taç sekmesinde defter ---- */
+function defterHTML(){const L=Object.entries(defter()).filter(([id,d])=>d.p>=5||id==='ben').sort((a,c)=>c[1].p-a[1].p).slice(0,8);
+  const satir=([id,d])=>{const sir=defterSiradaki(id);const kim=id==='ben'?portreKucuk('ben',12):defterKrallik(id)?ic(G.komsu[id.slice(2)].i):portreKucuk(G.kisi[id],12);
+    return`<div class="defterSatir${id==='ben'?' ben':''}"><div class="satir"><span class="lb">${kim} ${esc(defterAd(id))}</span><b>${Math.round(d.p)}</b></div>
+      <div class="defterCubuk">${cubuk(d.p,100,d.p>=60?'kotu':'')}${DEFTER_ESIK.map(e=>`<i class="esik${d.p>=e?' gecti':''}" style="left:${e}%"></i>`).join('')}</div>
+      <small class="alt">${d.n[0]?esc(d.n[0].replace(/^[^:]+: /,'')):'Henüz bir şey yazılmadı.'}${sir?` · Sıradaki: <b>${sir.ad}</b> (${sir.esik})`:' · Son basamak'}</small></div>`};
+  return`<div class="kart defter"><h3>${ic('open-book')} Kralın defteri</h3><p class="alt">${esc(G.kral.ad)} kendisine karşı yapılanları buraya yazar. Her ay defterdeki en tehlikeli kişiye karşı bir basamak ilerler: uyarı (20), ceza (40), azil (60), tutuklama (80). Kralın istediğine oy vermek ve kralın gözünü yüksek tutmak puanını düşürür.</p>${L.map(satir).join('')}</div>`}
+{const _f=diyarHTML;diyarHTML=function(...a){const o=_f(...a);const j=o.indexOf('</p></div>');const i=j<0?0:j+10;return o.slice(0,i)+defterHTML()+o.slice(i)}}
+
 /* =============== 0.6: tempo =============== */
 /* Oyunun zamanı üç biçimde akabilir (oyun başında seçilir, G.tempo):
    - ay:     klasik aylık tur. Ay iki evrelidir: gündüz konsey (oy, ikna, önerge, görüşme), gece gölgeler
@@ -2671,7 +2804,7 @@ function geceyeGec(sessiz){if(!G||G.son||G.gece)return;G.gece=1;G.ben.ep+=1;
   return`<div class="kart geceNot"><h3>${ic('moon')} Oylar mühürlendi</h3><p class="alt">Gece oldu; oylar ay sonunda sayılacak. Bu saatten sonra kimse ikna edilemez.</p></div>`+o}}
 
 /* ---- dönem sonu: tempoya göre bir ya da birkaç ay ---- */
-const ONEMLI_RE=/öldü|ayaklan|isyan|savaş|tahta|tahtı|kopt|bağımsız|Draskar|yemin|terfi|atadı|sürgün|azled|idam|veliaht|bir şey istiyor|isteğini yerine getirmedin|bağını kopardı|Highmarch|düştü|zafer|yenil/i;
+const ONEMLI_RE=/👑|öldü|ayaklan|isyan|savaş|tahta|tahtı|kopt|bağımsız|Draskar|yemin|terfi|atadı|sürgün|azled|idam|veliaht|bir şey istiyor|isteğini yerine getirmedin|bağını kopardı|Highmarch|düştü|zafer|yenil/i;
 const onemliMi=s=>!/^[✔✘] /.test(s)&&(ONEMLI_RE.test(s)||(typeof HIKAYE_ONEMLI!=='undefined'&&HIKAYE_ONEMLI.test(s)));
 function donemSonu(o={}){const T=tempo(),parca=[];let olaylar=[],eskiG=null;
   const max=T==='mevsim'?3:o.hizli?6:1;

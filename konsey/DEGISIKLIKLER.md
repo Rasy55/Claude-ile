@@ -1,5 +1,40 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.9.0: Kralın defteri
+Oyuncu: "kral da kendine karşı hareket edenlere karşı hamle yapabilmeli, ülkede ve konseyde hamle yapsın, ama tutarlı olsun, rastgelelik olmasın." Seçimler: yalnız kral kurala bağlı; kral önce uyarır, sonra düşürür; defter görünür.
+- **Kralın defteri:**
+  - Kral, kendisine karşı yapılanları kişi kişi yazar: senin, konsey üyelerinin ve bağlı krallıkların.
+  - Puan şunlardan gelir:
+    - kralın istemediği bir karara evet demek (+7) ya da onu önermek (+8);
+    - kralın istediği bir karara hayır demek (+5);
+    - bir krallığın hizmetinde olmak ya da yüksek şüphe;
+    - Varrow yanlılığı;
+    - krallıkların büyüyen hırsı ve düşen bağlılığı.
+  - Kralın yanında oy vermek puanı 2 düşürür. Puan her ay da 1 azalır; kralın gözü 60'ın üstündeyse daha hızlı.
+  - Yüce Taç sekmesinde, gerilim kartının altında: herkesin puanı, son nedeni ve kralın sıradaki hamlesi.
+- **Basamaklar:**
+  - Kral her ay, defterde eşiği en çok aşan kişiye karşı bir basamak ilerler. Kimseye iki ayda bir defadan sık dokunmaz. Puan düşünce geri çekilir.
+  - Kişilere karşı:
+    - Uyarı (20): seni huzuruna çağırır; yemin edebilir, kendini savunabilir ya da susabilirsin.
+    - Ceza ve gözetim (40): ödenek altı ay kesilir; şüphe +8, kralın gözü −5.
+    - Azil önergesi (60): kral seni ya da üyeyi azletmek için konseye önerge getirir.
+    - Tutuklama (80): ya kefalet ödersin, ya kaçarsın, ya da teslim olup zindana girersin. Kaçmak ve teslim olmak oyunu bitirir.
+  - Krallıklara karşı: azar mektubu, rehine isteği, sınıra garnizon, savaş önergesi.
+- **Ülke gündemi:** Kral sırasıyla şunlara bakar:
+  - huzur 35'in altındaysa ambarları açar;
+  - inanç düşükse kilise bağışını önerir;
+  - hazine doluysa borç ödemeyi önerir;
+  - savaşta ordu azsa asker toplamayı önerir.
+- **Veto artık zarla değil:**
+  - Kral karşı olduğu bir karar geçerse, evet ile hayır arasındaki fark küçükse veto eder.
+  - Fark eşiği, önerenin defterdeki puanına ve senin Mühürdar olup olmadığına bağlıdır. Önergenin üstünde "fark N ya da azsa kral veto eder" yazar.
+  - Kral Mühürdarını, defterinde adı 40'ın altında kaldıkça korur.
+- **Atama:** Kral koltuklara zar atmadan atar. Sadakat, zekâ ve yatkınlık sayılır; defterdeki puan eksi yazar.
+- **Ölçüm:**
+  - 30 oyun × 60 ay: kral oyun başına ortalama 7 hamle yaptı; 3.5'i konsey üyelerine, 3.5'i krallıklara.
+  - Aynı durumdan iki kez çalıştırıldığında hamlesi aynı.
+  - Kötü son oranı (yapay oyuncu, 120 oyun): sadık %43 → %44, hırslı %58 → %52. Fark gürültü sınırında.
+
 ## 0.8.1: Hesaba kayıt
 Oyuncu: "oyun kayıt sistemi yok". Kayıt yalnız tarayıcı deposuna yazılıyordu. claude.ai oyunu yalıtılmış bir çerçevede açtığı için bu depo orada kalıcı olmayabiliyordu; sayfa kapanınca kayıt gidiyordu.
 - **Hesaba kayıt:**

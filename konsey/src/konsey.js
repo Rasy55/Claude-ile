@@ -123,8 +123,7 @@ function oylamalar(rapor){
     let gecti=ev>ha;
     if(ev===ha){const mh=G.koltuk.muhurdar;gecti=m.tip==='suclama'?false:oylar[mh]==='evet'} // azilde eşitlik sanığın lehine
     let veto=false,vetoNeden='';
-    if(gecti&&m.tip==='suclama'&&m.h!=='ben'&&G.koltuk.muhurdar===m.h&&R()<(m.oneren==='ben'&&G.ben.goz>75?.25:.5)){veto=true;gecti=false;vetoNeden='Kral kendi Mühürdarını korudu.'+(m.oneren==='ben'&&G.ben.goz<=75?' Kralın gözü 75\'i geçseydi şansın daha yüksekti.':'')}
-    if(gecti&&ONERGE[m.tip].kral===-1){const vs=benMuhurdar()&&G.ben.goz>70?.3:.7;if(R()<vs){veto=true;gecti=false;vetoNeden='Kral bu karara baştan karşıydı.'+(benMuhurdar()&&G.ben.goz>70?'':' Mühürdar olup kralın gözünü 70\'in üstüne çıkarırsan veto şansı %70\'ten %30\'a düşer.')}}
+    if(gecti){const k=kralVetoKarar(m,ev,ha);if(k.veto){veto=true;gecti=false;vetoNeden=k.neden}} // 0.9: kral zar atmaz, kural kral.js'de
     const esit=ev===ha&&!veto?(m.tip==='suclama'?'Eşitlik: azilde eşitlik sanığın lehinedir.':`Eşitlik: Mühürdar ${oylar[G.koltuk.muhurdar]==='evet'?'evet':'hayır'} dediği için ${gecti?'geçti':'düştü'}.`):'';
     m.sonuc={gecti,ev,ha,veto,vetoNeden,esit,oylar};if(!gecti){G.bayrak.red=G.bayrak.red||{};G.bayrak.red[m.tip+'|'+(m.k||m.h||'')]=G.ay}
     const ad=onBaslik(m);
@@ -168,7 +167,7 @@ function azlet(h,oneren){
 function atama(k){
   const b=G.ben;const adaylar=Object.values(G.kisi).filter(p=>p.sag&&!p.koltuk&&(k!=='basrahip'||p.din)&&!(p.azilAy!=null&&G.ay-p.azilAy<12));
   let en=null,ep=-1e9;
-  for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)||p.yatkin===k?15:0)+(p.guc?Math.min(15,p.guc*.15):0)+R()*20;if(s>ep){ep=s;en=p.id}}
+  for(const p of adaylar){const s=p.sadakat*.4+p.zeka*.3+(YATKIN[k].includes(p.id)||p.yatkin===k?15:0)+(p.guc?Math.min(15,p.guc*.15):0)-defterP(p.id)*.4+p.zeka*.01;if(s>ep){ep=s;en=p.id}}
   // oyuncu Mühürdarlığa doğal aday; başka koltuğa ancak aday olduysa
   if(k==='muhurdar'||G.bayrak.aday===k){const s=b.goz*.75+b.sohret*.3+G.kral.iliski*.25+(G.bayrak.aday===k?10:0)-(G.ay<12?30:0)-(k==='muhurdar'&&b.gecmis.length===0&&G.ay<24?10:0);
     if(s>ep||!en){const eski=b.koltuk;G.koltuk[eski]=null;G.koltuk[k]='ben';b.koltuk=k;b.gecmis.push(k);gunluk(`Kral seni ${KOLTUK[k].ad} olarak atadı!`);G.bayrak.terfi=k;kiskanclik();atama(eski);return}}

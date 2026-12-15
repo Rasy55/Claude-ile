@@ -255,12 +255,12 @@ OLAY.push(
     return{b:'Yorgun bir üye',i:'hourglass',kim:p.id,m:`${p.ad} ${p.yas} yaşında ve yorgun. Kral ${KOLTUK[k].ad} koltuğunu bırakmasını önerdi; ${p.ad} senin ne düşündüğünü soruyor.`,s:[
       {t:'Çekilmesini öğütle',d:'Koltuğa kralın seçtiği biri geçer.',f:()=>{cek();iliski(p.id,-5);atama(k);const n=G.koltuk[k];return`${p.ad} çekildi; ${KOLTUK[k].ad} artık ${n==='ben'?'sensin':n?G.kisi[n].ad:'boş'}.`}},
       {t:'Kalmasını destekle',d:'İlişki +12, kralın gözü −3.',f:()=>{iliski(p.id,12);ekle('goz',-3);return`${p.ad} bir yıl daha kalacak.`}},
-      ...(y?[{t:`Yerine ${ek(y.ad,'i')} öner (3 nüfuz)`,d:`${y.tip}. Koltuğa geçer ve himayende olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{ekle('nufuz',-3);cek();const n=yukselenEkle(y,'ben');n.yatkin=k;G.koltuk[k]=n.id;n.koltuk=k;n.iliski=kis(n.iliski+20,-100,100);iliski(p.id,8);gunluk(`${n.ad} ${KOLTUK[k].ad} oldu.`);return`${n.ad} ${KOLTUK[k].ad} koltuğuna oturdu; ilk selamı sana verdi.`}}]:[])]}}},
+      ...(y?[{t:`Yerine ${ek(y.ad,'i')} öner (3 nüfuz)`,d:`${y.tip}. Koltuğa geçer ve himayende olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{const n=yukselenEkle(y,'ben')||(G.kisi[y.id]&&G.kisi[y.id].sag&&!G.kisi[y.id].koltuk?G.kisi[y.id]:null);if(!n){iliski(p.id,8);return`${y.ad} bu arada başka bir kapıya bağlanmış; ${p.ad} koltuğunda kaldı.`}ekle('nufuz',-3);cek();n.hami='ben';n.yatkin=k;G.koltuk[k]=n.id;n.koltuk=k;n.iliski=kis(n.iliski+20,-100,100);iliski(p.id,8);gunluk(`${n.ad} ${KOLTUK[k].ad} oldu.`);return`${n.ad} ${KOLTUK[k].ad} koltuğuna oturdu; ilk selamı sana verdi.`}}]:[])]}}},
 
   {id:'yegen',w:()=>G.ay>6&&yukselenAday().length&&konseyKisileri().length&&son('yegen',9)?.8:0,run:()=>{const p=rkisi(),y=pick(yukselenAday());
     return{b:'Bir himaye ricası',i:'scroll-quill',kim:p.id,m:`${p.ad}, ${ek(y.ad,'i')} saraya getirmek istiyor: ${y.tip}. Kralın onayı için senin de imzan gerekiyor.`,s:[
       {t:'İmzala',d:`${p.ad} ile ilişki +10. Yeni gelen onun adamı olur.`,f:()=>{iliski(p.id,10);yukselenEkle(y,p.id);return`${y.ad} ${ek(p.ad,'in')} himayesinde saraya girdi.`}},
-      {t:'Kendi himayene almak şartıyla imzala (3 nüfuz)',d:`${p.ad} ile ilişki +3; yeni gelen senin adamın olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{ekle('nufuz',-3);iliski(p.id,3);const n=yukselenEkle(y,'ben');n.iliski=kis(n.iliski+15,-100,100);return`${y.ad} saraya senin adınla girdi.`}},
+      {t:'Kendi himayene almak şartıyla imzala (3 nüfuz)',d:`${p.ad} ile ilişki +3; yeni gelen senin adamın olur.`,ok:()=>G.ben.nufuz>=3,f:()=>{ekle('nufuz',-3);iliski(p.id,3);const n=yukselenEkle(y,'ben');if(!n)return`${y.ad} bu arada saraya kendi yolundan girmiş.`;n.iliski=kis(n.iliski+15,-100,100);return`${y.ad} saraya senin adınla girdi.`}},
       {t:'İmzalama',d:`${p.ad} ile ilişki −10.`,f:()=>{iliski(p.id,-10);return`${p.ad} kâğıdı buruşturdu.`}}]}}},
 
   {id:'yukselenSir',w:()=>yukselenler().some(p=>p.sirAday.length)&&son('yukselenSir',8)?.9:0,run:()=>{const p=pick(yukselenler().filter(p=>p.sirAday.length));
