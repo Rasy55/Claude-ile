@@ -43,7 +43,7 @@ function onergeHTML(m){if(m.tip==='suclama'&&m.h==='ben')m.oyum='hayir';const sa
       `<button class="kucuk" data-ikna="${m.id}|${id}" ${m.oyum&&G.ben.nufuz>=2?'':'disabled'} title="2 nüfuz harcar">İkna %${Math.round(iknaSans(id)*100)} <span class="bedel" aria-label="2 nüfuz">2${ic('public-speaker')}</span></button>`+
       (G.ben.sirlar.some(s=>s.kim===id)?`<button class="kucuk" data-sir="${m.id}|${id}" ${m.oyum?'':'disabled'}>${ic('key')} Sır</button>`:'')+
       sozBtn;
-    return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}<small>${koltukAd(id)} · ilişki ${Math.round(p.iliski)}${G.ben.koltuk==='gozcu'?` · eğilim ${Math.round(e)}`:''}</small></div><div class="lobi"><span class="egilim ${ea}">${ea==='evet'?'✓ ':ea==='hayır'?'✗ ':'? '}${ea}</span>${lob}</div></div>`}).join('');
+    return`<div class="uye">${portreKucuk(p)}<div class="ad">${esc(p.ad)}<small>${koltukAd(id)} · ilişki ${Math.round(p.iliski)}${typeof blokEtiket==='function'?blokEtiket(id,m):''}${G.ben.koltuk==='gozcu'?` · eğilim ${Math.round(e)}`:''}</small></div><div class="lobi"><span class="egilim ${ea}">${ea==='evet'?'✓ ':ea==='hayır'?'✗ ':'? '}${ea}</span>${lob}</div></div>`}).join('');
   const kimOn=m.oneren==='ben'?'Senin önergen':m.oneren==='kral'?`${G.kral.ad} önerdi`:`${esc(kimAd(m.oneren))} önerdi`;
   const mr=m.oneren==='ben'?G.ben.renk:m.oneren==='kral'?'#7a1f2b':(HANELER[(G.kisi[m.oneren]||{}).hane]||{}).r||'#7a1f2b';
   const karsi=m.tip==='suclama'&&m.h==='ben';

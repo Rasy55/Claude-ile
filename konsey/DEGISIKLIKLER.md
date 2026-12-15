@@ -1,5 +1,26 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.9.3: Rakip bloklar
+Oyuncu: "olur yap" (öneri: üyeler de kendi bloklarını kursun, sen onları bozmaya uğraş).
+- **Blok kurma (kurala bağlı, zar yok):**
+  - Hırsı 60+ olan, koltuktaki bir üye blok kurar. Ortakları, koltuktaki bloksuz ve senin ekibinde olmayan üyelerden seçilir. Sıra: aynı görüş, yakın görüş (Taht–Barış, Savaş–Varrow), aynı hane ya da aynı krallığa bağlılık.
+  - Blok en çok 3 kişi; konseyde en çok 2 blok olur.
+  - 6. aydan sonra, en az 4 ayda bir yeni blok kurulur; en hırslı lider önce kurar.
+- **Blok ne yapar:** Üyeleri birbirinin önergesine evet, birbirinin azline hayır der; diğer önergelerde liderin yanında oy verir. İkna, söz ya da sırla çevrilen üye buna uymaz.
+- **Bloğu kırmak:**
+  - Bir üyeyi koparmak 3 nüfuz ister; o üyeyle ilişkin bloğa bağından (25, lideriyle aynı görüşteyse 35) yüksek olmalı. Koparılan üye 12 ay bloğa girmez; lider sana kırılır.
+  - Liderin bir sırrı elindeyse bloğu dağıtabilirsin: sır elinden çıkar, lider 18 ay blok kuramaz.
+  - Lider koltuğunu kaybeder ya da ölürse blok dağılır.
+- **Görünürlük:**
+  - Gündem sekmesinde "Konseydeki bloklar" kartı; sıradaki olası lider de yazar.
+  - Lobi listesinde "⚑ … bloğu" etiketi.
+  - Blok kurulunca önemli haber olarak gelir.
+  - Blok üyesi senin ekibine davet edilemez.
+- **Ölçüm (60 oyun):**
+  - Konseyde ortalama 1,4–1,6 blok; oyun başına yaklaşık 6 blok kuruluyor, 4'ü dağılıyor.
+  - Oyuncunun önergelerinin geçme oranı ekiple %53 → %47, ekipsiz %47 → %43.
+  - Benzetimde kötü son: temkinli %10, rastgele %23. Hata yok.
+
 ## 0.9.2: Yeminli ekip
 Oyuncu: "konsey içinde lobi kurarak ekibimizle beraber hareket etme şansı da olmalı." Seçimler: yeminli ekip; kurallı ayrılık.
 - **Ekibin (Gündem sekmesinin altında):**

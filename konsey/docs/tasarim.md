@@ -271,3 +271,14 @@ Oyuncu: "kral ölene kadar doğru işler yaptım, bir anda sürgün edildim, tat
 - **Bilinen eksik:**
   - İlişki 30 eşiği geç geliyor (ortalama 49. ay); aktif lobi yapan oyuncuda daha erken olması beklenir, insanla denenmedi.
   - Üyeler kendi aralarında ekip kurmuyor; ileride rakip ekipler eklenebilir.
+
+## 0.9.3: Rakip bloklar (2026-12-15, kullanıcıyla)
+- **Veri:**
+  - `G.bloklar=[{lider,uyeler,ay}]`.
+  - `p.blokYasak`: bu aya kadar bloğa giremez.
+  - `G.bayrak.blokAy`: son blok kuruluşu.
+- **Kuruluş:** `blokKurAyi` her ay bir kez bakar; liderler hırsa, ortaklar `ortakPuan`a (aynı görüş 3, yakın 2, hane ya da krallık 1) göre sıralanır, eşitlikte id.
+- **Oy:** `egilim` sarmalayıcısı (ekip sarmalayıcısının dışında). Blok üyesi ile ekip üyesi aynı kişi olamaz.
+- **Bilinen eksik:**
+  - Bloklar kendi önergelerini daha sık getirmiyor; yalnız oyları birleşik.
+  - Kral bloklara ayrıca tepki vermiyor; yalnız defter işliyor.
