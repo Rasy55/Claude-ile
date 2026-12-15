@@ -282,3 +282,9 @@ Oyuncu: "kral ölene kadar doğru işler yaptım, bir anda sürgün edildim, tat
 - **Bilinen eksik:**
   - Bloklar kendi önergelerini daha sık getirmiyor; yalnız oyları birleşik.
   - Kral bloklara ayrıca tepki vermiyor; yalnız defter işliyor.
+
+## 0.9.4: Oy kapısı (2026-12-15, kullanıcıyla)
+- **Çekimser:** Artık açık bir seçim (`m.cekimser=true`, `m.oyum=null`). Oy verilmemiş önerge: `m.oyum==null&&!m.cekimser` (oyuncunun kendi önergesi ve kendi azli hariç).
+- **Kapı:** `geceyeGec` ve `ayiBitir` sarmalayıcıları kapıyı tutar.
+- **Sakin aylar:** `donemSonu` hızlı geçişte `oyIlgili` önergede durur.
+- **Ara aylar:** Mevsim temposunun ara aylarında oyuncunun sesi hâlâ yok; bilinen eksik sürüyor.

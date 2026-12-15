@@ -1,5 +1,22 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.9.4: Oy vermeden ay geçmez; çekimserliğin bedeli
+Oyuncu: "çekimser kalmanın da bir maliyeti olsun; oy vermediğim zaman tur atlamasın, uyarı gönderip oyumu kullandıktan sonra tur atlayabileyim."
+- **Oy kapısı:**
+  - Gündemde oy vermediğin önerge varken gece başlamaz, ay ya da mevsim bitmez, sakin aylar geçilmez, akan zaman geceye geçmez.
+  - "Oyunu vermedin" penceresi açılır ve önergeleri, çekimserliğin bedeliyle birlikte listeler.
+  - "Oylamaya git" seni Gündem'e götürür ve ilk önergeyi parlatır. Akan zamanda saat durur.
+  - "Hepsinde çekimser kal" bedelini ödeyerek devam ettirir.
+- **Çekimser artık bir oy:**
+  - Bedeli kurala bağlı: her çekimser şöhret −1.
+  - Kralın önergesinde kralın gözü −3.
+  - Bir üyenin önergesinde onunla ilişki −3, ekibindense −5.
+  - Önerge kartında "Çekimserliğin bedeli: …" yazar; ay sonu raporunda "Çekimser kaldın: …" satırı çıkar.
+- **Sakin ayları geç:**
+  - Başlamadan önce o ayın oylarını ister.
+  - Yolda seni ilgilendiren bir önerge çıkarsa durur: kralın önergesi, bir azil ya da ekibinin önergesi. Oyunu sen verirsin.
+- **Test:** Yeni `tools/tests/oy.js`. Duman, kayıt ve tempo testleri yeni kurala göre önce oy veriyor.
+
 ## 0.9.3: Rakip bloklar
 Oyuncu: "olur yap" (öneri: üyeler de kendi bloklarını kursun, sen onları bozmaya uğraş).
 - **Blok kurma (kurala bağlı, zar yok):**

@@ -9,7 +9,7 @@ for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.json')).sort()){
   const btn=await p.$('[data-devam]');if(btn)await btn.click();await p.waitForTimeout(200);
   for(const s of ['eylem','gundem','krallik','diyar','kisiler'])if(await p.$(`[data-s="${s}"]`)){await p.click(`[data-s="${s}"]`);await p.waitForTimeout(80)}
   const ay0=await p.evaluate(()=>G.ay);const kart=await p.evaluate(()=>!!(G.deste&&G.deste.el.length));
-  for(let tur=0;tur<3;tur++){await p.click('#bitir');await p.waitForTimeout(250);for(let k=0;k<10;k++){const t=await p.$('#dlgIc [data-t], #dlgIc .secenek:not([disabled])');if(!t)break;await t.click();await p.waitForTimeout(80)}
+  for(let tur=0;tur<3;tur++){await p.click('#bitir');await p.waitForTimeout(250);for(let k=0;k<10;k++){const t=await p.$('#dlgIc [data-t], #dlgIc [data-cek], #dlgIc .secenek:not([disabled])');if(!t)break;await t.click();await p.waitForTimeout(80)}
     if(await p.evaluate(()=>!!G.son))break}
   const ay1=await p.evaluate(()=>G.ay);const ok=!!btn&&kart&&ay1>ay0&&!errs.length;if(!ok)kotu++;errsAll.push(...errs.map(e=>f+': '+e));
   console.log(f.padEnd(12),ok?'tamam':'HATA','devam',!!btn,'deste',kart,'ay',ay0,'→',ay1);await p.close()}

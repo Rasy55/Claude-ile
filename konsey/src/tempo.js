@@ -43,7 +43,7 @@ function donemSonu(o={}){const T=tempo(),parca=[];let olaylar=[],eskiG=null;
     const r=aySonu();if(i===0)eskiG=G.eskiGundem;parca.push({ay:G.ay,r});if(G.son)break;
     if(T==='mevsim'){if(i<max-1){for(const x of OLAY)if(x.zorunlu&&x.w()&&!olaylar.some(y=>y.id===x.id)){G.bayrak['o_'+x.id]=G.ay;olaylar.push({...x.run(),id:x.id})}continue}
       for(const y of olaySec())if(!olaylar.some(z=>z.id===y.id))olaylar.push(y);break}
-    if(o.hizli&&i<max-1&&!r.some(onemliMi)&&!G.bayrak.terfi&&!OLAY.some(x=>x.zorunlu&&x.w()))continue; // sakin ay: isteğe bağlı olaylar atlanır
+    if(o.hizli&&i<max-1&&!r.some(onemliMi)&&!G.bayrak.terfi&&!(typeof oyIlgili==='function'&&G.gundem.some(oyIlgili))&&!OLAY.some(x=>x.zorunlu&&x.w()))continue; // sakin ay: isteğe bağlı olaylar atlanır
     olaylar=olaySec();break}
   if(eskiG)G.eskiGundem=eskiG;
   if(!G.son)G.ben.ep=epTaban();
@@ -70,7 +70,7 @@ function bitirTikla(){if(!G||G.son)return;const T=tempo();
   if(T==='akan'&&U.akis)U.akis.t=0;
   ayiBitir({akan:T==='akan'})}
 async function hizliGec(){if(!G||G.son||tempo()!=='ay')return;
-  if(G.ben.ep>0&&!(await onay('Sakin ayları geç',`Bir olay, önemli bir haber ya da yeni bir istek çıkana dek (en çok 6 ay) aylar kendiliğinden geçer. Bu aylarda oy kullanmazsın, eylem puanların harcanmaz. ${G.ben.ep} eylem puanın duruyor.`)))return;
+  if(G.ben.ep>0&&!(await onay('Sakin ayları geç',`Bir olay, önemli bir haber ya da yeni bir istek çıkana dek (en çok 6 ay) aylar kendiliğinden geçer. Bu aylarda oy kullanmazsın, eylem puanların harcanmaz. Kralın önergesi, bir azil ya da ekibinin önergesi çıkarsa durur: oyunu sen verirsin. ${G.ben.ep} eylem puanın duruyor.`)))return;
   ayiBitir({hizli:1})}
 {const _f=ustCiz;ustCiz=function(){_f();const b=G.ben,T=tempo(),gece=!!G.gece;
   const etiket=T==='akan'?'Ayı bitir':!gece?'Geceye geç':T==='mevsim'?'Mevsimi bitir':'Ayı bitir';

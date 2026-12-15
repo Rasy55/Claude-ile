@@ -22,6 +22,7 @@ Tasarım notu: [docs/tasarim.md](docs/tasarim.md).
 | `src/liyakat.js` | 0.9.1: koltuğa özel önergeler, kralın sicili ve yıllık terfi; azilde kralın koruması, delil uyarısı, biten oyunun özeti |
 | `src/ekip.js` | 0.9.2: yeminli ekip — en çok iki üye seninle oy verir; kurala bağlı davet ve ayrılık, ortak sicil |
 | `src/blok.js` | 0.9.3: rakip bloklar — hırslı üyeler yakın görüşlülerle blok kurar, birlikte oy verir; koparma ve sırla dağıtma |
+| `src/oy.js` | 0.9.4: oy kapısı (oy vermeden gece/ay/hızlı geçiş/akan zaman ilerlemez) ve çekimserliğin bedeli |
 | `src/tempo.js` | 0.6: tempo seçimi (aylık, akan zaman, mevsim), gündüz/gece evreleri, sakin ayları geçme, ay sonu manşetleri |
 | `src/kart.js` | 0.7: deste, el, kart etkileri ve birleşimleri, ödül kartı, gece gölge kartı, eski kayıt göçü |
 | `src/his.js` | 0.7.1: Web Audio ile üretilen sesler, ses düğmesi, kart ve üst çubuk canlandırmaları |

@@ -27,7 +27,7 @@ await p.click('#masa .koltuk[data-kisi="kral"]');await p.waitForTimeout(80);awai
 let olay=0;
 for(let ay=0;ay<8;ay++){await p.click('#bitir');await p.waitForTimeout(80);
   for(let k=0;k<12;k++){const ac=await p.evaluate(()=>document.getElementById('dlgOv').classList.contains('on'));if(!ac)break;
-    const sec=await p.$('#dlgIc .secenek:not([disabled])');if(sec){olay++;if(olay===1)await shot('7-olay');await sec.click()}else{if(ay===0&&k===0)await shot('8-rapor');const t=await p.$('#dlgIc [data-t]');if(!t)break;await t.click()}await p.waitForTimeout(60)}}
+    const sec=await p.$('#dlgIc .secenek:not([disabled])');if(sec){olay++;if(olay===1)await shot('7-olay');await sec.click()}else{if(ay===0&&k===0)await shot('8-rapor');const t=await p.$('#dlgIc [data-t], #dlgIc [data-cek]');if(!t)break;await t.click()}await p.waitForTimeout(60)}}
 await p.click('[data-s="gundem"]');await shot('9-sonra');
 const g=await p.evaluate(()=>({ay:__K.G.ay,log:__K.G.log.length,son:__K.G.son}));
 // kayıt ve devam

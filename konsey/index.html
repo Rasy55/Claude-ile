@@ -390,6 +390,10 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .ekipSatir{padding:6px 0;border-top:1px solid var(--cizgi)}
 .ekipAday{padding:4px 0;gap:8px;flex-wrap:wrap}
 .ekipDavet summary{cursor:pointer;color:var(--soluk);min-height:32px;display:flex;align-items:center}
+/* 0.9.4 oy */
+.cekimserNot{margin:6px 0 0;font-size:.84rem}
+.kart.oyBekle{box-shadow:0 0 0 2px var(--altin),0 0 18px #d9b25c66;transition:box-shadow .3s}
+@media (prefers-reduced-motion:reduce){.kart.oyBekle{transition:none}}
 
 </style>
 </head>
@@ -428,7 +432,7 @@ svg.arma.mini{vertical-align:middle;flex:none}
 
 <script>
 /* =============== Taç ve Gölge: sabit veriler =============== */
-const SURUM='0.9.3',KAYIT='tacgolge1',YIL0=412;
+const SURUM='0.9.4',KAYIT='tacgolge1',YIL0=412;
 const AYLAR=['Karakış','Zemheri','Cemre','Nisan','Mayıs','Kiraz','Temmuz','Harman','Eylül','Bağbozumu','Kasım','Aralık'];
 const MEVSIM=m=>['Kış','Kış','İlkbahar','İlkbahar','İlkbahar','Yaz','Yaz','Yaz','Güz','Güz','Güz','Kış'][m%12];
 
@@ -1904,7 +1908,7 @@ function onergeHTML(m){if(m.tip==='suclama'&&m.h==='ben')m.oyum='hayir';const sa
     <div class="oneren">${m.oneren==='kral'?portreKucuk('kral',11):m.oneren==='ben'?portreKucuk('ben',11):portreKucuk(G.kisi[m.oneren],11)} ${kimOn}${ONERGE[m.tip].kral===-1?(f=>` · <span class="etiket" title="Kral bu karara karşı. Geçse bile, evet ile hayır arasındaki fark bu kadar ya da azsa veto eder.">${f<0?'kral veto etmez':`fark ${f} ya da azsa kral veto eder`}</span>`)(kralVetoFark(m)):''}${korumaEtiket(m)}</div>
     <div>${esc(onDetay(m))}</div>
     ${karsi?'<div class="alt ipucuSatir">Kendini savun: evet diyecekleri ikna et, söz ver ya da bir sırla sustur.</div>':`<div class="alt ipucuSatir">${m.oyum?'Oyunu verdin. Kararsızları ikna et, söz ver ya da bir sırla çevir.':'İkna etmek ya da söz vermek için önce aşağıdan oyunu ver.'}</div>`}<div class="uyeler">${satirlar}</div>
-    <div class="oy"><b>Senin oyun:</b>${m.tip==='suclama'&&m.h==='ben'?' <span class="alt">Kendi azlinde hayır oyu verirsin.</span>':['evet','hayir','cekimser'].map(o=>`<button class="kucuk ${(m.oyum||'cekimser')===o?'sec':''}" data-oy="${m.id}|${o}">${{evet:'Evet',hayir:'Hayır',cekimser:'Çekimser'}[o]}</button>`).join('')}
+    <div class="oy"><b>Senin oyun:</b>${m.tip==='suclama'&&m.h==='ben'?' <span class="alt">Kendi azlinde hayır oyu verirsin.</span>':['evet','hayir','cekimser'].map(o=>`<button class="kucuk ${(m.oyum||(m.cekimser?'cekimser':''))===o?'sec':''}" data-oy="${m.id}|${o}">${{evet:'Evet',hayir:'Hayır',cekimser:'Çekimser'}[o]}</button>`).join('')}${typeof cekimserNot==='function'?cekimserNot(m):''}
     <span class="alt">${(()=>{const t={evet:0,hayır:0,kararsız:0},y={e:0,h:0};for(const id of uyeler()){let a;if(id==='ben')a=m.tip==='suclama'&&m.h==='ben'?'hayır':m.oyum==='evet'?'evet':m.oyum==='hayir'?'hayır':null;else if(m.tip==='suclama'&&m.h===id)a='hayır';else{const e=egilim(id,m);a=egilimAd(e);if(a==='kararsız')y[e>0?'e':'h']++}if(a)t[a]++}const E=t.evet+y.e,H=t.hayır+y.h;return`Tahmin (senin oyun dahil): ${t.evet} evet · ${t.kararsız} kararsız${t.kararsız?` (${y.e} evete, ${y.h} hayıra yakın)`:''} · ${t.hayır} hayır. Bugün oylansa: ${E>H?'geçer':E<H?'düşer':m.tip==='suclama'?'eşitlik, sanık kurtulur':'eşitlik, Mühürdar belirler'}${ONERGE[m.tip].kral===-1&&E>H?' (kral veto edebilir)':''}.`})()}</span></div></div>`}
 
 /* ---- eylemler ---- */
@@ -1969,7 +1973,7 @@ function gunlukHTML(){return`<div class="kart"><h3>${ic('open-book')} Günlük</
 /* ---- bağlama ---- */
 const mbul=id=>G.gundem.find(m=>m.id===id);
 function baglan(){const P=$('pano');
-  P.querySelectorAll('[data-oy]').forEach(b=>b.onclick=()=>{const [id,o]=b.dataset.oy.split('|');const m=mbul(id);m.oyum=o==='cekimser'?null:o;panoCiz()});
+  P.querySelectorAll('[data-oy]').forEach(b=>b.onclick=()=>{const [id,o]=b.dataset.oy.split('|');const m=mbul(id);m.oyum=o==='cekimser'?null:o;m.cekimser=o==='cekimser';panoCiz()});
   P.querySelectorAll('[data-ikna]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.ikna.split('|');const m=mbul(id),once=egilimAd(egilim(k,m));const r=ikna(m,k);const sonra=egilimAd(egilim(k,m));const benY=m.oyum==='hayir'?-1:1,yanda=egilim(k,m)*benY>0;toast(r?(yanda?`${G.kisi[k].ad} ikna oldu: oyu sana döndü.`:`${G.kisi[k].ad} yumuşadı ama hâlâ karşı tarafa yakın (${sonra}). Bir söz ya da sır onu çevirebilir.`):`${G.kisi[k].ad} ikna olmadı; ısrarın canını sıktı (ilişki −3)${sonra!==once?`, artık ${sonra}`:`, hâlâ ${sonra}`}.`);ciz()});
   P.querySelectorAll('[data-sir]').forEach(b=>b.onclick=async()=>{const [id,k]=b.dataset.sir.split('|');const ok=await onay('Sırrı kullan',`${G.kisi[k].ad} bu oylamada senin gibi oy verecek; ama sır elinden çıkar, ilişki −25 ve kin doğar.`);if(ok){sirKullan(mbul(id),k);toast(`${G.kisi[k].ad} baskı altında.`);ciz()}});
   P.querySelectorAll('[data-soz]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.soz.split('|');sozVer(mbul(id),k);toast(`${G.kisi[k].ad} sözünü aldı; 3–6 ay içinde 80 altın isteyecek.`);panoCiz()});
@@ -3048,6 +3052,45 @@ function blokHTML(){if(!G.ben.koltuk)return'';const B=bloklar();
     if(await onay('Sırrıyla dağıt',`${l.ad} hakkındaki sırrı ortaklarına sızdırırsın. Blok dağılır; sır elinden çıkar; ${l.ad} sana kin duyar (ilişki −25) ve 18 ay blok kuramaz.`)){const t=blokSirla(b);if(t)toast(t)}panoCiz()});
   return r}}
 
+/* =============== 0.9.4: Oy vermeden ay geçmez; çekimserliğin bedeli =============== */
+/* Gündemde oy vermediğin önerge varken gece başlamaz, ay bitmez, sakin aylar geçilmez, akan zaman durur.
+   Uyarı penceresi oylamaya götürür ya da bedelini göstererek hepsinde çekimser kalmanı sağlar.
+   Çekimser kalmak bir oydur ama bedeli vardır (kurala bağlı):
+   her çekimser şöhret −1; kralın önergesinde kralın gözü −3; bir üyenin önergesinde onunla ilişki −3 (ekibindense −5). */
+const oyGerek=m=>m.oneren!=='ben'&&!(m.tip==='suclama'&&m.h==='ben');
+const oyBekleyen=()=>(G&&G.gundem?G.gundem.filter(m=>oyGerek(m)&&m.oyum==null&&!m.cekimser):[]);
+/* sakin ayları geçerken seni ilgilendiren yeni önerge çıkarsa durulur */
+const oyIlgili=m=>oyGerek(m)&&(m.oneren==='kral'||m.tip==='suclama'||(typeof ekipte==='function'&&ekipte(m.oneren)));
+function cekimserBedelMetni(m){const L=['şöhret −1'];
+  if(m.oneren==='kral')L.push('kralın gözü −3');
+  else if(G.kisi[m.oneren])L.push(`${G.kisi[m.oneren].ad} ile ilişki ${typeof ekipte==='function'&&ekipte(m.oneren)?'−5 (ekibinde)':'−3'}`);
+  return L.join(', ')}
+function cekimserUygula(m,rapor){ekle('sohret',-1);
+  if(m.oneren==='kral')ekle('goz',-3);else if(G.kisi[m.oneren])iliski(m.oneren,typeof ekipte==='function'&&ekipte(m.oneren)?-5:-3);
+  rapor.push(`Çekimser kaldın: ${onBaslik(m)} (${cekimserBedelMetni(m)}).`)}
+{const _f=oylamalar;oylamalar=function(rapor){const L=G.gundem.filter(m=>m.cekimser&&m.oyum==null&&oyGerek(m));const r=_f(rapor);for(const m of L)cekimserUygula(m,rapor||[]);return r}}
+function cekimserNot(m){if(!oyGerek(m))return'';
+  if(m.oyum)return'';
+  return`<p class="alt cekimserNot">${m.cekimser?'Çekimsersin':'Oyunu vermeden ay geçmez'}. Çekimserliğin bedeli: ${esc(cekimserBedelMetni(m))}.</p>`}
+
+/* uyarı penceresi: 'git' ya da 'cekimser' döner */
+function oyUyar(){const L=oyBekleyen();if(!L.length)return Promise.resolve('tamam');
+  return new Promise(res=>{dlg(`<h2>${ic('scroll-unfurled')} Oyunu vermedin</h2><p>Gündemde oy vermediğin ${L.length} önerge var. Ay ancak oyunu kullandıktan sonra geçer.</p>
+    <ul class="rapor">${L.map(m=>`<li><b>${esc(onBaslik(m))}</b> <span class="alt">· ${esc(m.oneren==='kral'?G.kral.ad:kimAd(m.oneren))} · çekimser: ${esc(cekimserBedelMetni(m))}</span></li>`).join('')}</ul>
+    <div class="oy"><button class="ana" data-git>Oylamaya git</button><button data-cek>Hepsinde çekimser kal</button></div>`);
+    $('dlgIc').querySelector('[data-git]').onclick=()=>{kapat();oylamayaGit(L[0]);res('git')};
+    $('dlgIc').querySelector('[data-cek]').onclick=()=>{kapat();for(const m of L){m.cekimser=true;m.oyum=null}res('cekimser')}})}
+function oylamayaGit(m){U.sekme='gundem';ciz();setTimeout(()=>{const b=document.querySelector(`#pano [data-oy^="${m.id}|"]`);const k=b&&b.closest('.kart');if(k){k.scrollIntoView({block:'center',behavior:'smooth'});k.classList.add('oyBekle');setTimeout(()=>k.classList.remove('oyBekle'),2400)}},60)}
+
+let _oyUyariAcik=false;
+async function oyKapisi(){if(_oyUyariAcik)return false;if(!oyBekleyen().length)return true;
+  _oyUyariAcik=true;try{const k=await oyUyar();if(k==='cekimser'){ciz();return true}
+    if(tempo()==='akan'&&U.akis){U.akis.dur=true;ustCiz();toast('Zaman durdu: oyunu ver, sonra ▶ ile devam et.')}return false}finally{_oyUyariAcik=false}}
+{const _f=geceyeGec;geceyeGec=function(sessiz){if(!G||G.son||G.gece)return _f(sessiz);
+  if(oyBekleyen().length){oyKapisi().then(ok=>{if(ok)_f(sessiz)});return}
+  return _f(sessiz)}}
+{const _f=ayiBitir;ayiBitir=async function(...a){if(G&&!G.son&&oyBekleyen().length&&!(await oyKapisi()))return;return _f(...a)}}
+
 /* =============== 0.6: tempo =============== */
 /* Oyunun zamanı üç biçimde akabilir (oyun başında seçilir, G.tempo):
    - ay:     klasik aylık tur. Ay iki evrelidir: gündüz konsey (oy, ikna, önerge, görüşme), gece gölgeler
@@ -3093,7 +3136,7 @@ function donemSonu(o={}){const T=tempo(),parca=[];let olaylar=[],eskiG=null;
     const r=aySonu();if(i===0)eskiG=G.eskiGundem;parca.push({ay:G.ay,r});if(G.son)break;
     if(T==='mevsim'){if(i<max-1){for(const x of OLAY)if(x.zorunlu&&x.w()&&!olaylar.some(y=>y.id===x.id)){G.bayrak['o_'+x.id]=G.ay;olaylar.push({...x.run(),id:x.id})}continue}
       for(const y of olaySec())if(!olaylar.some(z=>z.id===y.id))olaylar.push(y);break}
-    if(o.hizli&&i<max-1&&!r.some(onemliMi)&&!G.bayrak.terfi&&!OLAY.some(x=>x.zorunlu&&x.w()))continue; // sakin ay: isteğe bağlı olaylar atlanır
+    if(o.hizli&&i<max-1&&!r.some(onemliMi)&&!G.bayrak.terfi&&!(typeof oyIlgili==='function'&&G.gundem.some(oyIlgili))&&!OLAY.some(x=>x.zorunlu&&x.w()))continue; // sakin ay: isteğe bağlı olaylar atlanır
     olaylar=olaySec();break}
   if(eskiG)G.eskiGundem=eskiG;
   if(!G.son)G.ben.ep=epTaban();
@@ -3120,7 +3163,7 @@ function bitirTikla(){if(!G||G.son)return;const T=tempo();
   if(T==='akan'&&U.akis)U.akis.t=0;
   ayiBitir({akan:T==='akan'})}
 async function hizliGec(){if(!G||G.son||tempo()!=='ay')return;
-  if(G.ben.ep>0&&!(await onay('Sakin ayları geç',`Bir olay, önemli bir haber ya da yeni bir istek çıkana dek (en çok 6 ay) aylar kendiliğinden geçer. Bu aylarda oy kullanmazsın, eylem puanların harcanmaz. ${G.ben.ep} eylem puanın duruyor.`)))return;
+  if(G.ben.ep>0&&!(await onay('Sakin ayları geç',`Bir olay, önemli bir haber ya da yeni bir istek çıkana dek (en çok 6 ay) aylar kendiliğinden geçer. Bu aylarda oy kullanmazsın, eylem puanların harcanmaz. Kralın önergesi, bir azil ya da ekibinin önergesi çıkarsa durur: oyunu sen verirsin. ${G.ben.ep} eylem puanın duruyor.`)))return;
   ayiBitir({hizli:1})}
 {const _f=ustCiz;ustCiz=function(){_f();const b=G.ben,T=tempo(),gece=!!G.gece;
   const etiket=T==='akan'?'Ayı bitir':!gece?'Geceye geç':T==='mevsim'?'Mevsimi bitir':'Ayı bitir';

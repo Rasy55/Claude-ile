@@ -380,3 +380,7 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .ekipSatir{padding:6px 0;border-top:1px solid var(--cizgi)}
 .ekipAday{padding:4px 0;gap:8px;flex-wrap:wrap}
 .ekipDavet summary{cursor:pointer;color:var(--soluk);min-height:32px;display:flex;align-items:center}
+/* 0.9.4 oy */
+.cekimserNot{margin:6px 0 0;font-size:.84rem}
+.kart.oyBekle{box-shadow:0 0 0 2px var(--altin),0 0 18px #d9b25c66;transition:box-shadow .3s}
+@media (prefers-reduced-motion:reduce){.kart.oyBekle{transition:none}}
