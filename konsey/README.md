@@ -19,6 +19,7 @@ Tasarım notu: [docs/tasarim.md](docs/tasarim.md).
 | `src/olaylar2.js` | 0.8: 49 yeni olay (perdelere göre, zincirler, yükselenler, darbe, Gullhaven) |
 | `src/bulut.js` | 0.8.1: claude.ai hesabına kişiye özel kayıt (`db` + `user` yetenekleri), açılışta buluttaki yeni kaydı alma |
 | `src/kral.js` | 0.9: kralın defteri — kurala bağlı kral: defter puanları, basamaklı hamleler (uyarı, ceza, azil, tutuklama; krallıklara azar, rehine, garnizon, savaş), ülke gündemi, veto ve Mühürdar koruması |
+| `src/liyakat.js` | 0.9.1: koltuğa özel önergeler, kralın sicili ve yıllık terfi; azilde kralın koruması, delil uyarısı, biten oyunun özeti |
 | `src/tempo.js` | 0.6: tempo seçimi (aylık, akan zaman, mevsim), gündüz/gece evreleri, sakin ayları geçme, ay sonu manşetleri |
 | `src/kart.js` | 0.7: deste, el, kart etkileri ve birleşimleri, ödül kartı, gece gölge kartı, eski kayıt göçü |
 | `src/his.js` | 0.7.1: Web Audio ile üretilen sesler, ses düğmesi, kart ve üst çubuk canlandırmaları |

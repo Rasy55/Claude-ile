@@ -149,7 +149,7 @@ function gundemKur(){const d=G.diyar;G.gundem=[];
   for(let i=0;i<say;i++){const id=pick(uy);const p=G.kisi[id];if(R()>.35+p.hirs/150)continue;
     const sec=yzSecenek(id);if(sec&&!G.gundem.some(x=>x.tip===sec.tip&&x.k===sec.k&&x.h===sec.h)&&!(G.ay-((G.bayrak.red||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<5)&&!(G.ay-((G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]??-99)<4)){(G.bayrak.onSon=G.bayrak.onSon||{})[sec.tip+'|'+(sec.k||sec.h||'')]=G.ay;const os=G.bayrak.onSay=G.bayrak.onSay||{};os[sec.tip]=(os[sec.tip]||0)+1;G.gundem.push(onergeYap(sec.tip,id,sec))}}
   // oyuncuya karşı suçlama
-  for(const id of uy){const p=G.kisi[id];if(p.sirOyuncu>=2&&(p.iliski<-20||p.hirs>75)&&R()<.4&&!G.gundem.some(m=>m.tip==='suclama'&&m.h==='ben')){
+  for(const id of uy){const p=G.kisi[id];if(p.sirOyuncu>=2&&delilHazir(p)&&(p.iliski<-20||p.hirs>75)&&R()<.4&&!G.gundem.some(m=>m.tip==='suclama'&&m.h==='ben')){
     G.gundem.push(onergeYap('suclama',id,{h:'ben',kanit:G.ben.suphe>50?'zimmet':null}));p.sirOyuncu=0;break}}
 }
 function yzSecenek(id){const p=G.kisi[id];const k=p.koltuk;let en=null,ep=-1e9;

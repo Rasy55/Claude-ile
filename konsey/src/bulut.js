@@ -16,11 +16,14 @@ function bulutaYaz(s){if(!s)return;
   if(!bulutVar()||BULUT.yaziyor){BULUT.bekleyen=s;return}
   let g;try{g=JSON.parse(s)}catch(e){return}
   BULUT.yaziyor=true;BULUT.bekleyen=null;
-  BULUT.ref.set({k:s,t:g.kayitT||Date.now(),ay:g.ay||0,surum:SURUM,ad:String((g.ben&&g.ben.ad)||''),hane:String((g.ben&&g.ben.hane)||''),bitti:g.son?1:0})
+  BULUT.ref.set({k:s,t:g.kayitT||Date.now(),ay:g.ay||0,surum:SURUM,ad:String((g.ben&&g.ben.ad)||''),hane:String((g.ben&&g.ben.hane)||''),bitti:g.son?1:0,sonOyun:(typeof SON_OYUN!=='undefined'&&SON_OYUN)||null})
     .then(()=>{BULUT.sonYazim=Date.now();BULUT.hata=null;if(!BULUT.ilkTost&&!g.son){BULUT.ilkTost=1;toast('Oyun hesabına kaydedildi: kapatıp açınca kaldığın yerden devam edersin.')}if(BULUT.durum==='hata')BULUT.durum='hazir'})
     .catch(e=>{BULUT.hata=String(e&&e.message||e);BULUT.durum='hata';BULUT.bekleyen=BULUT.bekleyen||s})
     .finally(()=>{BULUT.yaziyor=false;bulutDurumCiz();if(BULUT.bekleyen&&BULUT.durum==='hazir'){const b=BULUT.bekleyen;bulutaYaz(b)}})}
-function bulutSil(){if(!bulutVar())return;BULUT.ref.delete().catch(()=>{})}
+function bulutSil(){if(!bulutVar())return;
+  // 0.9.1: biten oyunun kaydı silinir ama özeti kalır ("neden kaybettim" sorusu için)
+  const so=typeof SON_OYUN!=='undefined'?SON_OYUN:null;
+  (so?BULUT.ref.set({bitti:1,t:Date.now(),surum:SURUM,ad:String(so.ad||''),hane:String(so.hane||''),ay:so.ay||0,sonOyun:so}):BULUT.ref.delete()).catch(()=>{})}
 
 /* buluttaki kayıt yereldekinden yeniyse onu al (yalnız giriş ekranındayken; oyun sürerken dokunma) */
 function bulutKaydiAl(d){if(!d||typeof d.k!=='string'||d.bitti)return false;
@@ -41,6 +44,7 @@ async function bulutBaslat(){
     const snap=await Promise.race([BULUT.ref.get(),zaman]);
     if(snap==='zaman'){BULUT.durum='hata';bulutDurumCiz();return}
     BULUT.durum='hazir';
+    if(snap&&snap.exists){const so=snap.data().sonOyun;if(so&&so.log&&typeof SON_OYUN!=='undefined'&&(!SON_OYUN||(so.tarihT||0)>=(SON_OYUN.tarihT||0))){SON_OYUN=so;const e=document.querySelector('#giris .gSurum');if(e&&!document.querySelector('#giris .sonOyun'))e.insertAdjacentHTML('beforebegin',sonOyunHTML())}}
     if(snap&&snap.exists&&bulutKaydiAl(snap.data())){girisGoster();toast('Hesabındaki kayıt bulundu: devam edebilirsin.')}
     // bağlanmadan önce bekleyen bir kayıt varsa şimdi yaz; yoksa yereldeki kayıt buluttakinden yeniyse yaz
     const yerel=BULUT.bekleyen||yerelOku()||KAYIT_BELLEK;const bT=snap&&snap.exists?(snap.data().t||0):0;

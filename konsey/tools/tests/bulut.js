@@ -29,7 +29,10 @@ const URL='file://'+path.resolve(process.env.HTML||path.join(__dirname,'..','..'
  ({p,ctx}=await sayfa(false));await p.waitForTimeout(800);if(!ok('başka cihazda Devam et',await p.locator('[data-devam]').count()>0)){console.log(sonuc.join('\n'),await p.evaluate(()=>JSON.stringify({d:BULUT.durum,h:BULUT.hata,b:!!KAYIT_BELLEK,l:!!localStorage.getItem(KAYIT)})),[...store.keys()]);process.exit(1)}
  // 4
  await p.click('[data-devam]');await p.waitForTimeout(300);await p.evaluate(()=>{G.son={tur:'surgun',baslik:'x',m:'x'};sonaBak()});await p.waitForTimeout(400);
- ok('oyun bitince bulut kaydı silindi',!store.has('data/users/u1/tacgolge'));await ctx.close();
+ {const d=store.get('data/users/u1/tacgolge');const o=d&&(typeof d==='string'?JSON.parse(d):d);ok('oyun bitince kayıt gitti, özet kaldı',!!o&&!o.k&&o.bitti===1&&!!(o.sonOyun&&o.sonOyun.log&&o.sonOyun.log.length))}
+ ok('bitiş penceresinde son olaylar',await p.locator('#dlgIc .sonNeden').count()===1);await ctx.close();
+ // 5: yeni cihazda giriş ekranı son oyunu gösterir, Devam et göstermez
+ ({p,ctx}=await sayfa(false));await p.waitForTimeout(800);ok('özet giriş ekranında, Devam et yok',await p.locator('#giris .sonOyun').count()===1&&await p.locator('[data-devam]').count()===0);await ctx.close();
  // 5
  {const ctx=await b.newContext();const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL);await p.waitForTimeout(500);
   ok('claude yokken açıldı',await p.locator('[data-basla]').count()>0);ok('claude yokken durum metni yerel',/bu tarayıcıda/.test(await p.locator('.bulutDurum').first().textContent()));await ctx.close()}

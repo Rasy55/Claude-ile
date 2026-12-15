@@ -370,3 +370,9 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .defterCubuk .esik{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--soluk);opacity:.5}
 .defterCubuk .esik.gecti{background:var(--kotu);opacity:.9}
 .defterSatir small b{color:var(--yazi)}
+/* 0.9.1 liyakat */
+.etiket.iyi{color:var(--iyi,#9fd07a);border-color:#4f6b37}
+.kart p.uyari{color:var(--kotu);margin:8px 0 0;font-size:.86rem}
+.sonOyun,.sonNeden{margin:10px auto 0;max-width:560px;text-align:left;font-size:.85rem}
+.sonOyun summary,.sonNeden summary{cursor:pointer;color:var(--soluk);min-height:32px;display:flex;align-items:center}
+.sonOyun .gunluk,.sonNeden .gunluk{max-height:220px;overflow:auto}

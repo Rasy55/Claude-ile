@@ -1,5 +1,38 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.9.1: Liyakat ve haklı kayıp
+Oyuncu: "kral ölene kadar hep doğru işler yaptım, sonra bir anda anlamadığım sebeple sürgün edildim." İsteği: her koltuğun kendi önergeleri olsun; iyi önerge getirene kral yeni rütbe versin.
+- **Neden oluyordu:** 120 oyunluk ölçümde sürgünlerin hepsi bir konsey üyesinin azil önergesinden geliyordu. Kralın gözü 80–100, şöhreti 93–100, şüphesi 0–8 olan oyuncu bile azledilebiliyordu. Kral gözdesini korumuyordu; üyeler oyunda yalnız kinlerine bakıyordu; delil toplayan görünmüyordu.
+- **Kral seni korur:** Defterin 20'nin altında ve kralın gözü 60 ya da üstündeyse, aleyhine gelen azil önergesi geçse bile kral veto eder. Önerge kartında "kral seni korur" ya da "kral korumaz: defter …, göz …" yazar.
+- **İtibar oylamaya girer:** Kralın gözü, şöhret ve sicil, üyelerin azil oyunu senin lehine çeker.
+- **Önceden uyarı:** Bir üye aleyhine delil toplamaya başlayınca günlükte ve kralın defterinde "⚠ … aleyhine delil topluyor" çıkar. Azil önergesini ancak bir ay sonra getirebilir.
+- **Yeni kral:** Eski kralın sana güveninin bir kısmını devralır (kralın gözü en az eskinin %65'i).
+- **Koltuğa özel önergeler:**
+  - Mühürdar: diplomasi ve hanedan (barış, evlilik, veraset, danışman, iç barış, özerklik, savaş ilanı).
+  - Hazinedar: vergi, borç, el koyma, Taç payı, muafiyet, armağan.
+  - Serdar: asker, kale, savaş, strateji, sefer, barış, toprak.
+  - Gözcübaşı: rehine ve yeni "gözcü ağı kur" önergesi.
+  - Kadı: el koyma, veraset, özerklik, toprak ve yeni "kanunnameyi yenile" önergesi.
+  - Başrahip: kilise, vergi indirimi, barış, iç barış, evlilik, armağan.
+  - Azil her koltuğun hakkıdır.
+- **Kralın sicili:** Kabul gören önerge getirenin siciline yazılır (kralın istediği +4, diğerleri +3, istemediği +1; reddedilen −1, veto −2).
+- **Terfi:**
+  - Her yıl başında kral sicile bakar. Sicili 12 ve üstü olan, sicili kendisinden en az 8 düşük birinin üst koltuğuna geçer; o kişi alt koltuğa iner.
+  - Bir koltuk boşalınca önce sicili yeten alt koltuktaki üye yükselir.
+  - Kralın defterinde 20'yi aşan terfi alamaz. Kralın koruduğu oyuncu koltuğundan indirilmez.
+  - Rütbe: Mühürdar › Hazinedar, Serdar › Kadı, Gözcübaşı, Başrahip.
+  - Diyar sekmesindeki "Kralın sicili" kartı yıl başında kimin yükseleceğini önceden yazar.
+- **Biten oyunun özeti:**
+  - Oyun bitince bitiş penceresinde "Nasıl buraya gelindi?" bölümü son olayları gösterir; azil önergesini kimin getirdiği de yazar.
+  - Özet hem tarayıcıda hem hesapta kalır ve giriş ekranında "Son biten oyun" olarak açılır.
+- **Düzeltme:** Mühürdar korumasının etiketi hâlâ eski yüzdeyi ("%50") yazıyordu; artık kuralı yazar.
+- **Ölçüm (120 oyun, kötü son):**
+  - Temkinli dengeli: %50,8 → %5,8.
+  - Temkinli hırslı: %57,5 → %7,5.
+  - Rastgele: %55,8 → %27,5.
+  - Kralın yanında duran, düzgün önerge getiren test oyuncusu: 20 oyunda 6 sürgün → 60 oyunda 2 sürgün. Oyun başına ortalama 1,2 terfi.
+  - Temkinli oyun artık hedefin (%20–40 kayıp) altında: kurala uyan neredeyse hiç kaybetmiyor.
+
 ## 0.9.0: Kralın defteri
 Oyuncu: "kral da kendine karşı hareket edenlere karşı hamle yapabilmeli, ülkede ve konseyde hamle yapsın, ama tutarlı olsun, rastgelelik olmasın." Seçimler: yalnız kral kurala bağlı; kral önce uyarır, sonra düşürür; defter görünür.
 - **Kralın defteri:**

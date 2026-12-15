@@ -243,3 +243,22 @@ Sonuç ölçümü (0.8.0):
 - **Eşikler:** 20, 40, 60 ve 80. Kral ayda bir hamle yapar: eşiği en çok aşan kişiye. Eşitlikte önce oyuncu, sonra üye, sonra krallık gelir. Aynı kişiye iki ayda bir defadan sık dokunmaz.
 - **Kralda `R()` yok.** Veto kuralı `kralVetoFark`, Mühürdar koruması defter puanı 40'ın altında kaldıkça. Atama sadakat, zekâ, yatkınlık ve defter puanıyla hesaplanır.
 - **Rastgele kalanlar:** Olayların kendisi, üyelerin önergeleri, krallık yapay zekâsı ve kralın sağlığı.
+
+## 0.9.1: Liyakat (2026-12-15, kullanıcıyla)
+Oyuncu: "kral ölene kadar doğru işler yaptım, bir anda sürgün edildim, tatsız bitti" ve "her sınıfın kendi önergeleri olsun; iyi önerge getirene kral rütbe versin".
+- **Kural:** Temiz oyuncu, sebebini önceden görmeden koltuğunu kaybetmez.
+  - Kral, defteri 20'nin altında ve gözü 60 ya da üstünde olanı azilden korur (`kralKorur`).
+  - Delil toplayan üye bir ay önceden görünür (`p.delilUyari`).
+  - Itibar (göz, şöhret, sicil) azil oyuna girer.
+- **Koltuk önergeleri:** `KOLTUK_ONERGE` tablosu (src/liyakat.js) her önergenin `yetki`sini kurar; tabloda olmayan eski yetkisini korur; azil herkesindir.
+- **Sicil ve terfi:**
+  - `G.sicil={id:puan}`, 0–60 arası. Sicil `oylamalar` sonucundan gelir.
+  - `RUTBE` üç basamaklı. Yıl başında (`G.ay%12===0`) `divanAday` tek bir terfi seçer: en yüksek sicil, sonra rütbe, sonra id sırası. Zar yok.
+  - Boşalan koltukta `atama` sarmalayıcısı önce sicili 12+ olan alt koltuk üyesine bakar.
+- **D:**
+  - Özet `SON_OYUN` hem yerel `tacgolge_son` anahtarında hem bulut belgesinin `sonOyun` alanında tutulur.
+  - Oyun bitince bulut belgesi silinmez; kayıt metni (`k`) gider, `bitti:1` ve özet kalır.
+- **Bilinen eksik:** Temkinli botla kayıp %6–7, hedefin altında. Sıkılaştırma seçenekleri:
+  - Koruma eşiğini göz 70'e çıkarmak.
+  - Kralın korumasını yılda bire indirmek.
+  - Görünür yeni bir tehdit eklemek.
