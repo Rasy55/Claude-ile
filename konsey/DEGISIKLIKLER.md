@@ -1,5 +1,26 @@
 # Taç ve Gölge: değişiklik notları
 
+## 0.9.2: Yeminli ekip
+Oyuncu: "konsey içinde lobi kurarak ekibimizle beraber hareket etme şansı da olmalı." Seçimler: yeminli ekip; kurallı ayrılık.
+- **Ekibin (Gündem sekmesinin altında):**
+  - En çok 2 üye, 3 nüfuzla ekibe alınır.
+  - Şart: ilişki 30+, kin 30'dan az, sana rakip değil, kralın defterinde adın 60'tan az. Davet edilemeyenin yanında nedeni yazar.
+- **Ekip ne yapar:**
+  - Senin önergene evet, senin azline hayır der.
+  - Oy verdiğin önergede senin gibi oy verir; sana delil toplamaz.
+  - Lobi listesinde "ekibinde" diye görünür.
+- **Ortak sicil:** Senin önergen geçince ekip üyelerinin sicili +1; onların önergesine evet deyip geçince seninki +1.
+- **Kurallı ayrılık:**
+  - Ekip üyesi şu durumlarda ayrılır: önergesine iki kez hayır dersen, kralın defterinde adın 60'a varırsa, ilişki 0'ın altına düşerse, ya da koltuğunu kaybeder veya ölürse.
+  - Sayaçlar ekip kartında görünür; ilk hayırda uyarı gelir.
+  - "Yemini çöz" ile sen de bırakabilirsin (ilişki −10).
+- **Ölçüm (60 oyun, kralın yanında duran test oyuncusu):**
+  - 54 oyunda ekip kuruldu; ilki ortalama 49. ayda.
+  - Ekipli ay oranı %47.
+  - Oyuncunun önergelerinin geçme oranı %47'den %53'e çıktı.
+  - Ayrılıklar: ilişki bozulması 25, koltuk kaybı 24, ölüm 6, iki hayır 4.
+  - Temkinli dengeli benzetimde hata yok.
+
 ## 0.9.1: Liyakat ve haklı kayıp
 Oyuncu: "kral ölene kadar hep doğru işler yaptım, sonra bir anda anlamadığım sebeple sürgün edildim." İsteği: her koltuğun kendi önergeleri olsun; iyi önerge getirene kral yeni rütbe versin.
 - **Neden oluyordu:** 120 oyunluk ölçümde sürgünlerin hepsi bir konsey üyesinin azil önergesinden geliyordu. Kralın gözü 80–100, şöhreti 93–100, şüphesi 0–8 olan oyuncu bile azledilebiliyordu. Kral gözdesini korumuyordu; üyeler oyunda yalnız kinlerine bakıyordu; delil toplayan görünmüyordu.

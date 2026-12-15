@@ -262,3 +262,12 @@ Oyuncu: "kral ölene kadar doğru işler yaptım, bir anda sürgün edildim, tat
   - Koruma eşiğini göz 70'e çıkarmak.
   - Kralın korumasını yılda bire indirmek.
   - Görünür yeni bir tehdit eklemek.
+
+## 0.9.2: Yeminli ekip (2026-12-15, kullanıcıyla)
+- **Veri:** `G.ekip=[{id,ay,red}]`. Eski kayıtta yoktur (`ekip()` kurar).
+- **Davet:** `davetEngel(id)` boş dönerse davet olur; zar yok.
+- **Oy:** `egilim` sarmalayıcısı ekip üyesi için sabit eğilim verir: senin önergen +80, azlin −80, senin oyun ±60. Kendi önergesinde kendi eğilimine bakar.
+- **Ayrılık:** `ekipAyi` (ayda bir) ve `ekipOy` (oylamadan sonra) içinde.
+- **Bilinen eksik:**
+  - İlişki 30 eşiği geç geliyor (ortalama 49. ay); aktif lobi yapan oyuncuda daha erken olması beklenir, insanla denenmedi.
+  - Üyeler kendi aralarında ekip kurmuyor; ileride rakip ekipler eklenebilir.

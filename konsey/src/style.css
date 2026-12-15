@@ -376,3 +376,7 @@ svg.arma.mini{vertical-align:middle;flex:none}
 .sonOyun,.sonNeden{margin:10px auto 0;max-width:560px;text-align:left;font-size:.85rem}
 .sonOyun summary,.sonNeden summary{cursor:pointer;color:var(--soluk);min-height:32px;display:flex;align-items:center}
 .sonOyun .gunluk,.sonNeden .gunluk{max-height:220px;overflow:auto}
+/* 0.9.2 ekip */
+.ekipSatir{padding:6px 0;border-top:1px solid var(--cizgi)}
+.ekipAday{padding:4px 0;gap:8px;flex-wrap:wrap}
+.ekipDavet summary{cursor:pointer;color:var(--soluk);min-height:32px;display:flex;align-items:center}

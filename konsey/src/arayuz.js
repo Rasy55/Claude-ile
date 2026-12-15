@@ -39,7 +39,7 @@ function onergeHTML(m){if(m.tip==='suclama'&&m.h==='ben')m.oyum='hayir';const sa
     const sirBtn=G.ben.sirlar.some(s=>s.kim===id)?`<button class="kucuk" data-sir="${m.id}|${id}" ${m.oyum?'':'disabled'}>${ic('key')} Sır</button>`:'';
     const yanimda=m.oyum&&((m.oyum==='evet'&&ea==='evet')||(m.oyum==='hayir'&&ea==='hayır'));
     const lob=m.sir[id]?'<span class="etiket">baskı altında</span>':m.lobi[id]!=null?`<span class="etiket">${m.lobi[id]?'ikna edildi':'ikna olmadı'}</span>`+(m.lobi[id]?'':sirBtn+sozBtn):
-      yanimda&&m.lobi[id]==null?'<span class="etiket">zaten seninle</span>':
+      yanimda&&m.lobi[id]==null?`<span class="etiket">${typeof ekipte==='function'&&ekipte(id)?'ekibinde':'zaten seninle'}</span>`:
       `<button class="kucuk" data-ikna="${m.id}|${id}" ${m.oyum&&G.ben.nufuz>=2?'':'disabled'} title="2 nüfuz harcar">İkna %${Math.round(iknaSans(id)*100)} <span class="bedel" aria-label="2 nüfuz">2${ic('public-speaker')}</span></button>`+
       (G.ben.sirlar.some(s=>s.kim===id)?`<button class="kucuk" data-sir="${m.id}|${id}" ${m.oyum?'':'disabled'}>${ic('key')} Sır</button>`:'')+
       sozBtn;
