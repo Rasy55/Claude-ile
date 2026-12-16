@@ -3,23 +3,24 @@
    Orman: yavaşlatır, oku yarıya indirir, içindeki birliği gizler (75 birimden yakına gelen görür).
    Gizli birlik saldırınca ya da ok atınca 6 sn "pusu" bonusu alır ve hedefin moralini sarsar.
    Tepe: okçu menzili +%20, aşağıdan saldırana karşı savunma. Bataklık: çok yavaş, düzen bozar, atlı hücumu yok. */
-const ARAZI_AD={orman:'Orman',tepe:'Tepe',bataklik:'Bataklık',dere:'Dere'};
+const ARAZI_AD={orman:'Orman',tepe:'Tepe',bataklik:'Bataklık',dere:'Dere',siper:'Siper'};
 function icinde(b,x,y,pay=0){const c=Math.cos(-(b.a||0)),sn=Math.sin(-(b.a||0)),dx=x-b.x,dy=y-b.y,X=dx*c-dy*sn,Y=dx*sn+dy*c;return X*X/((b.rx+pay)**2)+Y*Y/((b.ry+pay)**2)<=1}
 function dereY(x){const d=B.sc.arazi.dere;return d.y+Math.sin(x/70)*10}
 function araziAt(x,y){const r={};for(const b of B.bolgeler)if(icinde(b,x,y))r[b.tur]=b;
   const d=B.sc.arazi.dere;if(d&&Math.abs(y-dereY(x))<d.g/2+4&&!(d.gecit||[]).some(([a,c])=>x>=a&&x<=c))r.dere=1;return r}
 function araziHiz(u){const y=u.yer||{},a=T[u.t].atli;let k=1;
-  if(y.orman)k*=a?.55:.72;if(y.bataklik)k*=a?.45:.6;if(y.tepe)k*=.88;if(y.dere)k*=.5;return k}
+  if(y.siper)k*=a?.3:.45;if(y.orman)k*=a?.55:.72;if(y.bataklik)k*=a?.45:.6;if(y.tepe)k*=.88;if(y.dere)k*=.5;return k}
 function gorusGuncelle(dt){
   for(const u of B.birlikler){if(u.durum==='gitti')continue;u.yer=araziAt(u.x,u.y);u.acigaT=Math.max(0,(u.acigaT||0)-dt);
     u.gizli=!!u.yer.orman&&u.acigaT<=0&&u.durum==='ok';if(u.gizli)u.pusuSon=B.t}
   for(const u of B.birlikler){if(u.durum==='gitti')continue;
-    u.gorulur=!u.gizli||B.birlikler.some(o=>o.taraf!==u.taraf&&o.durum==='ok'&&dst(o,u)<75)}
+    const sis=B.sc.sis;u.gorulur=(!u.gizli&&(!sis||B.birlikler.some(o=>o.taraf!==u.taraf&&o.durum==='ok'&&dst(o,u)<sis)))||B.birlikler.some(o=>o.taraf!==u.taraf&&o.durum==='ok'&&dst(o,u)<75)}
 }
 function dizilisYeri(u,x,y){
   if(x<u.r||x>W-u.r||y>H-u.r)return false;
+  if((B.sc.engeller||[]).some(o=>o.w?x>o.x-u.r&&x<o.x+o.w+u.r&&y>o.y-u.r&&y<o.y+o.h+u.r:((x-o.x)/(o.rx+u.r))**2+((y-o.y)/(o.ry+u.r))**2<1))return false;
   if(y>=B.sc.deployY+u.r)return true;
-  return B.bolgeler.some(b=>b.tur==='orman'&&b.pusu&&icinde(b,x,y))&&!(B.duvar&&y<B.duvar.y+u.r);
+  return B.bolgeler.some(b=>b.pusu&&icinde(b,x,y))&&!(B.duvar&&y<B.duvar.y+u.r);
 }
 
 /* Roller: sol kanat, merkez, sağ kanat, yedek (Sultan). Dizilişte konuma göre atanır, oyuncu değiştirebilir. */
@@ -69,8 +70,11 @@ function planDusun(u,dus,tacizEt){
     if(savun(70))return;
     const av=dus.filter(e=>(e.moral<35||e.ai==='cekil')&&dst(u,e)<220&&!dus.some(o=>o!==e&&o.moral>40&&!T[o.t].menzil&&dst(o,e)<150));
     const y=enYakin(u,av);if(y&&u.moral>85){hedefle(y);return}yerinde()};
+  if(B.sc.hedef==='gecis'){ // geçit savaşı: kendini savun, yoksa kuzeye ilerle
+    if(savun(u.komutan?70:95))return;u.gx=cl(u.x,u.r+40,W-u.r-40);u.gy=-60;u.tg=null;return}
   if(u.komutan){sultan();return}
-  const atliOkcu=tt.atli&&tt.menzil,okcu=tt.menzil&&!tt.atli,agirAtli=tt.atli&&!tt.menzil;
+  const mermiYok=tt.menzil&&!tt.tas&&u.cephane<1&&tt.vurus>=.8; // cephanesi biten ama kılıçta iyi olan birlik yakın dövüşe girer
+  const atliOkcu=tt.atli&&tt.menzil&&!mermiYok,okcu=tt.menzil&&!tt.atli&&!mermiYok,agirAtli=tt.atli&&(!tt.menzil||mermiYok);
   if(tt.tas){ // mancınık: her planda surları menzile alır
     if(B.duvar&&B.duvar.parcalar.some(q=>q.hp>0)){git(u.ev.x,B.duvar.y+205);u.tg=null;return}
     const y=enYakin(u,dus,tt.menzil);u.tg=y;yerinde();return}

@@ -192,6 +192,7 @@ Object.assign(SAVAS,{
    e('katafrakt',250,300,800,{ai:'saldirgan',moral:10});e('okcu',200,150,600,{ai:'okcu'});
   },
   olaylar:[],
+  zaferde:S=>{S.bayrak.basilakesEsir=true},
   tarihte:'Savaştan önceki günlerde Selçuklu öncüleri Bizans süvarilerini pusuya düşürdü; komutanları Nikephoros Basilakes esir alındı.'},
 
  malazgirt:{ad:'Malazgirt Meydan Savaşı',yil:'26 Ağustos 1071',testS:{moral:25,sadakat:5,bayrak:{hizli:true,uz:true,basilakesEsir:true}},hedef:'komutan',renk:['#1f7a78','#7a1f3d'],deployY:590,ilerleme:290,
@@ -234,6 +235,7 @@ Object.assign(SAVAS,{
    {kos:B=>B.t>136,yap:B=>{mesaj('Andronikos Dukas yedeklerle savaş alanını terk ediyor! "İmparator öldü" söylentisi yayılıyor.');
      for(const u of B.birlikler)if(u.yedek&&u.durum==='ok')u.ai='cekil';moralDarbe(1,12)}}
   ],
+  zaferde:(S,r)=>{S.bayrak.romanosEsir=r.tur==='esir';S.sohret+=10},
   tarihte:'Selçuklu atlıları gün boyu Bizans ordusunu yıprattı. Akşam Romanos geri çekilme emri verince saflar karıştı; Andronikos Dukas yedeklerle alanı terk etti. Romanos savaşmaya devam etti ama yaralanıp esir düştü.'}
 });
 

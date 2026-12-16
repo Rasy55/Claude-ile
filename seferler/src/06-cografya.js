@@ -68,7 +68,8 @@ function haritaCiz(){
   const tamam=S.bitti?yol.length-1:sinir[S.bolum]??yol.length-1;
   s+=`<polyline points="${P(yol)}" fill="none" stroke="#7a2f2a" stroke-width="1.6" stroke-dasharray="4 5" opacity=".35"/>`;
   s+=`<polyline points="${P(yol.slice(0,tamam+1))}" fill="none" stroke="#8e2a3c" stroke-width="3" stroke-dasharray="7 4"/>`;
-  SEFER.bolumler.forEach((b,i)=>{const x=MX(b.harita[0]),y=MY(b.harita[1]);const acik=i<=S.bolum||S.bitti;const bitti=i<S.bolum||S.bitti;const su=i===S.bolum&&!S.bitti;
+  const yerler=[];
+  SEFER.bolumler.forEach((b,i)=>{let x=MX(b.harita[0]),y=MY(b.harita[1]);while(yerler.some(p=>Math.hypot(p[0]-x,p[1]-y)<24))y+=24;yerler.push([x,y]);/* üst üste binen bölümler alt alta */const acik=i<=S.bolum||S.bitti;const bitti=i<S.bolum||S.bitti;const su=i===S.bolum&&!S.bitti;
     s+=`<g class="node" data-i="${i}" style="${acik?'':'opacity:.45'}">${su?`<circle class="pulse" cx="${x}" cy="${y}" r="16" fill="#e8c877"/>`:''}
     <circle cx="${x}" cy="${y}" r="12" fill="${bitti?'#1f7a78':su?'#c9a14a':'#7d6b4e'}" stroke="#1a120b" stroke-width="2"/>
     <text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Alegreya SC,serif">${bitti?'✓':i+1}</text></g>`});

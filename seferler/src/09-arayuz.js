@@ -109,6 +109,11 @@ function araziListe(){const t=new Set(B.bolgeler.map(b=>b.tur));if(B.sc.arazi.de
   if(t.has('tepe'))l.push('<b>Tepe:</b> okçu menzili %20 artar. Tepedekine aşağıdan saldıran zorlanır.');
   if(t.has('bataklik'))l.push('<b>Bataklık:</b> çok yavaşlatır, düzeni bozar, atlı hücumu yapılamaz.');
   if(t.has('dere'))l.push('<b>Dere:</b> açık renkli geçitler dışında yavaşlatır ve düzeni bozar.');
+  if(t.has('siper'))l.push('<b>Siper</b> (araba dizisi, hendek, kazık): atlılar ve filler aşamaz, piyade çok yavaş geçer. İçindeki birlik daha az hasar alır.');
+  if(B.sc.sis)l.push('<b>Sis:</b> iki taraf da ancak yakınındakini görür. Pusu için ideal.');
+  if(B.sc.hava==='kar')l.push('<b>Kar ve soğuk:</b> ordular yorgun başlar; düzen ve moral düşük.');
+  if((B.sc.engeller||[]).some(o=>o.w))l.push('<b>Su ve uçurum:</b> geçilmez.');
+  if(B.birlikler.some(u=>T[u.t].fil))l.push('<b>Filler:</b> yakındaki düşmanın moralini düşürür, atlar onlardan korkar. Ciritle ve okla paniğe sürüklenebilir; çıldıran fil iki tarafı da ezer.');
   return l}
 function dongu(now){
   const dt=Math.min(.05,(now-son)/1000);son=now;
@@ -182,15 +187,17 @@ function savasSonu(){
   const r=B.bitti,id=B.id;
   const kayipOran=[0,1].map(k=>B.kayip[k]/B.basta[k]);
   if(r.zafer){S.savaslar[id]={zafer:1,kayip:+kayipOran[0].toFixed(2),sure:Math.round(B.t)};
-    if(id==='ahlat')S.bayrak.basilakesEsir=true;
-    if(id==='malazgirt'){S.bayrak.romanosEsir=r.tur==='esir';S.sohret+=10}
+    if(B.sc.zaferde)B.sc.zaferde(S,r);
     S.sohret+=5;S.deneme=0}
   else S.deneme=(S.deneme||0)+1;
   kaydet();
+  const adimNe=SEFER.bolumler[S.bolum].adimlar[S.adim]||{};
+  const cekilBilir=!r.zafer&&adimNe.yenilgiyeIzin;
   $('bov').innerHTML=`<div class="ov"><div class="card"><div class="yil">${B.sc.ad}</div><h2 style="color:${r.zafer?'#1f6b5a':'#8e2a3c'}">${r.zafer?'Zafer':'Yenilgi'}</h2><p>${r.neden}</p>
    <ul><li>Kayıpların: ${fmt(B.kayip[0])} asker (%${Math.round(kayipOran[0]*100)})</li><li>Düşman kaybı: ${fmt(B.kayip[1])} asker (%${Math.round(kayipOran[1]*100)})</li><li>Süre: ${Math.floor(B.t/60)} dk ${Math.round(B.t%60)} sn</li></ul>
-   ${r.zafer?`<div class="tarih"><b>Tarihte</b><br>${B.sc.tarihte}</div>`:`<p>Taktiğini değiştirip yeniden dene. Atlı okçularla yıpratmak ve sahte kaçış çoğu zaman işe yarar.</p>`}
-   <div class="acts">${r.zafer?`<button class="btn" id="oD">Devam</button>`:`<button class="btn ghost sm" id="oH">Haritaya Dön</button><button class="btn" id="oY">Yeniden Dene</button>`}</div></div></div>`;
+   ${r.zafer?`<div class="tarih"><b>Tarihte</b><br>${B.sc.tarihte}</div>`:cekilBilir?`<div class="tarih"><b>Tarihte</b><br>${B.sc.tarihte}</div><p>Yeniden deneyebilir ya da tarihteki gibi geri çekilip sefere devam edebilirsin.</p>`:`<p>Taktiğini değiştirip yeniden dene. Plan seçicideki önerilen plana ve arazi ipuçlarına bak.</p>`}
+   <div class="acts">${r.zafer?`<button class="btn" id="oD">Devam</button>`:`<button class="btn ghost sm" id="oH">Haritaya Dön</button>${cekilBilir?'<button class="btn ghost sm" id="oC">Tarihteki gibi çekil</button>':''}<button class="btn" id="oY">Yeniden Dene</button>`}</div></div></div>`;
+  if($('oC'))$('oC').onclick=()=>{cancelAnimationFrame(rafId);$('bov').innerHTML='';S.bayrak[id+'Yenilgi']=true;S.savaslar[id]={zafer:0,kayip:+kayipOran[0].toFixed(2),sure:Math.round(B.t)};B=null;S.adim++;S.deneme=0;kaydet();hikaye()};
   if($('oD'))$('oD').onclick=()=>{cancelAnimationFrame(rafId);$('bov').innerHTML='';B=null;S.adim++;kaydet();hikaye()};
   if($('oY'))$('oY').onclick=()=>{$('bov').innerHTML='';savasAc(id)};
   if($('oH'))$('oH').onclick=()=>{cancelAnimationFrame(rafId);$('bov').innerHTML='';B=null;haritaAc()};
