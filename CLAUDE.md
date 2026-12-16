@@ -1,6 +1,7 @@
 # Kervan ve Kılıç: Claude için proje rehberi
 
 > Depoda ikinci bir oyun var: `konsey/` (Taç ve Gölge). Orada çalışırken `konsey/CLAUDE.md`'yi de oku.
+> Üçüncü oyun: `seferler/` (Komutanın Yolu, tarihi komutan seferleri). Orada çalışırken `seferler/CLAUDE.md`'yi oku; yeni komutan için `sefer-yazimi` becerisi.
 
 Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ şehir ve krallık oyunu. Oyuncu Blackwater adlı nehir kentinin lordu olarak başlar. Oyunun ana konuları şehir kurmak, ticaret (kervan ve gemi), divan entrikası, bağımsızlık ve taç, kart savaşı ve kuşatma.
 
@@ -58,6 +59,8 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, tur bazlı bir orta çağ �
 - `erisilebilirlik`: renk körlüğü, kontrast, klavye, ekran okuyucu.
 - `oyuncu-geri-bildirimi`: gerçek oyuncu yorumlarını ve issue'ları toplayıp önceliklendirme.
 - `kalite-kapisi`: "bitti" demeden önceki son kontrol listesi ve dürüst rapor biçimi.
+
+- `sefer-yazimi`: Komutanın Yolu'na yeni komutan, bölüm ya da savaş ekleme; araştırma ve kaynak doğrulama.
 
 **Üslup:**
 - `turkce-metin`: oyun metinlerinde dil, ek uyumu ve terim denetimi.
