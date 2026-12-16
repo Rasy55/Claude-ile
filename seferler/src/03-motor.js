@@ -30,6 +30,7 @@ function savasKur(id){
   sc.kur(B,S);
   B.plan='savunma';B.planDurum={};
   for(const u of B.birlikler){u.yer=araziAt(u.x,u.y);if(u.taraf===0)rolAta(u)}
+  gorusGuncelle(0); // pusudakiler dizilişte de görünmesin
   B.basta=[0,1].map(k=>B.birlikler.filter(u=>u.taraf===k).reduce((a,u)=>a+u.men,0));
   B.bastaSay=[0,1].map(k=>B.birlikler.filter(u=>u.taraf===k).length);
 }
@@ -71,6 +72,10 @@ function dusun(u){
   const kacan=enYakin(u,B.birlikler.filter(e=>e.taraf!==u.taraf&&e.durum!=='gitti'&&cekenler(e)&&e.durum!=='kacis'&&e.gorulur!==false),260);
   const ai=u.ai;
   if(ai==='cekil'){u.gx=u.x;u.gy=-90;u.tg=null;return}
+  if(ai==='yuruyus'){ // yürüyüş düzeni: düşmanı fark edene dek yolda ilerler
+    const y=enYakin(u,dus,140);
+    if(y||u.moral<u.moralMax-12){u.ai='saldirgan';if(!B.planDurum.fark){B.planDurum.fark=1;mesaj('Düşman pusuyu fark etti ve savaş düzeni almaya çalışıyor!')}if(y){u.gx=y.x;u.gy=y.y;u.tg=y}return}
+    u.gx=u.ev.x;u.gy=H+90;u.tg=null;return}
   if(ai==='yedek'){const y=enYakin(u,dus,90);if(y){u.gx=y.x;u.gy=y.y;u.tg=y}else{u.gx=u.ev.x;u.gy=u.ev.y}return}
   if(ai==='okcu'||(tt.menzil&&ai!=='tut')){
     if(u.cephane<1)u.ikmal=1;if(u.ikmal&&u.cephane>=tt.cephane*.9)u.ikmal=0;
@@ -142,7 +147,7 @@ function hareket(u,dt){
   // dost ayrışması
   for(const f of B.birlikler){if(f===u||f.taraf!==u.taraf||f.durum==='gitti')continue;const ddx=nx-f.x,ddy=ny-f.y,d=Math.hypot(ddx,ddy),m=(u.r+f.r)*.85;
     if(d<m&&d>0){const k=(m-d)*.5;nx+=ddx/d*k;ny+=ddy/d*k}}
-  const kenar=u.durum==='kacis'||u.ai==='cekil'||(B.sc.hedef==='gecis'&&u.taraf===0);
+  const kenar=u.durum==='kacis'||u.ai==='cekil'||u.ai==='yuruyus'||(B.sc.hedef==='gecis'&&u.taraf===0);
   nx=cl(nx,u.r,W-u.r);if(!kenar)ny=cl(ny,u.r,H-u.r);
   const mv=Math.hypot(nx-u.x,ny-u.y);u.hizNow=mv/dt;
   if(mv>.01){const ax=(nx-u.x)/mv,ay=(ny-u.y)/mv;
@@ -157,6 +162,7 @@ function hareket(u,dt){
   if(B.sc.hedef==='gecis'&&u.taraf===0&&u.durum==='ok'&&u.y<-15){u.durum='gitti';u.gecti=1;yuzer(u,'Geçti!','#9fe8d8')}
   if(tt.fil&&u.durum==='kacis')for(const o of B.birlikler)if(o!==u&&o.durum!=='gitti'&&!T[o.t].fil&&dst(o,u)<u.r+o.r+6){kayipVer(o,22*dt);if(o.durum==='ok')o.moral-=6*dt}
   if(u.ai==='cekil'&&u.y<-30){u.durum='gitti';u.cekildi=1;if(u.komutan)B.komutanKacti=1}
+  if(u.ai==='yuruyus'&&u.y>H+30){u.durum='gitti';u.cekildi=1;if(u.komutan)B.komutanKacti=1}
 }
 function donmeYuz(u,dt,hedef){
   if(!hedef){const t=u.tg&&u.tg.durum!=='gitti'?u.tg:null;if(!t)return;hedef=t}
@@ -273,6 +279,7 @@ function sonKontrol(){
   const bizKomutan=B.birlikler.find(u=>u.taraf===0&&u.komutan&&!u.uz);
   const onlarKomutan=B.birlikler.find(u=>u.taraf===1&&u.komutan);
   if(bizKomutan&&bizKomutan.durum==='kacis')return bitir(false,bizKomutan.ad+' bozuldu.');
+  if(B.sc.hedef==='gecis'&&!dusAktif.length)return bitir(true,'Geçidi tutanlar dağıldı, yol açık!','dagildi');
   if(B.sc.hedef==='gecis'){const gecen=B.birlikler.filter(u=>u.taraf===0&&u.gecti).reduce((a,u)=>a+u.men,0);
     if(gecen>=B.basta[0]*(B.sc.gecisOran||.5))return bitir(true,'Ordun geçidi aştı!','gecti');
     if(!bizAktif.length)return bitir(gecen>=B.basta[0]*.3,gecen>=B.basta[0]*.3?'Ordunun bir kısmı geçidi aştı.':'Ordun geçitte dağıldı.','gecti');return}

@@ -9,7 +9,7 @@ function dereY(x){const d=B.sc.arazi.dere;return d.y+Math.sin(x/70)*10}
 function araziAt(x,y){const r={};for(const b of B.bolgeler)if(icinde(b,x,y))r[b.tur]=b;
   const d=B.sc.arazi.dere;if(d&&Math.abs(y-dereY(x))<d.g/2+4&&!(d.gecit||[]).some(([a,c])=>x>=a&&x<=c))r.dere=1;return r}
 function araziHiz(u){const y=u.yer||{},a=T[u.t].atli;let k=1;
-  if(y.siper)k*=a?.3:.45;if(y.orman)k*=a?.55:.72;if(y.bataklik)k*=a?.45:.6;if(y.tepe)k*=.88;if(y.dere)k*=.5;return k}
+  if(y.siper)k*=a?.3:.45;if(B.sc.hava==='kar')k*=.85;if(y.orman)k*=a?.55:.72;if(y.bataklik)k*=a?.45:.6;if(y.tepe)k*=.88;if(y.dere)k*=.5;return k}
 function gorusGuncelle(dt){
   for(const u of B.birlikler){if(u.durum==='gitti')continue;u.yer=araziAt(u.x,u.y);u.acigaT=Math.max(0,(u.acigaT||0)-dt);
     u.gizli=!!u.yer.orman&&u.acigaT<=0&&u.durum==='ok';if(u.gizli)u.pusuSon=B.t}
@@ -70,8 +70,13 @@ function planDusun(u,dus,tacizEt){
     if(savun(70))return;
     const av=dus.filter(e=>(e.moral<35||e.ai==='cekil')&&dst(u,e)<220&&!dus.some(o=>o!==e&&o.moral>40&&!T[o.t].menzil&&dst(o,e)<150));
     const y=enYakin(u,av);if(y&&u.moral>85){hedefle(y);return}yerinde()};
-  if(B.sc.hedef==='gecis'){ // geçit savaşı: kendini savun, yoksa kuzeye ilerle
-    if(savun(u.komutan?70:95))return;u.gx=cl(u.x,u.r+40,W-u.r-40);u.gy=-60;u.tg=null;return}
+  if(B.sc.hedef==='gecis'){ // geçit savaşı: kol düzeninde kuzeye ilerle, yakına geleni savuş
+    const kol=B.birlikler.filter(d=>d.taraf===0&&d.durum==='ok'&&!d.komutan&&!d.gecti);
+    const ort=kol.length?kol.reduce((a,d)=>a+d.y,0)/kol.length:u.y;
+    if(savun(u.komutan?70:95))return;
+    if(u.komutan){u.gx=cl(u.x,u.r+40,W-u.r-40);u.gy=Math.min(H-u.r,ort+70);u.tg=null;return}
+    if(u.y<ort-80&&u.y>40){u.gx=null;u.tg=null;return} // öne fırlama, kolu bekle
+    u.gx=cl(u.x,u.r+40,W-u.r-40);u.gy=-60;u.tg=null;return}
   if(u.komutan){sultan();return}
   const mermiYok=tt.menzil&&!tt.tas&&u.cephane<1&&tt.vurus>=.8; // cephanesi biten ama kılıçta iyi olan birlik yakın dövüşe girer
   const atliOkcu=tt.atli&&tt.menzil&&!mermiYok,okcu=tt.menzil&&!tt.atli&&!mermiYok,agirAtli=tt.atli&&(!tt.menzil||mermiYok);
@@ -124,7 +129,8 @@ function planDusun(u,dus,tacizEt){
 
   if(p==='pusu'){
     if(u.yer.orman&&!u.pusuAcildi){
-      const yakin=enYakin(u,dus,165);
+      const hepsi=B.birlikler.filter(e=>e.taraf!==u.taraf&&e.durum==='ok'); // pusucu yolu bilir: sisi beklemez
+      const yakin=enYakin(u,hepsi,165)||enYakin(u,hepsi.filter(e=>e.ai==='yuruyus'),240);
       const firs=enYakin(u,dus.filter(e=>dst(u,e)<280&&(e.kovala||B.birlikler.some(d=>d.taraf===0&&d.durum==='ok'&&dst(d,e)<d.r+e.r+8))));
       const sabir=B.t>(A.pusuSabir||50)&&B.kayip[0]>B.basta[0]*.1?enYakin(u,dus,330):null;
       const y=yakin||firs||sabir;
