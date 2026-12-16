@@ -31,19 +31,37 @@ Sefer sonunda iki puan: **tarihe uygunluk** (aynı kararların oranı) ve **komu
 
 Malazgirt'te 130. saniyede "akşam" olur: Bizans geri çekilmeye başlar, 136. saniyede Andronikos'un yedekleri alanı terk eder. Bizans'ın çoğu düzenli çekilip kurtulursa savaş kazanılmış sayılmaz.
 
-## Son denge ölçümü (6 tohum, `node tools/denge.js 6`)
-| Savaş | Pasif | Saf | Taktik |
-|---|---|---|---|
-| Rey | 0/6 | 5/6 | 3/6 |
-| Ani | 0/6 (süre doldu) | 6/6 | 6/6 |
-| Ahlat | 0/6 | 2/6 | 6/6 |
-| Malazgirt | 0/6 | 0/6 | 4/6 (2'sinde Romanos kaçtı) |
+## Arazi ve planlar (0.2)
+Oyuncu her birliği tek tek yönetmek zorunda değil: bir **savaş planı** seçer, emir vermediği birlikler plana göre hareket eder. İstediği birliğe elle emir verince o birlik plandan çıkar. Arazi plana anlam katar: Pusu planı korular olmadan çalışmaz, Hilal'de merkezin geri çekilmesi düşmanı korulara ve kanatlara doğru çeker.
 
-Notlar: Rey'de kararlı tek hamle (saf) taktik bottan iyi; bu ilk savaş için kabul edildi. Botlar insan değildir; gerçek oyuncu testi henüz yapılmadı.
+| Savaş | Arazi | Önerilen plan |
+|---|---|---|
+| Rey | İki geçitli dere, iki yanda bataklık, batıda pusu koruluğu, kuzeyde koru ve tepeler | Hilal |
+| Ani | Vadiler, sur, ortada okçu tepesi, batıda bahçe (pusu yeri), bataklık | Genel hücum |
+| Ahlat | Göl, göl kıyısında bataklık, iki pusu koruluğu, tepeler | Pusu |
+| Malazgirt | Geniş ova; yanlarda tepeler ve iki pusu koruluğu, bataklık | Hilal |
+
+## Son denge ölçümü (`node tools/denge.js`, Malazgirt 6, diğerleri 4 tohum)
+Kazanma sayıları. "plan:X" hiç elle emir vermeden yalnız o planla oynar.
+
+| Tarz | Rey | Ani | Ahlat | Malazgirt |
+|---|---|---|---|---|
+| pasif | 0/4 | 0/4 (süre) | 0/4 | 0/6 |
+| saf (hepsi saldırsın) | 3/4 | 4/4 | 0/4 | 0/6 |
+| taktik (elle) | 1/4 | 4/4 | 4/4 | 5/6 |
+| plan: Savunma hattı | 1/4 | 0/4 | 4/4 | 1/6 |
+| plan: Yıpratma | 0/4 | 0/4 | 4/4 | 6/6 |
+| plan: Hilal | 4/4 | 0/4 | 4/4 | 4/6 |
+| plan: Pusu | 0/4 | 0/4 | 4/4 | 5/6 |
+| plan: Genel hücum | 4/4 | 4/4 | 4/4 | 5/6 |
+
+Okuma: Rey'de düşman çoğunlukla atlı okçu, beklemek kaybettirir; Hilal ya da kararlı hücum kazanır. Ani kuşatmasında yalnız sura yüklenen (Genel hücum ya da elle) kazanır; diğer planlarda savaş kilitlenir. Ahlat öğretici savaş, her plan kazanır. Malazgirt'te durağan savunma ve körü körüne saldırı kaybeder, hareketli planlar kazanır. Genel hücum planı, saf saldırıdan çok daha iyi; çünkü atlılar çarpışan düşmanı yandan vurur ve Sultan geride kalır.
+Botlar insan değildir; gerçek oyuncu testi henüz yapılmadı.
 
 ## Yol haritası
 1. **Sefer seçimi ekranı** ve ikinci komutan. Adaylar: Fatih Sultan Mehmed (Rumeli Hisarı → İstanbul kuşatması → Otlukbeli), Büyük İskender (Granikos → İssos → Gaugamela), Hannibal (Alpler → Trebia → Cannae → Zama).
 2. `SEFER` ve `SAVAS` verisini sefer başına ayrı nesneye taşı (`SEFERLER=[…]`); harita sınırları ve şehirler de sefere bağlı olsun.
-3. Yeni mekanikler gerektikçe: deniz (Fatih: gemilerin karadan yürütülmesi), fil (Hannibal), arazi yüksekliği.
-4. Gerçek oyuncu testi; özellikle telefonda birlik seçme ve sahte kaçışın anlaşılırlığı.
-5. İsteğe bağlı: İngilizce dil seçeneği.
+3. Yeni mekanikler gerektikçe: deniz (Fatih: gemilerin karadan yürütülmesi), fil (Hannibal; Timur'un fillerini ormanda saklaması gibi pusu kullanımı hazır), yol ve köprü.
+4. Plan seçeneklerini genişletmek: birliği bir plan rolüne elle atamak (ör. "yem", "pusucu"), düşmanın da plan kullanması.
+5. Gerçek oyuncu testi; özellikle telefonda birlik seçme ve sahte kaçışın anlaşılırlığı.
+6. İsteğe bağlı: İngilizce dil seçeneği.

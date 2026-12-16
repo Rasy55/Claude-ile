@@ -32,6 +32,14 @@ Konsolda `__K.S` sefer durumu, `__K.B` savaş durumu, `__K.adim(1/30)` bir sava�
 - **Düzen** kovalama, dere geçişi ve kaçışta düşer; zırhı zayıflatır. Bozkır taktiği bunun üstüne kurulu: atlı okçu taciz eder, "Sahte Kaçış" düşmanı peşinden sürükler, dönen birlik 6 sn ×1.45 vurur.
 - **Kanat/arka** saldırı ×1.3 / ×1.8. Atlı hücumu ×1.4–1.8, mızraklıya karşı yarıya iner.
 - **Sur**: parçaların canı var; mancınık kendiliğinden döver, piyade kazar. Sağlam surun iki yanındaki birlikler çarpışmaz.
+- **Arazi** (`SAVAS.x.arazi.bolgeler`, `tepeler`, `dere.gecit`): `orman` yavaşlatır, oku yarıya indirir, içindekini gizler (75 birimden yakına gelen görür); gizliyken saldıran ya da ok atan 6 sn pusu bonusu alır (×1.5, hedefe moral −15). `tepe` okçu menzili +%20, aşağıdan saldırana ×0.8. `bataklik` çok yavaş, düzen bozar, atlı hücumu yok. `dere` geçit dışında yavaş. `pusu:1` olan korulara dizilişte birlik konabilir.
+- **Görünürlük**: `u.gorulur` düşman tarafı görüyor mu. Yapay zekâ ve okçular yalnız görüneni hedefler; oyuncu görünmeyen düşmanı çizmez.
+
+### Savaş planları (`PLANLAR`, `planDusun`)
+Oyuncunun elle emir vermediği her birlik (`u.elle=0`) plana göre düşünür. Elle emir verilen birlik plandan çıkar; "Plana bırak" geri alır. Plan değişince bütün birlikler plana döner.
+Roller (`u.rol`): `sol`, `merkez`, `sag` dizilişte konuma göre (x'in üçte biri), komutan `yedek`; oyuncu dizilişte "Rolünü değiştir" ile sabitleyebilir.
+`savunma` yerini koru, atlılar dostuyla çarpışanı yandan vurur · `yipratma` atlı okçular taciz, ağırlar zayıflayana dalar · `hilal` merkeze hücum gelince merkez kontrollü çekilir (`cekiliyor`, düşmanı kovalamaya çeker), kanatlar yandan sarar, merkez dönüp vurur · `pusu` korudakiler gizli bekler (yakına gelen ya da dostumuzla çarpışan düşmana baskın), atlı okçular düşmanı korulara çeker · `hucum` herkes saldırır, kuşatmada piyade kapıya · `elle` plan yok.
+Komutan her planda sağlam düşman yaklaşınca kenara çekilir, yalnız çözülen ve çevresi boş düşmana dalar.
 
 ## Her değişiklikten sonra
 1. `node tools/duman.js telefon` ve `node tools/duman.js masa`: ikisi de `ERRS none` demeli. Ekran görüntüleri `tools/out/` altında; değişen ekranlara gerçekten bak.
@@ -40,9 +48,9 @@ Konsolda `__K.S` sefer durumu, `__K.B` savaş durumu, `__K.adim(1/30)` bir sava�
 (Playwright kökteki `tools/node_modules`'tan gelir: `cd ../tools && npm install`. Tarayıcı `/usr/bin/google-chrome`; başkası için `CHROME=` ver.)
 
 ## Denge hedefleri (`tools/denge.js`)
-Üç bot: **pasif** (hiç emir yok), **saf** (herkes en yakına saldırır), **taktik** (taciz, sahte kaçış, kopmuş birliğe hücum, Sultan'ı koru).
+Bot tarzları: **pasif** (hiç emir yok), **saf** (herkes en yakına saldırır), **taktik** (elle taciz, sahte kaçış, kopmuş birliğe hücum, Sultan'ı koru); bu üçü "Tam elle" planla oynar. Ayrıca **plan:X**: hiç elle emir vermeden yalnız X planı (pusu botu ağır atlıları korulara saklar). `TARZ=…` ve `SADECE=…` ile daraltılır, `IZ=plan:hilal` bir koşunun gidişini yazdırır.
 - Pasif hiçbir savaşı kazanmamalı.
-- Malazgirt'te saf kaybetmeli, taktik ≥%50 kazanmalı. Ahlat sahte kaçış öğretir: taktik ~%100, saf ≤%50.
+- Malazgirt'te saf ve "Savunma hattı" kaybetmeli; taktik ve hareketli planlar (Hilal, Yıpratma, Pusu) ≥%50 kazanmalı. Ahlat sahte kaçış öğretir: taktik ~%100, saf ≤%50.
 - Rey ve Ani erken savaşlar: kararlı saldırı kazanabilir.
 Son ölçüm `docs/tasarim.md` içinde.
 

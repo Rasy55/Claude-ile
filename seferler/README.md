@@ -16,6 +16,8 @@ Tarihi komutanların seferlerini adım adım yaşatan tarayıcı oyunu. Kararlar
 Kararlar savaşları değiştirir: Ani'de mancınık sayısı, Malazgirt'te Uz atlılarının saf değiştirmesi, ordunun morali, Türkmen beylerinin katılması gibi.
 
 ## Savaşta
+- **Savaş planı** seç (Plan düğmesi): Savunma hattı, Atlı okçularla yıprat, Hilal (merkez çekil, kanatlar sar), Pusu, Genel hücum ya da Tam elle. Emir vermediğin birlikler plana göre hareket eder; elle emir verdiğin birlik plandan çıkar, "Plana bırak" ile döner. Planı savaşın ortasında da değiştirebilirsin.
+- **Arazi**: ormana saklanan birlik görünmez ve pusudan baskın yapar; tepe okçuya menzil ve savunma verir; bataklık ve dere (geçit dışında) yavaşlatır, düzeni bozar. Dizilişte işaretli "pusu yerlerine" birlik koyabilirsin.
 - Birliğine dokun, sonra yere dokun: oraya gider. Düşmana dokun: saldırır. Sura dokun: o parçayı kazar.
 - **Taciz** (atlı okçu): yaklaşan düşmandan kendiliğinden uzaklaşıp ok atar; oku bitince ikmale döner.
 - **Sahte Kaçış** (atlılar): kaçar gibi yapar, düşmanı peşinden sürükler. Kovalayanın düzeni bozulur, dönen birlik çok sert vurur.

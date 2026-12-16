@@ -33,9 +33,19 @@ const OUT=path.resolve(__dirname,'out',mod);fs.mkdirSync(OUT,{recursive:true});
       savas++;
       if(savas<=4)await foto('dizilis-penceresi-'+savas);
       await pg.click('#oTamam');
+      // plan seçici: dokunarak aç, Hilal'i seç
+      await pg.click('#pPlan');if(savas===1)await foto('plan-secici');
+      await pg.click('.plan[data-p="hilal"]');
+      const plan=await pg.evaluate(()=>__K.B.plan);if(plan!=='hilal')hatalar.push('plan seçilemedi: '+plan);
+      // dokunarak bir ağır atlıyı pusu yerine (koruluğa) yerleştir
+      const yer=await pg.evaluate(()=>{const B=__K.B,o=__K.olc,u=B.birlikler.find(u=>u.taraf===0&&!u.komutan&&__K.T[u.t].atli&&!__K.T[u.t].menzil),f=B.bolgeler.find(b=>b.tur==='orman'&&b.pusu);
+        if(!u||!f)return null;return {u:{x:o.ox+u.x*o.s,y:o.oy+u.y*o.s},f:(()=>{for(let i=0;i<40;i++){const t=i*2.4,q=Math.sqrt((i+.5)/40)*.8,x=f.x+Math.cos(t)*f.rx*q,y=f.y+Math.sin(t)*f.ry*q;if(__K.icinde(f,x,y)&&!B.birlikler.some(b=>Math.hypot(b.x-x,b.y-y)<36))return {x:o.ox+x*o.s,y:o.oy+y*o.s}}return {x:o.ox+f.x*o.s,y:o.oy+f.y*o.s}})(),id:u.id}});
+      if(yer){const tap=async p=>mod==='masa'?pg.mouse.click(p.x,p.y):pg.touchscreen.tap(p.x,p.y);await tap(yer.u);await tap(yer.f);
+        const ok=await pg.evaluate(id=>{const u=__K.B.birlikler.find(u=>u.id===id);return !!(u.yer&&u.yer.orman)},yer.id);if(!ok)hatalar.push('koruluğa yerleştirilemedi: savaş '+savas)}
       if(savas<=4)await foto('dizilis-'+savas);
       await pg.click('#pBasla');
       await pg.evaluate(()=>{__K.B.hiz=3});
+      const gizli=await pg.evaluate(()=>{__K.adim(.01);return __K.B.birlikler.some(u=>u.taraf===0&&u.gizli)});if(yer&&!gizli)hatalar.push('koruluktaki birlik gizli değil: savaş '+savas);
       await pg.waitForTimeout(4000);
       await pg.click('#bDur'); // durdur
       // dokunarak bir atlı birlik seç (giriş katmanını sınar)
