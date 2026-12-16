@@ -16,9 +16,9 @@ const TEKRAR=+process.argv[2]||4;
   await pg.goto('file://'+path.resolve(__dirname,'../index.html'));
   const sonuc=await pg.evaluate(({TEKRAR})=>{
     const K=window.__K;const out={};
-    const bayraklar={rey:{},ani:{mancinik:true},ahlat:{},malazgirt:{hizli:true,uz:true,basilakesEsir:true}};
     function oynat(id,tarz,den){
-      K.S={sefer:'alparslan',bolum:0,adim:0,sohret:10,hazine:20,moral:id==='malazgirt'?25:10,sadakat:5,bayrak:bayraklar[id],secimler:{},tarihUyum:[0,0],savaslar:{},deneme:den};
+      const ts=K.SAVAS[id].testS||{};
+      K.S=Object.assign({sefer:'test',bolum:0,adim:0,sohret:10,hazine:20,moral:10,sadakat:5,secimler:{},tarihUyum:[0,0],savaslar:{},deneme:den},ts,{bayrak:Object.assign({},ts.bayrak||{}),deneme:den});
       K.savasKur(id);const B=K.B;
       if(tarz.startsWith('plan:')){const pl=tarz.slice(5);
         if(pl==='pusu'){ // ağır atlıları pusu korularına sakla
@@ -64,7 +64,7 @@ const TEKRAR=+process.argv[2]||4;
       }
       return {z:B.bitti?B.bitti.zafer:null,tur:B.bitti&&(B.bitti.tur||B.bitti.neden.slice(0,22)),t:Math.round(B.t),k0:Math.round(B.kayip[0]/B.basta[0]*100),k1:Math.round(B.kayip[1]/B.basta[1]*100)};
     }
-    for(const id of (window.__SADECE||['rey','ani','ahlat','malazgirt'])){out[id]={};
+    for(const id of (window.__SADECE||Object.keys(K.SAVAS))){out[id]={};
       for(const tarz of (window.__TARZ||['pasif','saf','taktik','plan:savunma','plan:yipratma','plan:hilal','plan:pusu','plan:hucum'])){const r=[];for(let d=0;d<TEKRAR;d++)r.push(oynat(id,tarz,d));
         out[id][tarz]={kazanma:r.filter(x=>x.z).length+'/'+r.length,sure:Math.round(r.reduce((a,x)=>a+x.t,0)/r.length),kayip:Math.round(r.reduce((a,x)=>a+x.k0,0)/r.length),dusKayip:Math.round(r.reduce((a,x)=>a+x.k1,0)/r.length),turler:r.map(x=>x.tur||(x.z===null?'süre':'-')).join(',')}}}
     out.__log=window.__log;return out;

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Komutanın Yolu: Alparslan</title>
-<meta name="claude:search" content="Tarihi komutanların seferlerini adım adım yaşatan, kararlı ve oynanabilir savaşlı tarih oyunu">
+<title>Komutanın Yolu</title>
+<meta name="claude:search" content="Tarihi komutanların seferlerini adım adım yaşatan tarih oyunu: Alparslan, Fatih, Hannibal, İskender ve Timur. Kararlar, ara sahneler ve oynanabilir 2D kuşbakışı savaşlar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,25 @@ button{font:inherit;cursor:pointer;border:0}
 .btn.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold)}
 .btn.sm{padding:8px 12px;font-size:15px}
 /* başlık */
-#scr-title{align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#3a2b17,#120e09 70%)}
+#scr-title{align-items:center;text-align:center;padding:22px 14px 30px;background:radial-gradient(ellipse at 50% 10%,#3a2b17,#120e09 70%);overflow:auto}
+#scr-title .ust{max-width:640px}
+#seferListe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;width:100%;max-width:1040px;margin-top:18px;text-align:left}
+.sk{background:#1c160f;border:1px solid #4a3a22;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px #0008;display:flex;flex-direction:column}
+.sk .gor{aspect-ratio:600/220;overflow:hidden}.sk .gor svg{width:100%;height:100%;display:block}
+.sk .ic{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sk h3{margin:0;color:var(--gold2);font-size:22px}.sk .yl{color:#cdbb96;font-size:14px}
+.sk p{margin:0;color:#d8c9a6;font-size:15px;line-height:1.4;flex:1}
+.sk .ilr{height:6px;background:#fff1;border-radius:3px;overflow:hidden}.sk .ilr i{display:block;height:100%;background:var(--tur2)}
+.sk .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sesSec{margin-top:16px;color:#a89470;font-size:14px}
+#scr-cine{background:#000;align-items:center;justify-content:center}
+#cineKutu{position:relative;width:min(100vw,calc((100vh - 170px)*1.6));aspect-ratio:16/10}
+#cineCv{width:100%;height:100%;display:block}
+#cineBaslik{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-family:'Alegreya SC',serif;color:#f3e2b8;font-size:clamp(22px,5vw,44px);text-align:center;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .6s}
+#cineYazi{min-height:96px;max-width:760px;width:100%;padding:14px 18px 6px;color:#f1e4c4;font-size:clamp(17px,2.4vw,21px);line-height:1.45;text-align:center;font-family:'Alegreya Sans',sans-serif}
+#cineYazi b{color:var(--gold2);font-weight:700}
+.cineAlt{display:flex;gap:10px;align-items:center;width:100%;max-width:760px;padding:4px 16px 14px}
+#cineIlerleme{flex:1;height:4px;background:#fff2;border-radius:2px;overflow:hidden}#cineIlerleme i{display:block;height:100%;width:0;background:var(--gold)}
 #scr-title h1{font-size:clamp(38px,9vw,64px);margin:8px 0 0;color:var(--gold2);text-shadow:0 3px 0 #000}
 #scr-title .alt{color:#cdbb96;font-size:18px;margin:6px 0 18px}
 #scr-title .banner{width:min(560px,92vw);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px #000a;margin-bottom:16px}
@@ -90,20 +108,25 @@ button{font:inherit;cursor:pointer;border:0}
 .lbl{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
 #scr-end{background:radial-gradient(ellipse at 50% 20%,#3a2b17,#120e09 70%);overflow:auto}
 @media (prefers-reduced-motion:reduce){.node .pulse{animation:none}}
+.card .btn.ghost{color:#6b4a14;box-shadow:inset 0 0 0 1.5px #b48a35}
 </style>
 </head>
 <body>
 
 <section id="scr-title" class="scr on">
-  <div class="banner" id="titleBanner"></div>
-  <div class="sc" style="color:#cdbb96;letter-spacing:.2em;font-size:14px">I. SEFER</div>
-  <h1>Komutanın Yolu</h1>
-  <div class="alt">Alparslan: Rey'den Malazgirt'e</div>
-  <div class="row">
-    <button class="btn" id="bYeni">Sefere Başla</button>
-    <button class="btn ghost" id="bDevam" style="display:none">Devam Et</button>
+  <div class="ust">
+    <h1>Komutanın Yolu</h1>
+    <div class="alt">Tarihin büyük komutanlarının seferleri</div>
+    <small>Kararları sen verirsin, savaşları sen yönetirsin. Her kararın ardından tarihte gerçekte ne olduğunu görürsün.</small>
   </div>
-  <small>Kararları sen veriyorsun, savaşları sen yönetiyorsun. Her kararın ardından tarihte gerçekte ne olduğunu görürsün. Savaşta oyunu durdurup emir verebilirsin.</small>
+  <div id="seferListe"></div>
+  <label class="sesSec"><input type="checkbox" id="sesKutu" checked> Ses</label>
+</section>
+
+<section id="scr-cine" class="scr">
+  <div id="cineKutu"><canvas id="cineCv"></canvas><div id="cineBaslik"></div></div>
+  <div id="cineYazi"></div>
+  <div class="cineAlt"><div id="cineIlerleme"><i></i></div><button class="btn ghost sm" id="cineDevam" style="display:none">Devam</button><button class="btn ghost sm" id="cineAtla">Atla ⏭</button></div>
 </section>
 
 <section id="scr-map" class="scr">
@@ -159,6 +182,7 @@ function sfx(tur){if(!sesAcik)return;try{AC=AC||new (window.AudioContext||window
   else if(tur==='yenilgi'){o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.linearRampToValueAtTime(150,t+.9);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+1);o.start(t);o.stop(t+1)}
 }catch(e){}}
 
+
 /* ---------- 2) Birlik türleri ----------
    hiz: dünya pikseli/sn · menzil: ok menzili · vurus/zirh: yakın dövüş
    hucum: atlı hücum çarpanı · atliKarsi: atlıya karşı çarpan · cephane: atış sayısı */
@@ -178,232 +202,11 @@ const T={
   turkmenAtli:{ad:'Türkmen Atlıları',kisa:'Türkmen',hiz:40,vurus:1.1,zirh:.95,atli:1,hucum:1.5,r:20}
 };
 
-/* ---------- 3) Sefer verisi ----------
-   Bir sefer = bölümler. Bölüm = adımlar: sayfa | karar | savas.
-   Seçeneklerdeki "tarih:1" gerçekte yapılanı gösterir (puanda kullanılır).
-   etki: sohret, hazine, moral (savaşta başlangıç morali), sadakat */
-const SEFER={
- id:'alparslan',ad:'Alparslan',
- bolumler:[
- {id:'rey',yil:'1063',yer:'Rey',baslik:'Taht Kavgası',harita:[51.4,35.6],sahne:'ordu',
-  ozet:'Tuğrul Bey öldü. Taht için kardeşin Süleyman ve hanedanın büyüklerinden Kutalmış ile yarışacaksın.',
-  adimlar:[
-   {tip:'sayfa',metin:`Eylül 1063. Büyük Selçuklu Sultanı Tuğrul Bey, Rey'de çocuksuz öldü. Horasan'ı yıllardır yöneten yeğeni Alparslan, babası Çağrı Bey'in yanında savaşarak yetişmiştir.`},
-   {tip:'sayfa',metin:`Ama taht boş kalmaz. Vezir Amîdülmülk Kündürî, Alparslan'ın küçük kardeşi Süleyman'ı tahta çıkarmak istiyor. Daha tehlikelisi Kutalmış'tır: Arslan Yabgu'nun oğlu olan bu tecrübeli bey, tahtın kendi hakkı olduğunu söyleyerek Türkmenleri yanına topladı.`},
-   {tip:'karar',soru:'Horasan ordusu emrinde bekliyor. İlk adımın ne olacak?',
-    secenekler:[
-     {ad:'Vakit kaybetmeden batıya yürü',acik:'Hız, tereddüt edenleri senin safına çeker.',etki:{moral:10,sohret:5},tarih:1,
-      sonuc:'Ordunun hızı tereddütleri bitirdi. Kündürî kısa sürede hutbeyi senin adına okuttu.'},
-     {ad:'Önce emirlere mektup ve hediye gönder',acik:'Bağlılık toplanır ama Kutalmış da zaman kazanır.',etki:{hazine:-10,sadakat:10},bayrak:'mektup',
-      sonuc:'Emirler bağlılık bildirdi. Ama Kutalmış bu sürede yeni Türkmen boylarını yanına çekti.'}],
-    tarihte:'Alparslan beklemeden harekete geçti. Süleyman\'ı destekleyenler kısa sürede dağıldı ve Kündürî hutbeyi Alparslan adına okuttu.'},
-   {tip:'karar',soru:'Kutalmış\'ın ordusu çoğunlukla atlı okçu Türkmenlerden oluşuyor. Ordunu nasıl hazırlarsın?',
-    secenekler:[
-     {ad:'Gulam süvarilerini çoğalt',acik:'Ağır zırhlı, hücumda güçlü atlılar.',etki:{hazine:-10},bayrak:'gulamFazla',sonuc:'Hassa ahırlarından yeni gulamlar orduya katıldı.'},
-     {ad:'Kılıçlı piyadeleri derenin önüne diz',acik:'Yavaş ama sağlam bir duvar.',etki:{},bayrak:'piyadeOnde',sonuc:'Piyadeler derenin önüne, sağlam bir hat kurdu.'}],
-    tarihte:'Kaynaklar savaş düzeni hakkında ayrıntı vermez. Bu kararın tarihî bir karşılığı yok, puanı etkilemez.'},
-   {tip:'savas',id:'rey'},
-   {tip:'sayfa',metin:`Kutalmış'ın ordusu dağıldı. Kutalmış savaş alanından kaçarken atından düşüp hayatını kaybetti. Rivayete göre Alparslan amcasının oğlunun ölümüne üzüldü ve yas tuttu.`},
-   {tip:'karar',soru:'Kutalmış\'ın oğulları yakalandı. Aralarında genç Süleyman da var. Ne yaparsın?',
-    secenekler:[
-     {ad:'Bağışla, hanedanın parçası olarak kalsınlar',acik:'Merhamet şöhret getirir ama ileride hırs doğurabilir.',etki:{sohret:5,sadakat:5},tarih:1,
-      sonuc:'Kutalmışoğulları bağışlandı.'},
-     {ad:'Uzak bir kaleye hapset',acik:'Güvenli ama Türkmen boyları bunu hoş karşılamaz.',etki:{sadakat:-5},
-      sonuc:'Çocuklar kaleye gönderildi. Bazı Türkmen beyleri bu kararı sessizce kınadı.'}],
-    tarihte:'Kutalmış\'ın oğulları bağışlandı. Bunlardan Süleyman, yıllar sonra Anadolu\'da kendi devletini kuracak, Anadolu Selçuklularının kurucusu olacaktı.'}
-  ]},
- {id:'ani',yil:'1064',yer:'Ani',baslik:'Ani\'nin Surları',harita:[43.6,40.5],sahne:'kale',
-  ozet:'Bizans\'ın elindeki eski Ermeni başkenti Ani, derin vadiler ve kalın surlarla korunuyor.',
-  adimlar:[
-   {tip:'sayfa',metin:`1064 yazı. Taht artık güvende. Alparslan, oğlu Melikşah ve veziri Nizâmülmülk ile birlikte Kafkasya'ya yürüdü; yolu üzerindeki kaleler birer birer düştü.`},
-   {tip:'sayfa',metin:`Hedef Ani: Bizans'ın elindeki eski Ermeni başkenti. İki derin vadinin arasında, kalın surların ardında duran şehir, zor alınır diye bilinir. Burada atlı okçular tek başına bir şey yapamaz; surda gedik açmak gerekir.`},
-   {tip:'karar',soru:'Kuşatmaya nasıl hazırlanacaksın?',
-    secenekler:[
-     {ad:'Lağımcılara sur altını kazdır, mancınıklarla destekle',acik:'Pahalı ama surlara karşı en güçlü yol.',etki:{hazine:-10},bayrak:'mancinik',tarih:1,sonuc:'Lağımcılar işe koyuldu, ustalar üçüncü bir mancınık kurdu.'},
-     {ad:'Çevreyi kuşat, şehri aç bırak',acik:'Savunanların morali düşer ama mancınık az olur.',etki:{},bayrak:'abluka',sonuc:'Haftalarca süren ablukada surdakilerin morali çöktü.'},
-     {ad:'Beklemeden hücum et',acik:'Askerlerin coşkulu ama makine az.',etki:{moral:10},sonuc:'Askerler sabırsız, hücum için bekliyor.'}],
-    tarihte:'Kuşatma 25 gün sürdü. Selçuklular surların bir bölümünü altına kazdıkları tünellerle yıktı ve 16 Ağustos 1064\'te şehre girdi.'},
-   {tip:'savas',id:'ani'},
-   {tip:'karar',soru:'Şehir düştü. Askerler yağma için izin bekliyor.',
-    secenekler:[
-     {ad:'Yağmayı yasakla, şehri koru',acik:'Halk ve din adamları sana minnet duyar, askerler homurdanır.',etki:{sohret:10,moral:-5},sonuc:'Yağma durduruldu. Şehir büyük ölçüde ayakta kaldı.'},
-     {ad:'Askerlere yağma izni ver',acik:'Ordu zenginleşir, şehir harap olur.',etki:{hazine:15,moral:5,sohret:-5},tarih:1,sonuc:'Şehir günlerce yağmalandı.'}],
-    tarihte:'Kaynaklar fetihten sonra şehirde ağır bir yağma ve kıyım yaşandığını anlatır. Ani\'nin düşüşü Bizans\'ın doğu sınırını sarstı; Alparslan\'ın ünü Bağdat\'a kadar yayıldı.'}
-  ]},
- {id:'halep',yil:'1071',yer:'Halep → Ahlat',baslik:'Halep\'ten Dönüş',harita:[37.15,36.2],sahne:'saray',
-  ozet:'Mısır seferine çıkmışken Bizans imparatoru büyük bir orduyla doğuya yürüyor.',
-  adimlar:[
-   {tip:'sayfa',metin:`Bizans'ta yeni imparator Romanos IV. Diogenes, sınırdaki Türkmen akınlarını durdurmaya kararlıdır. Alparslan ise gözünü güneye, Mısır'daki Fâtımîlere dikmişti. 1071 baharında Halep'i kuşattı.`},
-   {tip:'sayfa',metin:`Halep emiri Mahmud sonunda Sultan'ın huzuruna çıkıp bağlılık bildirdi. Tam bu sırada kuzeyden haber geldi: Romanos büyük bir orduyla Malazgirt'e doğru yürüyor.`},
-   {tip:'karar',soru:'Mısır seferi mi, Bizans ordusu mu?',
-    secenekler:[
-     {ad:'Mısır\'ı bırak, hemen kuzeye dön',acik:'Ordunun bir kısmı yolda dağılır ama zamanında yetişirsin.',etki:{moral:5},bayrak:'hizli',tarih:1,sonuc:'Ordu zorlu bir yürüyüşle kuzeye döndü. Pek çok asker geride kaldı ama zamanında yetiştin.'},
-     {ad:'Önce güneyde işini bitir',acik:'Hazine dolar ama Bizans ordusu hazırlanmış olur.',etki:{hazine:15,moral:-5},sonuc:'Güneyde ganimet topladın ama Romanos kalelerini ve hazırlığını tamamladı.'}],
-    tarihte:'Alparslan Mısır seferini bıraktı ve hızla kuzeye döndü. Hızlı yürüyüşte ordusunun bir kısmı dağıldı; yolda yeni birlikler topladı.'},
-   {tip:'karar',soru:'Ağırlıklar ve hazine ordunu yavaşlatıyor.',
-    secenekler:[
-     {ad:'Ağırlıkları geri gönder, hafif orduyla ilerle',acik:'Hız kazanırsın, yanında yalnız savaşçılar kalır.',etki:{moral:5},bayrak:'hafif',sonuc:'Ordu hafifledi, atlılar hızlandı.'},
-     {ad:'Bütün orduyu bir arada tut',acik:'Yavaşsın ama piyade de yanında.',etki:{},bayrak:'tumOrdu',sonuc:'Piyadeler ve ağırlıklar da ordunun yanında yürüdü.'}],
-    tarihte:'Bazı kaynaklara göre Alparslan ağırlıklarını ve ailesini güvenli bir şehre gönderip hafif bir orduyla ilerledi. Bu kararın puanı yok.'},
-   {tip:'sayfa',metin:`Ahlat yakınlarında öncülerin, Bizans'ın ileri süvarileriyle karşılaştı. Başlarında Nikephoros Basilakes var. Onu esir alırsan Bizans ordusu gözünü kaybeder.`},
-   {tip:'savas',id:'ahlat'}
-  ]},
- {id:'malazgirt',yil:'26 Ağustos 1071',yer:'Malazgirt',baslik:'Malazgirt',harita:[42.53,39.15],sahne:'ova',
-  ozet:'İki ordu Malazgirt ovasında karşı karşıya. Anadolu\'nun kaderi bu ovada belirlenecek.',
-  adimlar:[
-   {tip:'sayfa',metin:`Romanos Malazgirt kalesini aldı. Ordusunun büyük bir kısmını Ahlat yönüne yollamıştı. Yanında Bizans tagmaları, ağır zırhlı katafraktlar, Frank paralılar, Peçenek ve Uz atlıları var.`},
-   {tip:'sayfa',metin:`Sultan'ın ordusu daha küçük ama hızlı ve çevik. Atlı okçular bozkırın eski taktiğini biliyor: kaçar gibi yapıp düşmanı saflarından koparmak, sonra dönüp vurmak.`},
-   {tip:'karar',soru:'Savaştan önce Romanos\'a ne söyleyeceksin?',
-    secenekler:[
-     {ad:'Barış elçisi gönder',acik:'Kabul ederse kan dökülmez. Reddederse haklılığın orduyu kenetler.',etki:{moral:10,sohret:5},tarih:1,
-      sonuc:'Romanos elçini küçümseyerek geri çevirdi. Ordun haklı olanın kendisi olduğuna inanıyor.'},
-     {ad:'Hemen saldır, düşman hazırlanmasın',acik:'Bizans saflarını düzene sokmadan yakalarsın.',etki:{},bayrak:'baskin',
-      sonuc:'Bizans birlikleri saflarını tam düzenleyemeden savaşa girecek.'}],
-    tarihte:'Alparslan savaştan önce Romanos\'a barış önerdi. Romanos bunu zayıflık sayarak reddetti.'},
-   {tip:'karar',soru:'Bizans ordusunda Uz ve Peçenek atlıları var: dili, töresi sana yakın insanlar.',
-    secenekler:[
-     {ad:'Gizlice elçi gönder',acik:'Saf değiştirirlerse Bizans büyük bir darbe yer.',etki:{},bayrak:'uz',tarih:1,sonuc:'Elçin geri döndü: "Vakti gelince gereğini yapacağız" dediler.'},
-     {ad:'Güvenme, onlarla uğraşma',acik:'Sürpriz yok, risk de yok.',etki:{},sonuc:'Paralılar Bizans saflarında kalacak.'}],
-    tarihte:'Savaştan bir gün önce, Romanos\'un Türk kökenli paralılarının bir kısmı Selçuklu soydaşlarıyla temas kurup saf değiştirdi.'},
-   {tip:'karar',soru:'Günlerden Cuma. Askerler Sultan\'a bakıyor.',
-    secenekler:[
-     {ad:'Cuma namazını kıl, beyaz giyin, askerlere seslen',acik:'"Burada ölürsem bu beyaz elbise kefenim olsun."',etki:{moral:15},tarih:1,sonuc:'Sözlerin ordunun içinde dalga dalga yayıldı.'},
-     {ad:'Sabahtan savaş düzenine geç',acik:'Zaman kazanırsın.',etki:{moral:3},sonuc:'Ordu erkenden saflarını aldı.'}],
-    tarihte:'Rivayete göre Alparslan Cuma namazından sonra beyaz giyindi, kuyruğunu bağladığı atına bindi ve "Burada ölürsem bu beyaz elbise kefenim olsun" dedi.'},
-   {tip:'savas',id:'malazgirt'}
-  ]},
- {id:'esir',yil:'1071 – 1072',yer:'Malazgirt',baslik:'Esir İmparator',harita:[42.9,39.5],sahne:'saray',
-  ozet:'Zaferin ardından: Sultan ve İmparator yüz yüze.',
-  adimlar:[
-   {tip:'sayfa',kosul:S=>S.bayrak.romanosEsir,metin:`Romanos Diogenes yaralı olarak esir düştü ve Sultan'ın huzuruna getirildi. Rivayete göre Alparslan ona sordu: "Ben senin esirin olsaydım ne yapardın?" Romanos "Seni öldürürdüm ya da Konstantinopolis sokaklarında teşhir ederdim" dedi.`},
-   {tip:'sayfa',kosul:S=>!S.bayrak.romanosEsir,metin:`Romanos savaş alanından kurtuldu ama ordusu dağıldı. Gerçek tarihte ise Romanos esir düşmüş ve Sultan'ın huzuruna getirilmişti. Hikâyeyi oradan sürdürelim: Alparslan ona "Ben senin esirin olsaydım ne yapardın?" diye sordu.`},
-   {tip:'karar',soru:'İmparatorun kaderi senin elinde.',
-    secenekler:[
-     {ad:'Bağışla, anlaşma yap ve serbest bırak',acik:'"Benim cezam daha ağır: seni bağışlıyorum."',etki:{sohret:15},tarih:1,sonuc:'Romanos fidye ve yıllık vergi sözüyle, onuruyla serbest bırakıldı.'},
-     {ad:'Ağır fidye ve sınır kaleleri iste, esareti uzat',acik:'Hazine dolar, ama Bizans\'ta kimse onu kurtarmak için acele etmeyebilir.',etki:{hazine:20,sohret:-5},sonuc:'Pazarlık aylar sürdü. Konstantinopolis\'te yeni bir imparator çoktan tahta çıkmıştı.'},
-     {ad:'Halifeye, Bağdat\'a gönder',acik:'İslam dünyasında büyük bir gösteri olur.',etki:{sohret:5,sadakat:5},sonuc:'Esir imparator Bağdat sokaklarından geçirildi.'}],
-    tarihte:'Alparslan Romanos\'u yaklaşık bir hafta çadırında misafir etti; fidye ve yıllık vergi karşılığında, bir antlaşmayla serbest bıraktı. Romanos döndüğünde tahtını kaybetmişti.'},
-   {tip:'sayfa',metin:`Malazgirt'ten sonra Türkmen beyleri Anadolu'nun içlerine yayıldı. Birkaç yıl içinde Kutalmış'ın oğlu Süleyman, İznik'e kadar uzanan bir devlet kuracaktı.`},
-   {tip:'sayfa',metin:`1072 sonbaharında Alparslan, Maveraünnehir seferinde Berzem kalesinin esir alınan komutanı Yusuf el-Harezmî tarafından hançerlenerek yaralandı ve birkaç gün sonra öldü. Henüz kırklı yaşlarının başındaydı. Merv'e, babası Çağrı Bey'in yanına gömüldü.`}
-  ]}
- ]
-};
 
-/* ---------- 4) Savaş senaryoları ----------
-   kur(B,S): birlikleri dizer. olaylar: zamanla ya da koşulla tetiklenir.
-   hedef: 'hepsi' (bütün düşman bozulsun) ya da 'komutan' (düşman komutanı) */
-const SAVAS={
- rey:{ad:'Rey Ovası',yil:'1063',hedef:'komutan',renk:['#1f7a78','#a66a28'],deployY:600,saldiriT:140,
-  arazi:{zemin:'#a8a26a',dere:{y:450,g:34,gecit:[[270,330],[30,85]]},tepeler:[[90,300,70],[500,170,85],[470,640,60]],
-   bolgeler:[{tur:'orman',x:85,y:560,rx:70,ry:80,pusu:1},{tur:'orman',x:530,y:300,rx:60,ry:55,a:.4},{tur:'bataklik',x:440,y:492,rx:110,ry:22},{tur:'bataklik',x:160,y:410,rx:70,ry:18}]},
-  oneriPlan:'hilal',planAyar:{savunma:{hatY:515},yipratma:{hatY:560},hilal:{hatY:590},pusu:{pusuSabir:30}},
-  zayifPlan:{savunma:'Düşman çoğunlukla atlı okçu: duran hat uzaktan eritilir.',pusu:'Türkmen okçuları korulara yaklaşmaz; pusu geç tetiklenir.'},
-  hedefMetin:'Kutalmış\'ın birliğini boz ya da bütün ordusunu dağıt. Sultan\'ın birliği bozulursa kaybedersin.',
-  ipucu:['Dere yalnız iki geçitten rahat geçilir; geçit dışında birlikler yavaşlar, düzenleri bozulur.','Batıdaki koruluğa birlik saklayıp dereyi geçen düşmanı pusuya düşürebilirsin.','Atlı okçular kendiliğinden mesafe korur (Taciz).','Gulamlar hücumda çok güçlüdür; kaçan ya da düzeni bozulmuş düşmana sal.'],
-  kur(B,S){
-   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
-   p('hassa',300,830,600,{ad:'Alparslan ve Hassa'});
-   p('gulam',190,740,800);p('gulam',410,740,800);
-   if(S.bayrak.gulamFazla)p('gulam',300,760,700,{ad:'Yeni Gulamlar'});
-   p('atliOkcu',100,680,900);p('atliOkcu',500,680,900);
-   p('piyade',300,S.bayrak.piyadeOnde?500:690,1000,{ad:'Horasan Piyadesi'});
-   e('turkmenAtli',300,140,700,{ad:'Kutalmış ve Beyleri',kisa:'Kutalmış',komutan:true,ai:'muhafiz',moral:15});
-   e('atliOkcu',140,230,800,{ad:'Türkmen Okçuları',ai:'okcu'});e('atliOkcu',460,230,800,{ad:'Türkmen Okçuları',ai:'okcu'});
-   e('atliOkcu',300,260,700,{ad:'Türkmen Okçuları',ai:'okcu'});
-   e('turkmenAtli',190,180,900,{ai:'firsatci'});e('turkmenAtli',410,180,900,{ai:'firsatci'});
-   if(S.bayrak.mektup)e('turkmenAtli',300,200,800,{ad:'Yeni Katılan Boylar',ai:'firsatci'});
-  },
-  olaylar:[{kos:B=>B.t>3,yap:B=>mesaj('Kutalmış\'ın Türkmenleri dereye doğru ilerliyor.')}],
-  tarihte:'Kutalmış\'ın ordusu 1063 sonunda Rey yakınlarında bozuldu. Kutalmış kaçarken atından düşüp öldü.'},
-
- ani:{ad:'Ani Kuşatması',yil:'1064',hedef:'komutan',renk:['#1f7a78','#3f4f7a'],deployY:560,
-  arazi:{zemin:'#a39a6c',kale:true,tepeler:[[300,470,70],[540,760,70]],
-   bolgeler:[{tur:'orman',x:75,y:640,rx:60,ry:75,pusu:1},{tur:'orman',x:530,y:520,rx:55,ry:60},{tur:'bataklik',x:150,y:470,rx:70,ry:22}]},
-  oneriPlan:'hucum',
-  duvar:{y:360,parcalar:[[0,120,700],[120,240,700],[240,360,420,1],[360,480,700],[480,600,700]]},
-  hedefMetin:'Surda gedik aç, içeri gir ve kale muhafızlarını boz. Sultan\'ın birliği bozulursa kaybedersin.',
-  ipucu:['Ortadaki tepeye çıkan okçunun menzili uzar; surdakileri daha rahat vurur.','Mancınıklar menzildeki en yakın sur parçasını kendiliğinden döver.','Bir birliği seçip sura dokunursan o parçayı kazmaya başlar. Kapı en zayıf yerdir.','Surdaki okçular sura yakın birliklerini vurur; atlı okçularla onları yıprat.'],
-  kur(B,S){
-   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
-   p('hassa',300,850,600,{ad:'Alparslan ve Hassa'});
-   p('mancinik',150,785,120);p('mancinik',450,785,120);
-   if(S.bayrak.mancinik)p('mancinik',300,780,120);
-   p('piyade',170,650,1000,{ad:'Kazmacılar ve Piyade'});p('piyade',430,650,1000);
-   p('piyade',300,680,900,{ad:'Melikşah\'ın Piyadesi'});
-   p('atliOkcu',80,600,800);p('atliOkcu',520,600,800);
-   p('gulam',300,730,700);
-   const mb=S.bayrak.abluka?-30:0;
-   e('okcu',90,338,500,{ad:'Surdaki Okçular',ai:'tut',moral:20+mb});
-   e('okcu',300,338,500,{ad:'Surdaki Okçular',ai:'tut',moral:20+mb});
-   e('okcu',510,338,500,{ad:'Surdaki Okçular',ai:'tut',moral:20+mb});
-   e('piyade',190,280,800,{ad:'Şehir Savunucuları',ai:'tut',moral:30+mb});
-   e('piyade',410,280,800,{ad:'Şehir Savunucuları',ai:'tut',moral:30+mb});
-   e('mizrakli',300,230,800,{ad:'Kale Mızraklıları',ai:'tut',moral:30+mb});
-   e('piyade',300,140,600,{ad:'Kale Muhafızları',kisa:'Muhafız',komutan:true,ai:'tut',moral:40+mb});
-  },
-  olaylar:[{kos:B=>B.duvar&&B.duvar.parcalar.some(s=>s.hp<=0),yap:B=>{mesaj('Surda gedik açıldı! İçeri gir!');sfx('boru')}}],
-  tarihte:'Ani 25 günlük kuşatmanın ardından 16 Ağustos 1064\'te düştü. Surdaki savunucular bir süre iç kaleye sığındı; şehrin komutanları esir alındı.'},
-
- ahlat:{ad:'Öncü Çarpışması',yil:'1071',hedef:'komutan',renk:['#1f7a78','#7a1f3d'],deployY:600,
-  arazi:{zemin:'#b0a56e',gol:{x:600,y:120,rx:190,ry:170},tepeler:[[300,640,70],[120,760,55]],
-   bolgeler:[{tur:'orman',x:85,y:470,rx:75,ry:130,pusu:1},{tur:'orman',x:520,y:640,rx:60,ry:70,pusu:1},{tur:'bataklik',x:420,y:330,rx:80,ry:45,a:-.5}]},
-  oneriPlan:'pusu',
-  engeller:[{x:600,y:120,rx:190,ry:170}],
-  hedefMetin:'Basilakes\'in birliğini boz ve onu esir al.',
-  ipucu:['İki koruluğa birlik saklayabilirsin. "Pusu" planında atlı okçular düşmanı korulara doğru çeker.','Göl kıyısındaki bataklık atlıları yavaşlatır, hücumlarını öldürür.','Bizans süvarisi kaçan birliği kovalamayı sever. Bir atlıyı seçip "Sahte Kaçış" de.','Kovalayanların düzeni bozulur. Kaçan birlik geri dönüp vurduğunda çok güçlüdür.'],
-  kur(B,S){
-   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
-   p('hassa',300,820,500,{ad:'Öncü Beyi ve Adamları',kisa:'Öncü Beyi'});
-   p('atliOkcu',120,700,800);p('atliOkcu',300,680,800);p('atliOkcu',480,700,800);
-   p('gulam',200,770,700);p('gulam',400,770,700);
-   e('bizSuvari',250,200,800,{ad:'Basilakes ve Maiyeti',kisa:'Basilakes',komutan:true,ai:'saldirgan',moral:10});
-   e('bizSuvari',130,260,900,{ai:'saldirgan',moral:10});e('bizSuvari',370,280,900,{ai:'saldirgan',moral:10});
-   e('katafrakt',250,300,800,{ai:'saldirgan',moral:10});e('okcu',200,150,600,{ai:'okcu'});
-  },
-  olaylar:[],
-  tarihte:'Savaştan önceki günlerde Selçuklu öncüleri Bizans süvarilerini pusuya düşürdü; komutanları Nikephoros Basilakes esir alındı.'},
-
- malazgirt:{ad:'Malazgirt Meydan Savaşı',yil:'26 Ağustos 1071',hedef:'komutan',renk:['#1f7a78','#7a1f3d'],deployY:590,ilerleme:290,
-  arazi:{zemin:'#b3a66c',ordugah:true,tepeler:[[60,420,70],[555,470,80],[300,40,90]],
-   bolgeler:[{tur:'orman',x:65,y:640,rx:55,ry:80,pusu:1},{tur:'orman',x:540,y:680,rx:55,ry:75,pusu:1},{tur:'bataklik',x:420,y:360,rx:60,ry:20,a:.3}]},
-  oneriPlan:'hilal',planAyar:{savunma:{sabir:25},pusu:{pusuSabir:60}},
-  zayifPlan:{savunma:'Bizans daha kalabalık ve ağır; durup beklersen akşam düzenli çekilip kurtulur.'},
-  hedefMetin:'Romanos\'u esir al (birliğini boz) ya da Bizans ordusunu dağıt. Sultan\'ın birliği bozulursa kaybedersin.',
-  ipucu:['"Hilal" planı: merkez geri çekilip düşmanı içeri çeker, kanatlar iki yandan sarar.','Yanlardaki korulara saklanan birlikler, merkezi kovalayan Bizans birliklerine yandan baskın yapabilir.','Bizans ordusu ağır ama yavaş. Doğrudan çarpışma yerine atlı okçularla yıprat.','"Sahte Kaçış" ile katafraktları saflarından kopar; düzenleri bozulunca gulamlarla vur.','Akşam olunca Bizans ordusu geri çekilmeye başlar. Asıl fırsat o andır.'],
-  kur(B,S){
-   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
-   p('hassa',300,840,900,{ad:'Alparslan ve Hassa'});
-   p('gulam',255,730,900);p('gulam',345,730,900);
-   p('atliOkcu',60,650,800);p('atliOkcu',165,640,800);p('atliOkcu',435,640,800);p('atliOkcu',540,650,800);
-   if(S.bayrak.tumOrdu)p('piyade',300,700,900,{ad:'Gönüllü Piyade'});
-   if((S.sadakat||0)>=10)p('turkmenAtli',300,660,700,{ad:'Türkmen Beyleri'});
-   if((S.hazine||0)>=30)p('gulam',300,780,600,{ad:'Hazineyle Tutulan Gulamlar'});
-   const mb=(S.bayrak.basilakesEsir?-10:0)+(S.bayrak.baskin?-8:0);
-   const ilerle={ai:'ilerle',moral:mb};
-   e('imparator',300,170,800,{ad:'Romanos ve Muhafızları',kisa:'Romanos',ai:'muhafiz',moral:mb+10});
-   e('tagma',140,270,1100,ilerle);e('tagma',460,270,1100,ilerle);
-   e('katafrakt',240,255,900,ilerle);e('katafrakt',360,255,900,ilerle);
-   e('bizSuvari',50,240,800,ilerle);e('bizSuvari',550,240,800,ilerle);
-   e('frank',300,215,600,Object.assign({},ilerle,{ad:'Frank ve Norman Paralılar'}));
-   e('okcu',300,300,700,{ai:'okcu',moral:mb});
-   e('atliOkcu',470,320,700,{ad:'Uz ve Peçenek Atlıları',kisa:'Uz',ai:'okcu',uz:true,moral:mb});
-   e('tagma',200,75,900,{ad:'Yedekler (Andronikos)',kisa:'Yedek',ai:'yedek',yedek:true});
-   e('bizSuvari',400,75,800,{ad:'Yedekler (Andronikos)',kisa:'Yedek',ai:'yedek',yedek:true});
-   if(!S.bayrak.hizli)e('katafrakt',300,120,800,{ai:'ilerle'});
-  },
-  olaylar:[
-   {kos:B=>B.t>4,yap:B=>mesaj('Bizans ordusu geniş bir hat halinde ilerliyor.')},
-   {kos:(B,S)=>S.bayrak.uz&&B.t>40,yap:B=>{const u=B.birlikler.find(u=>u.uz&&u.durum==='ok');if(!u)return;
-     u.taraf=0;u.ai=null;u.renk=null;u.emir={k:'tut'};u.ad='Uz ve Peçenek Atlıları (bize geçti)';
-     yuzer(u,'Saf değiştirdi!','#9ff');mesaj('Uz ve Peçenek atlıları saf değiştirdi!');moralDarbe(1,8)}},
-   {kos:B=>B.t>130,yap:B=>{mesaj('Akşam çöküyor. Romanos ordugâha dönme emri verdi; saflar karışıyor!');sfx('boru');
-     for(const u of B.birlikler)if(u.taraf===1&&u.durum==='ok'&&!u.yedek){u.ai='cekil';u.duzen*=.8;if(u.komutan)u.yavas=.55}
-     moralDarbe(1,8)}},
-   {kos:B=>B.t>136,yap:B=>{mesaj('Andronikos Dukas yedeklerle savaş alanını terk ediyor! "İmparator öldü" söylentisi yayılıyor.');
-     for(const u of B.birlikler)if(u.yedek&&u.durum==='ok')u.ai='cekil';moralDarbe(1,12)}}
-  ],
-  tarihte:'Selçuklu atlıları gün boyu Bizans ordusunu yıprattı. Akşam Romanos geri çekilme emri verince saflar karıştı; Andronikos Dukas yedeklerle alanı terk etti. Romanos savaşmaya devam etti ama yaralanıp esir düştü.'}
-};
+/* Savaş senaryoları her seferin dosyasında SAVAS'a eklenir. */
+const SAVAS={};
+const SEFERLER=[];
+let SEFER=null;
 
 /* ---------- 5) Savaş motoru ---------- */
 const W=600,H=900;
@@ -677,6 +480,7 @@ function adim(dt){
   sonKontrol();
 }
 
+
 /* ---------- 5b) Arazi ve savaş planları ----------
    Arazi bölgeleri (B.bolgeler): orman, tepe, bataklık; ayrıca geçitli dere.
    Orman: yavaşlatır, oku yarıya indirir, içindeki birliği gizler (75 birimden yakına gelen görür).
@@ -822,6 +626,7 @@ function planDusun(u,dus,tacizEt){
     if(agirAtli&&yanVur(260))return;
     const y=enYakin(u,dus);if(y)hedefle(y);else u.gx=null;return}
 }
+
 
 /* ---------- 6) Çizim ---------- */
 const cv=$('cv'),cx=cv.getContext('2d');
@@ -970,12 +775,566 @@ function birlikCiz(u,al=1){
   cx.globalAlpha=1;
 }
 
+
+/* ---------- 6b) Coğrafya ve sefer haritası ----------
+   Bütün veriler [boylam, enlem]. Her sefer kendi sınırını verir: SEFER.harita.sinir=[lon0,lon1,lat0,lat1].
+   Kaba kıyılar yeter: amaç seferin yolunu ve ana yer şekillerini göstermek. */
+const DENIZLER={
+ akdeniz:[[-5.6,36.1],[-4.4,36.7],[-2,36.8],[-0.5,38.3],[0.2,38.8],[-0.3,39.5],[0.9,41],[3.2,41.9],[3.1,43.1],[4.8,43.4],[6.5,43.1],[7.5,43.8],[8.8,44.4],[10.2,43.9],[10.5,42.9],[11.6,42.3],[12.6,41.4],[14,40.8],[15.6,40.1],[15.8,39],[16.1,38],[15.6,37.9],[16.6,38.4],[17.2,39],[16.6,39.7],[17.2,40.4],[18.5,40.1],[18,40.6],[17,41.1],[16,41.9],[14,42.6],[13.6,43.5],[12.4,44.2],[12.3,45.3],[13.7,45.7],[14.3,45.2],[15.2,44.3],[16,43.5],[17.5,43],[18.6,42.4],[19.4,41.9],[19.4,40.4],[20.2,39.6],[20.7,38.8],[21.1,38.3],[21.6,37.5],[21.7,36.8],[22.5,36.4],[23.1,36.5],[23,37.4],[23.6,38],[24,38.2],[22.9,39.4],[22.6,40.3],[23.7,40.2],[24.5,40.9],[26,40.8],[26.2,40.1],[26.7,39.4],[26.9,38.6],[27.2,37.9],[27.4,37.1],[28.2,36.7],[29.6,36.2],[30.6,36.8],[31.8,36.6],[32.8,36.1],[34,36.3],[34.8,36.8],[36,36.8],[36.1,36.1],[35.8,35.4],[35.9,34.6],[35.5,33.9],[35.1,33],[34.9,32.3],[34.3,31.3],[33,31.1],[32.2,31.3],[31,31.6],[30,31.3],[29,30.9],[27.3,31.4],[25.2,31.6],[23.2,32.2],[21,32.9],[20,32],[19.5,30.4],[18,30.8],[15.6,31.5],[15.2,32.3],[13,32.9],[11.5,33.2],[10.4,34.3],[11.1,35.2],[10.6,36.4],[11.1,37.1],[10.2,37.2],[9.6,37.3],[8,36.9],[6.4,37.1],[4,36.9],[2,36.6],[0,35.9],[-2,35.1],[-4,35.2],[-5.3,35.9]],
+ atlas:[[-12,48],[-1.5,46.8],[-1.2,46],[-1.8,43.4],[-4,43.5],[-8,43.7],[-9.3,43],[-8.8,41.5],[-9.5,39],[-8.8,37],[-7.5,37.2],[-6.3,36.6],[-5.6,36],[-5.9,35.8],[-6.9,34],[-9.7,30.5],[-10,27],[-14,27],[-14,48]],
+ kara:[[28,41.2],[29,41.1],[31,41.1],[33,41.9],[35,42],[36.5,41.3],[38.5,40.9],[41.5,41.5],[41.7,42.5],[40,43.4],[38,44.5],[36.5,45.2],[35,44.6],[33.5,44.5],[32.5,45.4],[33.5,46],[31,46.6],[30,45.5],[29.6,45],[28.6,44.2],[28,43]],
+ azak:[[35,45.4],[36.6,45.4],[38,46.8],[39.2,47.2],[37,46.9],[35.2,46]],
+ marmara:[[26.6,40.35],[27.3,40.6],[28,41],[29,41.02],[29.4,40.8],[29.9,40.72],[29,40.38],[27.7,40.32],[26.9,40.2]],
+ hazar:[[49.5,46.5],[48,45],[47.5,43.5],[48.5,42],[49.5,40.5],[49.3,39.3],[48.9,38.4],[49.5,37.5],[50.5,37],[52,36.7],[54,37.3],[53.9,38.8],[53,39.5],[53,40.8],[52.7,41.7],[51.3,43.2],[51.3,44.5],[53,45.3],[53.2,46.6]],
+ aral:[[58.3,46.4],[60.1,46],[61.4,45.2],[60.8,43.6],[59,43.5],[58.2,44.9]],
+ basra:[[47.9,30],[48.9,30.3],[50.1,30.2],[50.8,28.9],[51.4,27.9],[52.6,27.4],[54.7,26.5],[56.3,27.1],[56.4,26.2],[56.3,25.6],[56.1,24.7],[54.6,24.2],[51.6,24.6],[51.2,26.1],[50,26.6],[49.5,27.2],[48.5,28.5]],
+ umman:[[56.3,27.1],[57.3,25.7],[58.9,25.5],[61.6,25.2],[64.6,25.2],[66.6,25.4],[67.5,24.8],[68.3,23.7],[70,22.5],[72.7,21],[74,15],[52,15],[56.6,24],[56.4,26.2]],
+ kizil:[[32.3,30],[32.6,29.6],[33.5,27.8],[34.5,26.5],[35.5,24],[37,21],[39,21],[36.5,25],[35,28],[34.6,29.5],[34.2,28]],
+ van:[[42.3,38.9],[42.9,38.95],[43.4,38.6],[43.1,38.35],[42.5,38.45],[42.2,38.6]],
+ urmiye:[[45.3,38],[45.9,37.9],[45.8,37.3],[45.3,37.4]],
+ trasimene:[[12,43.2],[12.2,43.2],[12.2,43.08],[12,43.08]]};
+const ADALAR={sicilya:[[12.4,38.1],[13.4,38.2],[15.6,38.3],[15.1,37.3],[15.1,36.7],[14.3,37],[12.6,37.6]],sardinya:[[8.2,41],[9.2,41.2],[9.7,40.1],[9.5,39.1],[8.6,38.9],[8.4,40]],
+ korsika:[[8.6,42.9],[9.4,43],[9.5,42.1],[9.2,41.4],[8.7,41.7]],girit:[[23.5,35.6],[24.3,35.4],[26.3,35.3],[25.5,35],[24,35.1]],kibris:[[32.3,35.1],[33,35.4],[34.6,35.7],[34,35],[33,34.6],[32.4,34.7]],
+ eğriboz:[[22.8,38.8],[23.6,38.6],[24.6,38.1],[24.2,38.0],[23.2,38.5]]};
+const NEHIRLER=[
+ ['Fırat',[[39.5,39.7],[38.5,39],[38.3,38],[38,37],[38.2,36.3],[39.5,35.9],[40.5,35],[41.5,34.4],[43,33.6],[44.3,32.6],[45.5,31.5],[47.5,30.5]]],
+ ['Dicle',[[40.2,38.3],[41,37.9],[42,37.3],[43,36.3],[43.5,35],[44.2,33.6],[44.4,33.3],[45.8,32.2],[47.2,31],[47.8,30.4]]],
+ ['Aras',[[43.3,40.1],[44.5,39.9],[45.8,39.4],[47.3,39.6],[48.6,39.7],[49.3,39.4]]],['Kura',[[43.4,41.6],[44.7,41.5],[46,41.2],[47.2,40.8],[48.3,40.2],[49.3,39.5]]],
+ ['Kızılırmak',[[39.8,40.2],[38.5,39.6],[36.5,39.1],[35,38.8],[34,39.6],[34.6,40.8],[35.6,41.5],[35.9,41.7]]],
+ ['Tuna',[[9,48.2],[12,48.6],[16,48.1],[18.9,47.8],[19,46],[20.3,44.8],[22.6,44.6],[23.3,43.8],[25.4,43.6],[27.9,44.1],[28.2,45.2],[29.7,45.2]]],['Sava',[[14.5,46],[15.9,45.8],[18,45.1],[20.4,44.8]]],
+ ['Po',[[7.6,45],[9.6,45.1],[11.4,45],[12.4,44.95]]],['Rhône',[[6.2,46.3],[4.8,45.8],[4.8,44],[4.6,43.4]]],['Ebro',[[-3.9,43],[-1.6,42],[0.5,41],[0.9,40.7]]],
+ ['Nil',[[32.8,24],[32.8,25.6],[31.2,26.5],[30.8,28],[31,29.5],[31.2,30.1],[30.4,31.5]]],
+ ['İndus',[[73.5,35.2],[72.2,34],[71.6,33],[71,31],[70,29],[68.8,27.5],[68,25.5],[67.5,24.2]]],['Yamuna',[[77.6,30.5],[77.3,28.6],[78,27.2],[79.5,25.8]]],
+ ['Amuderya',[[69,37.2],[66.5,37.4],[64,38.8],[62,40.5],[61,41.6],[59.8,43.1]]],['Siriderya',[[72,41],[69,41.5],[66.5,43.5],[64,45],[61.5,46]]]];
+const DAGLAR=[
+ ['Kafkas Dağları',[[37.5,44.6],[40,43.7],[42.5,43],[45,42.4],[47.5,41.5],[49.3,40.8]]],['Toros Dağları',[[29.5,37.2],[31.5,37],[33.5,36.9],[35.5,37.3],[37,37.7],[38.8,38.1],[40.5,38.2],[42,38.1],[43.8,37.8]]],
+ ['Zagros Dağları',[[44.6,37.2],[45.8,35.8],[46.8,34.5],[47.8,33.4],[49.2,32.2],[50.6,31.1]]],['Elburz Dağları',[[47.8,37.6],[49.5,36.9],[51,36.3],[52.8,36],[54.6,36.6],[56.5,37.2]]],
+ ['Karadeniz Dağları',[[33,41.3],[35.5,40.8],[38,40.7],[40.5,40.6],[42,41]]],['Kopetdağ',[[54.5,38.4],[56.5,38],[58.5,37.4],[60.5,36.7]]],
+ ['Alpler',[[6.5,44],[7,45.8],[8.5,46.4],[10.5,46.6],[12.5,46.8],[14,46.5]]],['Pireneler',[[-1.6,43.2],[0.5,42.7],[2.8,42.5]]],['Apeninler',[[9,44.4],[11,44],[12.8,43],[14,41.8],[15.6,40.7],[16.2,39.3]]],
+ ['Balkan Dağları',[[22.5,43.4],[24.5,42.8],[27,42.7]]],['Atlas Dağları',[[-8,31],[-4,32.5],[0,34],[4,35],[8,35.6]]],['Pindus',[[20.5,40.5],[21.3,39.5],[21.8,38.8]]],
+ ['Hindukuş',[[66,35],[68.5,35.3],[71,36],[73.5,36.6]]],['Himalaya',[[74,35],[76,33.5],[78.5,31.5],[80,30.5]]],['Süleyman Dağları',[[69.8,32.5],[69.5,30.5],[68.5,28.5]]],['Tanrı Dağları',[[70,41.5],[73,42],[76,42.3],[79,42.5]]]];
+const COLLER=[['Deşt-i Kevir',53,34.7,3.2,1.1],['Suriye Çölü',39.8,33.6,3.2,1.8],['Karakum',59.5,39.8,3.5,1.6],['Kızılkum',64,42.3,2.5,1.2],['Thar Çölü',71.5,27,2.4,1.6],['Libya Çölü',25,29.5,4,1.2]];
+
+let HB={lon0:26,lon1:64,lat0:30,lat1:44,kx:20,ky:25,w:760,h:420};
+function haritaSinir(b){const [lon0,lon1,lat0,lat1]=b;const kx=760/(lon1-lon0),ky=kx/Math.cos((lat0+lat1)/2*Math.PI/180);HB={lon0,lon1,lat0,lat1,kx,ky,w:760,h:Math.round((lat1-lat0)*ky)}}
+const MX=lon=>(lon-HB.lon0)*HB.kx,MY=lat=>(HB.lat1-lat)*HB.ky;
+const P=a=>a.map(([lo,la])=>`${MX(lo).toFixed(1)},${MY(la).toFixed(1)}`).join(' ');
+const icerde=(lo,la,pay=0)=>lo>HB.lon0-pay&&lo<HB.lon1+pay&&la>HB.lat0-pay&&la<HB.lat1+pay;
+function haritaCiz(){
+  const H=SEFER.harita;haritaSinir(H.sinir);const w=HB.w,h=HB.h;
+  let s=`<defs><linearGradient id="kara" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcc99c"/><stop offset="1" stop-color="#c8b07c"/></linearGradient></defs>
+  <rect width="${w}" height="${h}" fill="url(#kara)"/>`;
+  for(let i=0;i<50;i++){const x=(i*97)%w,y=(i*53)%h;s+=`<circle cx="${x}" cy="${y}" r="${18+(i*7)%30}" fill="#8a6a3a" opacity=".06"/>`}
+  for(const k of Object.keys(DENIZLER))if(DENIZLER[k].some(([lo,la])=>icerde(lo,la,8)))s+=`<polygon points="${P(DENIZLER[k])}" fill="#6f98a3" stroke="#4d6f78" stroke-width="1.3" stroke-linejoin="round"/>`;
+  for(const k of Object.keys(ADALAR))if(ADALAR[k].some(([lo,la])=>icerde(lo,la,1)))s+=`<polygon points="${P(ADALAR[k])}" fill="#d8c597" stroke="#4d6f78" stroke-width="1"/>`;
+  for(const [ad,lo,la,rx,ry] of COLLER){if(!icerde(lo,la))continue;const cx2=MX(lo),cy2=MY(la),RX=rx*HB.kx,RY=ry*HB.ky;s+=`<ellipse cx="${cx2}" cy="${cy2}" rx="${RX}" ry="${RY}" fill="#e3cf9a" opacity=".55"/>`;
+    for(let i=0;i<60;i++){const t=i*2.39996,q=Math.sqrt((i+.5)/60);s+=`<circle cx="${(cx2+Math.cos(t)*RX*q*.95).toFixed(1)}" cy="${(cy2+Math.sin(t)*RY*q*.95).toFixed(1)}" r=".9" fill="#a8864a" opacity=".55"/>`}
+    s+=`<text x="${cx2}" y="${cy2+4}" text-anchor="middle" font-size="10" font-style="italic" fill="#7a5a2a" font-family="Alegreya Sans">${ad}</text>`}
+  const ad=Math.max(7,Math.min(11,HB.kx*.55));
+  for(const [ad2,yol] of DAGLAR){if(!yol.some(([lo,la])=>icerde(lo,la)))continue;const pts=yol.map(([lo,la])=>[MX(lo),MY(la)]);let iz=0;
+    for(let i=0;i<pts.length-1;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1],L=Math.hypot(x2-x1,y2-y1);
+      for(let d=0;d<L;d+=ad*1.6){iz++;const x=x1+(x2-x1)*d/L,y=y1+(y2-y1)*d/L+((iz*7)%5-2),hh=ad*.9+(iz*13)%4,ww=ad*.85;
+        s+=`<path d="M${(x-ww).toFixed(1)} ${(y+3).toFixed(1)} L${x.toFixed(1)} ${(y-hh).toFixed(1)} L${(x+ww).toFixed(1)} ${(y+3).toFixed(1)}" fill="#a88a5c" stroke="#6d5531" stroke-width=".8" opacity=".75"/><path d="M${x.toFixed(1)} ${(y-hh).toFixed(1)} L${(x+ww).toFixed(1)} ${(y+3).toFixed(1)} L${(x+1).toFixed(1)} ${(y+3).toFixed(1)}Z" fill="#6d5531" opacity=".35"/>`}}
+    const m=pts[Math.floor(pts.length/2)];s+=`<text x="${m[0]}" y="${m[1]+16}" text-anchor="middle" font-size="9.5" font-style="italic" fill="#5a4426" font-family="Alegreya Sans" opacity=".85">${ad2}</text>`}
+  for(const [ad2,n] of NEHIRLER){if(!n.some(([lo,la])=>icerde(lo,la)))continue;s+=`<polyline points="${P(n)}" fill="none" stroke="#5e8b96" stroke-width="2" opacity=".85" stroke-linejoin="round"/>`;
+    const m=n[Math.floor(n.length/2)];if(icerde(m[0],m[1]))s+=`<text x="${MX(m[0])+4}" y="${MY(m[1])+12}" font-size="9.5" font-style="italic" fill="#3d6a75" font-family="Alegreya Sans">${ad2}</text>`}
+  for(const [n,lo,la] of H.bolgeler||[])s+=`<text x="${MX(lo)}" y="${MY(la)}" text-anchor="middle" font-family="Alegreya SC,serif" font-size="15" fill="#6d5531" opacity=".6" letter-spacing="3">${n}</text>`;
+  for(const [n,lo,la] of H.sehirler||[])s+=`<circle cx="${MX(lo)}" cy="${MY(la)}" r="2.6" fill="#3a2a18"/><text x="${MX(lo)+5}" y="${MY(la)-4}" font-size="10.5" fill="#3a2a18" font-family="Alegreya Sans">${n}</text>`;
+  // sefer yolu: başlangıç + her bölümün ara noktaları ve kendi noktası
+  const yol=[H.baslangic],sinir=[];
+  SEFER.bolumler.forEach(b=>{for(const p of b.yol||[])yol.push(p);yol.push(b.harita);sinir.push(yol.length-1)});
+  const tamam=S.bitti?yol.length-1:sinir[S.bolum]??yol.length-1;
+  s+=`<polyline points="${P(yol)}" fill="none" stroke="#7a2f2a" stroke-width="1.6" stroke-dasharray="4 5" opacity=".35"/>`;
+  s+=`<polyline points="${P(yol.slice(0,tamam+1))}" fill="none" stroke="#8e2a3c" stroke-width="3" stroke-dasharray="7 4"/>`;
+  SEFER.bolumler.forEach((b,i)=>{const x=MX(b.harita[0]),y=MY(b.harita[1]);const acik=i<=S.bolum||S.bitti;const bitti=i<S.bolum||S.bitti;const su=i===S.bolum&&!S.bitti;
+    s+=`<g class="node" data-i="${i}" style="${acik?'':'opacity:.45'}">${su?`<circle class="pulse" cx="${x}" cy="${y}" r="16" fill="#e8c877"/>`:''}
+    <circle cx="${x}" cy="${y}" r="12" fill="${bitti?'#1f7a78':su?'#c9a14a':'#7d6b4e'}" stroke="#1a120b" stroke-width="2"/>
+    <text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Alegreya SC,serif">${bitti?'✓':i+1}</text></g>`});
+  // dikey ekranda seferin geçtiği bölgeye yakınlaş
+  let vb=`0 0 ${w} ${h}`;
+  if(innerWidth<innerHeight){const xs=yol.map(p=>MX(p[0])),ys=yol.map(p=>MY(p[1]));let x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;
+    if(x1-x0<380){const c=(x0+x1)/2;x0=c-190;x1=c+190}if(y1-y0<300){const c=(y0+y1)/2;y0=c-150;y1=c+150}
+    x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(w,x1);y1=Math.min(h,y1);vb=`${x0|0} ${y0|0} ${(x1-x0)|0} ${(y1-y0)|0}`}
+  $('mapsvg').setAttribute('viewBox',vb);
+  $('mapsvg').innerHTML=s;
+  $('mapsvg').querySelectorAll('.node').forEach(n=>n.onclick=()=>bolumBilgi(+n.dataset.i));
+}
+
+/* ---------- 7) Ara sahneler (sinema) ----------
+   Her sahne SAHNELER[id]={sure, baslik?, altyazi:[[t0,t1,'metin'],…], ses?:[[t,'boru']], ciz(g,t,SN)}.
+   Çizim 640×400 mantıksal alanda yapılır; ekran ölçeği motorun işi.
+   "Hareketi azalt" açıksa sahne altyazı altyazı, durağan karelerle ilerler. */
+const SAHNELER={};
+const CW=640,CH=400;
+let CN=null;
+
+const SN={
+  koyult(h,k){if(h[0]!=='#')return h;const n=parseInt(h.slice(1),16);return `rgb(${(n>>16)*k|0},${(n>>8&255)*k|0},${(n&255)*k|0})`},
+  rr(seed){let s=(seed>>>0)||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}},
+  gok(g,renk){const gr=g.createLinearGradient(0,0,0,CH);renk.forEach((c,i)=>gr.addColorStop(i/(renk.length-1),c));g.fillStyle=gr;g.fillRect(0,0,CW,CH)},
+  gunes(g,x,y,r,c='#fff1c4',hale=.35){const gr=g.createRadialGradient(x,y,0,x,y,r*5);gr.addColorStop(0,`rgba(255,236,190,${hale})`);gr.addColorStop(1,'rgba(255,236,190,0)');g.fillStyle=gr;g.fillRect(x-r*5,y-r*5,r*10,r*10);g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()},
+  hilalAy(g,x,y,r,c='#f4ecd0'){g.save();g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(x+r*.45,y-r*.15,r*.9,0,7);g.fill();g.restore()},
+  yildizlar(g,n,seed,a=1){const r=SN.rr(seed);for(let i=0;i<n;i++){g.fillStyle=`rgba(255,250,230,${(.3+r()*.7)*a})`;g.fillRect(r()*CW,r()*CH*.55,1.2,1.2)}},
+  sirt(g,y,gen,renk,seed,kay=0,puruz=1){ // dağ ya da tepe silsilesi
+    const r=SN.rr(seed),f=[r()*6,r()*6,r()*6,r()*6];g.fillStyle=renk;g.beginPath();g.moveTo(0,CH);
+    for(let x=0;x<=CW+8;x+=6){const X=x+kay;const h=Math.sin(X*.006+f[0])*.5+Math.sin(X*.017+f[1])*.3*puruz+Math.sin(X*.041+f[2])*.12*puruz+Math.sin(X*.09+f[3])*.05*puruz;g.lineTo(x,y-h*gen-gen*.4)}
+    g.lineTo(CW,CH);g.closePath();g.fill()},
+  zemin(g,y,c1,c2){const gr=g.createLinearGradient(0,y,0,CH);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fillRect(0,y,CW,CH-y)},
+  bulut(g,x,y,s,a=.5,c='255,240,220'){g.fillStyle=`rgba(${c},${a})`;for(const [dx,dy,r] of [[0,0,22],[24,-8,18],[46,2,20],[-22,4,16],[22,8,20]]){g.beginPath();g.ellipse(x+dx*s,y+dy*s,r*s*1.4,r*s*.7,0,0,7);g.fill()}},
+  su(g,y0,y1,c1,c2,t,isik='rgba(255,240,210,.35)'){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fillRect(0,y0,CW,y1-y0);
+    g.strokeStyle=isik;g.lineWidth=1;for(let i=0;i<26;i++){const y=y0+((i*37)%(y1-y0)),x=((i*113+t*(10+i%5*4))%(CW+80))-40,w=14+(i%4)*10;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke()}},
+  sis(g,t,a=.35,y0=200){for(let i=0;i<7;i++){const x=((i*170+t*12*(1+i%3*.4))%(CW+400))-200,y=y0+(i%4)*40;const gr=g.createRadialGradient(x,y,0,x,y,180);gr.addColorStop(0,`rgba(225,228,224,${a})`);gr.addColorStop(1,'rgba(225,228,224,0)');g.fillStyle=gr;g.fillRect(x-180,y-180,360,360)}},
+  kar(g,t,n=120,seed=3){const r=SN.rr(seed);g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<n;i++){const sx=r()*CW,sp=20+r()*40,ph=r()*CH,s=.8+r()*1.8;const y=(ph+t*sp)%CH,x=(sx+Math.sin(t*.8+i)*14+t*18)%CW;g.beginPath();g.arc(x,y,s,0,7);g.fill()}},
+  isik(g,x,y,r,c='255,200,120',a=.5){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${c},${a})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)},
+  vinyet(g,a=.55){const gr=g.createRadialGradient(CW/2,CH/2,CH*.35,CW/2,CH/2,CH*.95);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${a})`);g.fillStyle=gr;g.fillRect(0,0,CW,CH)},
+  ort(g,c,a){g.fillStyle=c;g.globalAlpha=a;g.fillRect(0,0,CW,CH);g.globalAlpha=1},
+  kamera(g,t0,t1,t,z0,z1,cx=CW/2,cy=CH/2){const k=Math.min(1,Math.max(0,(t-t0)/(t1-t0))),e=k*k*(3-2*k),z=z0+(z1-z0)*e;g.translate(cx,cy);g.scale(z,z);g.translate(-cx,-cy)},
+  ara(a,b,t,t0,t1){const k=Math.min(1,Math.max(0,(t-t0)/(t1-t0)));const e=k*k*(3-2*k);return a+(b-a)*e},
+
+  // ---- figürler (yandan) ----
+  atli(g,x,y,s,c,faz,o={}){const yon=o.yon||1,at=o.at||'#3b2a1d',kos=o.kos?1:.45;g.save();g.translate(x,y);g.scale(s*yon,s);
+    const b=Math.sin(faz*2)*1.2*kos;g.translate(0,-b);
+    g.strokeStyle=at;g.lineCap='round';g.lineJoin='round';
+    [[-9,0,1],[-6,1.6,.8],[7,.8,1],[10,2.4,.8]].forEach(([lx,ph,k])=>{const a=Math.sin(faz+ph)*.55*kos;const kx=lx+Math.sin(a)*6,ky=-6.5,ax=lx+Math.sin(a)*8-(lx<0?1.5:-.5);
+      g.lineWidth=3.2*k+.4;g.beginPath();g.moveTo(lx,-13);g.lineTo(kx,ky);g.stroke();g.lineWidth=2.2*k+.3;g.beginPath();g.moveTo(kx,ky);g.lineTo(ax,b+.5);g.stroke();
+      g.fillStyle='#1a120c';g.fillRect(ax-1.4,b-.6,2.8,1.6)});
+    const gr=g.createLinearGradient(0,-22,0,-8);gr.addColorStop(0,at);gr.addColorStop(1,SN.koyult(at,.6));g.fillStyle=gr;
+    g.beginPath();g.ellipse(0,-15,13.5,6.6,0,0,7);g.fill();
+    g.fillStyle=at;g.beginPath();g.moveTo(8,-19);g.quadraticCurveTo(13,-31,18,-31.5);g.lineTo(23.5,-26.5);g.quadraticCurveTo(24,-24.5,21.5,-24);g.quadraticCurveTo(16,-22,12.5,-12.5);g.fill();
+    g.strokeStyle=SN.koyult(at,.5);g.lineWidth=2;g.beginPath();g.moveTo(9,-21);g.quadraticCurveTo(13,-30,17.5,-31.5);g.stroke();
+    g.fillStyle=SN.koyult(at,.5);g.beginPath();g.moveTo(16,-31);g.lineTo(17,-34.5);g.lineTo(18.6,-31);g.fill();
+    g.strokeStyle=SN.koyult(at,.7);g.lineWidth=3;g.beginPath();g.moveTo(-12.5,-17);g.quadraticCurveTo(-20,-14+Math.sin(faz)*2,-17.5,-3.5);g.stroke();
+    if(o.zirh){g.fillStyle=o.zirh;g.beginPath();g.ellipse(0,-15,12.5,5,0,0,3.2);g.fill()}
+    if(o.eyer!==false){g.fillStyle=o.eyer||'#7a2a22';g.beginPath();g.ellipse(-1,-20.5,5.5,2.2,0,0,7);g.fill()}
+    // binici
+    g.fillStyle=c;g.beginPath();g.moveTo(-3,-19);g.lineTo(3,-19);g.lineTo(2.4,-33);g.lineTo(-2.6,-33);g.fill();
+    g.fillStyle=o.ten||'#c99a72';g.beginPath();g.arc(0,-36,3.2,0,7);g.fill();
+    SN.basBezi(g,0,-36,o.bas,c);
+    if(o.mizrak){g.strokeStyle='#d9ccb0';g.lineWidth=1.2;g.beginPath();g.moveTo(3,-24);g.lineTo(o.mizrak==='dik'?6:26,o.mizrak==='dik'?-62:-42);g.stroke();
+      if(o.flama){g.fillStyle=o.flama;g.beginPath();const tx=o.mizrak==='dik'?6:26,ty=o.mizrak==='dik'?-62:-42;g.moveTo(tx,ty);g.lineTo(tx-10,ty+3+Math.sin(faz*3)*2);g.lineTo(tx-1,ty+6);g.fill()}}
+    if(o.yay){g.strokeStyle='#6b4a28';g.lineWidth=1.4;g.beginPath();g.arc(6,-27,7,-1.2,1.2);g.stroke()}
+    if(o.beyaz){g.fillStyle='#f6f1e4';g.beginPath();g.moveTo(-3.4,-19);g.lineTo(3.4,-19);g.lineTo(2.6,-33);g.lineTo(-2.8,-33);g.fill()}
+    g.restore()},
+  basBezi(g,x,y,tur,c){if(!tur)return;g.save();
+    if(tur==='kavuk'){g.fillStyle='#efe6d2';g.beginPath();g.ellipse(x,y-3,4.4,3.4,0,0,7);g.fill()}
+    else if(tur==='bork'){g.fillStyle='#eae0c8';g.beginPath();g.moveTo(x-3.5,y-2);g.lineTo(x,y-13);g.lineTo(x+3.5,y-2);g.fill()}
+    else if(tur==='migfer'){g.fillStyle='#8d8f8e';g.beginPath();g.moveTo(x-3.6,y-1);g.quadraticCurveTo(x,y-10,x+3.6,y-1);g.fill()}
+    else if(tur==='sorguc'){g.fillStyle='#9a9b98';g.beginPath();g.arc(x,y-1.6,3.6,Math.PI,0);g.fill();g.fillStyle=c;g.beginPath();g.moveTo(x-1,y-5);g.quadraticCurveTo(x-6,y-12,x-9,y-6);g.lineTo(x+1,y-4);g.fill()}
+    else if(tur==='tac'){g.fillStyle='#d9b45c';g.fillRect(x-3.4,y-6,6.8,3);for(const d of [-3,0,3]){g.beginPath();g.moveTo(x+d-1.2,y-6);g.lineTo(x+d,y-9);g.lineTo(x+d+1.2,y-6);g.fill()}}
+    else if(tur==='sapka'){g.fillStyle='#3a2a1d';g.beginPath();g.ellipse(x,y-2.5,5.6,1.4,0,0,7);g.fill();g.beginPath();g.arc(x,y-3,3,Math.PI,0);g.fill()}
+    g.restore()},
+  piyade(g,x,y,s,c,faz,o={}){const yon=o.yon||1,yur=o.dur?0:1;g.save();g.translate(x,y);g.scale(s*yon,s);
+    g.strokeStyle=o.koyu||'#2a1f16';g.lineWidth=2.2;g.lineCap='round';
+    for(const ph of [0,Math.PI]){const a=Math.sin(faz+ph)*.45*yur;g.beginPath();g.moveTo(0,-11);g.lineTo(Math.sin(a)*6,0);g.stroke()}
+    g.fillStyle=c;g.beginPath();g.moveTo(-3.2,-11);g.lineTo(3.2,-11);g.lineTo(2.6,-23);g.lineTo(-2.6,-23);g.fill();
+    g.fillStyle=o.ten||'#c99a72';g.beginPath();g.arc(0,-26,3,0,7);g.fill();SN.basBezi(g,0,-26,o.bas,c);
+    if(o.mizrak){g.strokeStyle='#d6c8a8';g.lineWidth=1.1;g.beginPath();g.moveTo(3,-6);g.lineTo(o.mizrak==='ileri'?18:4,o.mizrak==='ileri'?-24:-44);g.stroke()}
+    if(o.tufek){g.strokeStyle='#4a3420';g.lineWidth=1.6;g.beginPath();g.moveTo(1,-14);g.lineTo(4,-36);g.stroke()}
+    if(o.kalkan){g.fillStyle=o.kalkan;g.beginPath();g.ellipse(4,-17,3.6,6,0,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=.8;g.stroke()}
+    if(o.yay){g.strokeStyle='#6b4a28';g.lineWidth=1.3;g.beginPath();g.arc(4,-18,7,-1.3,1.3);g.stroke()}
+    g.restore()},
+  // derinlikli kalabalık: n kişi, art arda satırlar; tur: 'atli'|'piyade'
+  kalabalik(g,o){const r=SN.rr(o.seed||7),satir=o.satir||3;
+    for(let k=satir-1;k>=0;k--){const y=o.y-k*(o.ara||9),s=(o.s||1)*(1-k*.08),koyu=1-k*.18;
+      for(let i=0;i<o.n;i++){const x=o.x0+i*(o.dx||18)+(r()-.5)*6+(k%2)*(o.dx||18)/2;if(x<-40||x>CW+40)continue;const faz=(o.faz||0)+i*1.3+k;
+        g.globalAlpha=koyu;if(o.tur==='atli')SN.atli(g,x,y+(r()-.5)*3,s,o.c,faz,o.o||{});else SN.piyade(g,x,y+(r()-.5)*3,s,o.c,faz,o.o||{});}}
+    g.globalAlpha=1},
+  sancak(g,x,y,h,c,t,o={}){g.strokeStyle='#3a2a18';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-h);g.stroke();
+    if(o.tug){g.fillStyle='#e9e0c8';for(let i=0;i<5;i++){g.beginPath();g.ellipse(x+Math.sin(t*2+i)*1.5,y-h+6+i*3,3.2-i*.3,4,0,0,7);g.fill()}g.fillStyle='#d9b45c';g.beginPath();g.arc(x,y-h-2,3,0,7);g.fill();return}
+    const w=o.w||h*.55,hh=o.yuk||h*.32;g.fillStyle=c;g.beginPath();g.moveTo(x,y-h);
+    for(let i=0;i<=10;i++){const k=i/10;g.lineTo(x+k*w,y-h+Math.sin(t*4-k*5)*hh*.18*k)}
+    for(let i=10;i>=0;i--){const k=i/10;g.lineTo(x+k*w,y-h+hh+Math.sin(t*4-k*5)*hh*.18*k)}g.fill();
+    if(o.isaret){g.fillStyle=o.isaret;g.beginPath();g.arc(x+w*.45,y-h+hh*.5+Math.sin(t*4-2.2)*hh*.08,hh*.22,0,7);g.fill()}},
+  cadir(g,x,y,s,c,serit){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=c;g.beginPath();g.moveTo(-22,0);g.quadraticCurveTo(-8,-16,0,-28);g.quadraticCurveTo(8,-16,22,0);g.fill();
+    g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.moveTo(0,-28);g.quadraticCurveTo(8,-16,22,0);g.lineTo(4,0);g.fill();
+    if(serit){g.strokeStyle=serit;g.lineWidth=2;g.beginPath();g.moveTo(-16,-6);g.quadraticCurveTo(0,-12,16,-6);g.stroke()}
+    g.fillStyle='rgba(30,15,5,.75)';g.beginPath();g.moveTo(-4,0);g.lineTo(0,-10);g.lineTo(4,0);g.fill();g.restore()},
+  sur(g,x0,x1,y,h,c,o={}){g.fillStyle=c;const gd=o.gedik;
+    const parca=(a,b)=>{g.fillRect(a,y-h,b-a,h);for(let x=a;x<b-4;x+=9)g.fillRect(x,y-h-5,5,5)};
+    if(gd){parca(x0,gd[0]);parca(gd[1],x1);g.fillStyle=c;g.beginPath();g.moveTo(gd[0],y-h*.3);for(let x=gd[0];x<=gd[1];x+=6)g.lineTo(x,y-h*(.15+.25*Math.abs(Math.sin(x*.7))));g.lineTo(gd[1],y);g.lineTo(gd[0],y);g.fill()}else parca(x0,x1);
+    g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=1;for(let yy=y-h+8;yy<y;yy+=8){g.beginPath();g.moveTo(x0,yy);g.lineTo(x1,yy);g.stroke()}
+    for(const k of o.kuleler||[]){if(gd&&k>gd[0]-10&&k<gd[1]+10)continue;g.fillStyle=c;g.fillRect(k-11,y-h-18,22,h+18);for(let x=k-11;x<k+11;x+=7)g.fillRect(x,y-h-23,4,5);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(k-2,y-h-8,4,7)}
+    if(o.kapi){g.fillStyle='rgba(20,10,5,.8)';g.beginPath();g.moveTo(o.kapi-9,y);g.lineTo(o.kapi-9,y-14);g.arc(o.kapi,y-14,9,Math.PI,0);g.lineTo(o.kapi+9,y);g.fill()}},
+  sehir(g,x0,x1,y,c,seed,o={}){const r=SN.rr(seed);g.fillStyle=c;for(let x=x0;x<x1;){const w=10+r()*18,h=8+r()*22;g.fillRect(x,y-h,w,h);x+=w-2}
+    for(const k of o.kubbe||[]){g.beginPath();g.arc(k[0],y-k[1],k[2],Math.PI,0);g.fill();g.fillRect(k[0]-k[2],y-k[1],k[2]*2,k[1])}
+    for(const m of o.minare||[]){g.fillRect(m[0]-2,y-m[1],4,m[1]);g.beginPath();g.moveTo(m[0]-3,y-m[1]);g.lineTo(m[0],y-m[1]-9);g.lineTo(m[0]+3,y-m[1]);g.fill()}
+    for(const k of o.kule||[]){g.fillRect(k[0]-6,y-k[1],12,k[1]);for(let x=k[0]-6;x<k[0]+6;x+=5)g.fillRect(x,y-k[1]-4,3,4)}},
+  gemi(g,x,y,s,c,t,o={}){g.save();g.translate(x,y+Math.sin(t*1.6+x)*1.2);g.scale(s*(o.yon||1),s);
+    g.fillStyle=o.govde||'#3a2616';g.beginPath();g.moveTo(-34,-6);g.quadraticCurveTo(-30,4,-20,6);g.lineTo(22,6);g.quadraticCurveTo(32,2,38,-9);g.lineTo(30,-6);g.lineTo(-34,-6);g.fill();
+    if(o.kurek!==false){g.strokeStyle='#5a3e24';g.lineWidth=1;for(let i=0;i<9;i++){const a=Math.sin(t*3+i*.2)*.35;const xx=-24+i*6;g.beginPath();g.moveTo(xx,0);g.lineTo(xx-3+Math.sin(a)*6,10);g.stroke()}}
+    g.strokeStyle='#2a1c10';g.lineWidth=1.6;g.beginPath();g.moveTo(2,-6);g.lineTo(2,-44);g.stroke();
+    if(o.yelken!==false){g.fillStyle=c;g.beginPath();g.moveTo(2,-44);g.quadraticCurveTo(22+Math.sin(t)*2,-30,4,-12);g.lineTo(2,-12);g.fill()}
+    if(o.fener){SN.isik(g,-30,-10,26,'255,190,90',.7);g.fillStyle='#ffd27a';g.beginPath();g.arc(-30,-10,2,0,7);g.fill()}
+    if(o.flama){g.fillStyle=o.flama;g.beginPath();g.moveTo(2,-44);g.lineTo(12,-42+Math.sin(t*4)*1.5);g.lineTo(2,-39);g.fill()}
+    g.restore()},
+  top(g,x,y,s,yon=1,patla=0){g.save();g.translate(x,y);g.scale(s*yon,s);g.fillStyle='#3a2a1a';g.beginPath();g.arc(-6,0,7,0,7);g.fill();g.fillStyle='#5a4a3a';g.beginPath();g.arc(-6,0,2.4,0,7);g.fill();
+    g.fillStyle='#4b4f53';g.save();g.rotate(-.18);g.fillRect(-14,-10,34,9);g.fillStyle='#6a6e72';g.fillRect(18,-11,4,11);g.restore();
+    if(patla>0){SN.isik(g,26,-9,30*patla,'255,210,120',.9*patla);g.fillStyle=`rgba(255,240,180,${patla})`;g.beginPath();g.arc(26,-9,6*patla,0,7);g.fill()}g.restore()},
+  duman(g,x,y,t,s=1,seed=1){const r=SN.rr(seed);if(t<0)return;for(let i=0;i<10;i++){const a=r()*6.28,sp=8+r()*22,k=Math.min(1,t/3);const xx=x+Math.cos(a)*sp*k*s+t*6*s,yy=y-t*10*s*r()+Math.sin(a)*sp*k*.5*s;
+      g.fillStyle=`rgba(210,205,195,${Math.max(0,.55-t*.12)})`;g.beginPath();g.arc(xx,yy,(6+t*7)*s*(.6+r()*.6),0,7);g.fill()}},
+  ates(g,x,y,s,t){for(let i=0;i<6;i++){const ph=t*7+i*1.7,h=(14+Math.sin(ph)*5)*s,w=(5-i*.5)*s;g.fillStyle=i<2?'rgba(255,90,30,.8)':i<4?'rgba(255,160,40,.85)':'rgba(255,235,150,.9)';
+      g.beginPath();g.moveTo(x-w+Math.sin(ph)*s,y);g.quadraticCurveTo(x-w*.6,y-h*.6,x+Math.sin(ph*1.3)*2*s,y-h);g.quadraticCurveTo(x+w*.6,y-h*.6,x+w+Math.sin(ph)*s,y);g.fill()}
+    SN.isik(g,x,y-8*s,40*s,'255,150,60',.45)},
+  fil(g,x,y,s,c,faz,o={}){const yon=o.yon||1;g.save();g.translate(x,y);g.scale(s*yon,s);g.fillStyle=c;
+    for(const [lx,ph] of [[-14,0],[-7,2],[9,1],[15,3]]){const a=Math.sin(faz+ph)*.25;g.save();g.translate(lx,-14);g.rotate(a);g.fillRect(-3.4,0,6.8,15);g.restore()}
+    g.beginPath();g.ellipse(0,-24,22,13,0,0,7);g.fill();g.beginPath();g.ellipse(20,-26,9,9,0,0,7);g.fill();
+    g.strokeStyle=c;g.lineWidth=4.5;g.lineCap='round';g.beginPath();g.moveTo(27,-24);g.quadraticCurveTo(31+Math.sin(faz)*2,-10,27+Math.sin(faz*1.3)*3,-4);g.stroke();
+    g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(15,-25,6,8,0,0,7);g.fill();
+    g.strokeStyle='#efe9dc';g.lineWidth=1.6;g.beginPath();g.moveTo(25,-19);g.quadraticCurveTo(31,-16,32,-20);g.stroke();
+    if(o.kule){g.fillStyle=o.kule;g.fillRect(-11,-46,18,12);g.fillStyle='#6b4a28';g.fillRect(-12,-35,20,3);if(o.kisi){g.fillStyle=o.kisi;g.fillRect(-4,-54,4,8);g.beginPath();g.arc(-2,-56,2.4,0,7);g.fill()}}
+    if(o.ortu){g.fillStyle=o.ortu;g.beginPath();g.ellipse(-2,-30,13,8,0,0,7);g.fill()}
+    g.restore()},
+  deve(g,x,y,s,faz,ates,t){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#8a6a42';g.strokeStyle='#8a6a42';g.lineWidth=2.4;g.lineCap='round';
+    for(const [lx,ph] of [[-9,0],[-5,2],[7,1],[11,3]]){const a=Math.sin(faz+ph)*.5;g.beginPath();g.moveTo(lx,-14);g.lineTo(lx+Math.sin(a)*8,0);g.stroke()}
+    g.beginPath();g.ellipse(0,-18,13,6,0,0,7);g.fill();g.beginPath();g.ellipse(-2,-25,6,5,0,0,7);g.fill();
+    g.beginPath();g.moveTo(10,-20);g.quadraticCurveTo(16,-24,15,-32);g.lineTo(20,-33);g.lineTo(18,-29);g.quadraticCurveTo(18,-22,12,-16);g.fill();
+    if(ates){g.fillStyle='#a08050';g.fillRect(-9,-33,14,7);SN.ates(g,-2,-32,.8,t)}g.restore()},
+  kisi(g,x,y,s,c,o={}){const yon=o.yon||1;g.save();g.translate(x,y);g.scale(s*yon,s);const nefes=Math.sin((o.t||0)*1.6)*.6;
+    g.fillStyle=c;g.beginPath();g.moveTo(-9,0);g.lineTo(-7,-34);g.quadraticCurveTo(0,-40-nefes,7,-34);g.lineTo(9,0);g.fill();
+    if(o.kusak){g.fillStyle=o.kusak;g.fillRect(-7.5,-22,15,3)}
+    g.strokeStyle=c;g.lineWidth=4;g.lineCap='round';const kol=o.kol||0;g.beginPath();g.moveTo(5,-32);g.lineTo(9+kol*4,-22-kol*16);g.stroke();
+    g.fillStyle=o.ten||'#c99a72';g.beginPath();g.arc(0,-43-nefes,5.4,0,7);g.fill();
+    if(o.sakal){g.fillStyle=o.sakal;g.beginPath();g.moveTo(-4,-41);g.quadraticCurveTo(2,-30,5,-41);g.fill()}
+    if(o.bas==='kavuk'){g.fillStyle='#f1e9d6';g.beginPath();g.ellipse(0,-49-nefes,7,5.5,0,0,7);g.fill();if(o.sorguc){g.fillStyle=o.sorguc;g.fillRect(-1,-58-nefes,2,6)}}
+    if(o.bas==='tac'){g.fillStyle='#d9b45c';g.fillRect(-5.5,-52-nefes,11,4);for(const d of [-4,0,4]){g.beginPath();g.moveTo(d-1.6,-52-nefes);g.lineTo(d,-57-nefes);g.lineTo(d+1.6,-52-nefes);g.fill()}}
+    if(o.bas==='migfer'){g.fillStyle='#8d8f8e';g.beginPath();g.arc(0,-45-nefes,6,Math.PI,0);g.fill();g.fillRect(-1,-55-nefes,2,5)}
+    if(o.bas==='bork'){g.fillStyle='#efe6d2';g.beginPath();g.moveTo(-5.5,-46-nefes);g.lineTo(0,-62-nefes);g.lineTo(5.5,-46-nefes);g.fill()}
+    g.restore()},
+  baslik(g,metin,alt,t,t0,t1){const a=Math.min(1,Math.max(0,Math.min((t-t0)/.8,(t1-t)/.8)));if(a<=0)return;g.save();g.globalAlpha=a;g.textAlign='center';
+    g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,CH/2-46,CW,82);g.fillStyle='#f3e2b8';g.font='700 40px "Alegreya SC", Georgia, serif';g.fillText(metin,CW/2,CH/2+2);
+    if(alt){g.font='500 16px "Alegreya Sans", sans-serif';g.fillStyle='#e0cfa6';g.fillText(alt,CW/2,CH/2+26)}g.restore()}
+};
+
+function sinemaOyna(id,bitince){
+  const sc=SAHNELER[id];if(!sc){bitince();return}
+  goster('scr-cine');
+  const cvs=$('cineCv'),g=cvs.getContext('2d');
+  const az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(CN&&CN.raf)cancelAnimationFrame(CN.raf);
+  CN={id,sc,t:az?0:0,bitince,son:performance.now(),az,yazi:null,raf:0,bitti:false,adim:0};
+  const boy=()=>{const r=cvs.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cvs.width=Math.max(2,r.width*d);cvs.height=Math.max(2,r.height*d)};boy();
+  CN.boy=boy;addEventListener('resize',boy);
+  const sesler=(sc.ses||[]).map(s=>({t:s[0],tur:s[1],c:0}));
+  const yaziGoster=()=>{const y=(sc.altyazi||[]).find(a=>CN.t>=a[0]&&CN.t<a[1]);const m=y?y[2]:'';if(m!==CN.yazi){CN.yazi=m;$('cineYazi').innerHTML=m}};
+  const ciz=()=>{g.setTransform(cvs.width/CW,0,0,cvs.height/CH,0,0);g.save();sc.ciz(g,CN.t,SN);g.restore();
+    const k=Math.min(1,CN.t/.7,(sc.sure-CN.t)/.7);if(k<1&&!az)SN.ort(g,'#000',1-Math.max(0,k));
+    $('cineIlerleme').firstChild.style.width=(CN.t/sc.sure*100)+'%';yaziGoster()};
+  const bitir=()=>{if(CN.bitti)return;CN.bitti=true;cancelAnimationFrame(CN.raf);removeEventListener('resize',boy);removeEventListener('keydown',tus);$('cineYazi').innerHTML='';bitince()};
+  const tus=e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();if(az&&e.key!=='Escape')ileri();else bitir()}};
+  addEventListener('keydown',tus);
+  $('cineAtla').onclick=bitir;
+  // hareketi azalt: her altyazıda durağan kare
+  const ileri=()=>{const l=sc.altyazi||[];if(CN.adim>=l.length){bitir();return}const a=l[CN.adim++];CN.t=Math.min(sc.sure-.01,(a[0]+a[1])/2);ciz()};
+  $('cineDevam').style.display=az?'':'none';$('cineDevam').onclick=ileri;
+  if(az){ileri();return}
+  const dongu=now=>{const dt=Math.min(.05,(now-CN.son)/1000);CN.son=now;CN.t+=dt;
+    for(const s of sesler)if(!s.c&&CN.t>=s.t){s.c=1;sfx(s.tur)}
+    if(CN.t>=sc.sure){bitir();return}ciz();CN.raf=requestAnimationFrame(dongu)};
+  CN.raf=requestAnimationFrame(dongu);
+}
+
+// test ve önizleme: bir sahnenin t anındaki karesini verilen tuvale çizer
+function sahneKare(id,t,cvs){const sc=SAHNELER[id],g=cvs.getContext('2d');g.setTransform(cvs.width/CW,0,0,cvs.height/CH,0,0);g.save();sc.ciz(g,t,SN);g.restore()}
+
+/* ---------- 3) Sefer verisi ----------
+   Bir sefer = bölümler. Bölüm = adımlar: sayfa | karar | savas.
+   Seçeneklerdeki "tarih:1" gerçekte yapılanı gösterir (puanda kullanılır).
+   etki: sohret, hazine, moral (savaşta başlangıç morali), sadakat */
+SEFERLER.push({
+ id:'alparslan',ad:'Alparslan',adIn:"Alparslan'ın",unvan:'Sultan',yillar:'1063–1072',kapak:'ova',sonGorsel:'son',
+ alt:"Taht kavgasından Ani surlarına, oradan Malazgirt ovasına: Anadolu'nun kapılarını açan sefer.",
+ acilis:'alp_acilis',
+ harita:{sinir:[26,64,30,44],baslangic:[61.8,37.6],
+  sehirler:[['Merv',61.8,37.6],['Nişabur',58.8,36.2],['Rey',51.4,35.6],['İsfahan',51.7,32.6],['Hemedan',48.5,34.8],['Tebriz',46.3,38.1],['Ani',43.6,40.5],['Ahlat',42.2,38.75],['Malazgirt',42.53,39.15],['Halep',37.15,36.2],['Bağdat',44.4,33.3],['Konstantinopolis',28.98,41.01],['Kayseri',35.5,38.7],['Antakya',36.2,36.2]],
+  bolgeler:[['HORASAN',58.5,35],['BİZANS',32,39.5],['ABBASÎ HALİFELİĞİ',44,32.2],['FÂTIMÎLER ↓',33.8,32.2],['KAFKASYA',45,42]]},
+ sonTarihte:"Malazgirt, Anadolu'nun kapılarını Türkmenlere açtı. Alparslan'ın oğlu Melikşah döneminde Büyük Selçuklu Devleti en geniş sınırlarına ulaştı; Anadolu'da ise Kutalmışoğlu Süleyman'ın kurduğu devlet yükseldi.",
+ bolumler:[
+ {id:'rey',yil:'1063',yer:'Rey',baslik:'Taht Kavgası',harita:[51.4,35.6],yol:[[58.8,36.2]],sahne:'ordu',
+  ozet:'Tuğrul Bey öldü. Taht için kardeşin Süleyman ve hanedanın büyüklerinden Kutalmış ile yarışacaksın.',
+  adimlar:[
+   {tip:'sayfa',metin:`Eylül 1063. Büyük Selçuklu Sultanı Tuğrul Bey, Rey'de çocuksuz öldü. Horasan'ı yıllardır yöneten yeğeni Alparslan, babası Çağrı Bey'in yanında savaşarak yetişmiştir.`},
+   {tip:'sayfa',metin:`Ama taht boş kalmaz. Vezir Amîdülmülk Kündürî, Alparslan'ın küçük kardeşi Süleyman'ı tahta çıkarmak istiyor. Daha tehlikelisi Kutalmış'tır: Arslan Yabgu'nun oğlu olan bu tecrübeli bey, tahtın kendi hakkı olduğunu söyleyerek Türkmenleri yanına topladı.`},
+   {tip:'karar',soru:'Horasan ordusu emrinde bekliyor. İlk adımın ne olacak?',
+    secenekler:[
+     {ad:'Vakit kaybetmeden batıya yürü',acik:'Hız, tereddüt edenleri senin safına çeker.',etki:{moral:10,sohret:5},tarih:1,
+      sonuc:'Ordunun hızı tereddütleri bitirdi. Kündürî kısa sürede hutbeyi senin adına okuttu.'},
+     {ad:'Önce emirlere mektup ve hediye gönder',acik:'Bağlılık toplanır ama Kutalmış da zaman kazanır.',etki:{hazine:-10,sadakat:10},bayrak:'mektup',
+      sonuc:'Emirler bağlılık bildirdi. Ama Kutalmış bu sürede yeni Türkmen boylarını yanına çekti.'}],
+    tarihte:'Alparslan beklemeden harekete geçti. Süleyman\'ı destekleyenler kısa sürede dağıldı ve Kündürî hutbeyi Alparslan adına okuttu.'},
+   {tip:'karar',soru:'Kutalmış\'ın ordusu çoğunlukla atlı okçu Türkmenlerden oluşuyor. Ordunu nasıl hazırlarsın?',
+    secenekler:[
+     {ad:'Gulam süvarilerini çoğalt',acik:'Ağır zırhlı, hücumda güçlü atlılar.',etki:{hazine:-10},bayrak:'gulamFazla',sonuc:'Hassa ahırlarından yeni gulamlar orduya katıldı.'},
+     {ad:'Kılıçlı piyadeleri derenin önüne diz',acik:'Yavaş ama sağlam bir duvar.',etki:{},bayrak:'piyadeOnde',sonuc:'Piyadeler derenin önüne, sağlam bir hat kurdu.'}],
+    tarihte:'Kaynaklar savaş düzeni hakkında ayrıntı vermez. Bu kararın tarihî bir karşılığı yok, puanı etkilemez.'},
+   {tip:'savas',id:'rey'},
+   {tip:'sayfa',metin:`Kutalmış'ın ordusu dağıldı. Kutalmış savaş alanından kaçarken atından düşüp hayatını kaybetti. Rivayete göre Alparslan amcasının oğlunun ölümüne üzüldü ve yas tuttu.`},
+   {tip:'karar',soru:'Kutalmış\'ın oğulları yakalandı. Aralarında genç Süleyman da var. Ne yaparsın?',
+    secenekler:[
+     {ad:'Bağışla, hanedanın parçası olarak kalsınlar',acik:'Merhamet şöhret getirir ama ileride hırs doğurabilir.',etki:{sohret:5,sadakat:5},tarih:1,
+      sonuc:'Kutalmışoğulları bağışlandı.'},
+     {ad:'Uzak bir kaleye hapset',acik:'Güvenli ama Türkmen boyları bunu hoş karşılamaz.',etki:{sadakat:-5},
+      sonuc:'Çocuklar kaleye gönderildi. Bazı Türkmen beyleri bu kararı sessizce kınadı.'}],
+    tarihte:'Kutalmış\'ın oğulları bağışlandı. Bunlardan Süleyman, yıllar sonra Anadolu\'da kendi devletini kuracak, Anadolu Selçuklularının kurucusu olacaktı.'}
+  ]},
+ {id:'ani',yil:'1064',yer:'Ani',baslik:'Ani\'nin Surları',harita:[43.6,40.5],yol:[[46.3,38.1]],sahne:'kale',
+  ozet:'Bizans\'ın elindeki eski Ermeni başkenti Ani, derin vadiler ve kalın surlarla korunuyor.',
+  adimlar:[
+   {tip:'sayfa',metin:`1064 yazı. Taht artık güvende. Alparslan, oğlu Melikşah ve veziri Nizâmülmülk ile birlikte Kafkasya'ya yürüdü; yolu üzerindeki kaleler birer birer düştü.`},
+   {tip:'sayfa',metin:`Hedef Ani: Bizans'ın elindeki eski Ermeni başkenti. İki derin vadinin arasında, kalın surların ardında duran şehir, zor alınır diye bilinir. Burada atlı okçular tek başına bir şey yapamaz; surda gedik açmak gerekir.`},
+   {tip:'karar',soru:'Kuşatmaya nasıl hazırlanacaksın?',
+    secenekler:[
+     {ad:'Lağımcılara sur altını kazdır, mancınıklarla destekle',acik:'Pahalı ama surlara karşı en güçlü yol.',etki:{hazine:-10},bayrak:'mancinik',tarih:1,sonuc:'Lağımcılar işe koyuldu, ustalar üçüncü bir mancınık kurdu.'},
+     {ad:'Çevreyi kuşat, şehri aç bırak',acik:'Savunanların morali düşer ama mancınık az olur.',etki:{},bayrak:'abluka',sonuc:'Haftalarca süren ablukada surdakilerin morali çöktü.'},
+     {ad:'Beklemeden hücum et',acik:'Askerlerin coşkulu ama makine az.',etki:{moral:10},sonuc:'Askerler sabırsız, hücum için bekliyor.'}],
+    tarihte:'Kuşatma 25 gün sürdü. Selçuklular surların bir bölümünü altına kazdıkları tünellerle yıktı ve 16 Ağustos 1064\'te şehre girdi.'},
+   {tip:'savas',id:'ani'},
+   {tip:'karar',soru:'Şehir düştü. Askerler yağma için izin bekliyor.',
+    secenekler:[
+     {ad:'Yağmayı yasakla, şehri koru',acik:'Halk ve din adamları sana minnet duyar, askerler homurdanır.',etki:{sohret:10,moral:-5},sonuc:'Yağma durduruldu. Şehir büyük ölçüde ayakta kaldı.'},
+     {ad:'Askerlere yağma izni ver',acik:'Ordu zenginleşir, şehir harap olur.',etki:{hazine:15,moral:5,sohret:-5},tarih:1,sonuc:'Şehir günlerce yağmalandı.'}],
+    tarihte:'Kaynaklar fetihten sonra şehirde ağır bir yağma ve kıyım yaşandığını anlatır. Ani\'nin düşüşü Bizans\'ın doğu sınırını sarstı; Alparslan\'ın ünü Bağdat\'a kadar yayıldı.'}
+  ]},
+ {id:'halep',yil:'1071',yer:'Halep → Ahlat',baslik:'Halep\'ten Dönüş',harita:[37.15,36.2],yol:[[48.5,34.8],[44.4,33.3]],sahne:'saray',
+  ozet:'Mısır seferine çıkmışken Bizans imparatoru büyük bir orduyla doğuya yürüyor.',
+  adimlar:[
+   {tip:'sayfa',metin:`Bizans'ta yeni imparator Romanos IV. Diogenes, sınırdaki Türkmen akınlarını durdurmaya kararlıdır. Alparslan ise gözünü güneye, Mısır'daki Fâtımîlere dikmişti. 1071 baharında Halep'i kuşattı.`},
+   {tip:'sayfa',metin:`Halep emiri Mahmud sonunda Sultan'ın huzuruna çıkıp bağlılık bildirdi. Tam bu sırada kuzeyden haber geldi: Romanos büyük bir orduyla Malazgirt'e doğru yürüyor.`},
+   {tip:'karar',soru:'Mısır seferi mi, Bizans ordusu mu?',
+    secenekler:[
+     {ad:'Mısır\'ı bırak, hemen kuzeye dön',acik:'Ordunun bir kısmı yolda dağılır ama zamanında yetişirsin.',etki:{moral:5},bayrak:'hizli',tarih:1,sonuc:'Ordu zorlu bir yürüyüşle kuzeye döndü. Pek çok asker geride kaldı ama zamanında yetiştin.'},
+     {ad:'Önce güneyde işini bitir',acik:'Hazine dolar ama Bizans ordusu hazırlanmış olur.',etki:{hazine:15,moral:-5},sonuc:'Güneyde ganimet topladın ama Romanos kalelerini ve hazırlığını tamamladı.'}],
+    tarihte:'Alparslan Mısır seferini bıraktı ve hızla kuzeye döndü. Hızlı yürüyüşte ordusunun bir kısmı dağıldı; yolda yeni birlikler topladı.'},
+   {tip:'karar',soru:'Ağırlıklar ve hazine ordunu yavaşlatıyor.',
+    secenekler:[
+     {ad:'Ağırlıkları geri gönder, hafif orduyla ilerle',acik:'Hız kazanırsın, yanında yalnız savaşçılar kalır.',etki:{moral:5},bayrak:'hafif',sonuc:'Ordu hafifledi, atlılar hızlandı.'},
+     {ad:'Bütün orduyu bir arada tut',acik:'Yavaşsın ama piyade de yanında.',etki:{},bayrak:'tumOrdu',sonuc:'Piyadeler ve ağırlıklar da ordunun yanında yürüdü.'}],
+    tarihte:'Bazı kaynaklara göre Alparslan ağırlıklarını ve ailesini güvenli bir şehre gönderip hafif bir orduyla ilerledi. Bu kararın puanı yok.'},
+   {tip:'sayfa',metin:`Ahlat yakınlarında öncülerin, Bizans'ın ileri süvarileriyle karşılaştı. Başlarında Nikephoros Basilakes var. Onu esir alırsan Bizans ordusu gözünü kaybeder.`},
+   {tip:'savas',id:'ahlat'}
+  ]},
+ {id:'malazgirt',yil:'26 Ağustos 1071',yer:'Malazgirt',baslik:'Malazgirt',harita:[42.53,39.15],yol:[[39.5,37.7],[42.2,38.75]],sahne:'ova',
+  ozet:'İki ordu Malazgirt ovasında karşı karşıya. Anadolu\'nun kaderi bu ovada belirlenecek.',
+  adimlar:[
+   {tip:'sayfa',metin:`Romanos Malazgirt kalesini aldı. Ordusunun büyük bir kısmını Ahlat yönüne yollamıştı. Yanında Bizans tagmaları, ağır zırhlı katafraktlar, Frank paralılar, Peçenek ve Uz atlıları var.`},
+   {tip:'sayfa',metin:`Sultan'ın ordusu daha küçük ama hızlı ve çevik. Atlı okçular bozkırın eski taktiğini biliyor: kaçar gibi yapıp düşmanı saflarından koparmak, sonra dönüp vurmak.`},
+   {tip:'karar',soru:'Savaştan önce Romanos\'a ne söyleyeceksin?',
+    secenekler:[
+     {ad:'Barış elçisi gönder',acik:'Kabul ederse kan dökülmez. Reddederse haklılığın orduyu kenetler.',etki:{moral:10,sohret:5},tarih:1,
+      sonuc:'Romanos elçini küçümseyerek geri çevirdi. Ordun haklı olanın kendisi olduğuna inanıyor.'},
+     {ad:'Hemen saldır, düşman hazırlanmasın',acik:'Bizans saflarını düzene sokmadan yakalarsın.',etki:{},bayrak:'baskin',
+      sonuc:'Bizans birlikleri saflarını tam düzenleyemeden savaşa girecek.'}],
+    tarihte:'Alparslan savaştan önce Romanos\'a barış önerdi. Romanos bunu zayıflık sayarak reddetti.'},
+   {tip:'karar',soru:'Bizans ordusunda Uz ve Peçenek atlıları var: dili, töresi sana yakın insanlar.',
+    secenekler:[
+     {ad:'Gizlice elçi gönder',acik:'Saf değiştirirlerse Bizans büyük bir darbe yer.',etki:{},bayrak:'uz',tarih:1,sonuc:'Elçin geri döndü: "Vakti gelince gereğini yapacağız" dediler.'},
+     {ad:'Güvenme, onlarla uğraşma',acik:'Sürpriz yok, risk de yok.',etki:{},sonuc:'Paralılar Bizans saflarında kalacak.'}],
+    tarihte:'Savaştan bir gün önce, Romanos\'un Türk kökenli paralılarının bir kısmı Selçuklu soydaşlarıyla temas kurup saf değiştirdi.'},
+   {tip:'karar',soru:'Günlerden Cuma. Askerler Sultan\'a bakıyor.',
+    secenekler:[
+     {ad:'Cuma namazını kıl, beyaz giyin, askerlere seslen',acik:'"Burada ölürsem bu beyaz elbise kefenim olsun."',etki:{moral:15},tarih:1,sonuc:'Sözlerin ordunun içinde dalga dalga yayıldı.'},
+     {ad:'Sabahtan savaş düzenine geç',acik:'Zaman kazanırsın.',etki:{moral:3},sonuc:'Ordu erkenden saflarını aldı.'}],
+    tarihte:'Rivayete göre Alparslan Cuma namazından sonra beyaz giyindi, kuyruğunu bağladığı atına bindi ve "Burada ölürsem bu beyaz elbise kefenim olsun" dedi.'},
+   {tip:'sahne',id:'alp_beyaz'},
+   {tip:'savas',id:'malazgirt'}
+  ]},
+ {id:'esir',yil:'1071 – 1072',yer:'Malazgirt',baslik:'Esir İmparator',harita:[42.9,39.5],sahne:'saray',
+  ozet:'Zaferin ardından: Sultan ve İmparator yüz yüze.',
+  adimlar:[
+   {tip:'sahne',id:'alp_esir',kosul:S=>S.bayrak.romanosEsir},
+   {tip:'sayfa',kosul:S=>S.bayrak.romanosEsir,metin:`Romanos Diogenes yaralı olarak esir düştü ve Sultan'ın huzuruna getirildi. Rivayete göre Alparslan ona sordu: "Ben senin esirin olsaydım ne yapardın?" Romanos "Seni öldürürdüm ya da Konstantinopolis sokaklarında teşhir ederdim" dedi.`},
+   {tip:'sayfa',kosul:S=>!S.bayrak.romanosEsir,metin:`Romanos savaş alanından kurtuldu ama ordusu dağıldı. Gerçek tarihte ise Romanos esir düşmüş ve Sultan'ın huzuruna getirilmişti. Hikâyeyi oradan sürdürelim: Alparslan ona "Ben senin esirin olsaydım ne yapardın?" diye sordu.`},
+   {tip:'karar',soru:'İmparatorun kaderi senin elinde.',
+    secenekler:[
+     {ad:'Bağışla, anlaşma yap ve serbest bırak',acik:'"Benim cezam daha ağır: seni bağışlıyorum."',etki:{sohret:15},tarih:1,sonuc:'Romanos fidye ve yıllık vergi sözüyle, onuruyla serbest bırakıldı.'},
+     {ad:'Ağır fidye ve sınır kaleleri iste, esareti uzat',acik:'Hazine dolar, ama Bizans\'ta kimse onu kurtarmak için acele etmeyebilir.',etki:{hazine:20,sohret:-5},sonuc:'Pazarlık aylar sürdü. Konstantinopolis\'te yeni bir imparator çoktan tahta çıkmıştı.'},
+     {ad:'Halifeye, Bağdat\'a gönder',acik:'İslam dünyasında büyük bir gösteri olur.',etki:{sohret:5,sadakat:5},sonuc:'Esir imparator Bağdat sokaklarından geçirildi.'}],
+    tarihte:'Alparslan Romanos\'u yaklaşık bir hafta çadırında misafir etti; fidye ve yıllık vergi karşılığında, bir antlaşmayla serbest bıraktı. Romanos döndüğünde tahtını kaybetmişti.'},
+   {tip:'sayfa',metin:`Malazgirt'ten sonra Türkmen beyleri Anadolu'nun içlerine yayıldı. Birkaç yıl içinde Kutalmış'ın oğlu Süleyman, İznik'e kadar uzanan bir devlet kuracaktı.`},
+   {tip:'sahne',id:'alp_son'},
+   {tip:'sayfa',gorsel:'son',metin:`1072 sonbaharında Alparslan, Maveraünnehir seferinde Berzem kalesinin esir alınan komutanı Yusuf el-Harezmî tarafından hançerlenerek yaralandı ve birkaç gün sonra öldü. Henüz kırklı yaşlarının başındaydı. Merv'e, babası Çağrı Bey'in yanına gömüldü.`}
+  ]}
+ ]
+});
+
+/* ---------- 4) Savaş senaryoları ----------
+   kur(B,S): birlikleri dizer. olaylar: zamanla ya da koşulla tetiklenir.
+   hedef: 'hepsi' (bütün düşman bozulsun) ya da 'komutan' (düşman komutanı) */
+Object.assign(SAVAS,{
+ rey:{ad:'Rey Ovası',yil:'1063',testS:{moral:10,sadakat:5,bayrak:{}},hedef:'komutan',renk:['#1f7a78','#a66a28'],deployY:600,saldiriT:140,
+  arazi:{zemin:'#a8a26a',dere:{y:450,g:34,gecit:[[270,330],[30,85]]},tepeler:[[90,300,70],[500,170,85],[470,640,60]],
+   bolgeler:[{tur:'orman',x:85,y:560,rx:70,ry:80,pusu:1},{tur:'orman',x:530,y:300,rx:60,ry:55,a:.4},{tur:'bataklik',x:440,y:492,rx:110,ry:22},{tur:'bataklik',x:160,y:410,rx:70,ry:18}]},
+  oneriPlan:'hilal',planAyar:{savunma:{hatY:515},yipratma:{hatY:560},hilal:{hatY:590},pusu:{pusuSabir:30}},
+  zayifPlan:{savunma:'Düşman çoğunlukla atlı okçu: duran hat uzaktan eritilir.',pusu:'Türkmen okçuları korulara yaklaşmaz; pusu geç tetiklenir.'},
+  hedefMetin:'Kutalmış\'ın birliğini boz ya da bütün ordusunu dağıt. Sultan\'ın birliği bozulursa kaybedersin.',
+  ipucu:['Dere yalnız iki geçitten rahat geçilir; geçit dışında birlikler yavaşlar, düzenleri bozulur.','Batıdaki koruluğa birlik saklayıp dereyi geçen düşmanı pusuya düşürebilirsin.','Atlı okçular kendiliğinden mesafe korur (Taciz).','Gulamlar hücumda çok güçlüdür; kaçan ya da düzeni bozulmuş düşmana sal.'],
+  kur(B,S){
+   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   p('hassa',300,830,600,{ad:'Alparslan ve Hassa'});
+   p('gulam',190,740,800);p('gulam',410,740,800);
+   if(S.bayrak.gulamFazla)p('gulam',300,760,700,{ad:'Yeni Gulamlar'});
+   p('atliOkcu',100,680,900);p('atliOkcu',500,680,900);
+   p('piyade',300,S.bayrak.piyadeOnde?500:690,1000,{ad:'Horasan Piyadesi'});
+   e('turkmenAtli',300,140,700,{ad:'Kutalmış ve Beyleri',kisa:'Kutalmış',komutan:true,ai:'muhafiz',moral:15});
+   e('atliOkcu',140,230,800,{ad:'Türkmen Okçuları',ai:'okcu'});e('atliOkcu',460,230,800,{ad:'Türkmen Okçuları',ai:'okcu'});
+   e('atliOkcu',300,260,700,{ad:'Türkmen Okçuları',ai:'okcu'});
+   e('turkmenAtli',190,180,900,{ai:'firsatci'});e('turkmenAtli',410,180,900,{ai:'firsatci'});
+   if(S.bayrak.mektup)e('turkmenAtli',300,200,800,{ad:'Yeni Katılan Boylar',ai:'firsatci'});
+  },
+  etkiler:(S,b)=>[b.gulamFazla&&'Fazladan gulam birliği',b.piyadeOnde&&'Piyade derenin önünde',b.mektup&&'Kutalmış\'a yeni boylar katıldı'].filter(Boolean),
+  olaylar:[{kos:B=>B.t>3,yap:B=>mesaj('Kutalmış\'ın Türkmenleri dereye doğru ilerliyor.')}],
+  tarihte:'Kutalmış\'ın ordusu 1063 sonunda Rey yakınlarında bozuldu. Kutalmış kaçarken atından düşüp öldü.'},
+
+ ani:{ad:'Ani Kuşatması',yil:'1064',testS:{moral:10,sadakat:5,bayrak:{mancinik:true}},hedef:'komutan',renk:['#1f7a78','#3f4f7a'],deployY:560,
+  arazi:{zemin:'#a39a6c',kale:true,tepeler:[[300,470,70],[540,760,70]],
+   bolgeler:[{tur:'orman',x:75,y:640,rx:60,ry:75,pusu:1},{tur:'orman',x:530,y:520,rx:55,ry:60},{tur:'bataklik',x:150,y:470,rx:70,ry:22}]},
+  oneriPlan:'hucum',
+  duvar:{y:360,parcalar:[[0,120,700],[120,240,700],[240,360,420,1],[360,480,700],[480,600,700]]},
+  hedefMetin:'Surda gedik aç, içeri gir ve kale muhafızlarını boz. Sultan\'ın birliği bozulursa kaybedersin.',
+  ipucu:['Ortadaki tepeye çıkan okçunun menzili uzar; surdakileri daha rahat vurur.','Mancınıklar menzildeki en yakın sur parçasını kendiliğinden döver.','Bir birliği seçip sura dokunursan o parçayı kazmaya başlar. Kapı en zayıf yerdir.','Surdaki okçular sura yakın birliklerini vurur; atlı okçularla onları yıprat.'],
+  kur(B,S){
+   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   p('hassa',300,850,600,{ad:'Alparslan ve Hassa'});
+   p('mancinik',150,785,120);p('mancinik',450,785,120);
+   if(S.bayrak.mancinik)p('mancinik',300,780,120);
+   p('piyade',170,650,1000,{ad:'Kazmacılar ve Piyade'});p('piyade',430,650,1000);
+   p('piyade',300,680,900,{ad:'Melikşah\'ın Piyadesi'});
+   p('atliOkcu',80,600,800);p('atliOkcu',520,600,800);
+   p('gulam',300,730,700);
+   const mb=S.bayrak.abluka?-30:0;
+   e('okcu',90,338,500,{ad:'Surdaki Okçular',ai:'tut',moral:20+mb});
+   e('okcu',300,338,500,{ad:'Surdaki Okçular',ai:'tut',moral:20+mb});
+   e('okcu',510,338,500,{ad:'Surdaki Okçular',ai:'tut',moral:20+mb});
+   e('piyade',190,280,800,{ad:'Şehir Savunucuları',ai:'tut',moral:30+mb});
+   e('piyade',410,280,800,{ad:'Şehir Savunucuları',ai:'tut',moral:30+mb});
+   e('mizrakli',300,230,800,{ad:'Kale Mızraklıları',ai:'tut',moral:30+mb});
+   e('piyade',300,140,600,{ad:'Kale Muhafızları',kisa:'Muhafız',komutan:true,ai:'tut',moral:40+mb});
+  },
+  etkiler:(S,b)=>[b.mancinik&&'Üçüncü mancınık',b.abluka&&'Savunanların morali düşük (abluka)'].filter(Boolean),
+  olaylar:[{kos:B=>B.duvar&&B.duvar.parcalar.some(s=>s.hp<=0),yap:B=>{mesaj('Surda gedik açıldı! İçeri gir!');sfx('boru')}}],
+  tarihte:'Ani 25 günlük kuşatmanın ardından 16 Ağustos 1064\'te düştü. Surdaki savunucular bir süre iç kaleye sığındı; şehrin komutanları esir alındı.'},
+
+ ahlat:{ad:'Öncü Çarpışması',yil:'1071',testS:{moral:10,sadakat:5,bayrak:{}},hedef:'komutan',renk:['#1f7a78','#7a1f3d'],deployY:600,
+  arazi:{zemin:'#b0a56e',gol:{x:600,y:120,rx:190,ry:170},tepeler:[[300,640,70],[120,760,55]],
+   bolgeler:[{tur:'orman',x:85,y:470,rx:75,ry:130,pusu:1},{tur:'orman',x:520,y:640,rx:60,ry:70,pusu:1},{tur:'bataklik',x:420,y:330,rx:80,ry:45,a:-.5}]},
+  oneriPlan:'pusu',
+  engeller:[{x:600,y:120,rx:190,ry:170}],
+  hedefMetin:'Basilakes\'in birliğini boz ve onu esir al.',
+  ipucu:['İki koruluğa birlik saklayabilirsin. "Pusu" planında atlı okçular düşmanı korulara doğru çeker.','Göl kıyısındaki bataklık atlıları yavaşlatır, hücumlarını öldürür.','Bizans süvarisi kaçan birliği kovalamayı sever. Bir atlıyı seçip "Sahte Kaçış" de.','Kovalayanların düzeni bozulur. Kaçan birlik geri dönüp vurduğunda çok güçlüdür.'],
+  kur(B,S){
+   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   p('hassa',300,820,500,{ad:'Öncü Beyi ve Adamları',kisa:'Öncü Beyi'});
+   p('atliOkcu',120,700,800);p('atliOkcu',300,680,800);p('atliOkcu',480,700,800);
+   p('gulam',200,770,700);p('gulam',400,770,700);
+   e('bizSuvari',250,200,800,{ad:'Basilakes ve Maiyeti',kisa:'Basilakes',komutan:true,ai:'saldirgan',moral:10});
+   e('bizSuvari',130,260,900,{ai:'saldirgan',moral:10});e('bizSuvari',370,280,900,{ai:'saldirgan',moral:10});
+   e('katafrakt',250,300,800,{ai:'saldirgan',moral:10});e('okcu',200,150,600,{ai:'okcu'});
+  },
+  olaylar:[],
+  tarihte:'Savaştan önceki günlerde Selçuklu öncüleri Bizans süvarilerini pusuya düşürdü; komutanları Nikephoros Basilakes esir alındı.'},
+
+ malazgirt:{ad:'Malazgirt Meydan Savaşı',yil:'26 Ağustos 1071',testS:{moral:25,sadakat:5,bayrak:{hizli:true,uz:true,basilakesEsir:true}},hedef:'komutan',renk:['#1f7a78','#7a1f3d'],deployY:590,ilerleme:290,
+  arazi:{zemin:'#b3a66c',ordugah:true,tepeler:[[60,420,70],[555,470,80],[300,40,90]],
+   bolgeler:[{tur:'orman',x:65,y:640,rx:55,ry:80,pusu:1},{tur:'orman',x:540,y:680,rx:55,ry:75,pusu:1},{tur:'bataklik',x:420,y:360,rx:60,ry:20,a:.3}]},
+  oneriPlan:'hilal',planAyar:{savunma:{sabir:25},pusu:{pusuSabir:60}},
+  zayifPlan:{savunma:'Bizans daha kalabalık ve ağır; durup beklersen akşam düzenli çekilip kurtulur.'},
+  hedefMetin:'Romanos\'u esir al (birliğini boz) ya da Bizans ordusunu dağıt. Sultan\'ın birliği bozulursa kaybedersin.',
+  ipucu:['"Hilal" planı: merkez geri çekilip düşmanı içeri çeker, kanatlar iki yandan sarar.','Yanlardaki korulara saklanan birlikler, merkezi kovalayan Bizans birliklerine yandan baskın yapabilir.','Bizans ordusu ağır ama yavaş. Doğrudan çarpışma yerine atlı okçularla yıprat.','"Sahte Kaçış" ile katafraktları saflarından kopar; düzenleri bozulunca gulamlarla vur.','Akşam olunca Bizans ordusu geri çekilmeye başlar. Asıl fırsat o andır.'],
+  kur(B,S){
+   const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   p('hassa',300,840,900,{ad:'Alparslan ve Hassa'});
+   p('gulam',255,730,900);p('gulam',345,730,900);
+   p('atliOkcu',60,650,800);p('atliOkcu',165,640,800);p('atliOkcu',435,640,800);p('atliOkcu',540,650,800);
+   if(S.bayrak.tumOrdu)p('piyade',300,700,900,{ad:'Gönüllü Piyade'});
+   if((S.sadakat||0)>=10)p('turkmenAtli',300,660,700,{ad:'Türkmen Beyleri'});
+   if((S.hazine||0)>=30)p('gulam',300,780,600,{ad:'Hazineyle Tutulan Gulamlar'});
+   const mb=(S.bayrak.basilakesEsir?-10:0)+(S.bayrak.baskin?-8:0);
+   const ilerle={ai:'ilerle',moral:mb};
+   e('imparator',300,170,800,{ad:'Romanos ve Muhafızları',kisa:'Romanos',ai:'muhafiz',moral:mb+10});
+   e('tagma',140,270,1100,ilerle);e('tagma',460,270,1100,ilerle);
+   e('katafrakt',240,255,900,ilerle);e('katafrakt',360,255,900,ilerle);
+   e('bizSuvari',50,240,800,ilerle);e('bizSuvari',550,240,800,ilerle);
+   e('frank',300,215,600,Object.assign({},ilerle,{ad:'Frank ve Norman Paralılar'}));
+   e('okcu',300,300,700,{ai:'okcu',moral:mb});
+   e('atliOkcu',470,320,700,{ad:'Uz ve Peçenek Atlıları',kisa:'Uz',ai:'okcu',uz:true,moral:mb});
+   e('tagma',200,75,900,{ad:'Yedekler (Andronikos)',kisa:'Yedek',ai:'yedek',yedek:true});
+   e('bizSuvari',400,75,800,{ad:'Yedekler (Andronikos)',kisa:'Yedek',ai:'yedek',yedek:true});
+   if(!S.bayrak.hizli)e('katafrakt',300,120,800,{ai:'ilerle'});
+  },
+  etkiler:(S,b)=>[b.uz&&'Uz ve Peçenek atlılarıyla gizli anlaşma',b.basilakesEsir&&'Basilakes esir: Bizans morali düşük',b.baskin&&'Baskın: Bizans safları hazır değil',!b.hizli&&'Geç kaldın: Bizans\'a fazladan katafrakt',b.tumOrdu&&'Gönüllü piyade yanında',S.sadakat>=10&&'Bağlılık yüksek: Türkmen beyleri yanında',S.hazine>=30&&'Hazine dolu: paralı gulamlar'].filter(Boolean),
+  olaylar:[
+   {kos:B=>B.t>4,yap:B=>mesaj('Bizans ordusu geniş bir hat halinde ilerliyor.')},
+   {kos:(B,S)=>S.bayrak.uz&&B.t>40,yap:B=>{const u=B.birlikler.find(u=>u.uz&&u.durum==='ok');if(!u)return;
+     u.taraf=0;u.ai=null;u.renk=null;u.emir={k:'tut'};u.ad='Uz ve Peçenek Atlıları (bize geçti)';
+     yuzer(u,'Saf değiştirdi!','#9ff');mesaj('Uz ve Peçenek atlıları saf değiştirdi!');moralDarbe(1,8)}},
+   {kos:B=>B.t>130,yap:B=>{mesaj('Akşam çöküyor. Romanos ordugâha dönme emri verdi; saflar karışıyor!');sfx('boru');
+     for(const u of B.birlikler)if(u.taraf===1&&u.durum==='ok'&&!u.yedek){u.ai='cekil';u.duzen*=.8;if(u.komutan)u.yavas=.55}
+     moralDarbe(1,8)}},
+   {kos:B=>B.t>136,yap:B=>{mesaj('Andronikos Dukas yedeklerle savaş alanını terk ediyor! "İmparator öldü" söylentisi yayılıyor.');
+     for(const u of B.birlikler)if(u.yedek&&u.durum==='ok')u.ai='cekil';moralDarbe(1,12)}}
+  ],
+  tarihte:'Selçuklu atlıları gün boyu Bizans ordusunu yıprattı. Akşam Romanos geri çekilme emri verince saflar karıştı; Andronikos Dukas yedeklerle alanı terk etti. Romanos savaşmaya devam etti ama yaralanıp esir düştü.'}
+});
+
+
+/* ---------- Ara sahneler ---------- */
+Object.assign(SAHNELER,{
+ alp_acilis:{sure:17,ses:[[.5,'boru']],
+  altyazi:[[0,4,'1063. Büyük Selçuklu Sultanı <b>Tuğrul Bey</b> öldü.'],[4,8.5,'Horasan\'dan, Çağrı Bey\'in oğlu yola çıkıyor.'],[8.5,13,'Adı Muhammed. Ordu ona <b>Alparslan</b> diyor: yiğit aslan.'],[13,17,'Önce taht. Sonra Anadolu\'nun kapıları.']],
+  ciz(g,t,K){K.gok(g,['#3a2a4a','#b4603a','#f2b56a']);K.gunes(g,470,250,30,'#ffe2a0',.45);
+   K.sirt(g,250,70,'#6d4a4a',11,t*2);K.sirt(g,290,50,'#4f3433',23,t*5);K.sirt(g,330,26,'#33211e',5,t*9,.6);
+   K.zemin(g,325,'#3a2618','#1c120b');
+   const x0=-300+t*30;
+   K.kalabalik(g,{x0:x0,y:338,n:9,dx:44,tur:'atli',c:'#22524f',s:1.2,faz:t*7,satir:3,ara:13,o:{mizrak:'dik',bas:'bork',flama:'#c9a14a',at:'#4a3424'}});
+   K.sancak(g,x0+300,350,100,'#1f7a78',t,{isaret:'#e8c877'});K.sancak(g,x0+120,350,92,'#1f7a78',t+1,{tug:true});
+   K.atli(g,x0+430,372,2.1,'#f0e8d6',t*7,{bas:'bork',mizrak:'dik',flama:'#1f7a78',at:'#5a3a24'});
+   K.vinyet(g,.6);K.baslik(g,'ALPARSLAN','Horasan · 1063',t,.8,4.2)}},
+ alp_beyaz:{sure:16,ses:[[1,'boru']],
+  altyazi:[[0,4,'26 Ağustos 1071, Cuma. Malazgirt ovası.'],[4,8.5,'Rivayete göre Sultan namazdan sonra beyazlar giydi.'],[8.5,13,'"Burada ölürsem, bu beyaz elbise kefenim olsun."'],[13,16,'Atının kuyruğunu kendi eliyle bağladı. Ordu saflarını aldı.']],
+  ciz(g,t,K){K.gok(g,['#7fa6c4','#d8c9a0','#efd9a8']);K.gunes(g,140,70,22,'#fff6d8',.3);
+   K.sirt(g,215,40,'#9a8a6c',31);K.sirt(g,245,22,'#806e50',8,0,.7);K.zemin(g,240,'#b39a62','#7c6538');
+   g.save();K.kamera(g,0,16,t,1,1.18,320,300);
+   K.kalabalik(g,{x0:20,y:290,n:21,dx:30,tur:'atli',c:'#22524f',s:.95,faz:0,satir:4,ara:10,o:{mizrak:'dik',bas:'bork',flama:'#c9a14a'}});
+   for(const x of [90,250,410,560])K.sancak(g,x,290,90,'#1f7a78',t+x,{isaret:'#e8c877'});
+   K.sancak(g,330,330,110,'#1f7a78',t,{tug:true});
+   K.atli(g,300,360,2.3,'#f6f1e4',Math.sin(t*.8)*.4,{bas:'kavuk',beyaz:true,yon:1,at:'#e9e2d2'});
+   K.isik(g,300,300,140,'255,250,230',.18);g.restore();K.vinyet(g,.5)}},
+ alp_esir:{sure:15,
+  altyazi:[[0,4.5,'Yaralı İmparator Romanos, Sultan\'ın çadırına getirildi.'],[4.5,9,'Rivayete göre Sultan sordu: "Ben senin esirin olsaydım ne yapardın?"'],[9,12,'"Seni öldürür ya da sokaklarda teşhir ederdim."'],[12,15,'"Benim cezam daha ağır," dedi Sultan. "Seni bağışlıyorum."']],
+  ciz(g,t,K){ // çadırın içi: kumaş duvarlar, direkler, kandil ışığı
+   g.fillStyle='#3a2216';g.fillRect(0,0,CW,CH);
+   for(let i=0;i<9;i++){const x=i*80-20;g.fillStyle=i%2?'#c9a874':'#b8925c';g.beginPath();g.moveTo(x,0);g.quadraticCurveTo(x+40,30,x+80,0);g.lineTo(x+80,320);g.lineTo(x,320);g.fill()}
+   g.fillStyle='#1f7a78';for(let i=0;i<9;i++){const x=i*80-20;g.beginPath();g.moveTo(x,0);g.quadraticCurveTo(x+40,30,x+80,0);g.lineTo(x+80,14);g.quadraticCurveTo(x+40,44,x,14);g.fill()}
+   g.fillStyle='#5a3a22';g.fillRect(150,0,7,320);g.fillRect(483,0,7,320);
+   K.zemin(g,300,'#6b2a22','#3a160f');g.strokeStyle='rgba(232,200,119,.35)';g.lineWidth=2;g.strokeRect(120,312,400,60);
+   K.isik(g,320,250,220,'255,190,110',.35);
+   g.fillStyle='#6b3b2a';g.fillRect(180,300,90,18);
+   K.kisi(g,225,300,2.1,'#f2ecde',{bas:'kavuk',sorguc:'#1f7a78',t,sakal:'#2a1c12',kusak:'#1f7a78'});
+   const k=K.ara(0,1,t,9,12.5);
+   K.kisi(g,420,318,2.1,'#6e1f3a',{bas:'tac',yon:-1,t,sakal:'#4a3426',kol:k*.3});
+   K.kisi(g,505,318,1.9,'#22524f',{bas:'bork',yon:-1,t});K.kisi(g,350,318,1.9,'#22524f',{bas:'bork',yon:-1,t:t+1});
+   K.vinyet(g,.6)}},
+ alp_son:{sure:15,
+  altyazi:[[0,4.5,'1072 sonbaharı. Maveraünnehir seferi.'],[4.5,9.5,'Sultan, esir alınan bir kale komutanının hançeriyle yaralandı ve birkaç gün sonra öldü.'],[9.5,15,'Merv\'de, babası Çağrı Bey\'in yanına gömüldü. Açtığı yol Anadolu\'ya uzanıyordu.']],
+  ciz(g,t,K){K.gok(g,['#2a1a3a','#a0503a','#f0a060']);K.gunes(g,320,268,46,'#ffcf88',.5);K.yildizlar(g,40,9,.5);
+   K.sirt(g,280,26,'#5a3a3a',4);K.zemin(g,285,'#3a2216','#150c06');
+   // kümbet: sekizgen gövde, konik külah
+   g.fillStyle='#1a0f0a';g.fillRect(286,170,68,115);g.beginPath();g.moveTo(280,172);g.lineTo(320,112);g.lineTo(360,172);g.fill();
+   g.fillStyle='rgba(255,180,110,.12)';g.fillRect(286,170,14,115);g.fillRect(340,170,14,115);
+   g.strokeStyle='rgba(255,200,140,.18)';g.lineWidth=1;for(let y=184;y<284;y+=14){g.beginPath();g.moveTo(286,y);g.lineTo(354,y);g.stroke()}
+   g.fillStyle='rgba(255,190,110,.55)';g.beginPath();g.moveTo(312,285);g.lineTo(312,250);g.arc(320,250,8,Math.PI,0);g.lineTo(328,285);g.fill();
+   K.sancak(g,410,288,80,'#1f7a78',t*.6,{tug:true});
+   const x=K.ara(-60,180,t,0,15);K.atli(g,x,300,1.1,'#22524f',t*4,{bas:'bork',mizrak:'dik',at:'#2a1a10'});
+   K.vinyet(g,.65)}}
+});
+
 /* ---------- 7) Arayüz ---------- */
 const KAYIT='komutaninYolu1';
 let S=null;
+// Alparslan eski kayıt anahtarını korur; diğer seferler kendi anahtarında
+const kayitAnahtar=id=>id==='alparslan'?KAYIT:KAYIT+'_'+id;
 function yeniS(){return {sefer:SEFER.id,bolum:0,adim:0,sohret:10,hazine:20,moral:0,sadakat:0,bayrak:{},secimler:{},tarihUyum:[0,0],savaslar:{},deneme:0,bitti:false}}
-function kaydet(){try{localStorage.setItem(KAYIT,JSON.stringify(S))}catch(e){}}
-function yukle(){try{const v=JSON.parse(localStorage.getItem(KAYIT)||'null');if(v&&v.sefer===SEFER.id){v.bayrak=v.bayrak||{};v.savaslar=v.savaslar||{};v.secimler=v.secimler||{};v.tarihUyum=v.tarihUyum||[0,0];return v}}catch(e){}return null}
+function kaydet(){try{localStorage.setItem(kayitAnahtar(S.sefer),JSON.stringify(S))}catch(e){}}
+function yukle(id){try{const v=JSON.parse(localStorage.getItem(kayitAnahtar(id))||'null');if(v&&v.sefer===id){v.bayrak=v.bayrak||{};v.savaslar=v.savaslar||{};v.secimler=v.secimler||{};v.tarihUyum=v.tarihUyum||[0,0];return v}}catch(e){}return null}
 
 /* başlık sahnesi ve hikâye sahneleri (özgün SVG) */
 function atli(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse cx="0" cy="0" rx="14" ry="6"/><rect x="-11" y="2" width="2.4" height="11"/><rect x="-5" y="3" width="2.4" height="10"/><rect x="5" y="3" width="2.4" height="10"/><rect x="10" y="2" width="2.4" height="11"/><path d="M11 -3 L20 -12 L23 -9 L15 0Z"/><circle cx="-1" cy="-12" r="3.5"/><path d="M-4 -9 L3 -9 L2 -1 L-3 -1Z"/><path d="M2 -12 L10 -28" stroke="${c}" stroke-width="1.4"/></g>`}
@@ -994,56 +1353,6 @@ function sahne(tur){
   return s+'</svg>';
 }
 
-/* harita */
-const MX=lon=>(lon-26)/(64-26)*760,MY=lat=>(44-lat)/(44-30)*420;
-const P=a=>a.map(([lo,la])=>`${MX(lo).toFixed(1)},${MY(la).toFixed(1)}`).join(' ');
-const DENIZ={
- kara:[[28,41.2],[29,41.1],[31,41.1],[33,41.9],[35,42],[36.5,41.3],[38.5,40.9],[41.5,41.5],[41.7,42.5],[40,43.4],[38,44.5],[33,44.8],[30,45],[28.6,44.2],[28,43]],
- akdeniz:[[26,40.2],[26.5,39],[27,38],[27.3,37],[28,36.7],[29.5,36.2],[30.6,36.8],[32,36.2],[33.5,36.2],[34.6,36.8],[36,36.8],[36.1,36],[35.8,35.4],[35.9,34.6],[35.5,33.9],[35.1,33],[34.9,32.3],[34.3,31.3],[33,31.1],[30,31.4],[26,31],[26,30]],
- kibris:[[32.3,35.1],[33,35.4],[34.6,35.7],[34,35],[33,34.6],[32.4,34.7]],
- hazar:[[49.5,46.5],[48,45],[47.5,43.5],[48.5,42],[49.5,40.5],[49.3,39.3],[48.9,38.4],[49.5,37.5],[50.5,37],[52,36.7],[54,37.3],[53.9,38.8],[53,39.5],[53,40.8],[52.7,41.7],[51.3,43.2],[51.3,44.5],[53,45.3],[53.2,46.6]],
- van:[[42.3,38.9],[42.9,38.95],[43.4,38.6],[43.1,38.35],[42.5,38.45],[42.2,38.6]],
- urmiye:[[45.3,38.0],[45.9,37.9],[45.8,37.3],[45.3,37.4]]};
-const NEHIR=[[[39.5,39.7],[38.5,39],[38.3,38],[38,37],[38.2,36.3],[39.5,35.9],[40.5,35],[41.5,34.4],[43,33.6],[44.3,32.6],[45.5,31.5],[47.5,30.5]],[[40.2,38.3],[41,37.9],[42,37.3],[43,36.3],[43.5,35],[44.2,33.6],[44.4,33.3],[45.8,32.2],[47.2,31],[47.8,30.4]]];
-const NEHIR2=[[[43.3,40.1],[44.5,39.9],[45.8,39.4],[47.3,39.6],[48.6,39.7],[49.3,39.4]],[[43.4,41.6],[44.7,41.5],[46,41.2],[47.2,40.8],[48.3,40.2],[49.3,39.5]],[[39.8,40.2],[38.5,39.6],[36.5,39.1],[35,38.8],[34,39.6],[34.6,40.8],[35.6,41.5],[35.9,41.7]]];
-const NEHIR_AD=[['Fırat',39.2,36.6],['Dicle',42.6,36.6],['Aras',46.4,39.7],['Kura',46.3,41.4],['Kızılırmak',34,39.9]];
-const DAG=[['Kafkas Dağları',[[37.5,44.6],[40,43.7],[42.5,43],[45,42.4],[47.5,41.5],[49.3,40.8]]],['Toros Dağları',[[29.5,37.2],[31.5,37],[33.5,36.9],[35.5,37.3],[37,37.7],[38.8,38.1],[40.5,38.2],[42,38.1],[43.8,37.8]]],
- ['Zagros Dağları',[[44.6,37.2],[45.8,35.8],[46.8,34.5],[47.8,33.4],[49.2,32.2],[50.6,31.1]]],['Elburz Dağları',[[47.8,37.6],[49.5,36.9],[51,36.3],[52.8,36],[54.6,36.6],[56.5,37.2]]],
- ['Karadeniz Dağları',[[33,41.3],[35.5,40.8],[38,40.7],[40.5,40.6],[42,41]]],['Kopetdağ',[[54.5,38.4],[56.5,38],[58.5,37.4],[60.5,36.7]]]];
-const COL=[['Deşt-i Kevir',53,34.7,3.2,1.1],['Suriye Çölü',39.8,33.6,3.2,1.8],['Karakum',59.5,39.8,3.5,1.6]];
-const SEHIR=[['Merv',61.8,37.6],['Nişabur',58.8,36.2],['Rey',51.4,35.6],['İsfahan',51.7,32.6],['Hemedan',48.5,34.8],['Tebriz',46.3,38.1],['Ani',43.6,40.5],['Ahlat',42.2,38.75],['Malazgirt',42.53,39.15],['Halep',37.15,36.2],['Bağdat',44.4,33.3],['Konstantinopolis',28.98,41.01],['Kayseri',35.5,38.7],['Antakya',36.2,36.2]];
-function haritaCiz(){
-  let s=`<defs><linearGradient id="kara" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcc99c"/><stop offset="1" stop-color="#c8b07c"/></linearGradient></defs>
-  <rect width="760" height="420" fill="url(#kara)"/>`;
-  for(let i=0;i<40;i++){const x=(i*97)%760,y=(i*53)%420;s+=`<circle cx="${x}" cy="${y}" r="${18+(i*7)%30}" fill="#8a6a3a" opacity=".06"/>`}
-  for(const k of ['kara','akdeniz','hazar'])s+=`<polygon points="${P(DENIZ[k])}" fill="#6f98a3" stroke="#4d6f78" stroke-width="1.5"/>`;
-  for(const k of ['kibris','van','urmiye'])s+=`<polygon points="${P(DENIZ[k])}" fill="${k==='kibris'?'#dcc99c':'#6f98a3'}" stroke="#4d6f78" stroke-width="1"/>`;
-  for(const [ad,lo,la,rx,ry] of COL){const cx2=MX(lo),cy2=MY(la),RX=rx/38*760,RY=ry/14*420;s+=`<ellipse cx="${cx2}" cy="${cy2}" rx="${RX}" ry="${RY}" fill="#e3cf9a" opacity=".55"/>`;
-    for(let i=0;i<60;i++){const t=i*2.39996,q=Math.sqrt((i+.5)/60);s+=`<circle cx="${(cx2+Math.cos(t)*RX*q*.95).toFixed(1)}" cy="${(cy2+Math.sin(t)*RY*q*.95).toFixed(1)}" r=".9" fill="#a8864a" opacity=".55"/>`}
-    s+=`<text x="${cx2}" y="${cy2+4}" text-anchor="middle" font-size="10" font-style="italic" fill="#7a5a2a" font-family="Alegreya Sans">${ad}</text>`}
-  for(const [ad,yol] of DAG){const pts=yol.map(([lo,la])=>[MX(lo),MY(la)]);let iz=0;
-    for(let i=0;i<pts.length-1;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1],L=Math.hypot(x2-x1,y2-y1);
-      for(let d=0;d<L;d+=11){iz++;const x=x1+(x2-x1)*d/L,y=y1+(y2-y1)*d/L+((iz*7)%5-2),h=6+(iz*13)%5;
-        s+=`<path d="M${(x-6).toFixed(1)} ${(y+3).toFixed(1)} L${x.toFixed(1)} ${(y-h).toFixed(1)} L${(x+6).toFixed(1)} ${(y+3).toFixed(1)}" fill="#a88a5c" stroke="#6d5531" stroke-width=".8" opacity=".75"/><path d="M${x.toFixed(1)} ${(y-h).toFixed(1)} L${(x+6).toFixed(1)} ${(y+3).toFixed(1)} L${(x+1).toFixed(1)} ${(y+3).toFixed(1)}Z" fill="#6d5531" opacity=".35"/>`}}
-    const m=pts[Math.floor(pts.length/2)];s+=`<text x="${m[0]}" y="${m[1]+16}" text-anchor="middle" font-size="9.5" font-style="italic" fill="#5a4426" font-family="Alegreya Sans" opacity=".85">${ad}</text>`}
-  for(const n of NEHIR.concat(NEHIR2))s+=`<polyline points="${P(n)}" fill="none" stroke="#5e8b96" stroke-width="2" opacity=".85" stroke-linejoin="round"/>`;
-  for(const [ad,lo,la] of NEHIR_AD)s+=`<text x="${MX(lo)}" y="${MY(la)}" font-size="9.5" font-style="italic" fill="#3d6a75" font-family="Alegreya Sans">${ad}</text>`;
-  const bolge=[['HORASAN',58.5,35],['BİZANS',32,39.5],['ABBASÎ HALİFELİĞİ',44,32.2],['FÂTIMÎLER ↓',33.8,32.2],['KAFKASYA',45,42]];
-  for(const [n,lo,la] of bolge)s+=`<text x="${MX(lo)}" y="${MY(la)}" text-anchor="middle" font-family="Alegreya SC,serif" font-size="15" fill="#6d5531" opacity=".6" letter-spacing="3">${n}</text>`;
-  for(const [n,lo,la] of SEHIR)s+=`<circle cx="${MX(lo)}" cy="${MY(la)}" r="2.6" fill="#3a2a18"/><text x="${MX(lo)+5}" y="${MY(la)-4}" font-size="10.5" fill="#3a2a18" font-family="Alegreya Sans">${n}</text>`;
-  // sefer yolu
-  const yol=[[61.8,37.6],[58.8,36.2],[51.4,35.6],[46.3,38.1],[43.6,40.5],[48.5,34.8],[44.4,33.3],[37.15,36.2],[39.5,37.7],[42.2,38.75],[42.53,39.15]];
-  const tamam=S.bolum;const sinir=[2,5,10,11,11][Math.min(tamam,4)];
-  s+=`<polyline points="${P(yol)}" fill="none" stroke="#7a2f2a" stroke-width="1.6" stroke-dasharray="4 5" opacity=".35"/>`;
-  s+=`<polyline points="${P(yol.slice(0,sinir+1))}" fill="none" stroke="#8e2a3c" stroke-width="3" stroke-dasharray="7 4"/>`;
-  SEFER.bolumler.forEach((b,i)=>{const x=MX(b.harita[0]),y=MY(b.harita[1]);const acik=i<=S.bolum&&!S.bitti||S.bitti;const bitti=i<S.bolum||S.bitti;const su=i===S.bolum&&!S.bitti;
-    s+=`<g class="node" data-i="${i}" style="${acik?'':'opacity:.45'}">${su?`<circle class="pulse" cx="${x}" cy="${y}" r="16" fill="#e8c877"/>`:''}
-    <circle cx="${x}" cy="${y}" r="12" fill="${bitti?'#1f7a78':su?'#c9a14a':'#7d6b4e'}" stroke="#1a120b" stroke-width="2"/>
-    <text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Alegreya SC,serif">${bitti?'✓':i+1}</text></g>`});
-  $('mapsvg').setAttribute('viewBox',innerWidth<innerHeight?'180 30 580 360':'0 0 760 420');
-  $('mapsvg').innerHTML=s;
-  $('mapsvg').querySelectorAll('.node').forEach(n=>n.onclick=()=>bolumBilgi(+n.dataset.i));
-}
 function kaynaklar(){return `<span>Şöhret <b>${S.sohret}</b></span><span>Hazine <b>${S.hazine}</b></span><span>Moral <b>${S.moral>=0?'+':''}${S.moral}</b></span><span>Bağlılık <b>${S.sadakat}</b></span>`}
 function haritaAc(){goster('scr-map');$('mRes').innerHTML=kaynaklar();haritaCiz();bolumBilgi(Math.min(S.bolum,SEFER.bolumler.length-1))}
 function bolumBilgi(i){
@@ -1063,7 +1372,8 @@ function hikaye(){
   while(a&&a.kosul&&!a.kosul(S)){S.adim++;a=b.adimlar[S.adim]}
   if(!a){S.bolum++;S.adim=0;if(S.bolum>=SEFER.bolumler.length)S.bitti=true;kaydet();return S.bitti?sonEkrani():haritaAc()}
   goster('scr-story');$('scr-story').scrollTop=0;
-  const bas=`<div class="sahne">${sahne(S.bolum===4&&S.adim>=3?'son':b.sahne)}</div>`;
+  if(a.tip==='sahne'){sinemaOyna(a.id,()=>{S.adim++;kaydet();hikaye()});return}
+  const bas=`<div class="sahne">${sahne(a.gorsel||b.sahne)}</div>`;
   const ust=`<div class="yil">${b.yer} · ${b.yil}</div><h2>${b.baslik}</h2>`;
   if(a.tip==='sayfa'){
     $('storyPage').innerHTML=`${bas}<div class="card">${ust}<p>${a.metin}</p><div class="acts"><button class="btn ghost sm" id="sHarita">Harita</button><button class="btn" id="sIleri">Devam</button></div></div>`;
@@ -1103,11 +1413,7 @@ function savasAc(id){
 }
 function etkilerListe(){
   const l=[];if(S.moral)l.push(`Ordunun morali ${S.moral>0?'+':''}${S.moral}`);
-  const b=S.bayrak;
-  if(B.id==='rey'){if(b.gulamFazla)l.push('Fazladan gulam birliği');if(b.piyadeOnde)l.push('Piyade derenin önünde');if(b.mektup)l.push('Kutalmış\'a yeni boylar katıldı')}
-  if(B.id==='ani'){if(b.mancinik)l.push('Üçüncü mancınık');if(b.abluka)l.push('Savunanların morali düşük (abluka)')}
-  if(B.id==='malazgirt'){if(b.uz)l.push('Uz ve Peçenek atlılarıyla gizli anlaşma');if(b.basilakesEsir)l.push('Basilakes esir: Bizans morali düşük');if(b.baskin)l.push('Baskın: Bizans safları hazır değil');if(!b.hizli)l.push('Geç kaldın: Bizans\'a fazladan katafrakt');if(b.tumOrdu)l.push('Gönüllü piyade yanında');if(S.sadakat>=10)l.push('Bağlılık yüksek: Türkmen beyleri yanında');if(S.hazine>=30)l.push('Hazine dolu: paralı gulamlar')}
-  return l;
+  return l.concat(B.sc.etkiler?B.sc.etkiler(S,S.bayrak):[]);
 }
 function dizilisPenceresi(){
   const et=etkilerListe();
@@ -1225,27 +1531,36 @@ function sonEkrani(){
   const [u,t]=S.tarihUyum;const yuzde=t?Math.round(u/t*100):0;
   const zaferler=Object.values(S.savaslar).filter(x=>x.zafer).length;
   const ortKayip=Object.values(S.savaslar).length?Object.values(S.savaslar).reduce((a,x)=>a+x.kayip,0)/Object.values(S.savaslar).length:0;
-  const unvan=yuzde>=80?'Tarihin İzinde':yuzde>=50?'Kendi Yolunu Çizen Sultan':'Tarihi Yeniden Yazan';
+  const unvan=yuzde>=80?'Tarihin İzinde':yuzde>=50?'Kendi Yolunu Çizen '+(SEFER.unvan||'Komutan'):'Tarihi Yeniden Yazan';
+  const savasSay=SEFER.bolumler.reduce((a,b)=>a+b.adimlar.filter(x=>x.tip==='savas').length,0);
   const usta=ortKayip<.25?'Usta Komutan':ortKayip<.45?'Yetenekli Komutan':'Cesur Komutan';
-  $('endPage').innerHTML=`<div class="sahne">${sahne('son')}</div><div class="card"><div class="yil">Seferin sonu</div><h2>${unvan}</h2>
-   <p>${SEFER.ad}'ın yolunu baştan sona yürüdün.</p>
-   <ul style="font-size:17px;line-height:1.6"><li>Tarihle aynı kararlar: <b>${u}/${t}</b> (%${yuzde})</li><li>Kazanılan savaşlar: <b>${zaferler}/4</b> · ortalama kaybın %${Math.round(ortKayip*100)} (${usta})</li><li>Şöhret ${S.sohret} · Hazine ${S.hazine} · Bağlılık ${S.sadakat}</li></ul>
-   <div class="tarih"><b>Tarihte</b><br>Malazgirt, Anadolu'nun kapılarını Türkmenlere açtı. Alparslan'ın oğlu Melikşah döneminde Büyük Selçuklu Devleti en geniş sınırlarına ulaştı; Anadolu'da ise Kutalmışoğlu Süleyman'ın kurduğu devlet yükseldi.</div>
-   <p style="font-size:16px;color:var(--mut)">Sıradaki seferler (Fatih, İskender, Hannibal…) aynı yapıyla eklenebilir.</p>
-   <div class="acts"><button class="btn ghost sm" id="eH">Harita</button><button class="btn" id="eY">Yeniden Başla</button></div></div>`;
-  $('eH').onclick=haritaAc;$('eY').onclick=()=>{S=yeniS();kaydet();haritaAc()};
+  $('endPage').innerHTML=`<div class="sahne">${sahne(SEFER.sonGorsel||'son')}</div><div class="card"><div class="yil">${SEFER.ad} · Seferin sonu</div><h2>${unvan}</h2>
+   <p>${SEFER.adIn} yolunu baştan sona yürüdün.</p>
+   <ul style="font-size:17px;line-height:1.6"><li>Tarihle aynı kararlar: <b>${u}/${t}</b> (%${yuzde})</li><li>Kazanılan savaşlar: <b>${zaferler}/${savasSay}</b> · ortalama kaybın %${Math.round(ortKayip*100)} (${usta})</li><li>Şöhret ${S.sohret} · Hazine ${S.hazine} · Bağlılık ${S.sadakat}</li></ul>
+   <div class="tarih"><b>Tarihte</b><br>${SEFER.sonTarihte}</div>
+   <div class="acts"><button class="btn ghost sm" id="eH">Harita</button><button class="btn ghost sm" id="eY">Yeniden Başla</button><button class="btn" id="eS">Diğer Seferler</button></div></div>`;
+  $('eH').onclick=haritaAc;$('eY').onclick=()=>{S=yeniS();kaydet();haritaAc()};$('eS').onclick=seferListesi;
 }
 
 /* başlangıç */
-$('titleBanner').innerHTML=sahne('ova');
-S=yukle();
-if(S&&(S.bolum>0||S.adim>0))$('bDevam').style.display='';
-$('bYeni').onclick=()=>{S=yeniS();kaydet();haritaAc()};
-$('bDevam').onclick=()=>{S=S||yeniS();haritaAc()};
-$('mGeri').onclick=()=>goster('scr-title');
+function seferAc(id,yeni){SEFER=SEFERLER.find(s=>s.id===id);S=(!yeni&&yukle(id))||yeniS();kaydet();
+  if(yeni&&SEFER.acilis)sinemaOyna(SEFER.acilis,haritaAc);else haritaAc()}
+function seferListesi(){
+  goster('scr-title');
+  $('seferListe').innerHTML=SEFERLER.map(sf=>{const k=yukle(sf.id),n=sf.bolumler.length,i=k?(k.bitti?n:k.bolum):0;
+    return `<div class="sk"><div class="gor">${sahne(sf.kapak||'ova')}</div><div class="ic"><h3>${sf.ad}</h3><div class="yl">${sf.yillar} · ${n} bölüm</div><p>${sf.alt}</p>
+     <div class="ilr" title="${i}/${n} bölüm"><i style="width:${i/n*100}%"></i></div>
+     <div class="row">${k&&(k.bolum>0||k.adim>0||k.bitti)?`<button class="btn sm" data-d="${sf.id}">${k.bitti?'Haritaya bak':'Devam et'}</button><button class="btn ghost sm" data-y="${sf.id}">Baştan başla</button>`:`<button class="btn sm" data-y="${sf.id}">Sefere başla</button>`}</div></div></div>`}).join('');
+  $('seferListe').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>seferAc(b.dataset.d,false));
+  $('seferListe').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{const k=yukle(b.dataset.y);if(k&&(k.bolum>0||k.adim>0)&&!b.dataset.onay){b.dataset.onay=1;b.textContent='Emin misin? Kayıt silinir';return}seferAc(b.dataset.y,true)});
+}
+$('sesKutu').onchange=e=>{sesAcik=e.target.checked};
+seferListesi();
+$('mGeri').onclick=seferListesi;
 addEventListener('resize',boyutla);boyutla();
 /* test ve hata ayıklama için */
-window.__K={icinde,planSec,PLANLAR,araziAt,get olc(){return olc},get S(){return S},set S(v){S=v},get B(){return B},adim,savasKur,savasAc,dusun,SAVAS,SEFER,T,hikaye,haritaAc};
+window.__K={sahneKare,seferAc,seferListesi,sinemaOyna,get SAHNELER(){return SAHNELER},SEFERLER,get SEFER(){return SEFER},icinde,planSec,PLANLAR,araziAt,get olc(){return olc},get S(){return S},set S(v){S=v},get B(){return B},adim,savasKur,savasAc,dusun,SAVAS,T,hikaye,haritaAc};
+
 </script>
 </body>
 </html>
