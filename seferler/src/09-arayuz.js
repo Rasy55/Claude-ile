@@ -78,7 +78,7 @@ function hikaye(){
 let son=0,rafId=0,kare=0;
 function savasAc(id){
   goster('scr-battle');savasKur(id);boyutla();
-  $('bBaslik').innerHTML=`${B.sc.ad}<small>${B.sc.yil}</small>`;
+  $('bBaslik').innerHTML=`${kisaAd(B.sc.ad)}<small>${B.sc.yil}</small>`;$('bBaslik').title=B.sc.ad;B.bilgi=false;$('bBilgi').classList.remove('on');seritKur();gucGuncelle();
   $('bDur').textContent='▶';$('bHiz').textContent='×1';$('bmsg').innerHTML='';
   dizilisPenceresi();panel();cancelAnimationFrame(rafId);son=performance.now();rafId=requestAnimationFrame(dongu);
 }
@@ -90,7 +90,7 @@ function dizilisPenceresi(){
   const et=etkilerListe();
   $('bov').innerHTML=`<div class="ov"><div class="card"><div class="yil">${B.sc.yil}</div><h2>${B.sc.ad}</h2><p>${B.sc.hedefMetin}</p>
    ${et.length?`<div class="lbl">Kararlarının etkisi</div><ul>${et.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
-   <div class="lbl">Nasıl oynanır</div><ul><li>Bir <b>savaş planı</b> seç (Plan düğmesi): emir vermediğin birlikler plana göre hareket eder.</li><li>Birliğe dokun, sonra yere ya da düşmana dokun: o birlik plandan çıkar, sana bağlanır.</li><li>Oyun durmuşken de emir verebilirsin.</li>${B.sc.ipucu.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="lbl">Nasıl oynanır</div><ul><li>Bir <b>savaş planı</b> seç (Plan düğmesi): emir vermediğin birlikler plana göre hareket eder.</li><li>Birliğe ya da alttaki kartına dokun, sonra yere ya da düşmana dokun. İstersen birliği doğrudan hedefe <b>sürükle</b>. O birlik plandan çıkar, sana bağlanır.</li><li>Bir birlik seçiliyken yere basıp parmağını kaydırırsan oraya gider ve <b>kaydırdığın yöne bakar</b>.</li><li>Düşmana sürüklerken saldırının <b>tahmini</b> görünür. ⌖ düğmesi bütün emirleri ve birlik adlarını gösterir.</li><li>Oyun durmuşken de emir verebilirsin.</li>${B.sc.ipucu.map(x=>`<li>${x}</li>`).join('')}</ul>
    <div class="lbl">Arazi</div><ul>${araziListe().map(x=>`<li>${x}</li>`).join('')}</ul>
    <p style="font-size:16px">Birliklerini <b>yeşil alana</b> ya da işaretli <b>pusu yerlerine</b> diz. Önerilen plan: <b>${PLANLAR[B.sc.oneriPlan||'savunma'].ad}</b>.</p>
    <div class="acts"><button class="btn ghost sm" id="oPlan">Planı Seç</button><button class="btn" id="oTamam">Dizilişe Geç</button></div></div></div>`;
@@ -119,12 +119,12 @@ function dongu(now){
   const dt=Math.min(.05,(now-son)/1000);son=now;
   if(B&&!B.durdu&&!B.dizilis){let k=B.hiz*dt;while(k>0){const h=Math.min(k,1/30);adim(h);k-=h}}
   ciz();
-  if(B&&++kare%8===0)panelGuncelle();
+  if(B&&++kare%8===0){panelGuncelle();seritGuncelle();gucGuncelle()}
   rafId=requestAnimationFrame(dongu);
 }
 function dunyaKoor(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left-olc.ox)/olc.s,y:(e.clientY-r.top-olc.oy)/olc.s}}
-cv.addEventListener('pointerdown',e=>{
-  if(!B||B.bitti)return;const p=dunyaKoor(e);
+function tikla(p){
+  if(!B||B.bitti)return;
   const vur=B.birlikler.filter(u=>u.durum==='ok'&&dst(u,p)<u.r+12).sort((a,b)=>dst(a,p)-dst(b,p));
   const benim=vur.find(u=>u.taraf===0),onun=vur.find(u=>u.taraf===1);
   const s=B.sec;
@@ -136,21 +136,44 @@ cv.addEventListener('pointerdown',e=>{
   if(benim){B.sec=benim===s?null:benim;panel();return}
   if(!s)return;
   if(B.duvar&&Math.abs(p.y-B.duvar.y)<22){const pr=parca(p.x);if(pr&&pr.hp>0&&s.y>B.duvar.y&&!T[s.t].tas){s.elle=1;s.emir={k:'duvar',p:pr};s.dus=0;B.isaret.push({x:p.x,y:B.duvar.y,t:1});sfx('emir');panel();return}}
-  s.elle=1;s.emir={k:'git',x:cl(p.x,s.r,W-s.r),y:cl(p.y,s.r,H-s.r)};s.dus=0;B.isaret.push({x:p.x,y:p.y,t:1});sfx('emir');panel();
-});
+  s.elle=1;s.bakis=null;s.emir={k:'git',x:cl(p.x,s.r,W-s.r),y:cl(p.y,s.r,H-s.r)};s.dus=0;B.isaret.push({x:p.x,y:p.y,t:1});sfx('emir');panel();
+}
+function birlikAt(p,taraf){return B.birlikler.filter(u=>u.durum==='ok'&&u.taraf===taraf&&!(taraf===1&&u.gorulur===false)&&dst(u,p)<u.r+12).sort((a,b)=>dst(a,p)-dst(b,p))[0]||null}
+/* sürükleme: birlikten sürükle = oraya git ya da saldır; seçiliyken yerden sürükle = oraya git ve o yöne bak */
+let PD=null;
+cv.addEventListener('pointerdown',e=>{if(!B||B.bitti)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  const p=dunyaKoor(e);PD={p0:p,p,u:birlikAt(p,0),sur:false};B.surukle=null});
+cv.addEventListener('pointermove',e=>{if(!B)return;const p=dunyaKoor(e);
+  if(!PD){B.fareHedef=e.pointerType==='mouse'&&B.sec?birlikAt(p,1):null;return}
+  PD.p=p;if(!PD.sur&&Math.hypot(p.x-PD.p0.x,p.y-PD.p0.y)*olc.s>14)PD.sur=true;if(!PD.sur)return;
+  if(PD.u)B.surukle={tip:'birlik',u:PD.u,b:p,hedef:B.dizilis?null:birlikAt(p,1)};
+  else if(B.sec&&B.sec.durum==='ok')B.surukle={tip:'yer',u:B.sec,a:PD.p0,b:p}});
+function surukleBit(q){
+  const yon=(a,b)=>{const L=Math.hypot(b.x-a.x,b.y-a.y)||1;return {x:(b.x-a.x)/L,y:(b.y-a.y)/L}};
+  if(q.u){const u=q.u;B.sec=u;
+    if(B.dizilis){if(dizilisYeri(u,q.p.x,q.p.y)){u.x=q.p.x;u.y=q.p.y;u.ev={x:q.p.x,y:q.p.y};u.yer=araziAt(q.p.x,q.p.y);rolAta(u);B.isaret.push({x:q.p.x,y:q.p.y,t:1})}panel();return}
+    const h=birlikAt(q.p,1);if(h){u.elle=1;u.bakis=null;u.emir={k:'saldir',h};u.dus=0;B.isaret.push({x:h.x,y:h.y,t:1});sfx('emir');panel();return}
+    if(B.duvar&&Math.abs(q.p.y-B.duvar.y)<22&&u.y>B.duvar.y&&!T[u.t].tas){const pr=parca(q.p.x);if(pr&&pr.hp>0){u.elle=1;u.emir={k:'duvar',p:pr};u.dus=0;sfx('emir');panel();return}}
+    u.elle=1;u.emir={k:'git',x:cl(q.p.x,u.r,W-u.r),y:cl(q.p.y,u.r,H-u.r),yon:yon(u,q.p)};u.dus=0;B.isaret.push({x:q.p.x,y:q.p.y,t:1});sfx('emir');panel();return}
+  const u=B.sec;if(!u||u.durum!=='ok')return;const y=yon(q.p0,q.p);
+  if(B.dizilis){if(dizilisYeri(u,q.p0.x,q.p0.y)){u.x=q.p0.x;u.y=q.p0.y;u.ev={x:q.p0.x,y:q.p0.y};u.yer=araziAt(q.p0.x,q.p0.y);rolAta(u)}u.fx=y.x;u.fy=y.y;B.isaret.push({x:q.p0.x,y:q.p0.y,t:1});panel();return}
+  u.elle=1;u.emir={k:'git',x:cl(q.p0.x,u.r,W-u.r),y:cl(q.p0.y,u.r,H-u.r),yon:y};u.dus=0;B.isaret.push({x:q.p0.x,y:q.p0.y,t:1});sfx('emir');panel()}
+cv.addEventListener('pointerup',()=>{if(!PD||!B)return;const q=PD;PD=null;B.surukle=null;if(q.sur)surukleBit(q);else tikla(q.p0)});
+cv.addEventListener('pointercancel',()=>{PD=null;if(B)B.surukle=null});
+cv.addEventListener('pointerleave',()=>{if(B&&!PD)B.fareHedef=null});
 function siradaki(){const l=B.birlikler.filter(u=>u.taraf===0&&u.durum==='ok');if(!l.length)return;const i=l.indexOf(B.sec);B.sec=l[(i+1)%l.length];panel()}
 function panel(){
   const u=B.sec&&B.sec.durum==='ok'?B.sec:null;
-  $('bPlan').textContent='Plan: '+PLANLAR[B.plan].kisa;
+  $('bPlan').textContent=(innerWidth<=430?'':'Plan: ')+PLANLAR[B.plan].kisa;
   if(B.dizilis){
-    $('bpanel').innerHTML=`<div class="hint">${u?`<b>${u.ad}</b> · ${ROL_AD[u.rol]}. Yeşil alana ya da bir <b>pusu yerine</b> (koruluk) dokun, oraya yerleşsin.`:`Birliklerini diz: birliğe dokun, sonra yeni yerine dokun. Plan: <b>${PLANLAR[B.plan].ad}</b>.`}</div>
+    $('bic').innerHTML=`<div class="hint">${u?`<b>${u.ad}</b> · ${ROL_AD[u.rol]}. Yeşil alana ya da bir <b>pusu yerine</b> dokun. Basıp kaydırırsan o yöne bakar.`:`Birliklerini diz: birliği yeni yerine sürükle ya da dokun-dokun. Seçiliyken yere basıp kaydırırsan yönünü de çevirirsin. Plan: <b>${PLANLAR[B.plan].ad}</b>.`}</div>
      <div class="acts" style="margin-top:8px">${u?'<button id="pRol">Rolünü değiştir</button>':'<button id="pPlan">Planı seç</button>'}<button id="pSira">Sıradaki</button><button id="pBasla" class="on">⚔ Savaşı Başlat</button></div>`;
     if($('pRol'))$('pRol').onclick=()=>{const l=['sol','merkez','sag','yedek'];u.rol=l[(l.indexOf(u.rol)+1)%4];u.rolSabit=1;panel()};
     if($('pPlan'))$('pPlan').onclick=planSecici;
     $('pSira').onclick=siradaki;$('pBasla').onclick=()=>{B.dizilis=false;B.durdu=false;B.sec=null;$('bDur').textContent='II';sfx('boru');panel()};return}
-  if(!u){$('bpanel').innerHTML=`<div class="hint">Plan: <b>${PLANLAR[B.plan].ad}</b>. Birliğe dokunup emir verirsen o birlik plandan çıkar ve sana bağlanır. Durdurmak için II.</div><div class="acts" style="margin-top:8px"><button id="pPlan">Planı değiştir</button><button id="pSira">Sıradaki Birlik</button></div>`;$('pSira').onclick=siradaki;$('pPlan').onclick=planSecici;return}
+  if(!u){$('bic').innerHTML=`<div class="hint">Plan: <b>${PLANLAR[B.plan].ad}</b>. Birliği hedefe sürükle ya da dokun-dokun: o birlik plandan çıkar, sana bağlanır. ⌖ bütün emirleri gösterir, II durdurur.</div><div class="acts" style="margin-top:8px"><button id="pPlan">Planı değiştir</button><button id="pSira">Sıradaki Birlik</button></div>`;$('pSira').onclick=siradaki;$('pPlan').onclick=planSecici;return}
   const tt=T[u.t];
-  $('bpanel').innerHTML=`<div class="nm">${u.ad} <span style="font-family:'Alegreya Sans';font-size:13px;color:#d8c79f">· ${ROL_AD[u.rol]||''} · ${B.plan==='elle'?'elle':u.elle?'elle (plan dışında)':'planda'}</span></div><div class="st" id="pSt"></div>
+  $('bic').innerHTML=`<div class="nm">${glifSvg(tt,'#f0d890',18)} ${u.ad} <span style="font-family:'Alegreya Sans';font-size:13px;color:#d8c79f">· ${ROL_AD[u.rol]||''} · ${B.plan==='elle'?'elle':u.elle?'elle (plan dışında)':'planda'}</span></div><div class="st" id="pSt"></div>
    <div class="acts">
     ${u.elle&&B.plan!=='elle'?'<button data-k="plana" class="on">Plana bırak</button>':''}
     <button data-k="tut">Dur</button>
@@ -159,9 +182,9 @@ function panel(){
     <button data-k="geri">Geri Çekil</button>
     <button data-k="sira">Sıradaki</button>
    </div>`;
-  $('bpanel').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+  $('bic').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
     if(k==='sira')return siradaki();
-    if(k==='plana'){u.elle=0;u.emir={k:'tut'};u.dus=0;sfx('emir');panel();return}
+    if(k==='plana'){u.elle=0;u.bakis=null;u.emir={k:'tut'};u.dus=0;sfx('emir');panel();return}
     if(k!=='taciz')u.elle=1;
     if(k==='tut')u.emir={k:'tut'};
     if(k==='geri')u.emir={k:'geri'};
@@ -175,11 +198,12 @@ function panelGuncelle(){
   const tt=T[u.t];const bar=(v,c)=>`<span class="mbar"><i style="width:${cl(v,0,1)*100}%;background:${c}"></i></span>`;
   const yer=Object.keys(u.yer||{}).map(k=>ARAZI_AD[k]).join(', ');
   const durum=u.ikmal?'İkmalde':u.cekiliyor?'Planla geri çekiliyor':(!u.elle&&B.plan!=='elle'&&u.emir.k==='tut')?(u.gx!=null?(u.tg?'Plana göre saldırıyor':'Plana göre yürüyor'):'Plana göre bekliyor'):{tut:'Bekliyor',git:'Yürüyor',saldir:'Saldırıyor',sahte:'Sahte kaçışta',geri:'Çekiliyor',duvar:'Suru kazıyor'}[u.emir.k];
-  el.innerHTML=`<span>${fmt(u.men)} asker</span><span>Moral${bar(u.moral/100,u.moral>50?'#8fd18f':'#e8c877')}</span><span>Düzen${bar(u.duzen,'#9fc9e8')}</span>${tt.cephane?`<span>Ok ${Math.floor(u.cephane)}</span>`:''}<span>${durum}${temasta(u)?' · çarpışmada':''}</span>${yer?`<span>${yer}${u.gizli?' · gizli':''}</span>`:''}`;
+  el.innerHTML=`<span>${fmt(u.men)} asker</span><span>Moral${bar(u.moral/100,u.moral>50?'#8fd18f':'#e8c877')}</span><span>Düzen${bar(u.duzen,'#9fc9e8')}</span>${tt.cephane?`<span>Ok ${Math.floor(u.cephane)}</span>`:''}<span>${durum}${temasta(u)?' · çarpışmada':''}</span>${yer?`<span>${yer}${u.gizli?' · gizli':''}</span>`:''}${u.emir.k==='saldir'&&u.emir.h&&u.emir.h.durum!=='gitti'?(t=>`<span style="color:${t.renk}">Saldırı: ${t.etiket}${t.notlar.filter(z=>!z.startsWith('Önce')).length?' · '+t.notlar.filter(z=>!z.startsWith('Önce')).slice(0,2).join(', '):''}</span>`)(tahmin(u,u.emir.h)):''}`;
 }
 $('bDur').onclick=()=>{if(!B||B.dizilis||B.bitti)return;B.durdu=!B.durdu;$('bDur').textContent=B.durdu?'▶':'II'};
 $('bHiz').onclick=()=>{if(!B)return;B.hiz=B.hiz===1?2:B.hiz===2?3:1;$('bHiz').textContent='×'+B.hiz};
 $('bPlan').onclick=()=>planSecici();
+$('bBilgi').onclick=()=>{if(!B)return;B.bilgi=!B.bilgi;$('bBilgi').classList.toggle('on',B.bilgi)};
 $('bHedef').onclick=()=>{if(!B)return;const d=B.durdu;B.durdu=true;$('bov').innerHTML=`<div class="ov"><div class="card"><h2>${B.sc.ad}</h2><p>${B.sc.hedefMetin}</p><ul>${B.sc.ipucu.map(x=>`<li>${x}</li>`).join('')}</ul><div class="lbl">Arazi</div><ul>${araziListe().map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts"><button class="btn" id="oK">Tamam</button></div></div></div>`;$('oK').onclick=()=>{$('bov').innerHTML='';B.durdu=d}};
 $('bCik').onclick=()=>{if(!B)return;B.durdu=true;$('bDur').textContent='▶';$('bov').innerHTML=`<div class="ov"><div class="card"><h2>Savaştan çık?</h2><p>Savaş baştan başlar.</p><div class="acts"><button class="btn ghost sm" id="oH">Vazgeç</button><button class="btn sm" id="oC">Çık</button></div></div></div>`;
   $('oH').onclick=()=>{$('bov').innerHTML=''};$('oC').onclick=()=>{$('bov').innerHTML='';cancelAnimationFrame(rafId);B=null;hikaye()}};

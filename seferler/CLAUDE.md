@@ -23,7 +23,11 @@ Tarihi bir komutanın hayatını bölüm bölüm oynatan tarayıcı oyunu. Her b
 6. `06-cografya.js`: denizler, nehirler, dağlar, çöller; `haritaCiz` (sınırı ve şehirleri `SEFER.harita`'dan alır)
 7. `07-sinema.js`: ara sahne motoru `sinemaOyna(id,bitince)`, çizim takımı `SN`, `SAHNELER`
 8. `seferler/<id>.js`: her sefer kendi dosyasında: `SEFERLER.push({...})`, `Object.assign(SAVAS,{...})`, `Object.assign(SAHNELER,{...})`
-9. `09-arayuz.js`: sefer seçimi, harita, hikâye akışı, savaş ekranı, son ekranı. Ayrıca `stil.css`, `govde.html`.
+9. `08-komuta.js`: komuta arayüzü. Birlik sancakları ekran pikselinde çizilir (`sancaklarCiz`, her ölçekte okunur), ordu şeridi (`seritKur`/`seritGuncelle`), ordu gücü çubuğu, emir okları (`emirlerCiz`, ⌖ ile hepsi), saldırı tahmini (`tahmin(a,b)`, `vurus`'u yan etkisiz çağırır), simgeler (`GLIF`, tuvalde Path2D, kartta SVG).
+10. `09-arayuz.js`: sefer seçimi, harita, hikâye akışı, savaş ekranı, dokunma (`tikla`) ve sürükleme (`surukleBit`), son ekranı. Ayrıca `stil.css`, `govde.html`.
+
+Savaş ekranı düzeni `boyutla()` içinde: telefonda alt panel (şerit + mesaj satırı + birlik paneli) için 208 px ayrılır; genişte (≥900 px ve yatay) şerit sola, panel ve mesajlar sağa geçer (`#scr-battle.genis`). Panelin yüksekliğini artıran bir şey eklersen telefonda savaş alanının altını kapatmadığını ölç.
+Emir verme: dokun-dokun, birliği hedefe sürükle (düşmana bırakırsan saldırı), seçiliyken yere basıp kaydır (oraya git, o yöne bak: `emir.yon` → varınca `u.bakis`).
 
 Konsolda `__K.S` sefer durumu, `__K.B` savaş durumu, `__K.adim(1/30)` bir savaş adımı, `__K.seferAc(id,true)` yeni oyun.
 

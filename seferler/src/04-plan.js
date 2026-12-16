@@ -35,7 +35,7 @@ const PLANLAR={
   hucum:{ad:'Genel hücum',kisa:'Hücum',acik:'Bütün ordu saldırır. Atlılar başka birliğimizle çarpışan düşmanı yandan vurur. Kuşatmada piyade kapıya yüklenir. Sultan geride kalır.'},
   elle:{ad:'Tam elle',kisa:'Elle',acik:'Plan yok. Her birliğe sen emir verirsin; emir verilmeyen birlik yerinde durup yalnız kendini savunur.'}
 };
-function planSec(id){B.plan=id;B.planDurum={};for(const u of B.birlikler)if(u.taraf===0){u.elle=0;u.hilalDondu=0;u.pusuAcildi=0;if(u.emir.k!=='sahte')u.emir={k:'tut'};u.dus=0}}
+function planSec(id){B.plan=id;B.planDurum={};for(const u of B.birlikler)if(u.taraf===0){u.elle=0;u.bakis=null;u.hilalDondu=0;u.pusuAcildi=0;if(u.emir.k!=='sahte')u.emir={k:'tut'};u.dus=0}}
 
 function planDusun(u,dus,tacizEt){
   const tt=T[u.t],p=B.plan,D=B.planDurum,A=(B.sc.planAyar||{})[p]||{};

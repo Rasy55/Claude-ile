@@ -19,7 +19,8 @@ Kararlar savaşları değiştirir: kuşatma kulesinin olup olmaması, düşmanı
 - **Savaş planı** seç (Plan düğmesi): Savunma hattı, Atlı okçularla yıprat, Hilal (merkez çekil, kanatlar sar), Pusu, Genel hücum ya da Tam elle. Emir vermediğin birlikler plana göre hareket eder; elle emir verdiğin birlik plandan çıkar, "Plana bırak" ile döner. Her savaşta önerilen plan işaretli, zayıf kalan planlar uyarılı.
 - **Arazi**: orman (gizlenme, pusu), tepe, bataklık, geçitli dere, göl ve uçurum (geçilmez), siper (hendek, kazık, araba: atlı ve fil aşamaz, ucundan dolanır), sis (görüş kısalır), kar (yavaşlatır).
 - **Özel birlikler**: filler (korku saçar, panikleyince iki tarafı da çiğner), ateşli develer (fili paniğe sürükler), toplar ve tüfekli yeniçeriler (duman, moral hasarı), tırpanlı arabalar (açık saflardan geçer), falanks (önden aşılmaz, yandan zayıf), ciritçiler.
-- Birliğine dokun, sonra yere dokun: oraya gider. Düşmana dokun: saldırır. Sura dokun: o parçayı kazar.
+- Birliğine dokun (ya da alttaki kartına), sonra yere dokun: oraya gider. Düşmana dokun: saldırır. Sura dokun: o parçayı kazar. Birliği doğrudan hedefe **sürükleyebilirsin**; seçiliyken yere basıp parmağını kaydırırsan oraya gider ve o yöne bakar.
+- Her birliğin üstünde **sancağı** var: türü, asker ve moral çubuğu (son kayıp bir an kırmızı görünür). Altta **ordu şeridi**, üstte iki ordunun **güç çubuğu**. ⌖ düğmesi bütün emirleri ve adları gösterir; düşmana sürüklerken **saldırı tahmini** çıkar (yandan/arkadan, hücum, falanks, tepe gibi).
 - **Taciz** ve **Sahte Kaçış** atlılarla; kanattan ve arkadan saldırı daha etkilidir. Komutanın birliği bozulursa savaş kaybedilir.
 
 ## Geliştirme

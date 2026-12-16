@@ -18,7 +18,7 @@ function dusmanlar(u){return B.birlikler.filter(e=>e.taraf!==u.taraf&&e.durum===
 function enYakin(u,liste,maxD=1e9){let b=null,bd=maxD;for(const e of liste){const d=dst(u,e);if(d<bd){bd=d;b=e}}return b}
 function surArasi(a,b){if(!B.duvar)return false;const wy=B.duvar.y;if((a.y-wy)*(b.y-wy)>=0)return false;const p=parca((a.x+b.x)/2);return p&&p.hp>0}
 function temasta(u){for(const e of B.birlikler){if(e.taraf===u.taraf||e.durum==='gitti')continue;if(dst(u,e)<u.r+e.r+4&&!surArasi(u,e))return e}return null}
-function mesaj(m){const d=document.createElement('div');d.textContent=m;$('bmsg').appendChild(d);setTimeout(()=>d.remove(),5200);while($('bmsg').children.length>3)$('bmsg').firstChild.remove()}
+function mesaj(m){const d=document.createElement('div');d.textContent=m;$('bmsg').appendChild(d);setTimeout(()=>d.remove(),5200);while($('bmsg').children.length>(olc&&olc.genis?3:1))$('bmsg').firstChild.remove()}
 function yuzer(u,m,c){B.yaz.push({x:u.x,y:u.y-u.r-14,m,c:c||'#ffe9a8',t:1.8})}
 function moralDarbe(taraf,v){for(const u of B.birlikler)if(u.taraf===taraf&&u.durum==='ok')u.moral-=v}
 
@@ -58,7 +58,7 @@ function dusun(u){
     if(!u.elle&&B.plan!=='elle'&&e.k==='tut'){planDusun(u,dus,tacizEt);return}
     if(e.k==='sahte'){u.gx=e.x;u.gy=e.y;if(Math.hypot(u.x-e.x,u.y-e.y)<8){u.emir={k:'tut'};u.donusHazir=1;yuzer(u,'Döndü!','#9fe8d8')}return}
     if(e.k==='geri'){u.gx=u.x;u.gy=H-45;if(u.y>H-55)u.emir={k:'tut'};return}
-    if(e.k==='git'){if(tacizEt())return;u.gx=e.x;u.gy=e.y;if(Math.hypot(u.x-e.x,u.y-e.y)<6)u.emir={k:'tut'};return}
+    if(e.k==='git'){if(tacizEt())return;u.gx=e.x;u.gy=e.y;if(Math.hypot(u.x-e.x,u.y-e.y)<6){u.bakis=e.yon?{x:e.x+e.yon.x*300,y:e.y+e.yon.y*300}:null;u.emir={k:'tut'}}return}
     if(e.k==='duvar'){const p=e.p;if(!p||p.hp<=0){u.emir={k:'tut'};u.gx=null;return}u.gx=cl((p.x1+p.x2)/2,p.x1+u.r,p.x2-u.r);u.gy=B.duvar.y+u.r+1;return}
     if(e.k==='saldir'){const t=e.h;if(!t||t.durum==='gitti'||(t.durum==='kacis'&&dst(u,t)>200)){u.emir={k:'tut'};u.gx=null;return}
       u.tg=t;if(tt.menzil&&!tt.tas){if(tacizEt())return;if(dst(u,t)<=tt.menzil*.92&&u.cephane>0){u.gx=null;return}}
@@ -110,7 +110,7 @@ function dusun(u){
 function hareket(u,dt){
   const tt=T[u.t];
   if(u.hucumT>0)u.hucumT-=dt;if(u.donusT>0)u.donusT-=dt;
-  if(u.gx==null){u.hizNow=0;if(!temasta(u))u.duzen=Math.min(1,u.duzen+.07*dt);donmeYuz(u,dt);return}
+  if(u.gx==null){u.hizNow=0;if(!temasta(u))u.duzen=Math.min(1,u.duzen+.07*dt);donmeYuz(u,dt,u.bakis&&!(u.tg&&u.tg.durum!=='gitti')?u.bakis:undefined);return}
   const kosu=u.durum==='kacis'||u.emir.k==='sahte'||u.kite;
   const tem=temasta(u);
   if(tem&&u.durum==='ok'&&!(kosu&&tt.atli)&&!u.cekiliyor){u.hizNow=0;donmeYuz(u,dt,tem);return}

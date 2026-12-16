@@ -9,7 +9,7 @@ cekirdek=['01-yardimci.js','02-birlikler.js','03-motor.js','04-plan.js','05-cizi
 sefer_sira=['alparslan','fatih','hannibal','iskender','timur']
 seferler=[f'seferler/{a}.js' for a in sefer_sira if os.path.exists(os.path.join(S,'seferler',a+'.js'))]
 digerleri=sorted(set(os.path.relpath(p,S) for p in glob.glob(os.path.join(S,'seferler','*.js')))-set(seferler))
-js='\n'.join(r(f) for f in cekirdek+seferler+digerleri+['09-arayuz.js'])
+js='\n'.join(r(f) for f in cekirdek+seferler+digerleri+['08-komuta.js','09-arayuz.js'])
 html=f'''<!DOCTYPE html>
 <html lang="tr">
 <head>

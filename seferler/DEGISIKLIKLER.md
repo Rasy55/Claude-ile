@@ -1,5 +1,15 @@
 # Değişiklik notları
 
+## Sürüm 0.8: Savaş ekranı elden geçti
+Taktik savaş oyunlarının yerleşik kalıplarıyla karşılaştırıldı (birlik üstü sancak, birlik kartları, güç çubuğu, emir hedeflerini gösterme, saldırı öncesi tahmin, sürükleyerek yön). Çizimler ve simgeler bizim.
+- Birlik sancakları ekran pikselinde: tür simgesi, asker ve moral çubuğu, son kaybın kırmızı izi, komutan yıldızı, "kaçıyor" durumu. Telefonda artık okunuyor.
+- Ordu şeridi: her birliğin kartı (güç, moral, çarpışıyor/kaçıyor/gizli); dokununca seçer. Geniş ekranda sol sütun.
+- Ordu gücü çubuğu: iki ordunun kalan askeri.
+- Emir okları; ⌖ ile bütün birliklerin emirleri ve adları. Plan emirleri kesik çizgiyle.
+- Saldırı tahmini: düşmana sürüklerken ya da fareyle üstüne gelince "Üstün/Dengeli/Zor" ve nedenleri; saldıran birliğin panelinde de.
+- Sürükleyerek emir: birliği hedefe sürükle; seçiliyken yere basıp kaydır, oraya gider ve o yöne bakar. Dizilişte de çalışır.
+- Mesajlar artık düşmanın üstüne düşmüyor (telefonda panelde tek satır, genişte sağ sütun). Başlık kısaldı.
+
 ## Sürüm 0.7: Timur seferi ve belgeler
 - Timur: Delhi (filler, hendek, rivayete göre ateşli develer), Sivas'tan dolanma, Çubuk'un suyu, Tatarlarla gizli anlaşma, Ankara (saf değiştirme olayı, Sırp şövalyeleri), Esir Sultan. 4 ara sahne.
 - Yeni birlik: Yeniçeri okçuları (1402'de yeniçeriler henüz tüfekli değildi). Ateşli develer planda kendiliğinden ilk file salınır.
