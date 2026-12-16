@@ -49,27 +49,66 @@ Oyuncu her birliği tek tek yönetmek zorunda değil: bir **savaş planı** seç
 - **Pusu sabrı** (`pusuSabir`): o saniyeden sonra kaybımız %10'u geçerse gizlenenler en yakın düşmana çıkar.
 - **Zayıf plan uyarısı** (`zayifPlan`): plan seçicide nedeniyle gösterilir. Rey: Savunma, Pusu. Malazgirt: Savunma.
 
-## Son denge ölçümü (`node tools/denge.js`, Malazgirt 6, diğerleri 4 tohum)
-Kazanma sayıları. "plan:X" hiç elle emir vermeden yalnız o planla oynar.
+## Seferler, ara sahneler ve yeni mekanikler (0.4–0.7)
+- Açılışta sefer seçimi; her sefer `src/seferler/<id>.js` içinde, kaydı ayrı anahtarda.
+- Ara sahneler kodla çizilen hareketli resimlerdir (dış görsel yok), altyazılıdır, atlanabilir. "Hareketi azalt" açıksa durağan kareler ve "Devam" düğmesi çıkar.
+- Yeni mekaniklerin her biri bir seferin tarihî olayından doğdu: top ve tüfek (İstanbul), takviye (Belgrad'da Hunyadi), araba siperi ve ordu çözülmesi (Otlukbeli), kar ve geçiş hedefi (Alpler), sis ve yürüyüş kolu (Trasimene), fil ve cirit (Zama), falanks, tırpanlı araba ve koridor (Gaugamela), deniz seti ve gemi çıkarması (Tyros), ateşli deve ve hendek (Delhi), saf değiştirme (Ankara).
+- Tarihte yenilgi olan savaşlarda (Belgrad, Zama) "Tarihteki gibi çekil" ile sefer sürer.
+
+## Son denge ölçümü (`node tools/denge.js 4`, 4 tohum)
+Kazanma sayıları. "plan:X" hiç elle emir vermeden yalnız o planla oynar. Botlar savaşın `testS` bayraklarıyla oynar (çoğunlukla tarihî kararlar).
+
+**Alparslan** (0.7'de yeniden ölçüldü; yeni mekaniklerden sonra 0.3 ile hemen hemen aynı)
 
 | Tarz | Rey | Ani | Ahlat | Malazgirt |
 |---|---|---|---|---|
-| pasif | 0/4 | 0/4 (süre) | 0/4 | 0/6 |
-| saf (hepsi saldırsın) | 3/4 | 4/4 | 0/4 | 0/6 |
-| taktik (elle) | 1/4 | 4/4 | 4/4 | 5/6 |
-| plan: Savunma hattı | 0/4 | 4/4 | 4/4 | 1/6 |
-| plan: Yıpratma | 3/4 | 4/4 | 4/4 | 6/6 |
-| plan: Hilal | 4/4 | 4/4 | 4/4 | 6/6 |
-| plan: Pusu | 1/4 | 4/4 | 4/4 | 4/6 |
-| plan: Genel hücum | 4/4 | 4/4 | 4/4 | 5/6 |
+| pasif | 0 | 0 (süre) | 0 | 0 |
+| saf | 3 | 4 | 0 | 0 |
+| taktik | 1 | 4 | 4 | 3 |
+| Savunma | 0 | 4 | 4 | 1 |
+| Yıpratma | 3 | 4 | 4 | 4 |
+| Hilal | 4 | 4 | 4 | 4 |
+| Pusu | 1 | 4 | 4 | 3 |
+| Hücum | 4 | 4 | 4 | 4 |
 
-0.2'den farkı: Ani'de dört plan donup süre dolduruyordu, şimdi hepsi kazanıyor. Rey'de Yıpratma 0/4 → 3/4, Hilal 228 sn → 90 sn ve kayıp %66 → %37. Malazgirt'te Hilal 4/6 → 6/6 (kayıp %54 → %33).
-Rey'de Savunma ve Pusu kasıtlı olarak zayıf: düşman çoğunlukla atlı okçu. Botlar insan değildir; gerçek oyuncu testi henüz yapılmadı.
+**Fatih** · İstanbul: pasif 0, saf 1, taktik ve bütün planlar 4. Belgrad (tarihte yenilgi): saf 0; Savunma, Yıpratma ve Hilal 0; Pusu 1; Hücum ve taktik 4. Otlukbeli: araba siperiyle pasif dahil herkes 4 (bilinçli: siperin dersi bu); siper olmadan pasif 0, Savunma 4, Hücum 4.
+
+**Hannibal** · Alpler: bütün planlar 4, pasif 0 (taktik botu geçiş hedefini bilmediği için süre doldurur). Trebia: pasif 0, saf 0, planlar 4 (Hücum 2). Trasimene: Hilal ve Hücum 4, Pusu 2 (Hücum önerilir). Cannae: Hilal 4, taktik 4, diğer planlar kaybeder, pasif 0, saf 1. Zama (tarihte yenilgi): taktik 2, Hücum 2, diğerleri 0.
+
+**İskender**
+
+| Tarz | Granikos | İssos | Tyros | Gaugamela |
+|---|---|---|---|---|
+| pasif | 0 | 0 | 0 | 1 |
+| saf | 2 | 0 | 4 | 0 |
+| taktik | 0 | 0 | 4 | 0 |
+| Savunma | 4 | 4 | 4 | 4 |
+| Yıpratma | 4 | 1 | 4 | 4 |
+| Hilal | 4 | 0 | 4 | 4 |
+| Pusu | 4 | 0 | 4 | 4 |
+| Hücum | 4 | 2 | 4 | 4 |
+
+Kararsız ölçüm: Tyros'ta set ve gemiler olmadan Hücum 0/4, saf 1/4 (kararlarla 4/4). İssos'ta sağ kanat kararı olmadan Savunma ve Hücum 2/4.
+
+**Timur**
+
+| Tarz | Delhi | Delhi kararsız | Ankara | Ankara kararsız |
+|---|---|---|---|---|
+| pasif | 0 | 0 | 1 | 0 |
+| saf | 4 | 0 | 4 | 0 |
+| taktik | 3 | 0 | – | 1 |
+| Savunma | 4 | 0 | 4 | 4 |
+| Hilal | 4 | 1 | 4 | 2 |
+| Pusu | 4 | – | 4 | – |
+| Hücum | 4 | 0 | – | 2 |
+
+"Kararsız": hendek/develer (Delhi) ya da dolanma, su ve elçi (Ankara) olmadan. Ankara'da bütün tarihî kararlarla pasif bot 1/4'te sekiz dakika sonra kazanabiliyor; susuz ve dağılan bir orduya karşı bunu kabul ettik. "–" ölçülmedi.
+Botlar insan değildir; gerçek oyuncu testi henüz yapılmadı.
 
 ## Yol haritası
-1. **Sefer seçimi ekranı** ve ikinci komutan. Adaylar: Fatih Sultan Mehmed (Rumeli Hisarı → İstanbul kuşatması → Otlukbeli), Büyük İskender (Granikos → İssos → Gaugamela), Hannibal (Alpler → Trebia → Cannae → Zama).
-2. `SEFER` ve `SAVAS` verisini sefer başına ayrı nesneye taşı (`SEFERLER=[…]`); harita sınırları ve şehirler de sefere bağlı olsun.
-3. Yeni mekanikler gerektikçe: deniz (Fatih: gemilerin karadan yürütülmesi), fil (Hannibal; Timur'un fillerini ormanda saklaması gibi pusu kullanımı hazır), yol ve köprü.
-4. Plan seçeneklerini genişletmek: birliği bir plan rolüne elle atamak (ör. "yem", "pusucu"), düşmanın da plan kullanması.
-5. Gerçek oyuncu testi; özellikle telefonda birlik seçme ve sahte kaçışın anlaşılırlığı.
+1. Gerçek oyuncu testi; özellikle telefonda birlik seçme, plan seçici ve ara sahnelerin süresi.
+2. Telefonda geniş seferlerin (Timur, İskender) haritası küçük kalıyor: bölüme yakınlaşan bir harita görünümü.
+3. Taktik botunu geçiş hedefi (Alpler) ve kuşatmalar için genişletmek.
+4. Plan seçeneklerini genişletmek: birliği bir plan rolüne elle atamak, düşmanın da plan kullanması.
+5. Yeni komutan adayları: Selahaddin, Kanuni, Napolyon, Cengiz Han.
 6. İsteğe bağlı: İngilizce dil seçeneği.

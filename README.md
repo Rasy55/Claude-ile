@@ -9,7 +9,7 @@ Tarayıcıda çalışan, tur bazlı bir orta çağ şehir ve krallık oyunu. Şe
 
 ## Depodaki diğer oyunlar
 - `konsey/`: Taç ve Gölge.
-- `seferler/`: **Komutanın Yolu**. Tarihi komutanların seferlerini kararlarla ve oynanabilir 2D savaşlarla yaşatır. İlk sefer: Alparslan (Rey → Ani → Malazgirt). Ayrıntı: [seferler/README.md](seferler/README.md).
+- `seferler/`: **Komutanın Yolu**. Tarihi komutanların seferlerini kararlarla ve oynanabilir 2D savaşlarla yaşatır. Seferler: Alparslan, Fatih Sultan Mehmed, Hannibal, Büyük İskender, Timur; ara sahnelerle. Ayrıntı: [seferler/README.md](seferler/README.md).
 
 ## Kaynak kodu
 

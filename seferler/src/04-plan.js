@@ -42,6 +42,9 @@ function planDusun(u,dus,tacizEt){
   const git=(x,y)=>{u.gx=cl(x,u.r,W-u.r);u.gy=cl(y,u.r,H-u.r)};
   const hedefle=t=>{u.gx=t.x;u.gy=t.y;u.tg=t};
   const gedik=B.duvar&&B.duvar.parcalar.find(q=>q.hp<=0);
+  /* ateşli develer: bir düşman fili yaklaşınca ona salınır, o zamana dek yerinde bekler */
+  if(tt.deve){const f=dus.filter(e=>T[e.t].fil&&e.durum==='ok').sort((a,b)=>dst(a,u)-dst(b,u))[0];
+    if(f&&(dst(f,u)<260||B.t>25)){hedefle(f);return}const e0=dus[0];if(B.t>40&&e0){hedefle(e0);return}git(u.ev.x,u.ev.y);return}
   // savaşa göre hat: planın ön hattı bu y'ye kayar (ör. Rey'de dere kıyısı)
   if(D.kayma==null){const l=B.birlikler.filter(d=>d.taraf===0&&!d.komutan);const on=l.length?Math.min(...l.map(d=>d.ev.y)):H;D.kayma=A.hatY?Math.max(0,on-A.hatY):0}
   // hareketsizlik: uzun süre çarpışma ya da kayıp yoksa plan ileri kayar

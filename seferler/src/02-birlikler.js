@@ -23,6 +23,7 @@ const T={
   // Osmanlı
   yeniceri:{ad:'Yeniçeriler',kisa:'Yeniçeri',hiz:18,menzil:110,ok:1.35,vurus:1.1,zirh:1.15,cephane:30,r:21,tufek:1},
   sipahi:{ad:'Sipahiler',kisa:'Sipahi',hiz:36,vurus:1.3,zirh:1.2,atli:1,hucum:1.6,r:20},
+  yeniceriOk:{ad:'Yeniçeri Okçuları',kisa:'Yeniçeri',hiz:17,menzil:140,ok:1.1,vurus:.95,zirh:1.05,cephane:40,r:21},
   azab:{ad:'Azaplar',kisa:'Azap',hiz:19,vurus:.95,zirh:.85,r:22},
   topcu:{ad:'Toplar',kisa:'Top',hiz:7,menzil:300,tas:1,top:1,vurus:.2,zirh:.6,r:17},
   // Antik

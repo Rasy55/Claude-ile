@@ -19,7 +19,9 @@ Kullanıcıya kısa bir tablo sun: bölüm · yıl · savaş türü · 2–3 kar
 İyi karar: iki seçeneğin de makul bir gerekçesi vardır, biri tarihî olandır, etkisi savaşta hissedilir. Kötü karar: bariz doğru cevaplı, etkisiz ya da anakronik.
 
 ## 3. Yaz
-Şu an tek sefer `SEFER` nesnesinde. İkinci sefer eklenirken önce `SEFERLER=[…]` dizisine geçilmeli ve başlık ekranına sefer seçimi gelmeli (yol haritası, `seferler/docs/tasarim.md`). Kayıt anahtarı sefer başına ayrı olsun ya da `S.sefer` alanıyla ayrılsın.
+Her sefer kendi dosyasındadır: `seferler/src/seferler/<id>.js`. Örnek olarak `iskender.js` ya da `timur.js`'e bak. Dosya üç şey yapar: `SEFERLER.push({...})` (sefer bilgisi, harita, bölümler), `Object.assign(SAVAS,{...})`, `Object.assign(SAHNELER,{...})` (ara sahneler). Sıra `build.py` içindeki `sefer_sira` listesindedir; yeni seferi oraya ekle. Kayıt anahtarı kendiliğinden `komutaninYolu1_<id>` olur.
+
+Ara sahne: her seferde bir açılış (`acilis`), önemli savaşlardan önce birer sahne, bir de kapanış. 12–16 sn, 2–3 altyazı. Yazdıktan sonra `node tools/sahneler.js <önek>` ile üç kareye bak; insan, at ve gemi orantısını, katman sırasını ve okunurluğu kontrol et.
 
 Bölüm şablonu:
 ```js
@@ -33,9 +35,11 @@ Bölüm şablonu:
   {tip:'savas',id:'istanbul'},
   {tip:'sayfa',kosul:S=>S.bayrak.x,metin:`…`}]}
 ```
-Savaş şablonu (`SAVAS`): `ad, yil, hedef:'komutan'|'hepsi', renk:[biz,onlar], deployY, arazi:{zemin, tepeler, dere?, gol?, kale?, ordugah?}, engeller?, duvar?, hedefMetin, ipucu:[…], kur(B,S){…}, olaylar:[{kos,yap}], tarihte`.
+Savaş şablonu (`SAVAS`): `ad, yil, hedef:'komutan'|'hepsi'|'gecis', renk:[biz,onlar], deployY, arazi:{zemin, tepeler, dere?, bolgeler?, kale?, sis?, hava?}, engeller?, duvar?, hedefMetin, komutanMetin, ipucu:[…], oneriPlan, zayifPlan?, testS, kur(B,S){…}, etkiler(S,b), olaylar:[{kos,yap}], tarihte`.
+- `birlik()` yalnız bilinen seçenekleri kopyalar; kendi işaretin için dönen nesneye yaz: `e(...).donek=1`.
 - Oyuncu dünyanın altında (y büyük), düşman üstte. Alan 600×900.
-- Kararların etkisini `kur` içinde bayraklara bağla ve `etkilerListe()`'ye ekle ki diziliş penceresinde görünsün.
+- Kararların etkisini `kur` içinde bayraklara bağla ve `etkiler(S,b)` ile listele ki diziliş penceresinde görünsün.
+- Denge: `testS` ile tarihî kararlarla ölç, sonra bayrakları boşaltıp bir kez daha ölç. Kararların farkı sayılarda görünmeli.
 - Yeni birlik türü gerekirse `T`'ye ekle; yeni mekanik gerekirse önce kullanıcıya sor.
 
 Metin: Türkçe, sade, kısa cümleler. Bir sayfa telefonda kaydırmasız sığmalı (~60 kelime). Özel adların yaygın Türkçe yazımını kullan (Romanos Diogenes, Nizâmülmülk).
