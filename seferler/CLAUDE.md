@@ -40,6 +40,7 @@ Oyuncunun elle emir vermediği her birlik (`u.elle=0`) plana göre düşünür. 
 Roller (`u.rol`): `sol`, `merkez`, `sag` dizilişte konuma göre (x'in üçte biri), komutan `yedek`; oyuncu dizilişte "Rolünü değiştir" ile sabitleyebilir.
 `savunma` yerini koru, atlılar dostuyla çarpışanı yandan vurur · `yipratma` atlı okçular taciz, ağırlar zayıflayana dalar · `hilal` merkeze hücum gelince merkez kontrollü çekilir (`cekiliyor`, düşmanı kovalamaya çeker), kanatlar yandan sarar, merkez dönüp vurur · `pusu` korudakiler gizli bekler (yakına gelen ya da dostumuzla çarpışan düşmana baskın), atlı okçular düşmanı korulara çeker · `hucum` herkes saldırır, kuşatmada piyade kapıya · `elle` plan yok.
 Komutan her planda sağlam düşman yaklaşınca kenara çekilir, yalnız çözülen ve çevresi boş düşmana dalar.
+Savaşa uyum (`SAVAS.x.planAyar[plan]`): `hatY` ön hattın kayacağı y, `sabir` hareketsizlikten sonra ileri kayma süresi (vars. 18 sn, adım 110, en çok `maxIleri` 440), `pusuSabir`. `zayifPlan[plan]` seçicide uyarı metni. Kuşatmada her planın ortak bir sur aşaması var (mancınık menzile, piyade gediği bekler, gedikten geçiş `hareket` içinde). Bir plan "donuyorsa" önce `planAyar` ile çöz, planın kendisini değiştirmeden önce bütün savaşlarda ölç.
 
 ## Her değişiklikten sonra
 1. `node tools/duman.js telefon` ve `node tools/duman.js masa`: ikisi de `ERRS none` demeli. Ekran görüntüleri `tools/out/` altında; değişen ekranlara gerçekten bak.

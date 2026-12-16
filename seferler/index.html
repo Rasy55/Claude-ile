@@ -296,7 +296,8 @@ const SAVAS={
  rey:{ad:'Rey Ovası',yil:'1063',hedef:'komutan',renk:['#1f7a78','#a66a28'],deployY:600,saldiriT:140,
   arazi:{zemin:'#a8a26a',dere:{y:450,g:34,gecit:[[270,330],[30,85]]},tepeler:[[90,300,70],[500,170,85],[470,640,60]],
    bolgeler:[{tur:'orman',x:85,y:560,rx:70,ry:80,pusu:1},{tur:'orman',x:530,y:300,rx:60,ry:55,a:.4},{tur:'bataklik',x:440,y:492,rx:110,ry:22},{tur:'bataklik',x:160,y:410,rx:70,ry:18}]},
-  oneriPlan:'hilal',
+  oneriPlan:'hilal',planAyar:{savunma:{hatY:515},yipratma:{hatY:560},hilal:{hatY:590},pusu:{pusuSabir:30}},
+  zayifPlan:{savunma:'Düşman çoğunlukla atlı okçu: duran hat uzaktan eritilir.',pusu:'Türkmen okçuları korulara yaklaşmaz; pusu geç tetiklenir.'},
   hedefMetin:'Kutalmış\'ın birliğini boz ya da bütün ordusunu dağıt. Sultan\'ın birliği bozulursa kaybedersin.',
   ipucu:['Dere yalnız iki geçitten rahat geçilir; geçit dışında birlikler yavaşlar, düzenleri bozulur.','Batıdaki koruluğa birlik saklayıp dereyi geçen düşmanı pusuya düşürebilirsin.','Atlı okçular kendiliğinden mesafe korur (Taciz).','Gulamlar hücumda çok güçlüdür; kaçan ya da düzeni bozulmuş düşmana sal.'],
   kur(B,S){
@@ -365,7 +366,8 @@ const SAVAS={
  malazgirt:{ad:'Malazgirt Meydan Savaşı',yil:'26 Ağustos 1071',hedef:'komutan',renk:['#1f7a78','#7a1f3d'],deployY:590,ilerleme:290,
   arazi:{zemin:'#b3a66c',ordugah:true,tepeler:[[60,420,70],[555,470,80],[300,40,90]],
    bolgeler:[{tur:'orman',x:65,y:640,rx:55,ry:80,pusu:1},{tur:'orman',x:540,y:680,rx:55,ry:75,pusu:1},{tur:'bataklik',x:420,y:360,rx:60,ry:20,a:.3}]},
-  oneriPlan:'hilal',
+  oneriPlan:'hilal',planAyar:{savunma:{sabir:25},pusu:{pusuSabir:60}},
+  zayifPlan:{savunma:'Bizans daha kalabalık ve ağır; durup beklersen akşam düzenli çekilip kurtulur.'},
   hedefMetin:'Romanos\'u esir al (birliğini boz) ya da Bizans ordusunu dağıt. Sultan\'ın birliği bozulursa kaybedersin.',
   ipucu:['"Hilal" planı: merkez geri çekilip düşmanı içeri çeker, kanatlar iki yandan sarar.','Yanlardaki korulara saklanan birlikler, merkezi kovalayan Bizans birliklerine yandan baskın yapabilir.','Bizans ordusu ağır ama yavaş. Doğrudan çarpışma yerine atlı okçularla yıprat.','"Sahte Kaçış" ile katafraktları saflarından kopar; düzenleri bozulunca gulamlarla vur.','Akşam olunca Bizans ordusu geri çekilmeye başlar. Asıl fırsat o andır.'],
   kur(B,S){
@@ -456,7 +458,7 @@ function dusun(u){
       if(u.ikmal&&u.cephane>=tt.cephane*.9){u.ikmal=0;u.emir={k:'tut'}}
       if(u.ikmal){if(tacizEt())return;u.gx=u.x;u.gy=H-50;return}}
     u.cekiliyor=0;u.atesKes=0;
-    if(!u.elle&&B.plan!=='elle'&&!tt.tas&&e.k==='tut'){planDusun(u,dus,tacizEt);return}
+    if(!u.elle&&B.plan!=='elle'&&e.k==='tut'){planDusun(u,dus,tacizEt);return}
     if(e.k==='sahte'){u.gx=e.x;u.gy=e.y;if(Math.hypot(u.x-e.x,u.y-e.y)<8){u.emir={k:'tut'};u.donusHazir=1;yuzer(u,'Döndü!','#9fe8d8')}return}
     if(e.k==='geri'){u.gx=u.x;u.gy=H-45;if(u.y>H-55)u.emir={k:'tut'};return}
     if(e.k==='git'){if(tacizEt())return;u.gx=e.x;u.gy=e.y;if(Math.hypot(u.x-e.x,u.y-e.y)<6)u.emir={k:'tut'};return}
@@ -516,7 +518,14 @@ function hareket(u,dt){
   if(yr.dere)u.duzen=Math.max(.35,u.duzen-.06*dt);
   if(yr.bataklik)u.duzen=Math.max(.3,u.duzen-.08*dt);
   if(yr.orman&&tt.atli)u.duzen=Math.max(.4,u.duzen-.04*dt);
-  const dx=u.gx-u.x,dy=u.gy-u.y,L=Math.hypot(dx,dy);
+  let GX=u.gx,GY=u.gy;
+  if(B.duvar){const wy=B.duvar.y;
+    if((u.y-wy)*(GY-wy)<0&&GY!==u.y){const xc=u.x+(GX-u.x)*(wy-u.y)/(GY-u.y),q=parca(xc);
+      if(q&&q.hp>0){const g=B.duvar.parcalar.filter(z=>z.hp<=0);
+        if(g.length){const z=g.reduce((a,b)=>Math.abs((b.x1+b.x2)/2-xc)<Math.abs((a.x1+a.x2)/2-xc)?b:a),bx=(z.x1+z.x2)/2,yon=u.y>wy?1:-1;
+          const icinde=Math.abs(u.x-bx)<(z.x2-z.x1)/2-u.r*.5;
+          GX=bx;GY=icinde&&Math.abs(u.y-wy)<u.r+14?wy-yon*(u.r+40):wy+yon*(u.r+6)}}}}
+  const dx=GX-u.x,dy=GY-u.y,L=Math.hypot(dx,dy);
   if(L<1.5){u.hizNow=0;return}
   const st=Math.min(sp*dt,L);let nx=u.x+dx/L*st,ny=u.y+dy/L*st;
   // sur
@@ -574,7 +583,7 @@ function carpisma(dt){
   for(const u of ak)u.hasar=0;
   for(let i=0;i<ak.length;i++)for(let j=i+1;j<ak.length;j++){const a=ak[i],b=ak[j];if(a.taraf===b.taraf)continue;
     if(dst(a,b)>=a.r+b.r+5||surArasi(a,b))continue;
-    a.acigaT=4;b.acigaT=4;
+    a.acigaT=4;b.acigaT=4;B.sonOlay=B.t;
     for(const [x,y] of [[a,b],[b,a]]){if(x.durum!=='ok'||x.emir.k==='sahte'||x.cekiliyor||(x.kite&&T[x.t].menzil))continue;
       if(T[x.t].tas)continue;
       if(x.pusuSon!=null&&B.t-x.pusuSon<6){x.pusuSon=null;x.pusuT=6;if(y.durum==='ok')y.moral-=15;yuzer(x,'Pusu!','#b8f0a0');if(x.taraf===0)mesaj(x.ad+' pusudan baskın yaptı!')}
@@ -585,7 +594,7 @@ function carpisma(dt){
   }
   for(const u of ak)if(u.hasar>0)kayipVer(u,u.hasar);
 }
-function kayipVer(u,d){d=Math.min(d,u.men);u.men-=d;u.vT=3;B.kayip[u.taraf]+=d;if(u.durum==='ok')u.moral-=d/u.max*130}
+function kayipVer(u,d){d=Math.min(d,u.men);if(d>.5)B.sonOlay=B.t;u.men-=d;u.vT=3;B.kayip[u.taraf]+=d;if(u.durum==='ok')u.moral-=d/u.max*130}
 function atis(u,dt){
   const tt=T[u.t];if(!tt.menzil||u.durum!=='ok'||u.emir.k==='sahte')return;
   u.cd-=dt;
@@ -707,10 +716,22 @@ const PLANLAR={
 function planSec(id){B.plan=id;B.planDurum={};for(const u of B.birlikler)if(u.taraf===0){u.elle=0;u.hilalDondu=0;u.pusuAcildi=0;if(u.emir.k!=='sahte')u.emir={k:'tut'};u.dus=0}}
 
 function planDusun(u,dus,tacizEt){
-  const tt=T[u.t],p=B.plan;
+  const tt=T[u.t],p=B.plan,D=B.planDurum,A=(B.sc.planAyar||{})[p]||{};
   const git=(x,y)=>{u.gx=cl(x,u.r,W-u.r);u.gy=cl(y,u.r,H-u.r)};
   const hedefle=t=>{u.gx=t.x;u.gy=t.y;u.tg=t};
-  const yerinde=()=>{if(Math.hypot(u.x-u.ev.x,u.y-u.ev.y)>10)git(u.ev.x,u.ev.y);else u.gx=null};
+  const gedik=B.duvar&&B.duvar.parcalar.find(q=>q.hp<=0);
+  // savaşa göre hat: planın ön hattı bu y'ye kayar (ör. Rey'de dere kıyısı)
+  if(D.kayma==null){const l=B.birlikler.filter(d=>d.taraf===0&&!d.komutan);const on=l.length?Math.min(...l.map(d=>d.ev.y)):H;D.kayma=A.hatY?Math.max(0,on-A.hatY):0}
+  // hareketsizlik: uzun süre çarpışma ya da kayıp yoksa plan ileri kayar
+  if(!D.kontrolT||B.t-D.kontrolT>1){D.kontrolT=B.t;
+    if(p!=='hucum'&&!(B.duvar&&!gedik)&&B.t>8&&B.t-(B.sonOlay||0)>(A.sabir||18)&&(D.ileri||0)<(A.maxIleri||440)){
+      D.ileri=(D.ileri||0)+110;B.sonOlay=B.t;mesaj(p==='pusu'?'Düşman pusuya gelmiyor: yem birlikleri ileri çıkıyor.':'Düşman yaklaşmıyor: ordu plana göre ileri kayıyor.')}}
+  const kay=((D.kayma||0)+(D.ileri||0))*(u.komutan?.7:1);
+  const st={x:u.ev.x,y:Math.max(140,u.ev.y-kay)};
+  const yerinde=()=>{if(Math.hypot(u.x-st.x,u.y-st.y)>10)git(st.x,st.y);else{u.gx=null;u.kovT=0}};
+  const okcuyaKarsi=()=>{ // bizi okla eriten düşmana (yaya okçu ya da atlı okçu) ağır atlıyla yüklen, 8 sn kovala
+    const o=enYakin(u,dus.filter(e=>T[e.t].menzil&&!T[e.t].tas&&B.birlikler.some(d=>d.taraf===0&&d.durum==='ok'&&dst(d,e)<T[e.t].menzil+10)),220);
+    if(o&&(u.kovT||0)<8){u.kovT=(u.kovT||0)+.5;hedefle(o);return true}return false};
   const savun=r=>{const y=enYakin(u,dus,r);if(y){hedefle(y);return true}return false};
   const okcuDur=()=>{const y=enYakin(u,dus,tt.menzil*(u.yer.tepe?1.2:1));u.tg=y;yerinde();if(y)u.gx=null};
   const yalniz=e=>dus.filter(o=>o!==e&&o.moral>50&&!T[o.t].menzil&&dst(o,e)<100).length<2;
@@ -729,23 +750,36 @@ function planDusun(u,dus,tacizEt){
     const y=enYakin(u,av);if(y&&u.moral>85){hedefle(y);return}yerinde()};
   if(u.komutan){sultan();return}
   const atliOkcu=tt.atli&&tt.menzil,okcu=tt.menzil&&!tt.atli,agirAtli=tt.atli&&!tt.menzil;
+  if(tt.tas){ // mancınık: her planda surları menzile alır
+    if(B.duvar&&B.duvar.parcalar.some(q=>q.hp>0)){git(u.ev.x,B.duvar.y+205);u.tg=null;return}
+    const y=enYakin(u,dus,tt.menzil);u.tg=y;yerinde();return}
+  if(B.duvar&&u.y>B.duvar.y-u.r){ // kuşatma aşaması: her planın surdaki karşılığı
+    const wy=B.duvar.y;
+    if(!gedik){
+      if(!tt.atli&&!tt.menzil&&(p==='hucum'||B.t>90)){const k=B.duvar.parcalar.find(q=>q.kapi&&q.hp>0)||B.duvar.parcalar.find(q=>q.hp>0);u.emir={k:'duvar',p:k};u.dus=0;u.gx=null;return}
+      if(atliOkcu&&p!=='savunma'){avla();return}
+      if(okcu){const y=enYakin(u,dus);if(y){u.tg=y;if(dst(u,y)>tt.menzil*.9)hedefle(y);else u.gx=null}return}
+      git(u.ev.x,Math.max(Math.min(u.ev.y,wy+260),wy+175));u.tg=null;return} // ok menzili dışında gediği bekle
+    if(!D.gedikMesaj){D.gedikMesaj=1;if(p!=='hucum')mesaj('Gedik açıldı: ordu plana göre içeri giriyor!')}
+    if(atliOkcu){avla();return}
+    const y=enYakin(u,dus);if(y){hedefle(y);return}u.gx=null;return}
 
   if(p==='savunma'){
     if(atliOkcu){if(tacizEt())return;okcuDur();return}
     if(okcu){okcuDur();return}
-    if(agirAtli){if(yanVur(230)||savun(90))return;yerinde();return}
+    if(agirAtli){if(yanVur(230)||savun(90)||okcuyaKarsi())return;yerinde();return}
     if(savun(80))return;yerinde();return}
 
   if(p==='yipratma'){
     if(atliOkcu){avla();return}
     if(okcu){okcuDur();return}
-    if(agirAtli){if(firsat(300)||savun(90))return;yerinde();return}
+    if(agirAtli){if(firsat(300)||savun(90)||okcuyaKarsi())return;yerinde();return}
     if(savun(80))return;yerinde();return}
 
   if(p==='hilal'){
-    const D=B.planDurum,merkez=B.birlikler.filter(d=>d.taraf===0&&d.durum==='ok'&&d.rol==='merkez');
+    const merkez=B.birlikler.filter(d=>d.taraf===0&&d.durum==='ok'&&d.rol==='merkez');
     if(!D.hilal&&merkez.some(m=>dus.some(e=>!T[e.t].menzil&&dst(m,e)<165))){D.hilal=B.t;mesaj('Hilal: merkez geri çekiliyor, kanatlar düşmanı sarıyor!');sfx('boru')}
-    if(!D.hilal){if(atliOkcu){if(tacizEt())return;okcuDur();return}if(okcu){okcuDur();return}if(savun(80))return;yerinde();return}
+    if(!D.hilal){if(atliOkcu){avla();return}if(okcu){okcuDur();return}if(savun(80)||(agirAtli&&u.rol!=='merkez'&&okcuyaKarsi()))return;yerinde();return}
     if(u.rol==='merkez'){
       if(!u.hilalDondu){const gy=Math.min(H-60,u.ev.y+130);
         if(Math.hypot(u.x-u.ev.x,u.y-gy)<14||B.t-D.hilal>22){u.hilalDondu=1;u.donusHazir=1;yuzer(u,'Döndü!','#9fe8d8')}
@@ -767,7 +801,8 @@ function planDusun(u,dus,tacizEt){
     if(u.yer.orman&&!u.pusuAcildi){
       const yakin=enYakin(u,dus,165);
       const firs=enYakin(u,dus.filter(e=>dst(u,e)<280&&(e.kovala||B.birlikler.some(d=>d.taraf===0&&d.durum==='ok'&&dst(d,e)<d.r+e.r+8))));
-      const y=yakin||firs;
+      const sabir=B.t>(A.pusuSabir||50)&&B.kayip[0]>B.basta[0]*.1?enYakin(u,dus,330):null;
+      const y=yakin||firs||sabir;
       if(y){u.pusuAcildi=1;hedefle(y);return}
       u.atesKes=1;u.gx=null;u.tg=null;return}
     if(atliOkcu){ // yem: taciz et, kaçarken koruluğa doğru çek
@@ -775,7 +810,7 @@ function planDusun(u,dus,tacizEt){
         const o=enYakin(u,f);if(o)git((u.gx+o.x*2)/3,(u.gy+(o.y+o.ry*.6)*2)/3);return}
       const y=enYakin(u,dus);if(!y){yerinde();return}u.tg=y;if(dst(u,y)<=tt.menzil*.9)u.gx=null;else hedefle(y);return}
     if(okcu){okcuDur();return}
-    if(agirAtli){if(yanVur(230)||firsat(250)||savun(90))return;yerinde();return}
+    if(agirAtli){if(yanVur(230)||firsat(250)||savun(90)||okcuyaKarsi())return;yerinde();return}
     if(savun(80))return;yerinde();return}
 
   if(p==='hucum'){
@@ -1087,7 +1122,7 @@ function dizilisPenceresi(){
 function planSecici(){
   if(!B)return;const d=B.durdu;B.durdu=true;
   $('bov').innerHTML=`<div class="ov"><div class="card"><h2>Savaş planı</h2><p style="font-size:16px">Plan, emir vermediğin bütün birlikleri yönetir. Bir birliğe elle emir verirsen o birlik plandan çıkar; "Plana bırak" ile geri döner. Planı savaşın ortasında da değiştirebilirsin.</p>
-   ${Object.entries(PLANLAR).map(([k,v])=>`<button class="plan ${B.plan===k?'on':''}" data-p="${k}"><b>${v.ad}</b>${B.sc.oneriPlan===k?'<i>Bu savaş için önerilen</i>':''}<span>${v.acik}</span></button>`).join('')}
+   ${Object.entries(PLANLAR).map(([k,v])=>`<button class="plan ${B.plan===k?'on':''}" data-p="${k}"><b>${v.ad}</b>${B.sc.oneriPlan===k?'<i>Bu savaş için önerilen</i>':''}${(B.sc.zayifPlan||{})[k]?`<i style="background:#8e2a3c">Bu savaşta zayıf: ${B.sc.zayifPlan[k]}</i>`:''}<span>${v.acik}</span></button>`).join('')}
    <div class="acts"><button class="btn ghost sm" id="pVaz">Kapat</button></div></div></div>`;
   $('bov').querySelectorAll('.plan').forEach(b=>b.onclick=()=>{planSec(b.dataset.p);$('bov').innerHTML='';B.durdu=d;if(!B.dizilis)mesaj('Yeni plan: '+PLANLAR[B.plan].ad);sfx('emir');panel()});
   $('pVaz').onclick=()=>{$('bov').innerHTML='';B.durdu=d};

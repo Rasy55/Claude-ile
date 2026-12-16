@@ -41,6 +41,14 @@ Oyuncu her birliği tek tek yönetmek zorunda değil: bir **savaş planı** seç
 | Ahlat | Göl, göl kıyısında bataklık, iki pusu koruluğu, tepeler | Pusu |
 | Malazgirt | Geniş ova; yanlarda tepeler ve iki pusu koruluğu, bataklık | Hilal |
 
+## Planların savaş alanına uyumu (0.3)
+- **Savaşa özel hat** (`planAyar.X.hatY`): planın ön hattı oraya kayar. Rey: Savunma dere kıyısında (515), Yıpratma 560, Hilal 590.
+- **Hareketsizlik önleyici**: 18 sn (Malazgirt Savunma'da 25) hiç çarpışma ya da kayıp olmazsa plan 110 birim ileri kayar (en çok 440). Pusu'da yalnız yem birlikleri ileri çıkar.
+- **Kuşatma aşaması** (her planda): mancınıklar surları menzile alır, piyade ok menzili dışında gediği bekler (Genel hücumda ya da 90. saniyeden sonra kapıya yüklenir), atlı okçular surdakileri vurur. Gedik açılınca herkes içeri girer; birlikler sağlam sura takılmadan en yakın gedikten geçer (elle emirde de).
+- **Okçulara karşı**: ağır atlılar bizi okla eriten düşmana en çok 8 sn yüklenip istasyonuna döner.
+- **Pusu sabrı** (`pusuSabir`): o saniyeden sonra kaybımız %10'u geçerse gizlenenler en yakın düşmana çıkar.
+- **Zayıf plan uyarısı** (`zayifPlan`): plan seçicide nedeniyle gösterilir. Rey: Savunma, Pusu. Malazgirt: Savunma.
+
 ## Son denge ölçümü (`node tools/denge.js`, Malazgirt 6, diğerleri 4 tohum)
 Kazanma sayıları. "plan:X" hiç elle emir vermeden yalnız o planla oynar.
 
@@ -49,14 +57,14 @@ Kazanma sayıları. "plan:X" hiç elle emir vermeden yalnız o planla oynar.
 | pasif | 0/4 | 0/4 (süre) | 0/4 | 0/6 |
 | saf (hepsi saldırsın) | 3/4 | 4/4 | 0/4 | 0/6 |
 | taktik (elle) | 1/4 | 4/4 | 4/4 | 5/6 |
-| plan: Savunma hattı | 1/4 | 0/4 | 4/4 | 1/6 |
-| plan: Yıpratma | 0/4 | 0/4 | 4/4 | 6/6 |
-| plan: Hilal | 4/4 | 0/4 | 4/4 | 4/6 |
-| plan: Pusu | 0/4 | 0/4 | 4/4 | 5/6 |
+| plan: Savunma hattı | 0/4 | 4/4 | 4/4 | 1/6 |
+| plan: Yıpratma | 3/4 | 4/4 | 4/4 | 6/6 |
+| plan: Hilal | 4/4 | 4/4 | 4/4 | 6/6 |
+| plan: Pusu | 1/4 | 4/4 | 4/4 | 4/6 |
 | plan: Genel hücum | 4/4 | 4/4 | 4/4 | 5/6 |
 
-Okuma: Rey'de düşman çoğunlukla atlı okçu, beklemek kaybettirir; Hilal ya da kararlı hücum kazanır. Ani kuşatmasında yalnız sura yüklenen (Genel hücum ya da elle) kazanır; diğer planlarda savaş kilitlenir. Ahlat öğretici savaş, her plan kazanır. Malazgirt'te durağan savunma ve körü körüne saldırı kaybeder, hareketli planlar kazanır. Genel hücum planı, saf saldırıdan çok daha iyi; çünkü atlılar çarpışan düşmanı yandan vurur ve Sultan geride kalır.
-Botlar insan değildir; gerçek oyuncu testi henüz yapılmadı.
+0.2'den farkı: Ani'de dört plan donup süre dolduruyordu, şimdi hepsi kazanıyor. Rey'de Yıpratma 0/4 → 3/4, Hilal 228 sn → 90 sn ve kayıp %66 → %37. Malazgirt'te Hilal 4/6 → 6/6 (kayıp %54 → %33).
+Rey'de Savunma ve Pusu kasıtlı olarak zayıf: düşman çoğunlukla atlı okçu. Botlar insan değildir; gerçek oyuncu testi henüz yapılmadı.
 
 ## Yol haritası
 1. **Sefer seçimi ekranı** ve ikinci komutan. Adaylar: Fatih Sultan Mehmed (Rumeli Hisarı → İstanbul kuşatması → Otlukbeli), Büyük İskender (Granikos → İssos → Gaugamela), Hannibal (Alpler → Trebia → Cannae → Zama).

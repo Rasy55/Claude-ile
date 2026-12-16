@@ -1,5 +1,12 @@
 # Değişiklik notları
 
+## Sürüm 0.3: Planlar savaş alanına uyuyor
+- Hiçbir plan artık donup kalmıyor: uzun süre çarpışma olmazsa plan ileri kayıyor; kuşatmada her plan mancınıkları menzile sürüyor, gedik açılınca içeri giriyor. Ani'de Savunma, Yıpratma, Hilal ve Pusu süre dolduruyordu, şimdi kazanıyor.
+- Birlikler gediği kendileri buluyor, sağlam sura takılmıyor.
+- Savaşa özel hatlar (Rey'de dere kıyısı), ağır atlıların okçulara karşı kısa yüklenmesi, pusuda sabır süresi.
+- Hilal'de atlı okçular tetiklenmeden önce de taciz ediyor; Malazgirt'te Hilal 6/6, Rey'de 4/4.
+- Plan seçicide, o savaşta zayıf kalan planlar nedeniyle işaretli.
+
 ## Sürüm 0.2: Arazi ve savaş planları
 - Savaş alanlarına orman, tepe, bataklık ve geçitli dere geldi; her birinin etkisi var (hız, düzen, ok, menzil, savunma). Dört savaşın arazisi yeniden çizildi.
 - Ormandaki birlik düşmana görünmez, pusudan saldırınca 6 sn bonus alır ve düşmanın moralini sarsar. Dizilişte "pusu yerlerine" birlik konabiliyor.
