@@ -145,7 +145,8 @@ function hareket(u,dt){
     const ddx=nx-e.x,ddy=ny-e.y,d=Math.hypot(ddx,ddy),m=u.r+e.r+2;
     if(d<m&&d>0&&!surArasi(u,e)){nx=e.x+ddx/d*m;ny=e.y+ddy/d*m}}
   // dost ayrışması
-  for(const f of B.birlikler){if(f===u||f.taraf!==u.taraf||f.durum==='gitti')continue;const ddx=nx-f.x,ddy=ny-f.y,d=Math.hypot(ddx,ddy),m=(u.r+f.r)*.85;
+  for(const f of B.birlikler){if(f===u||f.taraf!==u.taraf||f.durum==='gitti'||T[f.t].tas||tt.tas)continue; /* kuşatma makineleri yolu tıkamaz */
+    const ddx=nx-f.x,ddy=ny-f.y,d=Math.hypot(ddx,ddy),m=(u.r+f.r)*.85;
     if(d<m&&d>0){const k=(m-d)*.5;nx+=ddx/d*k;ny+=ddy/d*k}}
   const kenar=u.durum==='kacis'||u.ai==='cekil'||u.ai==='yuruyus'||(B.sc.hedef==='gecis'&&u.taraf===0);
   nx=cl(nx,u.r,W-u.r);if(!kenar)ny=cl(ny,u.r,H-u.r);
