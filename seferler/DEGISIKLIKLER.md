@@ -1,5 +1,15 @@
 # Değişiklik notları
 
+## Sürüm 0.9: Sefer sistemleri ve Selahaddin
+- Zorluk: Tarih meraklısı / Komutan / Cihangir (düşman sayısı, moral, izcilerin doğruluğu).
+- Ordu savaştan savaşa taşınır: kayıplar gücü düşürür, zaferden sağlam çıkan birlik türleri kıdem kazanır (I–III). Haritada Ordugâh: dinlendir, paralı asker tut.
+- Düşman planları (merkezden yüklenme, kanattan dolanma, bekleme) ve izci raporu. Yalnız düşmanın tarihte beklediği açık meydan savaşlarında; saldıran düşmanlarda planlar pasif oyuncuya kazandırdığı ölçüldüğü için kapalı.
+- Komutan hamleleri: her seferde iki, savaş başına birer kez (⚑ düğmesi).
+- Savaş sonrası özet: iki ordunun gidiş grafiği, dönüm noktası, olaylar, düşmanın planı.
+- Ortam sesi (dosyasız), tarih kitapçığı (kaynaklı kartlar), dikey ekranda haritanın bölüme yakınlaşması.
+- Yeni yapay zekâ türü `kol`: düzenini bozmadan yürüyen ordu (Arsuf).
+- Selahaddin Eyyubi seferi: Hıttin, Kudüs, Arsuf; 4 ara sahne.
+
 ## Sürüm 0.8: Savaş ekranı elden geçti
 Taktik savaş oyunlarının yerleşik kalıplarıyla karşılaştırıldı (birlik üstü sancak, birlik kartları, güç çubuğu, emir hedeflerini gösterme, saldırı öncesi tahmin, sürükleyerek yön). Çizimler ve simgeler bizim.
 - Birlik sancakları ekran pikselinde: tür simgesi, asker ve moral çubuğu, son kaybın kırmızı izi, komutan yıldızı, "kaçıyor" durumu. Telefonda artık okunuyor.

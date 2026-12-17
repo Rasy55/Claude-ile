@@ -75,7 +75,10 @@ function haritaCiz(){
     <text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Alegreya SC,serif">${bitti?'✓':i+1}</text></g>`});
   // dikey ekranda seferin geçtiği bölgeye yakınlaş
   let vb=`0 0 ${w} ${h}`;
-  if(innerWidth<innerHeight){const xs=yol.map(p=>MX(p[0])),ys=yol.map(p=>MY(p[1]));let x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;
+  if(innerWidth<innerHeight&&!(typeof haritaTum!=='undefined'&&haritaTum)&&S&&!S.bitti){const i=Math.min(S.bolum,SEFER.bolumler.length-1),b=SEFER.bolumler[i],o=SEFER.bolumler[Math.max(0,i-1)].harita;const xs=[MX(b.harita[0]),MX(o[0])],ys=[MY(b.harita[1]),MY(o[1])];let x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-80,y1=Math.max(...ys)+80;
+    if(x1-x0<300){const c=(x0+x1)/2;x0=c-150;x1=c+150}if(y1-y0<260){const c=(y0+y1)/2;y0=c-130;y1=c+130}
+    x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(w,x1);y1=Math.min(h,y1);vb=`${x0|0} ${y0|0} ${(x1-x0)|0} ${(y1-y0)|0}`}
+  else if(innerWidth<innerHeight){const xs=yol.map(p=>MX(p[0])),ys=yol.map(p=>MY(p[1]));let x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;
     if(x1-x0<380){const c=(x0+x1)/2;x0=c-190;x1=c+190}if(y1-y0<300){const c=(y0+y1)/2;y0=c-150;y1=c+150}
     x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(w,x1);y1=Math.min(h,y1);vb=`${x0|0} ${y0|0} ${(x1-x0)|0} ${(y1-y0)|0}`}
   $('mapsvg').setAttribute('viewBox',vb);

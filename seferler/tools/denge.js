@@ -12,6 +12,7 @@ const TEKRAR=+process.argv[2]||4;
   pg.on('pageerror',e=>hatalar.push(e.message));
   if(process.env.IZ)await pg.addInitScript(t=>{window.__IZ=1;window.__IZTARZ=t},process.env.IZ);
   if(process.env.TARZ)await pg.addInitScript(s=>{window.__TARZ=s.split(',')},process.env.TARZ);
+  if(process.env.DPLAN)await pg.addInitScript(s=>{window.__DPLAN=s},process.env.DPLAN);
   if(process.env.SADECE)await pg.addInitScript(s=>{window.__SADECE=s.split(',')},process.env.SADECE);
   await pg.goto('file://'+path.resolve(__dirname,'../index.html'));
   const sonuc=await pg.evaluate(({TEKRAR})=>{

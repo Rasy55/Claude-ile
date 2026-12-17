@@ -26,6 +26,7 @@ const OUT=path.resolve(__dirname,'out',mod);fs.rmSync(OUT,{recursive:true,force:
   for(const sid of liste){
     if(await ekranAdi()!=='scr-title')await pg.evaluate(()=>__K.seferListesi());
     await pg.click(`[data-y="${sid}"]`);
+    if(await pg.$('[data-z]')){if(sid===liste[0])await foto('zorluk');await pg.click('[data-z="normal"]')}
     let savas=0,sahne=0,adimSay=0,karar=0;
     while(adimSay++<160){
       const ekran=await ekranAdi();

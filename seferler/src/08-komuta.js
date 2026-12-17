@@ -80,6 +80,7 @@ function sancakCiz(u,dpr){
   cx.strokeStyle=sec?'#ffffff':'rgba(20,14,8,.8)';cx.lineWidth=sec?2:1;cx.stroke();
   cx.save();cx.translate(x+w/2-7.5,y+1.2);cx.scale(.92,.92);cx.strokeStyle='#fff4d8';cx.lineWidth=1.8;cx.lineCap='round';cx.lineJoin='round';cx.stroke(glifYol(glifAd(tt)));cx.restore();
   if(u.komutan){cx.fillStyle='#f0cf6a';cx.strokeStyle='#3a2a10';cx.lineWidth=1;cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?2.2:5;cx.lineTo(x+w+1+Math.cos(a)*r,y+1+Math.sin(a)*r)}cx.closePath();cx.fill();cx.stroke()}
+  if(u.kidem){cx.fillStyle='#f0cf6a';for(let i=0;i<u.kidem;i++)cx.fillRect(x+2+i*4,y+h-4,3,2.5)}
   if(u.taraf===0&&!B.dizilis&&u.elle&&B.plan!=='elle'){cx.fillStyle='#f0d890';cx.beginPath();cx.arc(x-1,y+1,2.6,0,7);cx.fill()}
   const by=y+h+2;
   if(kac){cx.font='700 11px Alegreya Sans, sans-serif';cx.textAlign='center';cx.fillStyle='#ffd2a0';cx.fillText('kaçıyor',sx,by+9)}
@@ -113,7 +114,7 @@ function sancaklarCiz(){
 /* --- ordu şeridi: her birliğin kartı --- */
 function seritKur(){
   const l=B.birlikler.filter(u=>u.taraf===0);B.seritL=l;
-  $('bserit').innerHTML=l.map((u,i)=>`<button class="kart" data-i="${i}" aria-label="${u.ad}">${u.komutan?'<s>★</s>':''}${glifSvg(T[u.t],null,18)}<b>${u.kisa}</b><span class="cb"><i class="m"></i><i class="o"></i></span><em></em></button>`).join('');
+  $('bserit').innerHTML=l.map((u,i)=>`<button class="kart" data-i="${i}" aria-label="${u.ad}">${u.komutan?'<s>★</s>':''}${u.kidem?`<u class="kd">${['','I','II','III'][u.kidem]}</u>`:''}${glifSvg(T[u.t],null,18)}<b>${u.kisa}</b><span class="cb"><i class="m"></i><i class="o"></i></span><em></em></button>`).join('');
   $('bserit').querySelectorAll('.kart').forEach(k=>k.onclick=()=>{const u=B.seritL[+k.dataset.i];if(!u||u.durum!=='ok')return;B.sec=B.sec===u?null:u;panel()});
   seritGuncelle()}
 function seritGuncelle(){

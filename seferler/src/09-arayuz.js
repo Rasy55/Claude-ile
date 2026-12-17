@@ -5,7 +5,7 @@ let S=null;
 const kayitAnahtar=id=>id==='alparslan'?KAYIT:KAYIT+'_'+id;
 function yeniS(){return {sefer:SEFER.id,bolum:0,adim:0,sohret:10,hazine:20,moral:0,sadakat:0,bayrak:{},secimler:{},tarihUyum:[0,0],savaslar:{},deneme:0,bitti:false}}
 function kaydet(){try{localStorage.setItem(kayitAnahtar(S.sefer),JSON.stringify(S))}catch(e){}}
-function yukle(id){try{const v=JSON.parse(localStorage.getItem(kayitAnahtar(id))||'null');if(v&&v.sefer===id){v.bayrak=v.bayrak||{};v.savaslar=v.savaslar||{};v.secimler=v.secimler||{};v.tarihUyum=v.tarihUyum||[0,0];return v}}catch(e){}return null}
+function yukle(id){try{const v=JSON.parse(localStorage.getItem(kayitAnahtar(id))||'null');if(v&&v.sefer===id){v.bayrak=v.bayrak||{};v.savaslar=v.savaslar||{};v.secimler=v.secimler||{};v.tarihUyum=v.tarihUyum||[0,0];v.zorluk=v.zorluk||'normal';if(v.ordu){v.ordu.kidem=v.ordu.kidem||{};v.ordu.guc=v.ordu.guc||1}return v}}catch(e){}return null}
 
 /* başlık sahnesi ve hikâye sahneleri (özgün SVG) */
 function atli(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse cx="0" cy="0" rx="14" ry="6"/><rect x="-11" y="2" width="2.4" height="11"/><rect x="-5" y="3" width="2.4" height="10"/><rect x="5" y="3" width="2.4" height="10"/><rect x="10" y="2" width="2.4" height="11"/><path d="M11 -3 L20 -12 L23 -9 L15 0Z"/><circle cx="-1" cy="-12" r="3.5"/><path d="M-4 -9 L3 -9 L2 -1 L-3 -1Z"/><path d="M2 -12 L10 -28" stroke="${c}" stroke-width="1.4"/></g>`}
@@ -78,7 +78,7 @@ function hikaye(){
 let son=0,rafId=0,kare=0;
 function savasAc(id){
   goster('scr-battle');savasKur(id);boyutla();
-  $('bBaslik').innerHTML=`${kisaAd(B.sc.ad)}<small>${B.sc.yil}</small>`;$('bBaslik').title=B.sc.ad;B.bilgi=false;$('bBilgi').classList.remove('on');seritKur();gucGuncelle();
+  $('bBaslik').innerHTML=`${kisaAd(B.sc.ad)}<small>${B.sc.yil}</small>`;$('bBaslik').title=B.sc.ad;B.bilgi=false;$('bBilgi').classList.remove('on');seritKur();gucGuncelle();yetDugme();
   $('bDur').textContent='▶';$('bHiz').textContent='×1';$('bmsg').innerHTML='';
   dizilisPenceresi();panel();cancelAnimationFrame(rafId);son=performance.now();rafId=requestAnimationFrame(dongu);
 }
@@ -119,7 +119,7 @@ function dongu(now){
   const dt=Math.min(.05,(now-son)/1000);son=now;
   if(B&&!B.durdu&&!B.dizilis){let k=B.hiz*dt;while(k>0){const h=Math.min(k,1/30);adim(h);k-=h}}
   ciz();
-  if(B&&++kare%8===0){panelGuncelle();seritGuncelle();gucGuncelle()}
+  if(B&&++kare%8===0){panelGuncelle();seritGuncelle();gucGuncelle();ortamSes()}
   rafId=requestAnimationFrame(dongu);
 }
 function dunyaKoor(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left-olc.ox)/olc.s,y:(e.clientY-r.top-olc.oy)/olc.s}}
@@ -238,14 +238,14 @@ function sonEkrani(){
   const usta=ortKayip<.25?'Usta Komutan':ortKayip<.45?'Yetenekli Komutan':'Cesur Komutan';
   $('endPage').innerHTML=`<div class="sahne">${sahne(SEFER.sonGorsel||'son')}</div><div class="card"><div class="yil">${SEFER.ad} · Seferin sonu</div><h2>${unvan}</h2>
    <p>${SEFER.adIn} yolunu baştan sona yürüdün.</p>
-   <ul style="font-size:17px;line-height:1.6"><li>Tarihle aynı kararlar: <b>${u}/${t}</b> (%${yuzde})</li><li>Kazanılan savaşlar: <b>${zaferler}/${savasSay}</b> · ortalama kaybın %${Math.round(ortKayip*100)} (${usta})</li><li>Şöhret ${S.sohret} · Hazine ${S.hazine} · Bağlılık ${S.sadakat}</li></ul>
+   <ul style="font-size:17px;line-height:1.6"><li>Tarihle aynı kararlar: <b>${u}/${t}</b> (%${yuzde})</li><li>Kazanılan savaşlar: <b>${zaferler}/${savasSay}</b> · ortalama kaybın %${Math.round(ortKayip*100)} (${usta})</li><li>Şöhret ${S.sohret} · Hazine ${S.hazine} · Bağlılık ${S.sadakat}</li><li>Zorluk: ${zk().ad}${S.ordu?` · ordunun son gücü %${Math.round(S.ordu.guc*100)}`:''}</li></ul>
    <div class="tarih"><b>Tarihte</b><br>${SEFER.sonTarihte}</div>
    <div class="acts"><button class="btn ghost sm" id="eH">Harita</button><button class="btn ghost sm" id="eY">Yeniden Başla</button><button class="btn" id="eS">Diğer Seferler</button></div></div>`;
   $('eH').onclick=haritaAc;$('eY').onclick=()=>{S=yeniS();kaydet();haritaAc()};$('eS').onclick=seferListesi;
 }
 
 /* başlangıç */
-function seferAc(id,yeni){SEFER=SEFERLER.find(s=>s.id===id);S=(!yeni&&yukle(id))||yeniS();kaydet();
+function seferAc(id,yeni,zorluk){SEFER=SEFERLER.find(s=>s.id===id);$('seferListe').innerHTML='';S=(!yeni&&yukle(id))||yeniS();if(yeni)S.zorluk=zorluk||'normal';kaydet();
   if(yeni&&SEFER.acilis)sinemaOyna(SEFER.acilis,haritaAc);else haritaAc()}
 function seferListesi(){
   goster('scr-title');
@@ -254,11 +254,15 @@ function seferListesi(){
      <div class="ilr" title="${i}/${n} bölüm"><i style="width:${i/n*100}%"></i></div>
      <div class="row">${k&&(k.bolum>0||k.adim>0||k.bitti)?`<button class="btn sm" data-d="${sf.id}">${k.bitti?'Haritaya bak':'Devam et'}</button><button class="btn ghost sm" data-y="${sf.id}">Baştan başla</button>`:`<button class="btn sm" data-y="${sf.id}">Sefere başla</button>`}</div></div></div>`}).join('');
   $('seferListe').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>seferAc(b.dataset.d,false));
-  $('seferListe').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{const k=yukle(b.dataset.y);if(k&&(k.bolum>0||k.adim>0)&&!b.dataset.onay){b.dataset.onay=1;b.textContent='Emin misin? Kayıt silinir';return}seferAc(b.dataset.y,true)});
+  $('seferListe').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{const k=yukle(b.dataset.y);if(k&&(k.bolum>0||k.adim>0)&&!b.dataset.onay){b.dataset.onay=1;b.textContent='Emin misin? Kayıt silinir';return}zorlukSec(b.dataset.y)});
 }
+function zorlukSec(id){const sf=SEFERLER.find(s=>s.id===id);
+  $('seferListe').innerHTML=`<div class="sk zs"><div class="ic"><h3>${sf.ad}: zorluk</h3><p>Sonradan değiştirilemez.</p>${Object.entries(ZORLUK).map(([k,z])=>`<button class="secim" data-z="${k}"><b>${z.ad}</b>${k==='normal'?' (önerilen)':''}<span>${z.acik}</span></button>`).join('')}<div class="row"><button class="btn ghost sm" id="zGeri">Geri</button></div></div></div>`;
+  $('seferListe').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>seferAc(id,true,b.dataset.z));$('zGeri').onclick=seferListesi}
+$('bYet').onclick=()=>yetPencere();
 $('sesKutu').onchange=e=>{sesAcik=e.target.checked};
 seferListesi();
 $('mGeri').onclick=seferListesi;
 addEventListener('resize',boyutla);boyutla();
 /* test ve hata ayıklama için */
-window.__K={sahneKare,seferAc,seferListesi,sinemaOyna,get SAHNELER(){return SAHNELER},SEFERLER,get SEFER(){return SEFER},icinde,planSec,PLANLAR,araziAt,get olc(){return olc},get S(){return S},set S(v){S=v},get B(){return B},adim,savasKur,savasAc,dusun,SAVAS,T,hikaye,haritaAc};
+window.__K={sahneKare,seferAc,seferListesi,ozetHTML,ordugah,kitapcik,yetKullan,DPLAN,zorlukSec,sinemaOyna,get SAHNELER(){return SAHNELER},SEFERLER,get SEFER(){return SEFER},icinde,planSec,PLANLAR,araziAt,get olc(){return olc},get S(){return S},set S(v){S=v},get B(){return B},adim,savasKur,savasAc,dusun,SAVAS,T,hikaye,haritaAc};

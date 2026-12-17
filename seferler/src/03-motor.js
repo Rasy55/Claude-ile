@@ -148,7 +148,7 @@ function hareket(u,dt){
   for(const f of B.birlikler){if(f===u||f.taraf!==u.taraf||f.durum==='gitti'||T[f.t].tas||tt.tas)continue; /* kuşatma makineleri yolu tıkamaz */
     const ddx=nx-f.x,ddy=ny-f.y,d=Math.hypot(ddx,ddy),m=(u.r+f.r)*.85;
     if(d<m&&d>0){const k=(m-d)*.5;nx+=ddx/d*k;ny+=ddy/d*k}}
-  const kenar=u.durum==='kacis'||u.ai==='cekil'||u.ai==='yuruyus'||(B.sc.hedef==='gecis'&&u.taraf===0);
+  const kenar=u.durum==='kacis'||u.ai==='cekil'||u.ai==='yuruyus'||u.ai==='kol'||(B.sc.hedef==='gecis'&&u.taraf===0);
   nx=cl(nx,u.r,W-u.r);if(!kenar)ny=cl(ny,u.r,H-u.r);
   const mv=Math.hypot(nx-u.x,ny-u.y);u.hizNow=mv/dt;
   if(mv>.01){const ax=(nx-u.x)/mv,ay=(ny-u.y)/mv;
@@ -163,7 +163,7 @@ function hareket(u,dt){
   if(B.sc.hedef==='gecis'&&u.taraf===0&&u.durum==='ok'&&u.y<-15){u.durum='gitti';u.gecti=1;yuzer(u,'Geçti!','#9fe8d8')}
   if(tt.fil&&u.durum==='kacis')for(const o of B.birlikler)if(o!==u&&o.durum!=='gitti'&&!T[o.t].fil&&dst(o,u)<u.r+o.r+6){kayipVer(o,22*dt);if(o.durum==='ok')o.moral-=6*dt}
   if(u.ai==='cekil'&&u.y<-30){u.durum='gitti';u.cekildi=1;if(u.komutan)B.komutanKacti=1}
-  if(u.ai==='yuruyus'&&u.y>H+30){u.durum='gitti';u.cekildi=1;if(u.komutan)B.komutanKacti=1}
+  if((u.ai==='yuruyus'||u.ai==='kol')&&u.y>H+30){u.durum='gitti';u.cekildi=1;if(u.komutan)B.komutanKacti=1}
 }
 function donmeYuz(u,dt,hedef){
   if(!hedef){const t=u.tg&&u.tg.durum!=='gitti'?u.tg:null;if(!t)return;hedef=t}
@@ -174,6 +174,7 @@ function donmeYuz(u,dt,hedef){
 function vurus(a,b){
   const ta=T[a.t],tb=T[b.t];
   let m=.016*a.men*ta.vurus;
+  if(a.yetT>0)m*=a.yetK||1;if(a.kidem)m*=1+a.kidem*.07;
   if(a.hucumT>0&&ta.hucum)m*=ta.hucum*(tb.atliKarsi?.6:1);
   if(a.donusT>0)m*=1.45;
   if(a.pusuT>0)m*=1.5;
@@ -216,7 +217,7 @@ function topDuman(u,k=1){for(let i=0;i<(k>.6?6:2);i++)B.toz.push({x:u.x+u.fx*u.r
 function kayipVer(u,d){d=Math.min(d,u.men);if(d>.5)B.sonOlay=B.t;u.men-=d;u.vT=3;B.kayip[u.taraf]+=d;if(u.durum==='ok')u.moral-=d/u.max*130}
 function atis(u,dt){
   const tt=T[u.t];if(!tt.menzil||u.durum!=='ok'||u.emir.k==='sahte')return;
-  u.cd-=dt;
+  u.cd-=dt*(u.atisT>0?(u.atisK||1):1);
   // ikmal
   if(tt.cephane&&u.cephane<tt.cephane&&((u.taraf===0&&u.y>H-90)||(u.taraf===1&&u.y<90)))u.cephane=Math.min(tt.cephane,u.cephane+3*dt);
   if(u.cd>0)return;

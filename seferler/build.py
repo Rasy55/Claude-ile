@@ -6,10 +6,10 @@ D=os.path.dirname(os.path.abspath(__file__));S=os.path.join(D,'src')
 r=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
 cekirdek=['01-yardimci.js','02-birlikler.js','03-motor.js','04-plan.js','05-cizim.js','06-cografya.js','07-sinema.js']
 # seferlerin sırası seçim ekranındaki sıradır
-sefer_sira=['alparslan','fatih','hannibal','iskender','timur']
+sefer_sira=['alparslan','fatih','hannibal','iskender','timur','selahaddin','kanuni','cengiz','napolyon']
 seferler=[f'seferler/{a}.js' for a in sefer_sira if os.path.exists(os.path.join(S,'seferler',a+'.js'))]
 digerleri=sorted(set(os.path.relpath(p,S) for p in glob.glob(os.path.join(S,'seferler','*.js')))-set(seferler))
-js='\n'.join(r(f) for f in cekirdek+seferler+digerleri+['08-komuta.js','09-arayuz.js'])
+js='\n'.join(r(f) for f in cekirdek+seferler+digerleri+['08-komuta.js','08-sistemler.js','kitap.js','09-arayuz.js'])
 html=f'''<!DOCTYPE html>
 <html lang="tr">
 <head>
