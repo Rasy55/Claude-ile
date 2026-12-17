@@ -1,0 +1,45 @@
+
+<section id="scr-title" class="scr on">
+  <div class="ust">
+    <h1>Komutanın Yolu</h1>
+    <div class="alt">Tarihin büyük komutanlarının seferleri</div>
+    <small>Kararları sen verirsin, savaşları sen yönetirsin. Her kararın ardından tarihte gerçekte ne olduğunu görürsün.</small>
+  </div>
+  <div id="seferListe"></div>
+  <label class="sesSec"><input type="checkbox" id="sesKutu" checked> Ses</label>
+</section>
+
+<section id="scr-cine" class="scr">
+  <div id="cineKutu"><canvas id="cineCv"></canvas><div id="cineBaslik"></div></div>
+  <div id="cineYazi"></div>
+  <div class="cineAlt"><div id="cineIlerleme"><i></i></div><button class="btn ghost sm" id="cineDevam" style="display:none">Devam</button><button class="btn ghost sm" id="cineAtla">Atla ⏭</button></div>
+</section>
+
+<section id="scr-map" class="scr">
+  <div class="bar"><button class="ib" id="mGeri">⟵</button><div class="t">Seferin Haritası</div><button class="ib" id="mZoom">Tümü</button><button class="ib" id="mKitap" title="Tarih kitapçığı">Kitapçık</button><button class="ib" id="mOrdu" title="Ordugâh">Ordu</button></div><div class="res" id="mRes" style="padding:6px 12px;background:#0d0a07;border-bottom:1px solid #3a2e1c"></div>
+  <div id="mapwrap"><svg id="mapsvg" viewBox="0 0 760 420"></svg></div>
+  <div id="mapinfo"></div>
+</section>
+
+<section id="scr-story" class="scr"><div class="page" id="storyPage"></div></section>
+
+<section id="scr-battle" class="scr">
+  <canvas id="cv"></canvas>
+  <div id="btop">
+    <button class="ib" id="bCik">⟵</button>
+    <div class="t" id="bBaslik"></div>
+    <button class="ib" id="bPlan">Plan</button>
+    <button class="ib" id="bBilgi" title="Bütün emirleri ve adları göster" aria-label="Emirleri göster"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 13L9 6M9 6H5M9 6V10M8 14L14 8M14 8H11M14 8V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ib" id="bHedef">?</button>
+    <button class="ib" id="bHiz">×1</button>
+    <button class="ib" id="bDur">▶</button>
+  </div>
+  <div id="bGuc" aria-label="Ordu gücü"></div>
+  <div id="bmsg" aria-live="polite"></div>
+  <button id="bYet" aria-label="Komutan hamlesi" title="Komutan hamlesi">⚑</button>
+  <div id="bpanel"><div id="bserit"></div><div id="bic"></div></div>
+  <div id="bov"></div>
+</section>
+
+<section id="scr-end" class="scr"><div class="page" id="endPage"></div></section>
+<div id="genOv"></div>

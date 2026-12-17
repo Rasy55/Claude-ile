@@ -7,6 +7,10 @@ Tarayıcıda çalışan, tur bazlı bir orta çağ şehir ve krallık oyunu. Şe
 - Oyuncu kılavuzu: [KILAVUZ.md](KILAVUZ.md)
 - Değişiklik notları: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 
+## Depodaki diğer oyunlar
+- `konsey/`: Taç ve Gölge.
+- `seferler/`: **Komutanın Yolu**. Tarihi komutanların seferlerini kararlarla ve oynanabilir 2D savaşlarla yaşatır. Seferler: Alparslan, Fatih Sultan Mehmed, Hannibal, Büyük İskender, Timur; ara sahnelerle. Ayrıntı: [seferler/README.md](seferler/README.md).
+
 ## Kaynak kodu
 
 Tek dosyalık (index.html) tarayıcı oyunu. Kaynaklar `src/` altında; `build.py` hepsini tek HTML'de birleştirir.
