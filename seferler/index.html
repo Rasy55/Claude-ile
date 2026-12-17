@@ -254,6 +254,10 @@ const T={
   sipahi:{ad:'Sipahiler',kisa:'Sipahi',hiz:36,vurus:1.3,zirh:1.2,atli:1,hucum:1.6,r:20},
   yeniceriOk:{ad:'Yeniçeri Okçuları',kisa:'Yeniçeri',hiz:17,menzil:140,ok:1.1,vurus:.95,zirh:1.05,cephane:40,r:21},
   azab:{ad:'Azaplar',kisa:'Azap',hiz:19,vurus:.95,zirh:.85,r:22},
+  hatPiyade:{ad:'Hat Piyadesi',kisa:'Hat',hiz:18,menzil:115,ok:1.2,vurus:1.0,zirh:1.0,cephane:40,r:21,tufek:1,atliKarsi:1.5},
+  muhafizPiyade:{ad:'İmparatorluk Muhafızları',kisa:'Muhafız',hiz:18,menzil:115,ok:1.4,vurus:1.35,zirh:1.3,cephane:40,r:21,tufek:1,atliKarsi:1.5},
+  kirasiyer:{ad:'Kirasiyerler',kisa:'Kirasiyer',hiz:34,vurus:1.45,zirh:1.5,atli:1,hucum:1.8,r:20},
+  husar:{ad:'Hussarlar',kisa:'Hussar',hiz:42,vurus:1.05,zirh:.9,atli:1,hucum:1.5,r:20},
   topcu:{ad:'Toplar',kisa:'Top',hiz:7,menzil:300,tas:1,top:1,vurus:.2,zirh:.6,r:17},
   // Antik
   falanks:{ad:'Falanks (sarissa)',kisa:'Falanks',hiz:14,vurus:1.15,zirh:1.5,atliKarsi:2.2,r:24,falanks:1},
@@ -2634,6 +2638,626 @@ Object.assign(SAHNELER,{
    K.vinyet(g,.6)}}
 });
 
+/* ---------- Sefer: Kanuni Sultan Süleyman (1521–1566) ----------
+   Kaynaklar: Belgrad 1521 ve Rodos 1522 (Wikipedia), Mohaç 1526 (Wikipedia; the-past.com; Ágoston),
+   Viyana 1529 (worldhistory.org; Wikipedia; encyclopedia.com), Zigetvar 1566.
+   Ordu sayıları tartışmalıdır, verilmez. */
+SEFERLER.push({
+ id:'kanuni',ad:'Kanuni Sultan Süleyman',adIn:"Kanuni'nin",unvan:'Sultan',yillar:'1521–1566',kapak:'saray',sonGorsel:'son',
+ alt:"Belgrad'dan Rodos'a, Mohaç'tan Viyana önlerine: Osmanlı'nın en uzun saltanatı.",
+ acilis:'kan_acilis',
+ harita:{sinir:[12,32,35.5,50],baslangic:[28.98,41.01],
+  sehirler:[['İstanbul',28.98,41.01],['Edirne',26.56,41.68],['Sofya',23.32,42.7],['Belgrad',20.46,44.82],['Buda',19.04,47.5],['Viyana',16.37,48.21],['Mohaç',18.68,45.99],['Zigetvar',17.8,46.05],['Rodos',28.22,36.43],['Atina',23.73,37.98]],
+  bolgeler:[['OSMANLI',27,39.6],['MACARİSTAN',20,47.2],['AVUSTURYA',14.5,48.6]]},
+ sonTarihte:"Kanuni 46 yıl tahtta kaldı; bu, Osmanlı tarihinin en uzun saltanatıdır. Zigetvar önünde öldüğünde devlet Budin'den Bağdat'a, Kırım'dan Cezayir'e uzanıyordu. Kendi adıyla anılan Süleymaniye Camii'nde, Mimar Sinan'ın yaptığı türbede yatıyor.",
+ bolumler:[
+ {id:'belgrad21',yil:'1521',yer:'Belgrad',baslik:'Belgrad Kapısı',harita:[20.46,44.82],yol:[[26.56,41.68],[23.32,42.7]],sahne:'kale',
+  ozet:'Genç sultanın ilk seferi: dedesi Fatih\'in alamadığı Belgrad.',
+  adimlar:[
+   {tip:'sayfa',metin:`1520'de babası Yavuz Sultan Selim ölünce Süleyman yirmi altı yaşında tahta çıktı. İlk seferini, Fatih'in 1456'da alamadığı Belgrad'a yaptı. Tuna ile Sava'nın birleştiği yerdeki kale Macaristan'ın güney kapısıydı.`},
+   {tip:'savas',id:'belgrad1521'},
+   {tip:'sayfa',metin:`Belgrad 29 Ağustos 1521'de teslim oldu. Macaristan'ın kapısı artık Osmanlı'nın elindeydi.`}
+  ]},
+ {id:'rodos',yil:'1522',yer:'Rodos',baslik:'Şövalyeler Adası',harita:[28.22,36.43],yol:[[27.5,38.5]],sahne:'kale',
+  ozet:'Hastaneci Şövalyeler iki yüz yıldır Rodos\'ta. Adanın surları çağın en güçlüleri arasında.',
+  adimlar:[
+   {tip:'sayfa',metin:`Rodos, Kudüs'ten çıkarılan Hastaneci Şövalyelerin 1310'dan beri üssüydü. Şövalyeler adadan Doğu Akdeniz'deki gemi yollarını tehdit ediyordu. Surlar, toplara dayanacak biçimde kalınlaştırılmıştı.`},
+   {tip:'karar',soru:'Toplar surları dövüyor ama surlar çok kalın. Ne yaparsın?',
+    secenekler:[
+     {ad:'Lağımcıları surun altına sok, barutla patlat',acik:'Haftalar sürer; şövalyeler karşı lağım kazar.',etki:{hazine:-5},bayrak:'lagim',tarih:1,sonuc:'Lağımcılar toprağın altında ilerliyor.'},
+     {ad:'Yalnız toplara ve gedik saldırılarına güven',acik:'Hızlı, ama surlar dayanıklı.',etki:{moral:5},sonuc:'Topçular gece gündüz ateş ediyor.'}],
+    tarihte:'Kuşatma altı ay sürdü. Surlar toplar ve lağımlarla yer yer yıkıldı; şövalyeler de karşı lağımlarla direndi.'},
+   {tip:'sahne',id:'kan_rodos'},
+   {tip:'savas',id:'rodos'},
+   {tip:'karar',soru:'Büyük Üstat Villiers de L\'Isle-Adam teslim olmayı teklif ediyor. Koşulların?',
+    secenekler:[
+     {ad:'Şövalyeler silahları ve bayraklarıyla adadan ayrılabilsin',acik:'Adaya kan dökmeden girersin; şövalyeler başka yerde yeniden toplanabilir.',etki:{sohret:10},tarih:1,sonuc:'Şövalyeler 1523\'ün ilk günü gemilerine binip adadan ayrıldı.'},
+     {ad:'Şövalyeleri esir al',acik:'Düşmanını bitirirsin ama direniş uzar.',etki:{sohret:-5,moral:-5},sonuc:'Şövalyeler son kaleye çekilip direniyor.'}],
+    tarihte:'Kanuni, şövalyelerin silahları ve eşyalarıyla adadan ayrılmasına izin verdi. Şövalyeler 1 Ocak 1523\'te Rodos\'tan ayrıldı; birkaç yıl sonra Malta\'ya yerleştiler.'}
+  ]},
+ {id:'mohac',yil:'29 Ağustos 1526',yer:'Mohaç',baslik:'Mohaç Ovası',harita:[18.68,45.99],yol:[[20.46,44.82]],sahne:'ova',
+  ozet:'Macar Kralı II. Lajos, ordusunun yarısı yetişmeden Osmanlı ordusuyla Mohaç ovasında karşılaşıyor.',
+  adimlar:[
+   {tip:'sayfa',metin:`1526 yazı. Kanuni Tuna'nın batı kıyısından kuzeye yürüdü. Macar Kralı II. Lajos, Erdel ve Hırvat birlikleri yetişmeden Mohaç ovasında savaşa girmeye karar verdi. Ordusunun gücü zırhlı süvarisiydi.`},
+   {tip:'karar',soru:'Macar zırhlı süvarisi bütün ağırlığıyla yüklenecek. Topları nereye kurarsın?',
+    secenekler:[
+     {ad:'Topları yeniçerilerin önüne, hattın ortasına kur',acik:'Süvari merkeze dalarsa topların ve tüfeklerin ateşine girer.',etki:{},bayrak:'toplar',tarih:1,sonuc:'Toplar merkezde, arkalarında yeniçeriler.'},
+     {ad:'Topları kanatlara dağıt',acik:'Her iki kanadı da korur, ama ateş dağılır.',etki:{moral:5},sonuc:'Toplar iki kanatta.'}],
+    tarihte:'Osmanlı topları yeniçerilerin önüne yerleştirilmişti. Macar süvarisinin merkeze yaptığı hücum, topların ve yeniçeri tüfeklerinin ateşi önünde dağıldı.'},
+   {tip:'sahne',id:'kan_mohac'},
+   {tip:'savas',id:'mohac'},
+   {tip:'sayfa',metin:`Savaş iki saatten kısa sürdü. Kral Lajos kaçarken Csele deresinde boğuldu; Macar soylularının ve din adamlarının çoğu savaşta öldü. Birkaç hafta sonra Osmanlı ordusu Buda'ya girdi.`}
+  ]},
+ {id:'viyana',yil:'Eylül–Ekim 1529',yer:'Viyana',baslik:'Viyana Önlerinde',harita:[16.37,48.21],yol:[[19.04,47.5]],sahne:'kale',
+  ozet:'Habsburglara karşı ilk büyük sefer. Ama yollar yağmurdan çamura döndü.',
+  adimlar:[
+   {tip:'sayfa',metin:`1529. Kanuni, Habsburg Arşidükü Ferdinand'ın elindeki Viyana'ya yürüdü. O yaz yağmurlar hiç dinmedi; yollar çamura döndü, ağır toplar ve develer çamurda kaldı.`},
+   {tip:'karar',soru:'Ağır kuşatma topları çamura saplandı. Ne yaparsın?',
+    secenekler:[
+     {ad:'Ağır topları geride bırak, kış gelmeden Viyana\'ya yetiş',acik:'Hafif toplar ve lağımlarla kuşatırsın.',etki:{},bayrak:'hafif',tarih:1,sonuc:'Ordu hızla yürüdü. Ağır toplar Macaristan\'da kaldı.'},
+     {ad:'Topları sürükle, ne kadar sürerse sürsün',acik:'Surları döversin ama kışa yakalanırsın.',etki:{moral:-10},bayrak:'agir',sonuc:'Ordu haftalarca çamurda top sürükledi.'}],
+    tarihte:'Kanuni ağır kuşatma toplarının çoğunu geride bırakmak zorunda kaldı. Viyana\'ya Eylül sonunda varıldı; kuşatma lağımlara dayandı.'},
+   {tip:'sahne',id:'kan_viyana'},
+   {tip:'savas',id:'viyana',yenilgiyeIzin:true},
+   {tip:'sayfa',metin:`14 Ekim'deki son saldırı da başarısız olunca ordu geri döndü. Dönüş yolunda erken bastıran kar ve soğuk ağırlıkların çoğunu yolda bıraktırdı.`}
+  ]},
+ {id:'zigetvar',yil:'1566',yer:'Zigetvar',baslik:'Son Sefer',harita:[17.8,46.05],sahne:'son',
+  ozet:'Yetmişini geçmiş sultan, on üçüncü seferine çıkıyor.',
+  adimlar:[
+   {tip:'sayfa',metin:`1566'da Kanuni, yaşlı ve hasta olmasına rağmen Macaristan'a son seferine çıktı. Ordu, Hırvat komutan Nikola Zrinski'nin savunduğu Zigetvar kalesini kuşattı.`},
+   {tip:'sahne',id:'kan_son'},
+   {tip:'sayfa',gorsel:'son',metin:`Kanuni, kale düşmeden birkaç gün önce çadırında öldü. Sadrazam Sokollu Mehmed Paşa ölümü askerden gizledi; kale alındı ve yeni padişah II. Selim tahta oturana dek ordu düzenini korudu.`}
+  ]}
+ ]
+});
+
+Object.assign(SAVAS,{
+ belgrad1521:{ad:'Belgrad Kuşatması',yil:'1521',hedef:'komutan',renk:['#8a2a2a','#2a4a8a'],deployY:600,
+  testS:{moral:10,bayrak:{}},
+  arazi:{zemin:'#a8a070',kale:true,tepeler:[[480,700,60]]},
+  engeller:[{x:0,y:0,w:60,h:900,tur:'su'}],
+  duvar:{y:300,parcalar:[[60,180,900],[180,300,900],[300,420,650,1],[420,540,900],[540,600,900]]},
+  oneriPlan:'savunma',
+  hedefMetin:'Surda gedik aç ve kale komutanının birliğini boz. Sultan\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Belgrad teslim oldu!',
+  ipucu:['Toplar yalnız dururken atar: menzile getir ve beklet.','Yeniçeriler gedik açılınca içeri girer; o zamana dek topları korur.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   p('hassa',320,830,700,{ad:'Sultan Süleyman ve Kapıkulu Süvarisi',kisa:'Süleyman',komutan:true});
+   p('topcu',220,640,200,{ad:'Topçular',kisa:'Top'});p('topcu',420,640,200,{ad:'Topçular',kisa:'Top'});
+   p('yeniceri',260,700,900);p('yeniceri',400,700,900);p('azab',320,600,900);p('sipahi',140,740,800);p('sipahi',500,740,800);
+   e('yeniceri',180,280,400,{ad:'Kale Tüfekçileri',kisa:'Tüfekçi',ai:'tut',moral:20});e('okcu',460,280,500,{ad:'Kale Okçuları',kisa:'Okçu',ai:'tut',moral:20});
+   e('piyade',260,220,800,{ad:'Macar ve Sırp Muhafızlar',kisa:'Muhafız',ai:'tut',moral:30});e('piyade',420,220,800,{ad:'Macar ve Sırp Muhafızlar',kisa:'Muhafız',ai:'tut',moral:30});
+   e('agirPiyade',340,140,700,{ad:'Kale Komutanı ve Muhafızları',kisa:'Komutan',komutan:true,ai:'tut',moral:40});
+  },
+  etkiler:()=>['Kale küçük ama Tuna ile Sava\'nın arasında, sağlam'],
+  olaylar:[{kos:B=>B.duvar.parcalar.some(s=>s.hp<=0),yap:B=>mesaj('Surda gedik açıldı!')}],
+  tarihte:'Kuşatma birkaç hafta sürdü. Toplar ve lağımlarla surlar yıkıldı; kale 29 Ağustos 1521\'de teslim oldu.'},
+
+ rodos:{ad:'Rodos Kuşatması',yil:'1522',hedef:'komutan',renk:['#8a2a2a','#6a1a1a'],deployY:600,
+  testS:{moral:10,bayrak:{lagim:true}},
+  arazi:{zemin:'#c4b08a',kale:true},
+  engeller:[{x:0,y:0,w:600,h:70,tur:'su'}],
+  duvar:{y:320,parcalar:[[0,120,1300],[120,240,1300],[240,360,1000,1],[360,480,1300],[480,600,1300]]},
+  oneriPlan:'savunma',
+  hedefMetin:'Surda gedik aç ve Büyük Üstat\'ın birliğini boz. Sultan\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Büyük Üstat teslim olmayı kabul etti!',
+  ipucu:['Şövalyeler zırhlı ve kararlı: gediği açmadan saldırma.','Lağım patlayınca sur parçası çöker; birliklerini oraya yönelt.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   p('hassa',300,840,700,{ad:'Sultan Süleyman ve Kapıkulu Süvarisi',kisa:'Süleyman',komutan:true});
+   p('topcu',200,660,200,{ad:'Topçular',kisa:'Top'});p('topcu',400,660,200,{ad:'Topçular',kisa:'Top'});p('topcu',300,700,200,{ad:'Topçular',kisa:'Top'});
+   p('yeniceri',220,720,900);p('yeniceri',380,720,900);p('azab',300,620,1000);p('azab',140,640,800);p('piyade',460,640,800,{ad:'Lağımcılar',kisa:'Lağımcı'});
+   e('yeniceri',150,300,500,{ad:'Şövalyelerin Tüfekçileri',kisa:'Tüfekçi',ai:'tut',moral:30});e('yeniceri',450,300,500,{ad:'Şövalyelerin Tüfekçileri',kisa:'Tüfekçi',ai:'tut',moral:30});
+   e('agirPiyade',230,240,700,{ad:'Hastaneci Şövalyeler',kisa:'Şövalye',ai:'tut',moral:45});e('agirPiyade',370,240,700,{ad:'Hastaneci Şövalyeler',kisa:'Şövalye',ai:'tut',moral:45});
+   e('piyade',300,180,800,{ad:'Rodoslu Savunucular',kisa:'Rodoslu',ai:'tut',moral:30});
+   e('agirPiyade',300,120,600,{ad:'Büyük Üstat Villiers de L\'Isle-Adam',kisa:'Büyük Üstat',komutan:true,ai:'tut',moral:50});
+  },
+  etkiler:(S,b)=>[b.lagim?'Lağımlar surun altında: zamanla bir burç çökecek':'Lağım yok: yalnız toplar'],
+  olaylar:[{kos:(B,S)=>S.bayrak.lagim&&B.t>50,yap:B=>{const q=B.duvar.parcalar[3];q.hp=Math.min(q.hp,80);mesaj('Lağım patladı! İngiliz burcunun bir bölümü çöktü!');sfx('boru')}},
+   {kos:B=>B.duvar.parcalar.some(s=>s.hp<=0),yap:B=>mesaj('Surda gedik açıldı!')}],
+  tarihte:'Altı aylık kuşatmanın sonunda surlar yer yer yıkılmıştı. Şövalyeler Aralık 1522\'de teslim olmayı kabul etti.'},
+
+ mohac:{ad:'Mohaç Meydan Savaşı',yil:'29 Ağustos 1526',hedef:'komutan',renk:['#8a2a2a','#2a4a8a'],deployY:560,
+  testS:{moral:10,bayrak:{toplar:true}},
+  arazi:{zemin:'#a8a868',bolgeler:[{tur:'bataklik',x:70,y:420,rx:60,ry:200},{tur:'orman',x:540,y:640,rx:45,ry:70,pusu:1}],dere:{y:110,g:24,gecit:[[200,420]]}},
+  oneriPlan:'pusu',
+  hedefMetin:'Kral Lajos\'un birliğini boz ya da Macar ordusunu dağıt. Sultan\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Kral Lajos kaçıyor! Macar ordusu dağıldı.',
+  ipucu:['Macar zırhlı süvarisi hücumda çok güçlü ama tüfek ve top ateşi atları ürkütür.','Sağdaki koruya sipahi sakla: süvari merkeze dalınca yandan vursun.','Bataklık atlıları yavaşlatır.','Sipahiler kanatlardan dolanıp süvarinin arkasını vurabilir.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const ort=S.bayrak.toplar;
+   p('hassa',300,820,800,{ad:'Sultan Süleyman ve Kapıkulu Süvarisi',kisa:'Süleyman',komutan:true});
+   p('yeniceri',250,680,900);p('yeniceri',350,680,900);
+   if(ort){p('topcu',250,620,200,{ad:'Topçular',kisa:'Top'});p('topcu',350,620,200,{ad:'Topçular',kisa:'Top'})}else{p('topcu',120,640,200,{ad:'Topçular',kisa:'Top'});p('topcu',480,640,200,{ad:'Topçular',kisa:'Top'})}
+   p('sipahi',110,700,900,{ad:'Rumeli Sipahileri',kisa:'Rumeli'});p('sipahi',490,700,900,{ad:'Anadolu Sipahileri',kisa:'Anadolu'});
+   p('azab',200,600,800);p('azab',400,600,800);p('turkmenAtli',540,760,700,{ad:'Akıncılar',kisa:'Akıncı'});
+   for(const x of [180,300,420])e('sovalye',x,280,950,{ad:'Macar Zırhlı Süvarisi',kisa:'Zırhlı',ai:'saldirgan',moral:10});
+   e('agirPiyade',240,330,1000,{ad:'Macar ve Alman Piyadesi',kisa:'Piyade',ai:'ilerle'});e('piyade',360,330,1100,{ad:'Macar ve Alman Piyadesi',kisa:'Piyade',ai:'ilerle'});
+   e('topcu',300,200,200,{ad:'Macar Topçusu',kisa:'Top',ai:'tut'});e('turkmenAtli',520,260,600,{ad:'Sırp Hussarlar',kisa:'Hussar',ai:'firsatci'});e('frank',90,260,600,{ad:'Tomori\'nin Atlıları',kisa:'Tomori',ai:'saldirgan'});
+   e('sovalye',300,160,600,{ad:'Kral II. Lajos ve Muhafızları',kisa:'Kral Lajos',komutan:true,ai:'muhafiz',moral:10});
+  },
+  saldiriT:10,ilerleme:420,
+  etkiler:(S,b)=>[b.toplar?'Toplar merkezde, yeniçerilerin önünde':'Toplar iki kanatta'],
+  olaylar:[{kos:B=>B.t>3,yap:B=>{mesaj('Macar zırhlı süvarisi hücuma kalktı!');sfx('boru')}}],
+  tarihte:'Macar süvarisinin hücumu önce Rumeli birliklerini geriletti, sonra yeniçerilerin ve topların ateşinde dağıldı. Kanatlardan dolanan Osmanlı süvarisi Macar ordusunu kuşattı. Kral Lajos kaçarken boğuldu.'},
+
+ viyana:{ad:'Viyana Kuşatması',yil:'Ekim 1529',hedef:'komutan',renk:['#8a2a2a','#c8a030'],deployY:600,
+  testS:{moral:0,bayrak:{hafif:true}},
+  arazi:{zemin:'#8a8a68',kale:true,bolgeler:[{tur:'bataklik',x:150,y:520,rx:110,ry:40},{tur:'bataklik',x:460,y:560,rx:100,ry:36}]},
+  duvar:{y:300,parcalar:[[0,120,1300],[120,240,1300],[240,360,850,1],[360,480,1300],[480,600,1300]]},
+  oneriPlan:'elle',
+  hedefMetin:'Kış gelmeden surda gedik aç ve Niklas Salm\'ın birliğini boz. Sultan\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Niklas Salm\'ın muhafızları dağıldı. Viyana düştü!',
+  ipucu:['Zaman aleyhine: planların temkinli kuşatması kışa yetişmez. Gedik açılır açılmaz bütün ordunla yüklen.','Her geçen dakika soğuk ve yağmur ordunun moralini düşürür.','Lağım bir sur parçasını çökertebilir ama savunucular çıkış yapıp lağımcılara saldırır.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const hafif=S.bayrak.hafif;
+   p('hassa',300,840,700,{ad:'Sultan Süleyman ve Kapıkulu Süvarisi',kisa:'Süleyman',komutan:true});
+   p('topcu',230,660,hafif?160:200,{ad:hafif?'Hafif Toplar':'Ağır Toplar',kisa:'Top'});p('topcu',370,660,hafif?160:200,{ad:hafif?'Hafif Toplar':'Ağır Toplar',kisa:'Top'});
+   p('yeniceri',220,720,1000);p('yeniceri',380,720,1000);p('azab',300,620,1000);p('azab',160,640,800);p('piyade',460,640,800,{ad:'Lağımcılar',kisa:'Lağımcı'});p('sipahi',120,760,800);
+   if(!hafif)for(const u of B.birlikler)if(u.taraf===0)u.moral-=10;
+   e('okcu',150,280,500,{ad:'Sur Nişancıları',kisa:'Nişancı',ai:'tut',moral:10});e('okcu',450,280,500,{ad:'Sur Nişancıları',kisa:'Nişancı',ai:'tut',moral:10});
+   e('agirPiyade',230,220,800,{ad:'Alman Paralı Piyadesi',kisa:'Landsknecht',ai:'tut',moral:20});e('agirPiyade',370,220,800,{ad:'Alman Paralı Piyadesi',kisa:'Landsknecht',ai:'tut',moral:20});
+   e('piyade',300,180,700,{ad:'Viyana Savunucuları',kisa:'Viyanalı',ai:'tut',moral:10});
+   e('agirPiyade',300,120,500,{ad:'Niklas Salm ve Muhafızları',kisa:'Salm',komutan:true,ai:'tut',moral:15});
+  },
+  etkiler:(S,b)=>[b.hafif?'Ağır toplar geride: hafif toplar ve lağım':'Ağır toplar geldi, ama ordu yorgun ve kış yakın'],
+  olaylar:[{kos:(B,S)=>S.bayrak.hafif&&B.t>50,yap:B=>{const q=B.duvar.parcalar[2];q.hp=Math.min(q.hp,300);mesaj('Lağım patladı, kapının yanındaki sur sarsıldı!')}},
+   {kos:B=>B.t>45,yap:B=>{takviye(1,'agirPiyade',300,330,450,{ad:'Kaleden Çıkış',kisa:'Çıkış',ai:'saldirgan',moral:40});mesaj('Savunucular lağımcılara saldırmak için kaleden çıktı!')}},
+   {kos:B=>B.t>120,yap:B=>{for(const u of B.birlikler)if(u.taraf===0&&u.durum==='ok')u.moral-=5;mesaj('Yağmur ve soğuk: ordunun morali düşüyor.')}},
+   {kos:B=>B.t>240,yap:B=>{for(const u of B.birlikler)if(u.taraf===0&&u.durum==='ok')u.moral-=8;mesaj('Kış kapıda. Askerler dönmek istiyor!')}}],
+  tarihte:'Viyana kuşatması 27 Eylül\'den 15 Ekim\'e kadar sürdü. Savunucular lağımların birçoğunu bulup patlattı ve çıkışlar yaptı. 14 Ekim\'deki son saldırı da başarısız olunca Kanuni geri dönme kararı verdi.'}
+});
+
+/* ---------- Ara sahneler ---------- */
+function _yagmur(g,t,a){g.strokeStyle=`rgba(200,210,225,${a||.45})`;g.lineWidth=1;g.beginPath();for(let i=0;i<120;i++){const x=(i*53+t*60)%700-30,y=(i*97+t*520)%420-10;g.moveTo(x,y);g.lineTo(x-5,y+14)}g.stroke()}
+Object.assign(SAHNELER,{
+ kan_acilis:{sure:15,ses:[[.6,'boru']],
+  altyazi:[[0,5,'İstanbul, 1520. Yavuz Sultan Selim öldü.'],[5,10,'Tahta yirmi altı yaşındaki oğlu Süleyman çıkıyor.'],[10,15,'Batıda ona "Muhteşem", kendi halkı arasında "Kanuni" diyecekler.']],
+  ciz(g,t,K){K.gok(g,['#6a8ab8','#c0c8d0','#f0dcb0']);K.gunes(g,140,90,26,'#fff8e0',.35);
+   K.su(g,240,400,'#4a7a98','#2a5a78',t);
+   K.sehir(g,240,640,240,'#6a5a48',7,{kule:[[300,70],[470,60],[580,80]]});_kubbe(g,400,200,40,'#5a6a78');g.fillStyle='#6a5a48';g.fillRect(352,200,96,40);
+   for(const x of [340,460]){g.fillStyle='#6a5a48';g.fillRect(x-4,120,8,100)}
+   for(const [x,y] of [[80,300],[200,330]])K.gemi(g,x,y,1.5,'#e8dcc0',t,{flama:'#8a2a2a'});
+   K.vinyet(g,.45);K.baslik(g,'KANUNİ SULTAN SÜLEYMAN','İstanbul · 1520',t,10,14.5)}},
+ kan_rodos:{sure:13,ses:[[8.5,'boru']],
+  altyazi:[[0,4.5,'Rodos, 1522. Şövalyelerin kalın surları denizin kıyısında.'],[4.5,8.5,'Lağımcılar haftalarca toprağın altında kazdı.'],[8.5,13,'Barut ateşlendi.']],
+  ciz(g,t,K){K.gok(g,['#7aa8c8','#c8dce4','#ece4cc']);K.su(g,150,400,'#3f8aa0','#1f6a80',t);K.zemin(g,175,'#b8a070','#8a7450');
+   K.sur(g,140,640,180,70,'#c8b48c',{kuleler:[170,300,440,600]});K.sehir(g,160,620,130,'#a89a78',5,{kule:[[380,40]]});
+   K.zemin(g,250,'#b8a070','#8a7450');
+   g.fillStyle='#4a3a28';g.fillRect(100,300,K.ara(40,330,t,4.5,8.5),14);
+   for(let i=0;i<4;i++)K.kisi(g,90+i*24,320,1,'#8a2a2a',{t:t+i,bas:'bork'});
+   if(t>8.5){const k=t-8.5;K.duman(g,430,180,k,2.6,21);K.ates(g,430,200,1.6,t);g.fillStyle=`rgba(255,220,160,${Math.max(0,.6-k*.3)})`;g.fillRect(0,0,640,400)}
+   K.gemi(g,40,170,1.1,'#e8dcc0',t,{flama:'#8a2a2a'});
+   K.vinyet(g,.45)}},
+ kan_mohac:{sure:13,ses:[[5,'boru']],
+  altyazi:[[0,4.5,'Mohaç ovası, 29 Ağustos 1526, öğleden sonra.'],[4.5,9,'Macar zırhlı süvarisi bütün ağırlığıyla merkeze yüklendi.'],[9,13,'Toplar ve tüfekler aynı anda ateş açtı.']],
+  ciz(g,t,K){K.gok(g,['#c8a878','#e8cc98','#f4e0b8']);K.gunes(g,500,80,26,'#fff4d0',.3);K.sirt(g,200,24,'#a89a68',151);K.zemin(g,200,'#b0a868','#7a7a48');
+   const x=K.ara(-80,300,t,3,9.5);for(let i=0;i<5;i++)K.atli(g,x-i*56,300+(i%2)*14,1.5,'#2a4a8a',t*7+i,{bas:'migfer',mizrak:true,kos:t<9.5,at:'#5a4a3a'});
+   K.kalabalik(g,{x0:470,y:330,n:6,dx:28,tur:'piyade',c:'#8a2a2a',s:1.1,faz:0,o:{dur:true,bas:'bork'}});
+   for(let i=0;i<3;i++)K.top(g,420+i*60,355,1.5,-1,t>9&&((t*3+i)%1<.25)?1:0);
+   if(t>9)for(let i=0;i<4;i++)K.duman(g,420+i*40,310,t-9+i*.2,1.8,i+3);
+   K.vinyet(g,.45)}},
+ kan_viyana:{sure:13,
+  altyazi:[[0,4.5,'1529 yazı. Yağmur hiç dinmedi.'],[4.5,9,'Ağır toplar ve develer çamura saplandı.'],[9,13,'Ordu Viyana önlerine Eylül sonunda, kış kapıdayken vardı.']],
+  ciz(g,t,K){K.gok(g,['#5a6470','#8a949c','#b8bcbc']);K.sirt(g,210,30,'#5a6450',161);K.zemin(g,210,'#6a6448','#4a4430');
+   K.top(g,K.ara(140,190,t,0,13),300,2.2,1,0);for(let i=0;i<4;i++)K.kisi(g,230+i*22,305,1.2,'#8a2a2a',{t:t*.5+i,bas:'bork'});
+   K.deve(g,420,310,1.8,t*.6,false,t);
+   if(t>9){K.sur(g,380,640,180,40,'#8a8478',{kuleler:[420,560]});K.sehir(g,400,640,120,'#6a6458',4,{kule:[[500,60]]})}
+   _yagmur(g,t,.5);K.vinyet(g,.5)}},
+ kan_son:{sure:13,
+  altyazi:[[0,5,'Zigetvar, Eylül 1566. Sultanın çadırında kandiller yanıyor.'],[5,13,'Sokollu Mehmed Paşa ölümü askerlerden gizledi. Kale düştü; ordu düzenini korudu.']],
+  ciz(g,t,K){K.gok(g,['#0e1020','#202840','#4a3a4a']);K.yildizlar(g,100,171);K.hilalAy(g,120,70,13);
+   K.zemin(g,280,'#14141c','#08080c');
+   K.cadir(g,320,280,2.6,'#6a1a1a');K.isik(g,320,250,100,'255,190,110',.3);K.ates(g,320,282,.5,t);
+   K.sur(g,470,640,240,30,'#2a2a34',{kuleler:[500,600]});if(t>8)K.duman(g,540,220,t-8,1.6,181);
+   K.vinyet(g,.6)}}
+});
+
+/* ---------- Sefer: Cengiz Han (1204–1227) ----------
+   Kaynaklar: Moğolların Gizli Tarihi (Onon ve de Rachewiltz çevirileri), Cüveyni ve Reşidüddin aktarımları;
+   Wikipedia (Battle of Chakirmaut, Battle of Yehuling, Siege of Bukhara, Battle of the Indus); Sverdrup.
+   Ordu sayıları verilmez. Tartışmalı sözler "rivayete göre" diye işaretli. */
+SEFERLER.push({
+ id:'cengiz',ad:'Cengiz Han',adIn:"Cengiz Han'ın",unvan:'Han',yillar:'1204–1227',kapak:'ordu',sonGorsel:'son',
+ alt:"Bozkırın dağınık boylarını birleştirip Çin'den İndus'a uzanan imparatorluğu kuran han.",
+ acilis:'cen_acilis',
+ harita:{sinir:[55,122,27,52],baslangic:[108.5,48.5],
+  sehirler:[['Onon',110.5,48.8],['Karakurum',102.8,47.2],['Zhongdu',116.4,39.9],['Buhara',64.42,39.77],['Semerkant',66.97,39.65],['Otrar',68.3,42.85],['Gazne',68.42,33.55],['Peşaver',71.57,34.0]],
+  bolgeler:[['MOĞOL BOZKIRI',103,49.8],['JİN',114,37.2],['HAREZM',63.5,42.2]]},
+ sonTarihte:"Cengiz Han 1227'de Tangutlara karşı seferdeyken öldü; mezarının yeri bugün de bilinmiyor. Kurduğu devlet oğulları ve torunları döneminde Kore'den Macaristan'a uzanan, tarihin karada kesintisiz en büyük imparatorluğu oldu.",
+ bolumler:[
+ {id:'nayman',yil:'1204',yer:'Nakhu Dağı',baslik:'Bozkırın Hâkimi',harita:[96,47.5],yol:[[104,48]],sahne:'ova',
+  ozet:'Temüçin doğudaki boyları birleştirdi. Batıda son büyük rakip Naymanlar kaldı.',
+  adimlar:[
+   {tip:'sayfa',metin:`1204. Temüçin, Kereyitleri yendikten sonra doğu bozkırının tek hâkimi oldu. Batıda Tayang Han'ın Naymanları ve onlara katılan eski kan kardeşi Camuka kaldı. Temüçin'in ordusu yolda atlarını yormuştu.`},
+   {tip:'karar',soru:'Naymanlar sayıca üstün, atların yorgun. Ne yaparsın?',
+    secenekler:[
+     {ad:'Her asker geceleri beş ayrı ateş yaksın',acik:'Ordu olduğundan kalabalık görünür, atlar da dinlenir.',etki:{moral:5},bayrak:'ates',tarih:1,sonuc:'Bozkır gece boyunca binlerce ateşle parladı. Nayman öncüleri şaşkın.'},
+     {ad:'Beklemeden saldır',acik:'Naymanlar hazırlanmadan vur; ama atların yorgun.',etki:{},sonuc:'Ordu yorgun atlarla ilerledi.'}],
+    tarihte:'Moğolların Gizli Tarihi\'ne göre Temüçin her askerin geceleri beş ateş yakmasını emretti; Naymanlar Moğol ordusunu olduğundan büyük sandı.'},
+   {tip:'sahne',id:'cen_ates'},
+   {tip:'savas',id:'cakirmavut'},
+   {tip:'sayfa',metin:`Tayang Han savaşta öldü, Naymanlar dağıldı. 1206'da Onon ırmağı kıyısında toplanan kurultay Temüçin'i bütün Moğolların hanı ilan etti: Cengiz Han.`}
+  ]},
+ {id:'jin',yil:'1211',yer:'Yehuling',baslik:'Yaban Domuzu Geçidi',harita:[115,40.8],yol:[[110,44]],sahne:'ova',
+  ozet:'Cengiz Han güneydeki zengin Jin imparatorluğuna yürüyor. Jin ordusu dağ geçidini tutuyor.',
+  adimlar:[
+   {tip:'sayfa',metin:`1211. Cengiz Han, Kuzey Çin'i yöneten Jin hanedanına karşı sefere çıktı. Jin ordusu, başkent Zhongdu'ya giden yoldaki dağ geçitlerini kalabalık bir orduyla tuttu.`},
+   {tip:'karar',soru:'Jin ordusu geçidin iki yanına yayılmış. Nasıl saldırırsın?',
+    secenekler:[
+     {ad:'Mukali\'nin öncüleri geçidin ortasına yüklensin',acik:'Jin ordusu bölünürse geçit açılır.',etki:{},bayrak:'mukali',tarih:1,sonuc:'Mukali en seçkin atlılarla öne çıktı.'},
+     {ad:'Geçidi dolanacak bir yol ara',acik:'Uzun sürer; Jin ordusu toparlanabilir.',etki:{moral:-5},sonuc:'Öncüler dağlarda yol arıyor.'}],
+    tarihte:'Kaynaklar Moğol öncülerinin, Mukali\'nin önderliğinde Jin hattının ortasına yüklendiğini ve Jin ordusunu böldüğünü anlatır.'},
+   {tip:'savas',id:'yehuling'}
+  ]},
+ {id:'harezm',yil:'1218–1220',yer:'Buhara',baslik:'Harezm',harita:[64.42,39.77],yol:[[85,44],[68.3,42.85]],sahne:'kale',
+  ozet:'Harezmşah\'ın valisi Moğol kervanını kılıçtan geçirdi. Cengiz Han batıya dönüyor.',
+  adimlar:[
+   {tip:'sayfa',metin:`1218'de Cengiz Han'ın gönderdiği büyük bir tüccar kervanı Harezm'in sınır kenti Otrar'da öldürüldü. Cengiz Han açıklama istemek için elçiler gönderdi; Harezmşah Muhammed elçilerden birini öldürttü.`},
+   {tip:'karar',soru:'Harezm ordusu şehirlere dağılmış. Nereden vurursun?',
+    secenekler:[
+     {ad:'Otrar\'ı oğullarına bırak, sen çölü aşıp Buhara\'nın arkasına çık',acik:'Harezmşah seni beklemediği yerden görür.',etki:{moral:10},bayrak:'col',tarih:1,sonuc:'Ordu Kızılkum çölünü geçti ve Buhara önünde belirdi.'},
+     {ad:'Bütün orduyla Otrar\'dan başla',acik:'Şehir şehir ilerlersin; Harezmşah hazırlanır.',etki:{},sonuc:'Ordu Otrar önünde aylarca kaldı.'}],
+    tarihte:'Cengiz Han Otrar kuşatmasını oğulları Çağatay ve Ögedey\'e bıraktı; kendisi Kızılkum çölünü aşıp Şubat 1220\'de Buhara önüne geldi.'},
+   {tip:'sahne',id:'cen_buhara'},
+   {tip:'savas',id:'buhara'},
+   {tip:'sayfa',metin:`Buhara'nın kale muhafızları çarpışarak öldü, şehir yağmalandı ve yandı. Rivayete göre Cengiz Han halka "Tanrı'nın gazabı benim" diye seslendi. Ardından Semerkant düştü; Harezmşah Muhammed kaçarken Hazar Denizi'ndeki bir adada öldü.`}
+  ]},
+ {id:'indus',yil:'1221',yer:'İndus',baslik:'İndus Kıyısında',harita:[71.6,33.2],yol:[[66.97,39.65],[68.42,33.55]],sahne:'ova',
+  ozet:'Harezmşah\'ın oğlu Celaleddin direnişi sürdürüyor. Cengiz Han onu İndus kıyısında yakaladı.',
+  adimlar:[
+   {tip:'sayfa',metin:`Harezmşah'ın oğlu Celaleddin, Parvan'da bir Moğol ordusunu yenmişti. Cengiz Han bizzat peşine düştü ve onu İndus ırmağının kıyısında, arkası suya dayalı yakaladı.`},
+   {tip:'savas',id:'indus'},
+   {tip:'sayfa',metin:`Ordusu dağılan Celaleddin atıyla yüksek kıyıdan İndus'a atlayıp karşı yakaya yüzdü. Rivayete göre Cengiz Han onun peşinden ok attırmadı ve oğullarına "Bir babanın böyle bir oğlu olmalı" dedi.`},
+   {tip:'sahne',id:'cen_son'}
+  ]}
+ ]
+});
+
+Object.assign(SAVAS,{
+ cakirmavut:{ad:'Çakırmavut Savaşı',yil:'1204',hedef:'komutan',renk:['#3a5a8a','#8a5a2a'],deployY:580,
+  testS:{moral:10,bayrak:{ates:true}},
+  arazi:{zemin:'#a8a870',tepeler:[[300,170,110]],bolgeler:[{tur:'orman',x:70,y:520,rx:45,ry:70,pusu:1},{tur:'orman',x:530,y:560,rx:45,ry:70,pusu:1}]},
+  oneriPlan:'hilal',
+  hedefMetin:'Tayang Han\'ın birliğini boz ya da Nayman ordusunu dağıt. Temüçin\'in birliği bozulursa kaybedersin.',
+  komutanMetin:'Tayang Han düştü! Naymanlar dağıldı.',
+  ipucu:['Naymanlar dağın eteğinde. Atlı okçularla yıprat, sahte kaçışla aşağı çek.','Camuka\'nın birlikleri savaşın ortasında geri çekilebilir.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const at=S.bayrak.ates;
+   p('hassa',300,800,700,{ad:'Temüçin ve Keşik',kisa:'Temüçin',komutan:true});
+   for(const x of [90,200,400,510])p('atliOkcu',x,640,800);
+   p('agirSuvari',230,720,800,{ad:'Cebe\'nin Atlıları',kisa:'Cebe'});p('agirSuvari',370,720,800,{ad:'Kasar\'ın Atlıları',kisa:'Kasar'});
+   const m=at?-10:10;
+   e('atliOkcu',120,300,800,{ai:'okcu',moral:m});e('atliOkcu',480,300,800,{ai:'okcu',moral:m});
+   e('agirSuvari',220,260,900,{ai:'firsatci',moral:m});e('agirSuvari',380,260,900,{ai:'firsatci',moral:m});
+   e('piyade',300,240,900,{ad:'Nayman Piyadesi',kisa:'Piyade',ai:'tut',moral:m});
+   e('atliOkcu',520,200,600,{ad:'Camuka\'nın Atlıları',kisa:'Camuka',ai:'firsatci',moral:m});
+   e('agirSuvari',300,140,700,{ad:'Tayang Han ve Muhafızları',kisa:'Tayang',komutan:true,ai:'muhafiz',moral:m+10});
+   for(const u of B.birlikler)if(u.taraf===1){u.men=u.max=Math.round(u.men*1.35);u.moral+=15}
+  },
+  saldiriT:40,
+  etkiler:(S,b)=>[b.ates?'Geceleri yakılan ateşler: Naymanlar ordunu olduğundan büyük sanıyor':'Atlar yorgun'],
+  olaylar:[{kos:B=>B.t>50,yap:B=>{const c=B.birlikler.find(u=>u.taraf===1&&u.kisa==='Camuka'&&u.durum==='ok');if(c){c.ai='cekil';mesaj('Camuka\'nın atlıları savaş alanından çekiliyor!')}}}],
+  tarihte:'Naymanlar Nakhu dağının eteğinde yenildi. Tayang Han yaralanıp öldü, oğlu Küçlük kaçtı. Gizli Tarih\'e göre Camuka savaş sırasında Naymanları bırakıp çekildi.'},
+
+ yehuling:{ad:'Yehuling Savaşı',yil:'1211',hedef:'komutan',renk:['#3a5a8a','#8a2a3a'],deployY:600,
+  testS:{moral:10,bayrak:{mukali:true}},
+  arazi:{zemin:'#9a9268',tepeler:[[300,380,60]]},
+  engeller:[{x:0,y:200,w:110,h:500,tur:'ucurum'},{x:490,y:200,w:110,h:500,tur:'ucurum'}],
+  oneriPlan:'hilal',zayifPlan:{hucum:'Dar geçitte Jin hattına doğrudan yüklenmek ağır kayıp verdirir.'},
+  hedefMetin:'Jin komutanının birliğini boz ve geçidi aç. Cengiz Han\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Jin ordusu dağıldı. Zhongdu\'nun yolu açık!',
+  ipucu:['Geçit dar: atlı okçular yanlardan dolanamaz. Güç merkezde.','Jin arbaletçileri tepede; onları ağır süvariyle bastır.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const mk=S.bayrak.mukali;
+   p('hassa',300,830,700,{ad:'Cengiz Han ve Keşik',kisa:'Cengiz',komutan:true});
+   p('agirSuvari',300,680,900,{ad:'Mukali\'nin Öncüleri',kisa:'Mukali',moral:mk?25:0});
+   p('agirSuvari',200,720,800);p('agirSuvari',400,720,800);p('atliOkcu',200,640,800);p('atliOkcu',400,640,800);
+   e('piyade',200,330,1200,{ad:'Jin Piyadesi',kisa:'Piyade',ai:'tut'});e('piyade',400,330,1200,{ad:'Jin Piyadesi',kisa:'Piyade',ai:'tut'});
+   e('okcu',300,370,700,{ad:'Jin Arbaletçileri',kisa:'Arbalet',ai:'okcu'});
+   e('agirSuvari',220,250,800,{ad:'Jin Süvarisi',kisa:'Süvari',ai:'firsatci'});e('agirSuvari',380,250,800,{ad:'Jin Süvarisi',kisa:'Süvari',ai:'firsatci'});
+   e('piyade',300,160,800,{ad:'Jin Komutanı ve Muhafızları',kisa:'Komutan',komutan:true,ai:'muhafiz',moral:10});
+   e('piyade',300,300,1000,{ad:'Jin Piyadesi',kisa:'Piyade',ai:'tut'});e('okcu',200,380,500,{ad:'Jin Arbaletçileri',kisa:'Arbalet',ai:'okcu'});
+   for(const u of B.birlikler)if(u.taraf===1){u.men=u.max=Math.round(u.men*1.3);u.moral+=15}
+   if(mk)for(const u of B.birlikler)if(u.taraf===1&&u.kisa==='Piyade')u.duzen=.8;
+  },
+  saldiriT:45,
+  etkiler:(S,b)=>[b.mukali?'Mukali\'nin öncüleri merkeze yüklenecek':'Öncüler dolambaçlı yol aradı: ordu yorgun'],
+  olaylar:[{kos:B=>B.t>3,yap:B=>mesaj('Jin ordusu geçidin iki yanını tutuyor.')}],
+  tarihte:'Moğol öncülerinin hücumu Jin hattını böldü; Jin ordusu ağır kayıplarla dağıldı. Bu yenilgi Jin imparatorluğunun çöküşünün başlangıcı oldu; Zhongdu 1215\'te düştü.'},
+
+ buhara:{ad:'Buhara Kuşatması',yil:'Şubat 1220',hedef:'komutan',renk:['#3a5a8a','#2a6a5a'],deployY:600,
+  testS:{moral:10,bayrak:{col:true}},
+  arazi:{zemin:'#c8b088',kale:true},
+  duvar:{y:300,parcalar:[[0,120,1200],[120,240,1200],[240,360,850,1],[360,480,1200],[480,600,1200]]},
+  oneriPlan:'savunma',
+  hedefMetin:'İç kalenin surunda gedik aç ve muhafız komutanının birliğini boz. Cengiz Han\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Buhara\'nın iç kalesi düştü!',
+  ipucu:['Moğollar Çin\'den getirdikleri kuşatma ustalarıyla mancınık kurdu: mancınıkları menzile getir.','Kalenin muhafızları Kanglı Türkleri: çıkış yapabilirler.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const col=S.bayrak.col;
+   p('hassa',300,840,700,{ad:'Cengiz Han ve Keşik',kisa:'Cengiz',komutan:true});
+   p('mancinik',200,680,150,{ad:'Mancınık',kisa:'Mancınık'});p('mancinik',400,680,150,{ad:'Mancınık',kisa:'Mancınık'});
+   p('piyade',250,640,900,{ad:'Hasar Askerleri',kisa:'Hasar'});p('piyade',360,640,900,{ad:'Hasar Askerleri',kisa:'Hasar'});
+   p('atliOkcu',120,700,800);p('atliOkcu',480,700,800);p('agirSuvari',300,740,800);
+   const m=col?0:20;
+   e('okcu',150,280,500,{ad:'Sur Okçuları',kisa:'Okçu',ai:'tut',moral:20+m});e('okcu',450,280,500,{ad:'Sur Okçuları',kisa:'Okçu',ai:'tut',moral:20+m});
+   e('turkmenAtli',220,220,700,{ad:'Kanglı Atlıları',kisa:'Kanglı',ai:'firsatci',moral:25+m});e('piyade',380,220,900,{ad:'Buhara Muhafızları',kisa:'Muhafız',ai:'tut',moral:25+m});
+   e('agirPiyade',300,140,600,{ad:'İç Kale Komutanı',kisa:'Komutan',komutan:true,ai:'tut',moral:40+m});
+   for(const u of B.birlikler)if(u.taraf===1){u.men=u.max=Math.round(u.men*1.35);u.moral+=10}
+  },
+  saldiriT:40,
+  etkiler:(S,b)=>[b.col?'Çölü aşıp beklenmedik yerden geldin: muhafızlar şaşkın':'Otrar\'da aylar kaybedildi: Buhara hazırlandı'],
+  olaylar:[{kos:B=>B.duvar.parcalar.some(s=>s.hp<=0),yap:B=>mesaj('İç kalenin surunda gedik açıldı!')}],
+  tarihte:'Buhara şehri birkaç gün içinde kapılarını açtı, ama iç kaledeki muhafızlar bir süre daha direndi. Kale mancınıklarla ve ateşle alındı; muhafızlar çarpışarak öldü.'},
+
+ indus:{ad:'İndus Savaşı',yil:'Kasım 1221',hedef:'hepsi',renk:['#3a5a8a','#2a6a5a'],deployY:560,
+  testS:{moral:10,bayrak:{}},
+  arazi:{zemin:'#a89c68',tepeler:[[480,260,60]]},
+  engeller:[{x:0,y:0,w:600,h:90,tur:'su'}],
+  oneriPlan:'hilal',
+  hedefMetin:'Celaleddin\'in ordusunu dağıt. Arkaları suya dayalı, son nefeslerine dek dövüşecekler. Cengiz Han\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Celaleddin\'in ordusu dağıldı!',
+  ipucu:['Düşmanın arkası İndus: kaçacak yerleri yok, kolay bozulmazlar.','Kanatlardan sar, merkezi tut: Celaleddin\'in seçkin atlıları merkeze yüklenecek.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   p('hassa',300,820,800,{ad:'Cengiz Han ve Keşik',kisa:'Cengiz',komutan:true});
+   for(const x of [80,520])p('atliOkcu',x,660,900);p('atliOkcu',200,620,800);p('atliOkcu',400,620,800);
+   p('agirSuvari',230,700,900);p('agirSuvari',370,700,900);p('piyade',300,660,800,{ad:'Tümen Piyadesi',kisa:'Piyade'});
+   e('turkmenAtli',140,220,800,{ad:'Kanglı ve Halaç Atlıları',kisa:'Atlı',ai:'saldirgan',moral:35});e('turkmenAtli',460,220,800,{ad:'Kanglı ve Halaç Atlıları',kisa:'Atlı',ai:'saldirgan',moral:35});
+   e('piyade',220,200,900,{ad:'Harezm Piyadesi',kisa:'Piyade',ai:'tut',moral:40});e('piyade',380,200,900,{ad:'Harezm Piyadesi',kisa:'Piyade',ai:'tut',moral:40});
+   e('agirSuvari',300,160,800,{ad:'Celaleddin ve Seçkin Atlıları',kisa:'Celaleddin',komutan:true,ai:'saldirgan',moral:50});e('okcu',300,240,700,{ad:'Harezm Okçuları',kisa:'Okçu',ai:'okcu',moral:40});e('turkmenAtli',300,280,700,{ad:'Kanglı Atlıları',kisa:'Atlı',ai:'saldirgan',moral:35});
+   for(const u of B.birlikler)if(u.taraf===1){u.men=u.max=Math.round(u.men*1.6);u.moral+=15}
+  },
+  saldiriT:15,
+  etkiler:()=>['Celaleddin\'in arkası İndus\'a dayalı: askerleri kaçamaz, ölesiye dövüşecek'],
+  olaylar:[{kos:B=>B.t>3,yap:B=>{mesaj('Celaleddin seçkin atlılarıyla merkeze yükleniyor!');sfx('boru')}},
+   {kos:B=>B.t>10,yap:B=>{const c=B.birlikler.find(u=>u.taraf===1&&u.komutan);if(c&&c.durum==='ok')c.ai='muhafiz'}}],
+  tarihte:'Celaleddin\'in ordusu İndus kıyısında kuşatılıp dağıtıldı. Celaleddin atıyla ırmağa atlayıp kurtuldu ve yıllarca Moğollara karşı direnmeyi sürdürdü.'}
+});
+
+/* ---------- Ara sahneler ---------- */
+function _otag(g,x,y,s,c){g.fillStyle=c||'#e8e0d0';g.beginPath();g.moveTo(x-22*s,y);g.lineTo(x-22*s,y-12*s);g.quadraticCurveTo(x,y-30*s,x+22*s,y-12*s);g.lineTo(x+22*s,y);g.fill();g.strokeStyle='rgba(90,60,30,.6)';g.lineWidth=1.5*s;g.beginPath();g.moveTo(x-22*s,y-12*s);g.lineTo(x+22*s,y-12*s);g.stroke();g.fillStyle='#5a3a20';g.fillRect(x-4*s,y-9*s,8*s,9*s)}
+Object.assign(SAHNELER,{
+ cen_acilis:{sure:15,ses:[[.6,'boru']],
+  altyazi:[[0,5,'Moğol bozkırı. Dağınık boylar, bitmeyen kan davaları.'],[5,10,'Babası zehirlenip öldürülen, ailesiyle birlikte terk edilen bir çocuk büyüdü: Temüçin.'],[10,15,'1204\'e geldiğinde doğu bozkırının tamamı onun bayrağı altındaydı.']],
+  ciz(g,t,K){K.gok(g,['#7aa0c8','#b8d0dc','#e8e0c0']);K.gunes(g,500,90,26,'#fffbe8',.3);K.sirt(g,220,26,'#8aa070',191);K.zemin(g,220,'#a8b070','#7a8448');
+   for(const [x,s] of [[90,1],[160,1.3],[240,.9]])_otag(g,x,250,s);
+   const x=K.ara(700,280,t,0,12);for(let i=0;i<6;i++)K.atli(g,x+i*50,300+(i%2)*12,1.4,'#3a5a8a',t*6+i,{bas:'bork',kos:t<12,at:i%2?'#6a4a2a':'#c8b898',yay:true});
+   K.sancak(g,x-10,250,'#e8e8e8',t);
+   K.vinyet(g,.45);K.baslik(g,'CENGİZ HAN','Moğol bozkırı · 1204',t,10,14.5)}},
+ cen_ates:{sure:12,
+  altyazi:[[0,5,'Sa\'ari bozkırı, 1204. Gece.'],[5,12,'Her asker beş ayrı ateş yaktı. Nayman öncüleri tepeden bakıp sonsuz bir ordu gördü.']],
+  ciz(g,t,K){K.gok(g,['#0a0e20','#1a2038','#2a2a40']);K.yildizlar(g,140,201);K.sirt(g,200,30,'#14182a',202);K.zemin(g,200,'#12141e','#08080c');
+   const n=Math.floor(K.ara(6,90,t,1,9));for(let i=0;i<n;i++){const x=(i*73)%640,y=230+((i*37)%160);K.ates(g,x,y,.35+((i*13)%10)/30,t+i)}
+   K.kalabalik(g,{x0:40,y:170,n:3,dx:20,tur:'atli',c:'#2a2a2a',s:.8,faz:0,o:{at:'#222'}});
+   K.vinyet(g,.6)}},
+ cen_buhara:{sure:13,
+  altyazi:[[0,4.5,'Şubat 1220. Moğol ordusu Kızılkum çölünü aştı.'],[4.5,9,'Buhara: medreseleri ve pazarlarıyla Maveraünnehir\'in büyük şehri.'],[9,13,'Kimse onları buradan beklemiyordu.']],
+  ciz(g,t,K){K.gok(g,['#c8a070','#e8c898','#f4e0c0']);K.gunes(g,140,100,28,'#fff4d0',.35);
+   K.sehir(g,240,640,230,'#b09068',6,{kule:[[400,80],[520,60]]});_kubbe(g,470,200,34,'#3a8ab0');g.fillStyle='#b09068';g.fillRect(430,200,80,30);g.fillRect(396,110,10,120);
+   K.zemin(g,230,'#d8c090','#b09868');
+   for(let i=0;i<30;i++){g.fillStyle='rgba(180,150,100,.3)';g.beginPath();g.ellipse((i*53)%300,260+(i*29)%120,20,4,0,0,7);g.fill()}
+   const x=K.ara(-60,230,t,2,11);for(let i=0;i<5;i++)K.atli(g,x-i*48,320+(i%2)*12,1.4,'#3a5a8a',t*6+i,{bas:'bork',kos:t<11,at:'#6a4a2a',yay:true});
+   K.vinyet(g,.45)}},
+ cen_son:{sure:13,
+  altyazi:[[0,5,'Celaleddin İndus\'un öbür yakasına yüzdü.'],[5,13,'Cengiz Han 1227\'de öldü. Mezarının yeri bugün de bilinmiyor.']],
+  ciz(g,t,K){K.gok(g,['#5a3a4a','#a06a5a','#e8b080']);K.gunes(g,320,230,40,'#ffd8a0',.5);K.sirt(g,230,24,'#4a3a3a',211);K.zemin(g,230,'#5a4a38','#2a2018');
+   for(let i=0;i<5;i++){g.fillStyle='rgba(30,20,20,.6)';g.beginPath();g.ellipse(120+i*100,240-(i%2)*6,40,8,0,0,7);g.fill()}
+   K.atli(g,K.ara(80,560,t,0,13),300,1.8,'#2a2a2a',t*2,{at:'#2a2018'});
+   K.vinyet(g,.55)}}
+});
+
+/* ---------- Sefer: Napolyon Bonapart (1793–1815) ----------
+   Kaynaklar: Toulon 1793, Arcole 1796, Austerlitz 1805 (Wikipedia; worldhistory.org; historyofwar.org;
+   napoleon.org), Waterloo 1815 (Wikipedia). Ordu sayıları verilmez. Ünlü sözler "rivayete göre" diye işaretli. */
+SEFERLER.push({
+ id:'napolyon',ad:'Napolyon Bonapart',adIn:"Napolyon'un",unvan:'İmparator',yillar:'1793–1815',kapak:'ordu',sonGorsel:'son',
+ alt:"Toulon'un genç topçu yüzbaşısından Fransızların imparatoruna, oradan Waterloo'ya.",
+ acilis:'nap_acilis',
+ harita:{sinir:[-4,19,40.5,53],baslangic:[8.74,41.92],
+  sehirler:[['Ajaccio',8.74,41.92],['Toulon',5.93,43.12],['Paris',2.35,48.86],['Milano',9.19,45.46],['Arcole',11.28,45.36],['Viyana',16.37,48.21],['Austerlitz',16.76,49.15],['Brüksel',4.35,50.85],['Waterloo',4.4,50.68],['Elba',10.3,42.78]],
+  bolgeler:[['FRANSA',2.2,46.8],['AVUSTURYA',14.5,47.4],['İTALYA',11.5,43.6]]},
+ sonTarihte:"Napolyon Waterloo'dan sonra tahttan ikinci kez çekildi ve İngilizler tarafından Atlas Okyanusu'ndaki Saint Helena adasına sürüldü. 1821'de orada öldü. Hazırlattığı Medeni Kanun, birçok ülkenin hukukunu bugün de etkiliyor.",
+ bolumler:[
+ {id:'toulon',yil:'Aralık 1793',yer:'Toulon',baslik:'Topçu Yüzbaşısı',harita:[5.93,43.12],yol:[[7.2,42.6]],sahne:'kale',
+  ozet:'Devrim Fransası\'nın en önemli liman kenti İngiliz ve İspanyol donanmalarının elinde.',
+  adimlar:[
+   {tip:'sayfa',metin:`1793. Devrim Fransası her yandan saldırı altında. Toulon limanı Fransız krallığı yanlılarınca İngiliz ve İspanyol donanmalarına açılmıştı. Kuşatma ordusunun topçusuna, Korsikalı yirmi dört yaşında bir yüzbaşı atandı: Napolyon Bonapart.`},
+   {tip:'karar',soru:'Şehir surlarını dövmek aylar sürer. Topları nereye kurarsın?',
+    secenekler:[
+     {ad:'Limana bakan burnu ve tabyasını al, oradan donanmayı döv',acik:'Donanma limanda kalamazsa şehir de tutunamaz.',etki:{moral:5},bayrak:'burun',tarih:1,sonuc:'Toplar limana hâkim tepeye çevrildi. Önce "Küçük Cebelitarık" tabyası alınmalı.'},
+     {ad:'Doğrudan şehrin surlarını döv',acik:'Bilinen yol, ama uzun ve kanlı.',etki:{},sonuc:'Toplar surlara çevrildi.'}],
+    tarihte:'Bonapart, limanı gören burnu ve üzerindeki tabyaları almayı önerdi. Tabyalar 17 Aralık 1793\'te alındı; müttefik donanması limanı bırakıp çekildi.'},
+   {tip:'savas',id:'toulon'},
+   {tip:'sayfa',metin:`Toulon'dan sonra Bonapart tuğgeneralliğe yükseltildi. Birkaç yıl sonra, yirmi altı yaşında, İtalya Ordusu'nun başına geçti.`}
+  ]},
+ {id:'arcole',yil:'Kasım 1796',yer:'Arcole',baslik:'Arcole Köprüsü',harita:[11.28,45.36],yol:[[9.19,45.46]],sahne:'ova',
+  ozet:'İtalya\'da Avusturya ordusu Bonapart\'ı sıkıştırıyor. Yol, bataklıkların arasındaki dar bir köprüden geçiyor.',
+  adimlar:[
+   {tip:'sayfa',metin:`Kasım 1796. Avusturya ordusu Mantova'yı kurtarmak için ilerliyor. Bonapart onu yandan vurmak için bataklıkların arasından Arcole köyüne yürüdü. Alpone deresinin üstündeki tek köprüyü Hırvat piyadeleri tutuyordu.`},
+   {tip:'karar',soru:'Askerlerin köprüde ateş altında duraksıyor. Ne yaparsın?',
+    secenekler:[
+     {ad:'Bayrağı kendin kap, köprüye atıl',acik:'Askerler peşinden gelebilir; ama sen de ateşin ortasında olursun.',etki:{moral:10},bayrak:'bayrak',tarih:1,sonuc:'Bonapart bayrağı kaptı ve köprüye koştu.'},
+     {ad:'Geri çekil, karşı kıyıdan dolanacak yol ara',acik:'Daha az kayıp, ama zaman kaybı.',etki:{},bayrak:'dolan',sonuc:'Bir tümen aşağıda karşıya geçmek için yola çıktı.'}],
+    tarihte:'Bonapart bayrağı alıp köprüye atıldı; ama saldırı ateşin önünde durdu ve kendisi kargaşada bataklığa düştü. Köy ancak üçüncü gün, Fransızların başka bir yerden karşıya geçmesiyle alındı.'},
+   {tip:'karar',soru:'Üçüncü gün. Avusturya hattının arkasına sızabilecek birkaç atlın var.',
+    secenekler:[
+     {ad:'Birkaç borazancıyı düşmanın arkasına gönder, hücum borusu çalsınlar',acik:'Düşman büyük bir birliğin arkadan geldiğini sanabilir.',etki:{},bayrak:'boru',tarih:1,sonuc:'Bir avuç atlı ve borazancı sazlıkların arasından süzüldü.'},
+     {ad:'Atlıları hatta tut',acik:'Her asker gerekli.',etki:{moral:5},sonuc:'Atlılar yedekte.'}],
+    tarihte:'Bonapart\'ın, küçük bir atlı birliğini borazancılarla birlikte Avusturya hattının arkasına gönderip hücum borusu çaldırdığı ve bunun düşmanı paniğe sürüklediği anlatılır.'},
+   {tip:'sahne',id:'nap_arcole'},
+   {tip:'savas',id:'arcole'}
+  ]},
+ {id:'austerlitz',yil:'2 Aralık 1805',yer:'Austerlitz',baslik:'Austerlitz Güneşi',harita:[16.76,49.15],yol:[[13.5,48.5]],sahne:'ova',
+  ozet:'Artık Fransızların imparatoru. Karşısında Rus Çarı ile Avusturya İmparatoru\'nun birleşik ordusu.',
+  adimlar:[
+   {tip:'sayfa',metin:`1804'te Napolyon kendini Fransızların imparatoru ilan etti. Bir yıl sonra Rus ve Avusturya ordularını Moravya'da, Austerlitz köyü yakınında karşıladı. Savaş alanının ortasında Pratzen tepeleri yükseliyordu.`},
+   {tip:'karar',soru:'Müttefikler senin zayıf olduğunu düşünüyor. Bunu nasıl kullanırsın?',
+    secenekler:[
+     {ad:'Pratzen tepelerini bırak, sağ kanadını bilerek zayıf tut',acik:'Müttefikler sağ kanadına yüklenmek için tepeden inerse merkezleri boşalır.',etki:{},bayrak:'tuzak',tarih:1,sonuc:'Fransız birlikleri Pratzen\'den çekildi. Sağ kanatta yalnız birkaç tümen kaldı.'},
+     {ad:'Pratzen\'i tut, sağlam bir hat kur',acik:'Güvenli, ama müttefikler sana saldırmayabilir.',etki:{moral:5},sonuc:'Fransızlar tepelere yerleşti.'}],
+    tarihte:'Napolyon günler önce Pratzen tepelerinden bilerek çekildi ve sağ kanadını zayıf bıraktı. Müttefikler bu kanada yüklenmek için tepelerden inince Soult\'un kolordusu sisin içinden Pratzen\'e çıkıp müttefik merkezini ikiye böldü.'},
+   {tip:'sahne',id:'nap_austerlitz'},
+   {tip:'savas',id:'austerlitz'}
+  ]},
+ {id:'waterloo',yil:'18 Haziran 1815',yer:'Waterloo',baslik:'Yüz Gün',harita:[4.4,50.68],yol:[[2.35,48.86]],sahne:'ova',
+  ozet:'Rusya felaketi, tahttan çekilme ve Elba sürgünü... Napolyon kaçıp yeniden tahta çıktı.',
+  adimlar:[
+   {tip:'sayfa',metin:`1812'de Rusya seferinde ordusunu kaybeden Napolyon, 1814'te tahttan çekilip Elba adasına sürüldü. Mart 1815'te adadan kaçıp Paris'e döndü ve yeniden tahta çıktı. Belçika'da Wellington'ın İngiliz-müttefik ordusu ve Blücher'in Prusyalıları onu bekliyordu.`},
+   {tip:'karar',soru:'Bütün gece sağanak yağdı. Toprak çamur; toplar zor ilerliyor. Ne zaman saldırırsın?',
+    secenekler:[
+     {ad:'Toprağın kurumasını bekle, öğleye doğru saldır',acik:'Toplar daha etkili olur; ama Prusyalılara zaman kazandırırsın.',etki:{},bayrak:'bekle',tarih:1,sonuc:'Saldırı öğleye doğru başladı.'},
+     {ad:'Şafakta, çamura rağmen saldır',acik:'Prusyalılar yetişmeden Wellington\'ı vurursun; ama toplar çamurda.',etki:{moral:5},bayrak:'erken',sonuc:'Ordu şafakta çamurun içinde ilerledi.'}],
+    tarihte:'Napolyon, toprağın kuruması için saldırıyı öğleye doğru başlattı. Bu gecikme, Blücher\'in Prusyalılarına öğleden sonra savaş alanına yetişme fırsatı verdi.'},
+   {tip:'sahne',id:'nap_waterloo'},
+   {tip:'savas',id:'waterloo',yenilgiyeIzin:true},
+   {tip:'sayfa',metin:`Akşam Muhafızların son saldırısı da geri püskürtüldü; Prusyalılar sağ kanattan yüklenince Fransız ordusu dağıldı. Napolyon dört gün sonra tahttan ikinci kez çekildi.`},
+   {tip:'sahne',id:'nap_son'}
+  ]}
+ ]
+});
+
+Object.assign(SAVAS,{
+ toulon:{ad:'Toulon Kuşatması',yil:'17 Aralık 1793',hedef:'komutan',renk:['#2a3a8a','#a02a2a'],deployY:600,
+  testS:{moral:10,bayrak:{burun:true}},
+  arazi:{zemin:'#a89c70',kale:true,tepeler:[[300,180,90]]},
+  engeller:[{x:0,y:0,w:600,h:60,tur:'su'}],
+  duvar:{y:300,parcalar:[[0,120,1000],[120,240,1000],[240,360,750,1],[360,480,1000],[480,600,1000]]},
+  oneriPlan:'savunma',
+  hedefMetin:'Tabyanın surunda gedik aç ve tabya komutanının birliğini boz. Bonapart\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'"Küçük Cebelitarık" düştü! Donanma limanı bırakıyor.',
+  ipucu:['Toplar yalnız dururken atar: menzile getir, beklet.','Fırtınalı gece saldırısı: gedik açılınca hat piyadesini sür.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const bur=S.bayrak.burun;
+   p('kirasiyer',300,840,400,{ad:'Yüzbaşı Bonapart ve Topçu Muhafızları',kisa:'Bonapart',komutan:true});
+   for(const x of [180,300,420])p('topcu',x,650,200,{ad:'Topçular',kisa:'Top'});
+   p('hatPiyade',220,710,900);p('hatPiyade',380,710,900);p('hatPiyade',300,760,900);p('husar',100,760,500);
+   if(!bur)for(const q of B.duvar.parcalar)q.hp=q.max=Math.round(q.hp*1.4);
+   e('hatPiyade',160,280,600,{ad:'İngiliz Piyadesi',kisa:'İngiliz',ai:'tut',moral:30});e('hatPiyade',440,280,600,{ad:'İngiliz Piyadesi',kisa:'İngiliz',ai:'tut',moral:30});
+   e('topcu',300,240,150,{ad:'Tabya Topları',kisa:'Top',ai:'tut'});
+   e('hatPiyade',220,200,700,{ad:'İspanyol Piyadesi',kisa:'İspanyol',ai:'tut',moral:20});e('hatPiyade',380,200,700,{ad:'Napoli Piyadesi',kisa:'Napoli',ai:'tut',moral:20});
+   e('agirPiyade',300,130,600,{ad:'Tabya Komutanı',kisa:'Komutan',komutan:true,ai:'tut',moral:40});
+  },
+  etkiler:(S,b)=>[b.burun?'Hedef: limana hâkim tabya':'Hedef: şehir surları, daha kalın'],
+  olaylar:[{kos:B=>B.duvar.parcalar.some(s=>s.hp<=0),yap:B=>mesaj('Tabyada gedik açıldı!')}],
+  tarihte:'17 Aralık 1793 gecesi, fırtınada yapılan saldırıyla tabyalar alındı. Bonapart bu saldırıda yaralandı. İngiliz ve İspanyol gemileri birkaç gün içinde limanı terk etti.'},
+
+ arcole:{ad:'Arcole Savaşı',yil:'15–17 Kasım 1796',hedef:'komutan',renk:['#2a3a8a','#e8e0d0'],deployY:560,
+  testS:{moral:10,bayrak:{bayrak:true,boru:true}},
+  arazi:{zemin:'#8a9468',dere:{y:420,g:40,gecit:[[280,320]]},bolgeler:[{tur:'bataklik',x:110,y:520,rx:110,ry:60},{tur:'bataklik',x:490,y:520,rx:110,ry:60},{tur:'bataklik',x:120,y:330,rx:100,ry:45},{tur:'bataklik',x:480,y:330,rx:100,ry:45}]},
+  oneriPlan:'hucum',
+  hedefMetin:'Köprüyü geç ve Avusturya komutanının birliğini boz. Bonapart\'ın birliği bozulursa kaybedersin.',
+  komutanMetin:'Arcole alındı! Avusturyalılar çekiliyor.',
+  ipucu:['Köprü tek geçit: dere başka yerden çok yavaş geçilir, bataklık daha da yavaş.','Topları köprünün karşısındaki Hırvat piyadesine çevir.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const bay=S.bayrak.bayrak;
+   p('kirasiyer',300,bay?710:800,400,{ad:'General Bonapart ve Kurmayı',kisa:'Bonapart',komutan:true,moral:bay?30:0});
+   p('hatPiyade',300,660,900,{moral:bay?20:0});p('hatPiyade',220,720,900);p('hatPiyade',380,720,900);
+   p('topcu',200,640,200,{ad:'Topçular',kisa:'Top'});p('topcu',400,640,200,{ad:'Topçular',kisa:'Top'});p('husar',480,780,500);
+   if(S.bayrak.dolan)p('hatPiyade',560,300,700,{ad:'Augereau\'nun Tümeni',kisa:'Augereau'});
+   e('hatPiyade',300,350,800,{ad:'Hırvat Piyadesi',kisa:'Hırvat',ai:'tut',moral:30});e('hatPiyade',200,300,800,{ad:'Avusturya Piyadesi',kisa:'Avusturya',ai:'tut',moral:20});e('hatPiyade',400,300,800,{ad:'Avusturya Piyadesi',kisa:'Avusturya',ai:'tut',moral:20});
+   e('topcu',300,260,150,{ad:'Avusturya Topları',kisa:'Top',ai:'tut'});e('husar',100,220,500,{ad:'Avusturya Hussarları',kisa:'Hussar',ai:'firsatci'});
+   e('agirPiyade',300,170,600,{ad:'Alvinczi\'nin Kurmayı',kisa:'Alvinczi',komutan:true,ai:'muhafiz',moral:30});
+  },
+  saldiriT:60,
+  etkiler:(S,b)=>[b.bayrak?'Bonapart bayrakla en önde: askerler coşkulu ama o da ateşin içinde':'Bir tümen karşı kıyıdan dolanıyor',b.boru&&'Borazancılar düşman hattının arkasında'].filter(Boolean),
+  olaylar:[{kos:(B,S)=>S.bayrak.boru&&B.t>50,yap:B=>{for(const u of B.birlikler)if(u.taraf===1&&u.durum==='ok')u.moral-=20;mesaj('Avusturya hattının arkasında hücum boruları çalıyor! Düşman kuşatıldığını sanıyor.');sfx('boru')}}],
+  tarihte:'Arcole üç gün sürdü. Üçüncü gün Fransızlar Alpone\'yi başka bir yerden geçti ve Avusturyalılar köyü bırakıp çekildi.'},
+
+ austerlitz:{ad:'Austerlitz Savaşı',yil:'2 Aralık 1805',hedef:'komutan',renk:['#2a3a8a','#3a6a3a'],deployY:580,
+  testS:{moral:10,bayrak:{tuzak:true}},
+  arazi:{zemin:'#9aa078',tepeler:[[300,330,120]],dere:{y:500,g:22,gecit:[[60,160],[260,340],[440,540]]},sis:170},
+  oneriPlan:'hucum',
+  hedefMetin:'Müttefik komutanlarının birliğini boz ya da müttefik ordusunu dağıt. İmparatorun birliği bozulursa kaybedersin.',
+  komutanMetin:'Müttefik ordusu ikiye bölündü ve dağıldı! Üç İmparator Savaşı kazanıldı.',
+  ipucu:['Sabah sisi görüşü kısaltıyor: düşman nereye yöneldiğini geç fark eder.','Pratzen tepesi merkezde. Müttefikler oradan inerse tepeyi al ve ordularını ikiye böl.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const tz=S.bayrak.tuzak;
+   p('kirasiyer',300,820,600,{ad:'İmparator ve Muhafız Avcıları',kisa:'Napolyon',komutan:true});p('muhafizPiyade',300,760,700);
+   p('hatPiyade',220,640,1000,{ad:'Soult\'un Kolordusu',kisa:'Soult'});p('hatPiyade',320,640,1000,{ad:'Soult\'un Kolordusu',kisa:'Soult'});
+   p('hatPiyade',110,660,900,{ad:'Lannes\'ın Kolordusu',kisa:'Lannes'});p('kirasiyer',160,740,800,{ad:'Murat\'nın Süvarisi',kisa:'Murat'});
+   p('hatPiyade',500,660,tz?600:900,{ad:'Davout\'nun Kolordusu',kisa:'Davout'});p('topcu',300,700,200,{ad:'Topçular',kisa:'Top'});p('husar',540,760,500);
+   e('hatPiyade',460,300,1000,{ad:'Rus Kolu',kisa:'Rus',ai:tz?'saldirgan':'tut'});e('hatPiyade',540,320,900,{ad:'Rus Kolu',kisa:'Rus',ai:tz?'saldirgan':'tut'});e('hatPiyade',380,260,900,{ad:'Avusturya Kolu',kisa:'Avusturya',ai:tz?'saldirgan':'tut'});
+   e('hatPiyade',260,300,900,{ad:'Kolowrat\'ın Kolu',kisa:'Kolowrat',ai:'tut'});e('topcu',300,340,150,{ad:'Müttefik Topları',kisa:'Top',ai:'tut'});
+   e('hatPiyade',100,280,800,{ad:'Bagration\'un Kolu',kisa:'Bagration',ai:'tut'});e('kirasiyer',160,220,700,{ad:'Liechtenstein\'ın Süvarisi',kisa:'Süvari',ai:'firsatci'});
+   e('agirPiyade',300,150,700,{ad:'Rus Muhafızları ve Çar',kisa:'Çar',komutan:true,ai:'muhafiz',moral:20});
+   if(tz)for(const u of B.birlikler)if(u.taraf===1&&u.ai==='saldirgan'){u.yol={x:520,y:640};u.yolT=60}
+  },
+  saldiriT:30,
+  etkiler:(S,b)=>[b.tuzak?'Tuzak kuruldu: müttefikler sağ kanadına yüklenmek için Pratzen\'den inecek':'Pratzen\'i tutuyorsun: müttefikler tepede bekliyor'],
+  olaylar:[{kos:B=>B.t>2,yap:B=>mesaj('Sabah sisi vadiyi örtüyor. Pratzen\'in tepesi sisin üstünde.')},
+   {kos:(B,S)=>S.bayrak.tuzak&&B.t>35,yap:B=>{for(const u of B.birlikler)if(u.taraf===1&&u.kisa==='Kolowrat'&&u.durum==='ok'){u.ai='saldirgan';u.yol={x:480,y:600};u.yolT=40}mesaj('Müttefik merkezi de Pratzen\'den iniyor! Tepe boşalıyor.')}},
+   {kos:B=>B.t>60,yap:B=>mesaj('"Austerlitz güneşi" sisi dağıtıyor.')}],
+  tarihte:'Müttefikler Fransız sağ kanadına yüklenmek için Pratzen\'den inince Soult\'un kolordusu tepeyi aldı ve müttefik ordusunu ikiye böldü. Davout\'nun kolordusu sağ kanatta dayandı. Müttefik ordusu ağır kayıplarla dağıldı.'},
+
+ waterloo:{ad:'Waterloo Savaşı',yil:'18 Haziran 1815',hedef:'komutan',renk:['#2a3a8a','#a02a2a'],deployY:580,
+  testS:{moral:10,bayrak:{bekle:true}},
+  arazi:{zemin:'#7a8a58',tepeler:[[300,230,150]],bolgeler:[{tur:'orman',x:110,y:360,rx:50,ry:40},{tur:'orman',x:330,y:380,rx:30,ry:26},{tur:'bataklik',x:300,y:520,rx:230,ry:40}]},
+  oneriPlan:'hucum',
+  hedefMetin:'Prusyalılar yetişmeden Wellington\'ın birliğini boz. İmparatorun birliği bozulursa kaybedersin.',
+  komutanMetin:'Wellington\'ın hattı çöktü! Brüksel\'in yolu açık.',
+  ipucu:['İngiliz hattı sırtın arkasında: topların onu göremeyebilir.','Prusyalılar sağ kanadından gelecek. Saat işliyor.','İngiliz piyadesi süvariye karşı kare düzeni kurar: kirasiyerleri yalnız gönderme.'],
+  kur(B,S){const p=(t,x,y,m,o)=>birlik(0,t,x,y,m,o),e=(t,x,y,m,o)=>birlik(1,t,x,y,m,o);
+   const er=S.bayrak.erken;
+   p('kirasiyer',300,830,600,{ad:'İmparator ve Muhafız Avcıları',kisa:'Napolyon',komutan:true});p('muhafizPiyade',220,780,800,{ad:'Yaşlı Muhafızlar',kisa:'Yaşlı Muh.'});
+   for(const x of [180,300,420])p('hatPiyade',x,660,1000,{ad:'Hat Piyadesi',kisa:'Hat'});
+   p('kirasiyer',100,720,800,{ad:'Ney\'in Kirasiyerleri',kisa:'Ney'});p('kirasiyer',500,720,800,{ad:'Milhaud\'nun Kirasiyerleri',kisa:'Milhaud'});
+   for(const x of [240,360])p('topcu',x,610,er?150:220,{ad:er?'Çamurdaki Toplar':'Büyük Batarya',kisa:'Top'});
+   p('muhafizPiyade',300,740,800,{ad:'Orta Muhafızlar',kisa:'Muhafız'});
+   for(const x of [180,300,420])e('hatPiyade',x,260,1000,{ad:'İngiliz-Müttefik Piyadesi',kisa:'Piyade',ai:'tut',moral:30});
+   e('hatPiyade',110,340,700,{ad:'Hougoumont Muhafızları',kisa:'Hougoumont',ai:'tut',moral:40});e('hatPiyade',330,370,500,{ad:'La Haye Sainte Muhafızları',kisa:'L.H.Sainte',ai:'tut',moral:40});
+   e('kirasiyer',160,180,700,{ad:'Uxbridge\'in Süvarisi',kisa:'Uxbridge',ai:'firsatci'});e('topcu',300,220,150,{ad:'Müttefik Topları',kisa:'Top',ai:'tut'});
+   e('agirPiyade',300,140,700,{ad:'Wellington ve Kurmayı',kisa:'Wellington',komutan:true,ai:'muhafiz',moral:40});
+  },
+  saldiriT:120,
+  etkiler:(S,b)=>[b.erken?'Şafak saldırısı: toplar çamurda ama Prusyalılar uzakta':'Öğleye kadar beklendi: toplar etkili, Prusyalılar yakın'],
+  olaylar:[{kos:(B,S)=>B.t>(S.bayrak.erken?160:90),yap:B=>{takviye(1,'hatPiyade',580,560,1000,{ad:'Bülow\'un Prusyalıları',kisa:'Prusya',ai:'saldirgan',moral:40});takviye(1,'husar',580,640,600,{ad:'Prusya Süvarisi',kisa:'Prusya',ai:'saldirgan',moral:40});mesaj('Prusyalılar sağ kanattan geliyor!');sfx('boru')}},
+   {kos:(B,S)=>B.t>(S.bayrak.erken?220:150),yap:B=>{takviye(1,'hatPiyade',580,480,900,{ad:'Blücher\'in Prusyalıları',kisa:'Blücher',ai:'saldirgan',moral:40});mesaj('Blücher\'in ana ordusu da savaş alanında!')}}],
+  tarihte:'Gün boyu süren saldırılar Wellington\'ın hattını kıramadı. Öğleden sonra Prusyalılar Fransız sağ kanadına yüklendi; akşam Muhafızların son saldırısı da geri püskürtülünce Fransız ordusu dağıldı.'}
+});
+
+/* ---------- Ara sahneler ---------- */
+function _nap(g,K,x,y,s,t){K.kisi(g,x,y,s,'#2a3a8a',{t});g.fillStyle='#141414';g.beginPath();g.moveTo(x-12*s,y-24*s);g.quadraticCurveTo(x,y-36*s,x+12*s,y-24*s);g.quadraticCurveTo(x,y-28*s,x-12*s,y-24*s);g.fill();g.fillStyle='#c8202a';g.beginPath();g.arc(x+3*s,y-28*s,1.6*s,0,7);g.fill()}
+Object.assign(SAHNELER,{
+ nap_acilis:{sure:15,ses:[[.6,'boru']],
+  altyazi:[[0,5,'Toulon, 1793. Liman İngiliz ve İspanyol gemileriyle dolu.'],[5,10,'Kuşatma ordusunun topçusunu yirmi dört yaşında bir yüzbaşı yönetiyor.'],[10,15,'Korsikalı. Adı: Napolyon Bonapart.']],
+  ciz(g,t,K){K.gok(g,['#6a8aa8','#b0c4cc','#e8dcc0']);K.su(g,230,400,'#3a6a88','#1a4a68',t);
+   K.sehir(g,360,640,230,'#9a8a70',6,{kule:[[440,50],[560,40]]});
+   for(const [x,y,s] of [[220,280,1.6],[330,310,1.3],[460,290,1.2]])K.gemi(g,x,y,s,'#e8e0d0',t,{flama:'#c02a2a'});
+   K.sirt(g,330,40,'#6a6448',231);K.zemin(g,345,'#7a7050','#5a5038');
+   K.top(g,90,360,1.8,1,(t%2)<.2?1:0);_nap(g,K,160,372,1.5,t);
+   K.vinyet(g,.45);K.baslik(g,'NAPOLYON BONAPART','Toulon · 1793',t,10,14.5)}},
+ nap_arcole:{sure:12,ses:[[3,'boru']],
+  altyazi:[[0,5,'Arcole köprüsü. Askerler ateşin önünde duraksadı.'],[5,12,'General bayrağı kaptı ve köprüye koştu.']],
+  ciz(g,t,K){K.gok(g,['#8a9aa8','#c0c8c8','#e0dcc8']);K.zemin(g,200,'#7a8458','#5a6440');
+   K.su(g,240,300,'#5a7a78','#3a5a5a',t);g.fillStyle='#8a7a60';g.fillRect(200,235,240,16);for(let x=210;x<440;x+=40)g.fillRect(x,251,8,40);
+   K.kalabalik(g,{x0:470,y:236,n:4,dx:30,tur:'piyade',c:'#e8e0d0',s:1,faz:0,o:{dur:true}});
+   const x=K.ara(120,300,t,4,10);_nap(g,K,x,236,1.4,t);K.sancak(g,x+12,200,'#2a3a8a',t);
+   K.kalabalik(g,{x0:40,y:250,n:4,dx:24,tur:'piyade',c:'#2a3a8a',s:1,faz:t,o:{}});
+   if(t>4)K.duman(g,480,220,t-4,1.6,241);
+   K.vinyet(g,.45)}},
+ nap_austerlitz:{sure:13,
+  altyazi:[[0,4.5,'2 Aralık 1805, şafak. Vadiyi kalın bir sis örtüyor.'],[4.5,9,'Müttefikler Pratzen tepelerinden aşağı, Fransız sağ kanadına iniyor.'],[9,13,'Güneş sisi dağıttığında Soult\'un askerleri tepenin yarısındaydı.']],
+  ciz(g,t,K){K.gok(g,['#e8b888','#f4d4a8','#f8ecd0']);K.gunes(g,140,K.ara(260,140,t,6,13),36,'#fff0c0',.6);
+   g.fillStyle='#8a9070';g.beginPath();g.moveTo(240,220);g.quadraticCurveTo(400,120,560,220);g.fill();K.zemin(g,220,'#9aa078','#6a7050');
+   K.kalabalik(g,{x0:K.ara(380,520,t,4,9),y:K.ara(170,230,t,4,9),n:5,dx:20,tur:'piyade',c:'#3a6a3a',s:.9,faz:t,o:{}});
+   const sy=K.ara(330,250,t,8,13);K.kalabalik(g,{x0:200,y:sy,n:6,dx:26,tur:'piyade',c:'#2a3a8a',s:1.1,faz:t,o:{}});
+   g.fillStyle=`rgba(240,236,228,${K.ara(.85,.1,t,3,12)})`;g.fillRect(0,190,640,210);
+   K.vinyet(g,.45)}},
+ nap_waterloo:{sure:13,
+  altyazi:[[0,4.5,'18 Haziran 1815. Bütün gece yağmur yağdı.'],[4.5,9,'Toplar çamura gömülü. Saldırı öğleye ertelendi.'],[9,13,'Uzakta, doğudan Prusyalılar yürüyordu.']],
+  ciz(g,t,K){K.gok(g,['#5a6068','#8a9098','#b0b4b0']);K.sirt(g,210,30,'#5a6448',251);K.zemin(g,210,'#5a6040','#3a4028');
+   K.top(g,180,310,2,1,0);for(let i=0;i<3;i++)K.kisi(g,230+i*24,318,1.2,'#2a3a8a',{t:t*.4+i});
+   _nap(g,K,420,300,1.5,t);
+   if(t>9)K.kalabalik(g,{x0:K.ara(660,560,t,9,13),y:220,n:5,dx:16,tur:'piyade',c:'#2a2a3a',s:.7,faz:t,o:{}});
+   _yagmur(g,t,K.ara(.55,.15,t,0,8));K.vinyet(g,.5)}},
+ nap_son:{sure:12,
+  altyazi:[[0,5,'Saint Helena. Atlas Okyanusu\'nun ortasında bir kaya.'],[5,12,'Napolyon 1821\'de burada öldü.']],
+  ciz(g,t,K){K.gok(g,['#2a3048','#5a5a70','#a08a80']);K.gunes(g,500,250,30,'#ffd8a8',.4);K.su(g,250,400,'#2a4a60','#1a3048',t);
+   g.fillStyle='#3a3430';g.beginPath();g.moveTo(140,260);g.lineTo(200,170);g.lineTo(260,150);g.lineTo(330,190);g.lineTo(380,260);g.fill();
+   _nap(g,K,250,150,.8,t);
+   K.vinyet(g,.55)}}
+});
+
 /* ---------- Komuta arayüzü ----------
    Birlik sancakları (ekran pikselinde, her ölçekte okunur), ordu şeridi, ordu gücü çubuğu,
    emir okları, saldırı tahmini ve sürükleyerek emir. Taktik savaş oyunlarındaki yerleşik kalıplardan
@@ -2858,6 +3482,15 @@ const YETENEK={
 YETENEK.selahaddin=[
     {id:'duman',ad:'Kuru otları tutuştur',acik:'Rüzgârın önündeki otlar yakılır: görebildiğin bütün düşman birliklerinin morali −12, düzeni bozulur.',yap:()=>{for(const u of B.birlikler)if(u.taraf===1&&u.durum==='ok'&&u.gorulur!==false){u.moral-=12;u.duzen=Math.max(.3,u.duzen-.25);yuzer(u,'duman','#ccc')}}},
     {id:'halka',ad:'Halka muhafızları',acik:'Sultanın çevresindeki (yakın) birlikler 10 saniye ×1.4 vurur, morali +20.',yap:()=>{const k=yH.komutan();const l=k?yH.biz(u=>dst(u,k)<230):yH.biz();yH.guc(l,1.4,10);yH.moral(l,20)}}];
+YETENEK.kanuni=[
+    {id:'yaylim',ad:'Top ve tüfek yaylımı',acik:'Toplar, tüfekler ve okçular 10 saniye boyunca üç kat hızlı atar.',yap:()=>yH.atis(yH.biz((u,t)=>t.menzil),3,10)},
+    {id:'akinci',ad:'Sipahiler kanattan',acik:'Bütün atlılar en yakın düşmana yüklenir ve 10 saniye ×1.3 vurur.',yap:()=>{const l=yH.biz((u,t)=>t.atli&&!u.komutan);for(const u of l)yH.saldir(u);yH.guc(l,1.3,10)}}];
+YETENEK.cengiz=[
+    {id:'mangudai',ad:'Sahte geri çekilme',acik:'Bütün atlılar aynı anda geri kaçar, sonra döner. Dönen birlik bir süre ×1.45 vurur.',yap:()=>{for(const u of yH.biz((u,t)=>t.atli&&!u.komutan)){u.elle=1;u.emir={k:'sahte',x:u.x,y:Math.min(H-40,u.y+150)};u.dus=0}}},
+    {id:'ok',ad:'Ok yağmuru',acik:'Atlı okçular ve okçular 10 saniye 2.5 kat hızlı atar.',yap:()=>yH.atis(yH.biz((u,t)=>t.menzil),2.5,10)}];
+YETENEK.napolyon=[
+    {id:'batarya',ad:'Büyük batarya',acik:'Toplar ve tüfekliler 10 saniye boyunca üç kat hızlı atar.',yap:()=>yH.atis(yH.biz((u,t)=>t.menzil),3,10)},
+    {id:'muhafiz',ad:'Muhafızlar ileri',acik:'Piyade 12 saniye ×1.4 vurur, morali +20.',yap:()=>{const l=yH.biz((u,t)=>!t.atli);yH.guc(l,1.4,12);yH.moral(l,20)}}];
 const YETENEK_GENEL=[{id:'sancak',ad:'Sancağı kaldır',acik:'Bütün ordunun morali +20.',yap:()=>yH.moral(yH.biz(),20)}];
 function yetenekListesi(){return (SEFER&&(SEFER.yetenekler||YETENEK[SEFER.id]))||YETENEK_GENEL}
 function yetKullan(i){const y=B&&B.yet&&B.yet[i];if(!y||y.kalan<1||B.dizilis||B.bitti)return;y.kalan--;y.yap();mesaj(y.ad+'!');sfx('boru');yetDugme()}
@@ -2981,9 +3614,32 @@ const KITAP={
   {ad:'Hıttin Boynuzları',tur:'yer',bolum:0,metin:'Taberiye Gölü\'nün batısında, iki tepesi olan sönmüş bir yanardağ. Savaş bu tepelerin adıyla anılır; haçlı ordusunun son direnişi burada oldu.'},
   {ad:'İbelinli Balian',tur:'kişi',bolum:1,metin:'Hıttin\'den kurtulan Kudüs baronu. Şehrin savunmasını üstlendi; 1187\'de teslim koşullarını Selahaddin\'le pazarlık ederek belirledi.'},
   {ad:'Kudüs',tur:'yer',bolum:1,metin:'Yahudiler, Hristiyanlar ve Müslümanlar için kutsal şehir. Kubbetüs-Sahra 7. yüzyılın sonunda Emevi halifesi Abdülmelik döneminde yapıldı. 1099\'dan 1187\'ye dek haçlıların elindeydi.'},
-  {ad:'I. Richard (Arslan Yürekli)',tur:'kişi',bolum:2,metin:'İngiltere kralı (1189–1199). Üçüncü Haçlı Seferi\'nin en ünlü komutanı. Dönüş yolunda Avusturya\'da tutsak edildi; 1199\'da bir kuşatmada aldığı ok yarasından öldü.'}]
+  {ad:'I. Richard (Arslan Yürekli)',tur:'kişi',bolum:2,metin:'İngiltere kralı (1189–1199). Üçüncü Haçlı Seferi\'nin en ünlü komutanı. Dönüş yolunda Avusturya\'da tutsak edildi; 1199\'da bir kuşatmada aldığı ok yarasından öldü.'}],
+ kanuni:[
+  {ad:'Kanuni Sultan Süleyman',tur:'kişi',bolum:0,metin:'Yavuz Sultan Selim\'in oğlu. 1520\'de tahta çıktı, 1566\'da Zigetvar önünde öldü. Yaptırdığı kanunnameler yüzünden "Kanuni", Avrupa\'da ise "Muhteşem" diye anıldı.'},
+  {ad:'Yeniçeriler',tur:'silah',bolum:0,metin:'Padişaha bağlı, maaşlı ve sürekli piyade ocağı. 16. yüzyılda tüfekleriyle Avrupa\'nın en disiplinli piyadeleri arasında sayılıyorlardı.'},
+  {ad:'Hastaneci Şövalyeler',tur:'silah',bolum:1,metin:'Haçlı seferleri döneminde kurulan bir tarikat. 1310\'dan 1522\'ye kadar Rodos\'u yönettiler. Adadan ayrıldıktan sonra 1530\'da Malta\'ya yerleştiler.'},
+  {ad:'Pargalı İbrahim Paşa',tur:'kişi',bolum:2,metin:'Kanuni\'nin şehzadeliğinden beri yakını ve 1523–1536 arasında sadrazamı. Mohaç seferinde ordunun komutanlarındandı. 1536\'da padişahın emriyle öldürüldü.'},
+  {ad:'II. Lajos',tur:'kişi',bolum:2,metin:'Macaristan ve Bohemya kralı. Mohaç\'ta yirmi yaşındayken, savaştan kaçarken Csele deresinde boğuldu. Ölümüyle iki tahtın da Habsburglara geçmesinin yolu açıldı.'},
+  {ad:'Viyana',tur:'yer',bolum:3,metin:'Habsburgların merkezi. 1529\'da Niklas Salm\'ın komutasında savunuldu. Osmanlı ordusu ikinci kez 1683\'te kuşattı, o kuşatma da başarısız oldu.'},
+  {ad:'Mimar Sinan',tur:'kişi',bolum:4,metin:'Kanuni döneminin baş mimarı. İstanbul\'daki Süleymaniye Camii\'ni 1550–1557 arasında yaptı. Kanuni\'nin türbesi de bu külliyededir.'},
+  {ad:'Sokollu Mehmed Paşa',tur:'kişi',bolum:4,metin:'Kanuni, II. Selim ve III. Murad dönemlerinde sadrazamlık yaptı. Kanuni\'nin Zigetvar\'daki ölümünü yeni padişah tahta çıkana dek ordudan gizledi.'}],
+ cengiz:[
+  {ad:'Cengiz Han (Temüçin)',tur:'kişi',bolum:0,metin:'1160\'larda Onon ırmağı yakınında doğdu; doğum yılı kaynaklarda farklıdır. 1206 kurultayında bütün Moğolların hanı ilan edildi ve Cengiz Han unvanını aldı. 1227\'de öldü.'},
+  {ad:'Moğolların Gizli Tarihi',tur:'olay',bolum:0,metin:'Cengiz Han\'ın hayatını anlatan, 13. yüzyılda yazılmış Moğolca kaynak. Cengiz\'i her zaman övmez; bu yüzden tarihçiler onu değerli sayar, ama bazı bölümlerinin destansı olduğu da kabul edilir.'},
+  {ad:'Atlı okçu ve tümen',tur:'silah',bolum:0,metin:'Moğol ordusu onlu düzende örgütlenirdi: on, yüz, bin ve on bin (tümen). Her asker birkaç yedek atla sefere çıkar, uzun yolları hızla aşabilirdi.'},
+  {ad:'Mukali',tur:'kişi',bolum:1,metin:'Cengiz Han\'ın en güvendiği komutanlarından. Han batıya yöneldiğinde Kuzey Çin\'deki savaşı yıllarca o yürüttü.'},
+  {ad:'Buhara',tur:'yer',bolum:2,metin:'Maveraünnehir\'in medreseleri ve pazarlarıyla ünlü şehri. 1220\'de Moğollar tarafından alındı ve yakıldı; sonraki yıllarda yeniden kuruldu.'},
+  {ad:'Celaleddin Harzemşah',tur:'kişi',bolum:3,metin:'Harezmşah Muhammed\'in oğlu. Moğollara karşı yıllarca direndi; İndus\'tan kurtulduktan sonra İran\'da yeniden güç topladı. 1231\'de Anadolu\'da öldürüldü.'}],
+ napolyon:[
+  {ad:'Napolyon Bonapart',tur:'kişi',bolum:0,metin:'1769\'da Korsika\'nın Ajaccio kentinde doğdu. Topçu subayı olarak yetişti. 1799\'da yönetimi ele geçirdi, 1804\'te Fransızların imparatoru oldu. 1821\'de Saint Helena\'da öldü.'},
+  {ad:'Sahra topçusu',tur:'silah',bolum:0,metin:'Bu dönemde toplar daha hafif ve hareketli hâle geldi. Napolyon topları büyük bataryalarda toplayıp düşman hattının tek bir noktasını dövmeyi severdi.'},
+  {ad:'Hat piyadesi ve kare düzeni',tur:'silah',bolum:1,metin:'Tüfekli piyade uzun hatlar hâlinde yaylım ateşi açardı. Süvari saldırısına karşı süngülerini öne uzatıp içi boş bir kare kurarlardı; atlar bu süngü duvarına çarpmaktan kaçınırdı.'},
+  {ad:'Mareşal Soult',tur:'kişi',bolum:2,metin:'Napolyon\'un mareşallerinden. Austerlitz\'te kolordusuyla sisin içinden Pratzen tepelerine çıkıp müttefik merkezini böldü.'},
+  {ad:'Wellington Dükü',tur:'kişi',bolum:3,metin:'İngiliz komutan Arthur Wellesley. İspanya\'da Fransızlara karşı savaştı; Waterloo\'da İngiliz-müttefik ordusunu yönetti. Sonradan İngiltere başbakanı oldu.'},
+  {ad:'Blücher',tur:'kişi',bolum:3,metin:'Prusya mareşali. Waterloo\'dan iki gün önce Ligny\'de yenilmesine rağmen ordusunu toparlayıp 18 Haziran öğleden sonra Wellington\'ın yardımına yetişti.'},
+  {ad:'Saint Helena',tur:'yer',bolum:3,metin:'Güney Atlas Okyanusu\'nda, en yakın karaya yaklaşık iki bin kilometre uzaklıkta küçük bir ada. Napolyon hayatının son altı yılını burada sürgünde geçirdi.'}]
 };
-
 /* ---------- 7) Arayüz ---------- */
 const KAYIT='komutaninYolu1';
 let S=null;

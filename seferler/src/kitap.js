@@ -44,5 +44,29 @@ const KITAP={
   {ad:'Hıttin Boynuzları',tur:'yer',bolum:0,metin:'Taberiye Gölü\'nün batısında, iki tepesi olan sönmüş bir yanardağ. Savaş bu tepelerin adıyla anılır; haçlı ordusunun son direnişi burada oldu.'},
   {ad:'İbelinli Balian',tur:'kişi',bolum:1,metin:'Hıttin\'den kurtulan Kudüs baronu. Şehrin savunmasını üstlendi; 1187\'de teslim koşullarını Selahaddin\'le pazarlık ederek belirledi.'},
   {ad:'Kudüs',tur:'yer',bolum:1,metin:'Yahudiler, Hristiyanlar ve Müslümanlar için kutsal şehir. Kubbetüs-Sahra 7. yüzyılın sonunda Emevi halifesi Abdülmelik döneminde yapıldı. 1099\'dan 1187\'ye dek haçlıların elindeydi.'},
-  {ad:'I. Richard (Arslan Yürekli)',tur:'kişi',bolum:2,metin:'İngiltere kralı (1189–1199). Üçüncü Haçlı Seferi\'nin en ünlü komutanı. Dönüş yolunda Avusturya\'da tutsak edildi; 1199\'da bir kuşatmada aldığı ok yarasından öldü.'}]
+  {ad:'I. Richard (Arslan Yürekli)',tur:'kişi',bolum:2,metin:'İngiltere kralı (1189–1199). Üçüncü Haçlı Seferi\'nin en ünlü komutanı. Dönüş yolunda Avusturya\'da tutsak edildi; 1199\'da bir kuşatmada aldığı ok yarasından öldü.'}],
+ kanuni:[
+  {ad:'Kanuni Sultan Süleyman',tur:'kişi',bolum:0,metin:'Yavuz Sultan Selim\'in oğlu. 1520\'de tahta çıktı, 1566\'da Zigetvar önünde öldü. Yaptırdığı kanunnameler yüzünden "Kanuni", Avrupa\'da ise "Muhteşem" diye anıldı.'},
+  {ad:'Yeniçeriler',tur:'silah',bolum:0,metin:'Padişaha bağlı, maaşlı ve sürekli piyade ocağı. 16. yüzyılda tüfekleriyle Avrupa\'nın en disiplinli piyadeleri arasında sayılıyorlardı.'},
+  {ad:'Hastaneci Şövalyeler',tur:'silah',bolum:1,metin:'Haçlı seferleri döneminde kurulan bir tarikat. 1310\'dan 1522\'ye kadar Rodos\'u yönettiler. Adadan ayrıldıktan sonra 1530\'da Malta\'ya yerleştiler.'},
+  {ad:'Pargalı İbrahim Paşa',tur:'kişi',bolum:2,metin:'Kanuni\'nin şehzadeliğinden beri yakını ve 1523–1536 arasında sadrazamı. Mohaç seferinde ordunun komutanlarındandı. 1536\'da padişahın emriyle öldürüldü.'},
+  {ad:'II. Lajos',tur:'kişi',bolum:2,metin:'Macaristan ve Bohemya kralı. Mohaç\'ta yirmi yaşındayken, savaştan kaçarken Csele deresinde boğuldu. Ölümüyle iki tahtın da Habsburglara geçmesinin yolu açıldı.'},
+  {ad:'Viyana',tur:'yer',bolum:3,metin:'Habsburgların merkezi. 1529\'da Niklas Salm\'ın komutasında savunuldu. Osmanlı ordusu ikinci kez 1683\'te kuşattı, o kuşatma da başarısız oldu.'},
+  {ad:'Mimar Sinan',tur:'kişi',bolum:4,metin:'Kanuni döneminin baş mimarı. İstanbul\'daki Süleymaniye Camii\'ni 1550–1557 arasında yaptı. Kanuni\'nin türbesi de bu külliyededir.'},
+  {ad:'Sokollu Mehmed Paşa',tur:'kişi',bolum:4,metin:'Kanuni, II. Selim ve III. Murad dönemlerinde sadrazamlık yaptı. Kanuni\'nin Zigetvar\'daki ölümünü yeni padişah tahta çıkana dek ordudan gizledi.'}],
+ cengiz:[
+  {ad:'Cengiz Han (Temüçin)',tur:'kişi',bolum:0,metin:'1160\'larda Onon ırmağı yakınında doğdu; doğum yılı kaynaklarda farklıdır. 1206 kurultayında bütün Moğolların hanı ilan edildi ve Cengiz Han unvanını aldı. 1227\'de öldü.'},
+  {ad:'Moğolların Gizli Tarihi',tur:'olay',bolum:0,metin:'Cengiz Han\'ın hayatını anlatan, 13. yüzyılda yazılmış Moğolca kaynak. Cengiz\'i her zaman övmez; bu yüzden tarihçiler onu değerli sayar, ama bazı bölümlerinin destansı olduğu da kabul edilir.'},
+  {ad:'Atlı okçu ve tümen',tur:'silah',bolum:0,metin:'Moğol ordusu onlu düzende örgütlenirdi: on, yüz, bin ve on bin (tümen). Her asker birkaç yedek atla sefere çıkar, uzun yolları hızla aşabilirdi.'},
+  {ad:'Mukali',tur:'kişi',bolum:1,metin:'Cengiz Han\'ın en güvendiği komutanlarından. Han batıya yöneldiğinde Kuzey Çin\'deki savaşı yıllarca o yürüttü.'},
+  {ad:'Buhara',tur:'yer',bolum:2,metin:'Maveraünnehir\'in medreseleri ve pazarlarıyla ünlü şehri. 1220\'de Moğollar tarafından alındı ve yakıldı; sonraki yıllarda yeniden kuruldu.'},
+  {ad:'Celaleddin Harzemşah',tur:'kişi',bolum:3,metin:'Harezmşah Muhammed\'in oğlu. Moğollara karşı yıllarca direndi; İndus\'tan kurtulduktan sonra İran\'da yeniden güç topladı. 1231\'de Anadolu\'da öldürüldü.'}],
+ napolyon:[
+  {ad:'Napolyon Bonapart',tur:'kişi',bolum:0,metin:'1769\'da Korsika\'nın Ajaccio kentinde doğdu. Topçu subayı olarak yetişti. 1799\'da yönetimi ele geçirdi, 1804\'te Fransızların imparatoru oldu. 1821\'de Saint Helena\'da öldü.'},
+  {ad:'Sahra topçusu',tur:'silah',bolum:0,metin:'Bu dönemde toplar daha hafif ve hareketli hâle geldi. Napolyon topları büyük bataryalarda toplayıp düşman hattının tek bir noktasını dövmeyi severdi.'},
+  {ad:'Hat piyadesi ve kare düzeni',tur:'silah',bolum:1,metin:'Tüfekli piyade uzun hatlar hâlinde yaylım ateşi açardı. Süvari saldırısına karşı süngülerini öne uzatıp içi boş bir kare kurarlardı; atlar bu süngü duvarına çarpmaktan kaçınırdı.'},
+  {ad:'Mareşal Soult',tur:'kişi',bolum:2,metin:'Napolyon\'un mareşallerinden. Austerlitz\'te kolordusuyla sisin içinden Pratzen tepelerine çıkıp müttefik merkezini böldü.'},
+  {ad:'Wellington Dükü',tur:'kişi',bolum:3,metin:'İngiliz komutan Arthur Wellesley. İspanya\'da Fransızlara karşı savaştı; Waterloo\'da İngiliz-müttefik ordusunu yönetti. Sonradan İngiltere başbakanı oldu.'},
+  {ad:'Blücher',tur:'kişi',bolum:3,metin:'Prusya mareşali. Waterloo\'dan iki gün önce Ligny\'de yenilmesine rağmen ordusunu toparlayıp 18 Haziran öğleden sonra Wellington\'ın yardımına yetişti.'},
+  {ad:'Saint Helena',tur:'yer',bolum:3,metin:'Güney Atlas Okyanusu\'nda, en yakın karaya yaklaşık iki bin kilometre uzaklıkta küçük bir ada. Napolyon hayatının son altı yılını burada sürgünde geçirdi.'}]
 };

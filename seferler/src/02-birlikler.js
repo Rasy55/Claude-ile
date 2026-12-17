@@ -25,6 +25,10 @@ const T={
   sipahi:{ad:'Sipahiler',kisa:'Sipahi',hiz:36,vurus:1.3,zirh:1.2,atli:1,hucum:1.6,r:20},
   yeniceriOk:{ad:'Yeniçeri Okçuları',kisa:'Yeniçeri',hiz:17,menzil:140,ok:1.1,vurus:.95,zirh:1.05,cephane:40,r:21},
   azab:{ad:'Azaplar',kisa:'Azap',hiz:19,vurus:.95,zirh:.85,r:22},
+  hatPiyade:{ad:'Hat Piyadesi',kisa:'Hat',hiz:18,menzil:115,ok:1.2,vurus:1.0,zirh:1.0,cephane:40,r:21,tufek:1,atliKarsi:1.5},
+  muhafizPiyade:{ad:'İmparatorluk Muhafızları',kisa:'Muhafız',hiz:18,menzil:115,ok:1.4,vurus:1.35,zirh:1.3,cephane:40,r:21,tufek:1,atliKarsi:1.5},
+  kirasiyer:{ad:'Kirasiyerler',kisa:'Kirasiyer',hiz:34,vurus:1.45,zirh:1.5,atli:1,hucum:1.8,r:20},
+  husar:{ad:'Hussarlar',kisa:'Hussar',hiz:42,vurus:1.05,zirh:.9,atli:1,hucum:1.5,r:20},
   topcu:{ad:'Toplar',kisa:'Top',hiz:7,menzil:300,tas:1,top:1,vurus:.2,zirh:.6,r:17},
   // Antik
   falanks:{ad:'Falanks (sarissa)',kisa:'Falanks',hiz:14,vurus:1.15,zirh:1.5,atliKarsi:2.2,r:24,falanks:1},

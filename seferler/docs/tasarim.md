@@ -105,9 +105,34 @@ Kararsız ölçüm: Tyros'ta set ve gemiler olmadan Hücum 0/4, saf 1/4 (kararla
 "Kararsız": hendek/develer (Delhi) ya da dolanma, su ve elçi (Ankara) olmadan. Ankara'da bütün tarihî kararlarla pasif bot 1/4'te sekiz dakika sonra kazanabiliyor; susuz ve dağılan bir orduya karşı bunu kabul ettik. "–" ölçülmedi.
 Botlar insan değildir; gerçek oyuncu testi henüz yapılmadı.
 
+## Sefer sistemleri (0.9) ve dört yeni sefer (0.10)
+- Düşman planları ilk tasarımda bütün açık meydan savaşlarına açıktı. Ölçüm: düşmanın tarihte zaten saldırdığı savaşlarda (Malazgirt, Trebia, Gaugamela, Delhi, Ankara, Ahlat) "merkez", "kanat" ve "bekle" pasif botu kazandırıyordu (ör. Trebia merkez 4/4, Gaugamela bekle 4/4). Bu yüzden planlar yalnız düşman birliklerinin yarısından azının saldırgan olduğu savaşlarda açık: Rey, Otlukbeli, Granikos, İssos ve yenilerden uygun olanlar. İssos'ta "kanat" ile Savunma 1/4, Hilal 2/4, Hücum 3/4: izci raporu karşı planı değiştiriyor.
+- Arsuf için `kol` yapay zekâsı yazıldı: `yuruyus` ilk okta dağılıp saldırıyordu, oysa Richard'ın kolu düzenini korudu.
+
+**Yeni seferlerin ölçümü** (4 tohum, `testS` = tarihî kararlar)
+
+| Savaş | pasif | saf | önerilen plan | not |
+|---|---|---|---|---|
+| Hıttin | 0 | 2 | Yıpratma 4 | Savunma 0 |
+| Kudüs | 0 | 4 | Savunma 4 | kuşatma; Hücum takılıyor (0) |
+| Arsuf | 0 | 0 | Yıpratma 3 | Hücum 4, Savunma 0; tarihte yenilgi |
+| Belgrad 1521 | 0 | 4 | Savunma 4 | ilk savaş, kolay |
+| Rodos | 0 | 0 | Savunma 4 | Hücum 0 |
+| Mohaç | 0 | 1 | Pusu 4 | Hilal 2, Hücum 4 |
+| Viyana | 0 | 4 | Tam elle (saf) 4 | planların kuşatma evresi kışa yetişmiyor (hepsi 0); tarihte geri çekilme |
+| Çakırmavut | 0 | 1 | Hilal 3 | Yıpratma 1 |
+| Yehuling | 0 | 0 | Hilal 3 | Hücum 0 |
+| Buhara | 0 | 0 | Savunma 4 | |
+| İndus | 0 | 0 | Hilal 4 | |
+| Toulon | 0 | 0 | Savunma 4 | Hücum 0 |
+| Arcole | 0 | 4 | Hücum 4 | bekleyen planlar kaybeder |
+| Austerlitz | 0 | 3 | Hücum 4 | Hilal 0 |
+| Waterloo | 0 | 2 | Hücum 2 | tarihte yenilgi, Prusyalılar gelir |
+
+Bilinen zayıflıklar: Kudüs, Belgrad 1521 ve Arcole'da plansız saldırı da kazanıyor; Viyana'da planlar işe yaramıyor, yalnız doğrudan saldırı. Bunlar gerçek oyuncu testinden sonra yeniden ele alınmalı.
+
 ## Yol haritası
 1. Gerçek oyuncu testi; özellikle telefonda birlik seçme, plan seçici ve ara sahnelerin süresi.
-2. Telefonda geniş seferlerin (Timur, İskender) haritası küçük kalıyor: bölüme yakınlaşan bir harita görünümü.
 3. Taktik botunu geçiş hedefi (Alpler) ve kuşatmalar için genişletmek.
 4. Plan seçeneklerini genişletmek: birliği bir plan rolüne elle atamak, düşmanın da plan kullanması.
 5. Yeni komutan adayları: Selahaddin, Kanuni, Napolyon, Cengiz Han.

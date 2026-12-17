@@ -89,6 +89,15 @@ const YETENEK={
 YETENEK.selahaddin=[
     {id:'duman',ad:'Kuru otları tutuştur',acik:'Rüzgârın önündeki otlar yakılır: görebildiğin bütün düşman birliklerinin morali −12, düzeni bozulur.',yap:()=>{for(const u of B.birlikler)if(u.taraf===1&&u.durum==='ok'&&u.gorulur!==false){u.moral-=12;u.duzen=Math.max(.3,u.duzen-.25);yuzer(u,'duman','#ccc')}}},
     {id:'halka',ad:'Halka muhafızları',acik:'Sultanın çevresindeki (yakın) birlikler 10 saniye ×1.4 vurur, morali +20.',yap:()=>{const k=yH.komutan();const l=k?yH.biz(u=>dst(u,k)<230):yH.biz();yH.guc(l,1.4,10);yH.moral(l,20)}}];
+YETENEK.kanuni=[
+    {id:'yaylim',ad:'Top ve tüfek yaylımı',acik:'Toplar, tüfekler ve okçular 10 saniye boyunca üç kat hızlı atar.',yap:()=>yH.atis(yH.biz((u,t)=>t.menzil),3,10)},
+    {id:'akinci',ad:'Sipahiler kanattan',acik:'Bütün atlılar en yakın düşmana yüklenir ve 10 saniye ×1.3 vurur.',yap:()=>{const l=yH.biz((u,t)=>t.atli&&!u.komutan);for(const u of l)yH.saldir(u);yH.guc(l,1.3,10)}}];
+YETENEK.cengiz=[
+    {id:'mangudai',ad:'Sahte geri çekilme',acik:'Bütün atlılar aynı anda geri kaçar, sonra döner. Dönen birlik bir süre ×1.45 vurur.',yap:()=>{for(const u of yH.biz((u,t)=>t.atli&&!u.komutan)){u.elle=1;u.emir={k:'sahte',x:u.x,y:Math.min(H-40,u.y+150)};u.dus=0}}},
+    {id:'ok',ad:'Ok yağmuru',acik:'Atlı okçular ve okçular 10 saniye 2.5 kat hızlı atar.',yap:()=>yH.atis(yH.biz((u,t)=>t.menzil),2.5,10)}];
+YETENEK.napolyon=[
+    {id:'batarya',ad:'Büyük batarya',acik:'Toplar ve tüfekliler 10 saniye boyunca üç kat hızlı atar.',yap:()=>yH.atis(yH.biz((u,t)=>t.menzil),3,10)},
+    {id:'muhafiz',ad:'Muhafızlar ileri',acik:'Piyade 12 saniye ×1.4 vurur, morali +20.',yap:()=>{const l=yH.biz((u,t)=>!t.atli);yH.guc(l,1.4,12);yH.moral(l,20)}}];
 const YETENEK_GENEL=[{id:'sancak',ad:'Sancağı kaldır',acik:'Bütün ordunun morali +20.',yap:()=>yH.moral(yH.biz(),20)}];
 function yetenekListesi(){return (SEFER&&(SEFER.yetenekler||YETENEK[SEFER.id]))||YETENEK_GENEL}
 function yetKullan(i){const y=B&&B.yet&&B.yet[i];if(!y||y.kalan<1||B.dizilis||B.bitti)return;y.kalan--;y.yap();mesaj(y.ad+'!');sfx('boru');yetDugme()}

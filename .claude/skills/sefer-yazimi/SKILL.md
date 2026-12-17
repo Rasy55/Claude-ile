@@ -39,6 +39,8 @@ Savaş şablonu (`SAVAS`): `ad, yil, hedef:'komutan'|'hepsi'|'gecis', renk:[biz,
 - `birlik()` yalnız bilinen seçenekleri kopyalar; kendi işaretin için dönen nesneye yaz: `e(...).donek=1`.
 - Oyuncu dünyanın altında (y büyük), düşman üstte. Alan 600×900.
 - Kararların etkisini `kur` içinde bayraklara bağla ve `etkiler(S,b)` ile listele ki diziliş penceresinde görünsün.
+- Her yeni sefere `src/kitap.js` içinde 5–8 kaynaklı kart ve `src/08-sistemler.js` içinde `YETENEK.<id>` ile iki komutan hamlesi ekle.
+- Düşman komutanını tüfekli/menzilli birlik yapma; öne yürüyüp kendini harcar.
 - Denge: `testS` ile tarihî kararlarla ölç, sonra bayrakları boşaltıp bir kez daha ölç. Kararların farkı sayılarda görünmeli.
 - Yeni birlik türü gerekirse `T`'ye ekle; yeni mekanik gerekirse önce kullanıcıya sor.
 

@@ -1,5 +1,11 @@
 # Değişiklik notları
 
+## Sürüm 0.10: Kanuni, Cengiz Han, Napolyon
+- Kanuni Sultan Süleyman: Belgrad, Rodos (lağım, şövalyelerin onurlu çıkışı), Mohaç, Viyana (yağmur, kış), Zigetvar sonsözü; 5 ara sahne.
+- Cengiz Han: Çakırmavut (beş ateş), Yehuling, Buhara (Otrar olayı hikâyede), İndus; 4 ara sahne.
+- Napolyon: Toulon, Arcole, Austerlitz (sis, Pratzen tuzağı), Waterloo (Prusyalılar); 5 ara sahne.
+- Yeni birlikler: hat piyadesi, İmparatorluk Muhafızları, kirasiyer, hussar. Her yeni sefere kitapçık kartları ve iki komutan hamlesi.
+
 ## Sürüm 0.9: Sefer sistemleri ve Selahaddin
 - Zorluk: Tarih meraklısı / Komutan / Cihangir (düşman sayısı, moral, izcilerin doğruluğu).
 - Ordu savaştan savaşa taşınır: kayıplar gücü düşürür, zaferden sağlam çıkan birlik türleri kıdem kazanır (I–III). Haritada Ordugâh: dinlendir, paralı asker tut.

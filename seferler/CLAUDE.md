@@ -2,7 +2,7 @@
 
 Kervan ve Kılıç'tan ve Taç ve Gölge'den ayrı üçüncü oyun. Kökteki CLAUDE.md'nin genel kuralları (Türkçe konuş, ölç sonra söyle, dürüst rapor, git akışı) burada da geçerli.
 
-Tarihi bir komutanın hayatını bölüm bölüm oynatan tarayıcı oyunu. Her bölüm: hikâye sayfaları → kararlar (her kararın ardından "Tarihte" kutusu) → ara sahne → oyuncunun yönettiği 2D kuşbakışı savaş. Açılışta sefer seçilir. Seferler: **Alparslan**, **Fatih Sultan Mehmed**, **Hannibal**, **Büyük İskender**, **Timur** (liste README'de).
+Tarihi bir komutanın hayatını bölüm bölüm oynatan tarayıcı oyunu. Her bölüm: hikâye sayfaları → kararlar (her kararın ardından "Tarihte" kutusu) → ara sahne → oyuncunun yönettiği 2D kuşbakışı savaş. Açılışta sefer seçilir. Dokuz sefer var: Alparslan, Fatih, Hannibal, İskender, Timur, Selahaddin, Kanuni, Cengiz Han, Napolyon (liste README'de). Yeni oyunda zorluk seçilir; ordu savaştan savaşa taşınır.
 
 ## Değişmez kurallar
 - **Tarihe sadakat.** "Tarihte" kutularındaki her cümle kaynakla doğrulanmış olmalı. Emin olunmayan şey yazılmaz ya da "rivayete göre", "bazı kaynaklara göre" diye işaretlenir. Sayı (ordu büyüklüğü vb.) kaynaklar arasında tartışmalıysa verilmez. Yeni tarihî metin yazarken web araması yap ve kaynakları PR açıklamasına ekle.
@@ -24,7 +24,9 @@ Tarihi bir komutanın hayatını bölüm bölüm oynatan tarayıcı oyunu. Her b
 7. `07-sinema.js`: ara sahne motoru `sinemaOyna(id,bitince)`, çizim takımı `SN`, `SAHNELER`
 8. `seferler/<id>.js`: her sefer kendi dosyasında: `SEFERLER.push({...})`, `Object.assign(SAVAS,{...})`, `Object.assign(SAHNELER,{...})`
 9. `08-komuta.js`: komuta arayüzü. Birlik sancakları ekran pikselinde çizilir (`sancaklarCiz`, her ölçekte okunur), ordu şeridi (`seritKur`/`seritGuncelle`), ordu gücü çubuğu, emir okları (`emirlerCiz`, ⌖ ile hepsi), saldırı tahmini (`tahmin(a,b)`, `vurus`'u yan etkisiz çağırır), simgeler (`GLIF`, tuvalde Path2D, kartta SVG).
-10. `09-arayuz.js`: sefer seçimi, harita, hikâye akışı, savaş ekranı, dokunma (`tikla`) ve sürükleme (`surukleBit`), son ekranı. Ayrıca `stil.css`, `govde.html`.
+10. `08-sistemler.js`: zorluk (`ZORLUK`, `S.zorluk`), taşınan ordu (`S.ordu={guc,kidem,dinlen,parali}`; `savasKur` sarmalayıcısı uygular, `savasSonu` sarmalayıcısı günceller), düşman planları (`DPLAN`, `dusmanPlanKur`; yalnız düşmanın tarihte beklediği açık meydan savaşlarında), komutan hamleleri (`YETENEK[sefer]`, `yH` yardımcıları, `u.yetK/yetT`, `u.atisK/atisT`), savaş özeti (`B.gecmis`, `B.olayLog`, `ozetHTML`), ortam sesi (`ortamSes`), ordugâh ve kitapçık pencereleri, `kol` yapay zekâsı. Var olan işlevleri sarmalar; `B.sc` savaş başında `Object.create` ile kopyalanır, `SAVAS`'ı değiştirme.
+11. `kitap.js`: `KITAP[sefer]` tarih kitapçığı kartları (`{ad,tur:'kişi'|'yer'|'silah'|'olay',bolum,metin}`), kaynaklı ve kısa.
+12. `09-arayuz.js`: sefer seçimi, harita, hikâye akışı, savaş ekranı, dokunma (`tikla`) ve sürükleme (`surukleBit`), son ekranı. Ayrıca `stil.css`, `govde.html`.
 
 Savaş ekranı düzeni `boyutla()` içinde: telefonda alt panel (şerit + mesaj satırı + birlik paneli) için 208 px ayrılır; genişte (≥900 px ve yatay) şerit sola, panel ve mesajlar sağa geçer (`#scr-battle.genis`). Panelin yüksekliğini artıran bir şey eklersen telefonda savaş alanının altını kapatmadığını ölç.
 Emir verme: dokun-dokun, birliği hedefe sürükle (düşmana bırakırsan saldırı), seçiliyken yere basıp kaydır (oraya git, o yöne bak: `emir.yon` → varınca `u.bakis`).
@@ -38,7 +40,7 @@ Konsolda `__K.S` sefer durumu, `__K.B` savaş durumu, `__K.adim(1/30)` bir sava�
 - Ara sahne: `{sure, ses:[[t,'boru']], altyazi:[[t0,t1,metin]], ciz(g,t,K)}`; mantıksal boyut 640×400. `K` takımı: `gok, gunes, sirt, zemin, su, sis, kar, atli, piyade, kalabalik, kisi, sancak, cadir, sur, sehir, gemi, top, duman, ates, fil, deve(g,x,y,s,faz,ates,t), baslik, vinyet, ara` vb. Yeni sahneden sonra `node tools/sahneler.js <önek>` ile karelere bak.
 
 ### Yapay zekâ türleri (`ai`)
-`saldirgan` en yakına (kaçan varsa onu kovalar) · `firsatci` bekler, zayıflayan ya da düzeni bozulan birliğe dalar, `saldiriT` saniyeden sonra saldırır · `ilerle` hat halinde `ilerleme` kadar yürür, 120 içindekine saldırır · `okcu` menzilde durur, atlıysa kaçar, oku bitince ikmale döner · `tut` yerini korur · `muhafiz` komutan, ordunun arkasında durur · `yedek` olay gelene kadar bekler · `cekil` haritadan çıkar.
+`saldirgan` en yakına (kaçan varsa onu kovalar) · `firsatci` bekler, zayıflayan ya da düzeni bozulan birliğe dalar, `saldiriT` saniyeden sonra saldırır · `ilerle` hat halinde `ilerleme` kadar yürür, 120 içindekine saldırır · `okcu` menzilde durur, atlıysa kaçar, oku bitince ikmale döner · `kol` düzenini bozmadan alanın altına yürür, yalnız temas edince karşılık verir, atlıları kısa çıkışlar yapar (`u.yavas` ile hız) · `tut` yerini korur · `muhafiz` komutan, ordunun arkasında durur · `yedek` olay gelene kadar bekler · `cekil` haritadan çıkar.
 
 ### Temel mekanikler
 - **Moral** kayıpla düşer; ok yiyen birlik 3 sn toparlanamaz; komutan yakınsa hızlı toparlanır. 0'a inince ya da asker %22'nin altına düşünce birlik bozulur.
@@ -49,6 +51,7 @@ Konsolda `__K.S` sefer durumu, `__K.B` savaş durumu, `__K.adim(1/30)` bir sava�
 - **Özel birlikler**: `fil` (korku aurası, panikleyince iki tarafı çiğner), `atesDeve` (yaklaşan fili paniğe sürükler, tükenir; plan onu ilk file salar), `topcu` (yalnız dururken atar, yayılan hasar), `yeniceri` tüfekli (duman, atlıya moral hasarı), `tirpanli` (4 sn temastan sonra tükenir, `aralik` birliklere karşı zayıf), `falanks` (önden güçlü, yandan zayıf), cirit (file ek moral hasarı). Kuşatma makineleri dost birliğin yolunu tıkamaz.
 - **Diğer arazi**: `siper` (hendek, kazık, araba; atlı ve fil aşamaz, ucundan dolanır), dikdörtgen `engeller` (`su`, `ucurum`), `sis` (görüş yarıçapı), `hava:'kar'`.
 - **Ordu çözülmesi**: 20 sn'den sonra bir tarafın sağlam birliği başlangıcın %30'unun altına düşerse kalanların morali eriyerek düşer.
+- **Yeni birlikler**: `hatPiyade`, `muhafizPiyade` (tüfek + süngü, atlıya karşı ×1.5), `kirasiyer`, `husar`. Tüfekli ya da menzilli bir birliği düşman komutanı yapma: menzile girmek için öne yürüyüp kendini harcar (Waterloo'da ölçüldü); komutana `agirPiyade` ya da atlı ver.
 - **Görünürlük**: `u.gorulur` düşman tarafı görüyor mu. Yapay zekâ ve okçular yalnız görüneni hedefler; oyuncu görünmeyen düşmanı çizmez.
 
 ### Savaş planları (`PLANLAR`, `planDusun`)
@@ -67,6 +70,7 @@ Savaşa uyum (`SAVAS.x.planAyar[plan]`): `hatY` ön hattın kayacağı y, `sabir
 ## Denge hedefleri (`tools/denge.js`)
 Bot tarzları: **pasif** (hiç emir yok), **saf** (herkes en yakına saldırır), **taktik** (elle taciz, sahte kaçış, kopmuş birliğe hücum, komutanı koru); bu üçü "Tam elle" planla oynar. Ayrıca **plan:X**: hiç elle emir vermeden yalnız X planı. Botlar savaşın `testS` bayraklarıyla (genelde tarihî kararlar) oynar; kararların etkisini görmek için bayrakları boşaltıp bir kez de öyle ölç. `TARZ=…`, `SADECE=…`, `IZ=plan:hilal`.
 - Pasif hiçbir savaşı kazanmamalı (bilinçli istisnalar `docs/tasarim.md`'de: Otlukbeli araba siperiyle, Ankara bütün tarihî kararlarla).
+- Düşman planı olan savaşlarda her planı `DPLAN=merkez|kanat|bekle` ile ayrıca ölç.
 - Önerilen plan ≥%50 kazanmalı; plansız "saf" saldırı ondan kötü olmalı.
 - Kararlar hissedilmeli: tarihî kararlarla ve kararsız kazanma oranı ya da kayıp belirgin farklı olmalı.
 Son ölçüm `docs/tasarim.md` içinde.
