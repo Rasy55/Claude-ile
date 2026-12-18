@@ -42,6 +42,7 @@ function ciz() {
   g.fillStyle = '#07060a'; g.fillRect(0, 0, KAM.w, KAM.h);
   g.drawImage(H.zeminTuval, cx, cy, KAM.w, KAM.h, 0, 0, KAM.w, KAM.h);
   suParilti(g);
+  efektZeminCiz(g);
   for (const a of W.alanlar) alanCiz(g, a);
   // derinlik sıralı çizim
   const liste = [];
@@ -51,6 +52,7 @@ function ciz() {
   liste.sort((a, b) => a.y - b.y);
   // gölgeler önce
   for (const l of liste) if (l.v && !l.v.olu) golgeCiz(g, l.v);
+  efektArkaCiz(g);
   const hedef = W.oyuncu.hedef;
   if (hedef && !hedef.olu) hedefHalkasi(g, hedef);
   for (const l of liste) {
@@ -61,9 +63,11 @@ function ciz() {
   // büyük bir yaratık oyuncuyu örtüyorsa oyuncunun silüetini üstte göster
   { const o = W.oyuncu; if (!o.olu && W.varliklar.some(v => (v.boss || v.r >= 8) && !v.olu && v.y > o.y && Math.abs(v.x - o.x) < 24 && v.y - o.y < 30)) { const sp = varlikSprite(o); g.globalAlpha = 0.5; g.drawImage(sp.c, ekranX(o.x) - sp.ox, ekranY(o.y) - sp.oy); g.globalAlpha = 1 } }
   for (const m of W.mermiler) mermiCiz(g, m);
+  efektUstCiz(g);
   parcacikCiz(g);
   havaCiz(g);
   isikCiz(g);
+  efektSinema(g);
   // sağlık çubukları ışığın üstünde kalsın
   for (const v of W.varliklar) if (v.dusman && !v.olu && !v.boss && gorunur(v.x, v.y) && (v.savasta || v === hedef || v.hp < v.hpMax)) cubukCiz(g, v);
   for (const v of W.varliklar) if (v.npc && gorunur(v.x, v.y)) gorevIsareti(g, v);
@@ -183,7 +187,9 @@ function alanCiz(g, a) {
     if (a.tip === 'daire' || a.tip === 'koni') { yol(ilerleme); g.fill('evenodd') }
     else if (a.tip === 'cizgi') { g.save(); yol(1); g.clip(); g.globalAlpha = ilerleme; yol(1); g.fill(); g.restore() }
     else { g.globalAlpha = ilerleme; yol(1); g.fill('evenodd'); g.globalAlpha = 1 }
-    g.strokeStyle = `rgba(${r},${gg},${b},${nabiz + 0.3})`; g.lineWidth = 1; yol(1); g.stroke();
+    g.strokeStyle = `rgba(${r},${gg},${b},${nabiz + 0.3})`; g.lineWidth = 1; g.setLineDash([3, 2]); g.lineDashOffset = -W.zaman * 24; yol(1); g.stroke(); g.setLineDash([]);
+    if (ilerleme > 0.8 && !dost) { g.strokeStyle = `rgba(255,255,255,${(ilerleme - 0.8) * 4})`; yol(1); g.stroke() }
+    if (a.meteor) { g.fillStyle = `rgba(0,0,0,${0.15 + ilerleme * 0.35})`; g.beginPath(); g.ellipse(x, y, a.r * 0.45 * ilerleme + 2, a.r * 0.3 * ilerleme + 1, 0, 0, 6.283); g.fill() }
     if (a.meteor && ilerleme > 0.3) { const my = y - (1 - ilerleme) * 120; g.fillStyle = renk; g.fillRect(x - 2, my - 2, 5, 5); g.fillStyle = '#fff'; g.fillRect(x - 1, my - 1, 2, 2); if (R() < 0.8) parcacik(a.x + RA(-2, 2), a.y - (1 - ilerleme) * 120, RA(-8, 8), -10, 0.4, renk, 2, 0) }
   } else {
     // kalıcı alan: kaynayan zemin
@@ -191,6 +197,7 @@ function alanCiz(g, a) {
     g.fillStyle = `rgba(${r},${gg},${b},${a.kutsal ? 0.16 : 0.24})`; yol(1); g.fill('evenodd');
     g.strokeStyle = `rgba(${r},${gg},${b},0.5)`; yol(1); g.stroke();
     if (R() < 0.5) { const an = R() * 6.283, rr = R() * a.r; parcacik(a.x + Math.cos(an) * rr, a.y + Math.sin(an) * rr * 0.72, 0, -RA(6, 18), RA(0.4, 0.9), a.kutsal ? (R() < 0.5 ? '#fff6c0' : '#ffe08a') : renk, 1, 0, 'parilti') }
+    if (a.kutsal) { g.strokeStyle = 'rgba(255,240,170,0.55)'; g.setLineDash([2, 3]); g.lineDashOffset = W.zaman * 10; g.beginPath(); g.ellipse(x, y, a.r * 0.72, a.r * 0.72 * 0.72, 0, 0, 6.283); g.stroke(); g.lineDashOffset = -W.zaman * 14; g.beginPath(); g.ellipse(x, y, a.r * 0.4, a.r * 0.4 * 0.72, 0, 0, 6.283); g.stroke(); g.setLineDash([]) }
     if (a.girdap) { g.strokeStyle = 'rgba(120,220,220,0.4)'; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(x, y, a.r * (0.3 + i * 0.25), a.r * (0.3 + i * 0.25) * 0.72, 0, t * (2 + i) % 6.28, t * (2 + i) % 6.28 + 2); g.stroke() } }
   }
 }
@@ -205,7 +212,8 @@ function mermiCiz(g, m) {
   if (m.donen) { const t = W.zaman * 20; g.fillStyle = m.renk; for (let i = 0; i < 4; i++) g.fillRect(x + Math.round(Math.cos(t + i * 1.57) * 3) - 1, y + Math.round(Math.sin(t + i * 1.57) * 3) - 1, 2, 2); g.fillStyle = '#fff'; g.fillRect(x - 1, y - 1, 2, 2); return }
   const b = m.boy || 2;
   g.globalCompositeOperation = 'lighter';
-  g.fillStyle = m.renk + '55'; g.beginPath(); g.arc(x, y, b * 2.4, 0, 6.283); g.fill();
+  g.fillStyle = m.renk + '30'; g.beginPath(); g.arc(x, y, b * 4 + Math.sin(W.zaman * 30) * 0.8, 0, 6.283); g.fill();
+  g.fillStyle = m.renk + '66'; g.beginPath(); g.arc(x, y, b * 2.2, 0, 6.283); g.fill();
   g.globalCompositeOperation = 'source-over';
   g.fillStyle = m.renk; g.fillRect(x - Math.ceil(b), y - Math.ceil(b), Math.ceil(b) * 2, Math.ceil(b) * 2);
   g.fillStyle = '#fff'; g.fillRect(x - 1, y - 1, 2, 2);
@@ -293,7 +301,7 @@ function isikCiz(g) {
   let karanlik = H.tip === 'zindan' ? H.karanlik : (tm.gece || 0);
   karanlik = Math.min(0.95, karanlik + (W.karanlikEk || 0));
   if (W.flashEkran) { const f = W.flashEkran; g.fillStyle = `rgba(${f.renk},${Math.min(0.6, f.t * 1.6)})`; g.fillRect(0, 0, KAM.w, KAM.h); f.t -= W.dt; if (f.t <= 0) W.flashEkran = null }
-  if (karanlik <= 0.01) { vinyet(g, 0.25); return }
+  if (karanlik <= 0.01) { efektParilti(g); W._buyuIsik = []; vinyet(g, 0.25); return }
   const ig = IG;
   ig.globalCompositeOperation = 'source-over';
   ig.fillStyle = H.tip === 'zindan' ? `rgba(6,4,12,${karanlik})` : (H.tema === 'kul' ? `rgba(30,8,4,${karanlik})` : `rgba(8,14,20,${karanlik})`);
@@ -309,6 +317,8 @@ function isikCiz(g) {
   for (const v of W.varliklar) if (!v.olu && (v.boss || (v.gorunum.gen === 'ruh')) && gorunur(v.x, v.y)) delik(ekranX(v.x), ekranY(v.y - 10), v.boss ? 70 : 34, 0.8);
   for (const v of W.varliklar) if (v.npc && gorunur(v.x, v.y)) delik(ekranX(v.x), ekranY(v.y - 8), 40, 0.6);
   for (const p of W.parcaciklar) if (p.yc < 0 && p.t < p.omur * 0.5 && R() < 0.3) delik(ekranX(p.x), ekranY(p.y), 8, 0.5);
+  efektIsiklari(delik, isiklar);
+  for (const [x, y, r, renk] of (W._buyuIsik || [])) { delik(ekranX(x), ekranY(y), r * 2, 0.8); isiklar.push([x, y, r * 2, renk]) } W._buyuIsik = [];
   g.drawImage(ISIK, 0, 0);
   // renkli ışık sıcaklığı
   g.globalCompositeOperation = 'lighter';
@@ -376,7 +386,9 @@ function ustCiz() {
   for (const y of W.yazilar) {
     y.t += W.dt; const p = y.t / y.omur; if (p >= 1) continue;
     const [renk, boy] = YAZI_STIL[y.tip] || YAZI_STIL.hasar;
-    const buyut = (y.tip === 'krit' || y.tip === 'alinanKrit' || y.tip === 'sifaKrit') ? (p < 0.12 ? 1 + (0.12 - p) * 6 : 1) : 1;
+    const kr = (y.tip === 'krit' || y.tip === 'alinanKrit' || y.tip === 'sifaKrit');
+    const buyut = kr ? (p < 0.1 ? 1.25 + (0.1 - p) * 9 : 1.25) : (p < 0.08 ? 1 + (0.08 - p) * 5 : 1);
+    if (kr && p < 0.15) y.vx += Math.sin(W.zaman * 80) * 3;
     g.font = `800 ${boy * buyut * dpr}px "Alegreya Sans",sans-serif`;
     const yy = sy(y.y) - (p * 30 + (y.tip === 'xp' || y.tip === 'gorev' || y.tip === 'altin' ? p * 10 : 0)) * k / 3, xx = sx(y.x) + y.vx * p * k / 3;
     g.globalAlpha = p > 0.7 ? (1 - p) / 0.3 : 1;
@@ -384,6 +396,7 @@ function ustCiz() {
   }
   g.globalAlpha = 1;
   W.yazilar = W.yazilar.filter(y => y.t < y.omur);
+  efektUstKatman(g, sx, sy, dpr);
   // görev hedef oku
   hedefOku(g, sx, sy, dpr);
   // etkileşim ipucu

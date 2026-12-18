@@ -83,7 +83,11 @@ function dongu(simdi) {
   const dt = Math.min(0.05, (simdi - _son) / 1000); _son = simdi;
   if (!W || !W.harita) return;
   tuslariIsle(); TUS_BASILDI.length = 0;
-  if (!W.duraklat) guncelle(dt);
+  if (!W.duraklat) {
+    if (W.hitStop > 0) W.hitStop -= dt;
+    else guncelle(dt * (W.yavas > 0 ? 0.4 : 1));
+    if (W.yavas > 0) W.yavas -= dt;
+  }
   ciz(); arayuzGuncelle(dt);
 }
 function guncelle(dt) {

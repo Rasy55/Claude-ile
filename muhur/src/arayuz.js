@@ -406,16 +406,4 @@ function sonEkrani() {
 // ------------------------------------------------------------
 // DOKUNMATİK (telefon/tablet): sol altta sanal çubuk
 // ------------------------------------------------------------
-function dokunmaKur() {
-  const j = $('#joystick'); if (!j) return;
-  const top = j.querySelector('i'); let id = null, ox = 0, oy = 0;
-  if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('dokun');
-  j.addEventListener('touchstart', e => { const t = e.changedTouches[0]; id = t.identifier; const r = j.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2; e.preventDefault() }, { passive: false });
-  j.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === id) { let dx = t.clientX - ox, dy = t.clientY - oy; const d = Math.hypot(dx, dy), m = 44; if (d > m) { dx *= m / d; dy *= m / d } top.style.transform = `translate(${dx}px,${dy}px)`; if (W) W.dokunYon = d > 8 ? { x: dx / m, y: dy / m } : null } e.preventDefault() }, { passive: false });
-  const bit = e => { for (const t of e.changedTouches) if (t.identifier === id) { id = null; top.style.transform = ''; if (W) W.dokunYon = null } };
-  j.addEventListener('touchend', bit); j.addEventListener('touchcancel', bit);
-  const oyun = document.getElementById('oyun');
-  oyun.addEventListener('touchstart', e => { const t = e.changedTouches[0]; FARE.x = t.clientX; FARE.y = t.clientY; fareDunya(); tiklamaHedef(FARE.dunyaX, FARE.dunyaY); const h = W.oyuncu.hedef; if (h && h.dusman) W.oyuncu.otoSaldiri = true }, { passive: true });
-  const eb = $('#dokunE'); if (eb) eb.onclick = () => etkilesTus();
-  const tb = $('#dokunTab'); if (tb) tb.onclick = () => { hedefSecYakin(true); if (W.oyuncu.hedef) W.oyuncu.otoSaldiri = true };
-}
+function dokunmaKur() { /* dokunmatik denetimler mobil.js'de (mobilKur) */ }

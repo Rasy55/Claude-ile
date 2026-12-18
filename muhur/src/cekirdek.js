@@ -3,7 +3,7 @@
 // G: kalıcı oyuncu durumu (kaydedilir)
 // W: dünya / çalışma durumu (kaydedilmez, haritadan yeniden kurulur)
 // ============================================================
-const SURUM = '0.9.0';
+const SURUM = '0.10.0';
 const KAYIT_ANAHTAR = 'besmuhur1';
 let G = null, W = null;
 
@@ -100,7 +100,7 @@ function kaydet(sessiz) {
 function kayitSil(sinif) { try { const k = kayitlariOku(); delete k[sinif]; localStorage.setItem(KAYIT_ANAHTAR, JSON.stringify(k)) } catch (e) { } }
 function ayarOku() { try { return JSON.parse(localStorage.getItem(KAYIT_ANAHTAR + '_ayar') || '{}') } catch (e) { return {} } }
 function ayarYaz(a) { try { localStorage.setItem(KAYIT_ANAHTAR + '_ayar', JSON.stringify(a)) } catch (e) { } }
-const AYAR = Object.assign({ ses: 0.7, muzik: 0.45, sarsinti: true, hasarYazi: true }, ayarOku());
+const AYAR = Object.assign({ ses: 0.7, muzik: 0.45, sarsinti: true, hasarYazi: true, titresim: true }, ayarOku());
 
 // ============================================================
 // SEVİYE ve XP

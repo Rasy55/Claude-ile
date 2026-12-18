@@ -11,7 +11,9 @@ Tarayıcıda çalışan, üstten bakışlı, piksel sanatlı bir fantastik rol y
 - **5 zindan ve boss**, her birinin kendi mekaniği: sürü çağıran Sıçan Kral Grell, ağ atıp yumurta bırakan Vessa, lav gölleri ve "yakına gel" halkasıyla Demir Bekçi, kesilmesi gereken büyüler ve kalkan evresiyle Ysolde, üç evreli Malakar.
 - Yerde dolan **uyarı alanları** (daire, koni, çizgi, halka), kesilebilir büyüler, sersemletme, kök, yavaşlatma, kalkanlar.
 - Kodla çizilen piksel sanat, zindanlarda meşale ışığı ve karanlık, parçacıklar, kendi ürettiğimiz sesler ve ortam müziği.
-- Otomatik kayıt (tarayıcıda, sınıf başına bir kayıt). Dokunmatik ekranda sanal çubuk.
+- Otomatik kayıt (tarayıcıda, sınıf başına bir kayıt).
+- **Telefonda** mobil aksiyon RPG düzeni: yüzen çubuk, büyük Saldırı düğmesi ve yetenek yayı, otomatik hedef ve yaklaşma, dokun-yürü, titreşim.
+- Savaş efektleri: savuruş yayları, vuruş durması, pikselle dağılan ölümler, şok halkaları, büyü ışıkları, boss girişi.
 
 ## Derleme
     python3 build.py           # src/ → index.html
@@ -21,7 +23,7 @@ Yeni bir simge adı eklediysen tam `icons.json` gerekir (npm `@iconify-json/game
 
 ## Testler ve ölçüm (`tools/`)
 Node.js ve Playwright gerekir (deponun kökündeki `tools/` ile aynı; `cd ../tools && npm install`).
-- `tools/run-tests.sh` — hızlı set: duman (üç sınıf), kayıt/yükleme, görsel tur, sıradan düşman dengesi.
+- `tools/run-tests.sh` — hızlı set: duman (üç sınıf), kayıt/yükleme, boss'ta ölüm, telefon (gerçek dokunma olaylarıyla), efekt turu, performans (4× yavaş işlemci, bütçe 16 ms), görsel tur, sıradan düşman dengesi.
 - `tools/run-tests.sh --uzun` — ek olarak bot üç sınıfla oyunu baştan sona oynar.
 - `node tools/oyna.js <sinif> [saat] [secim] [tohum]` — bot tam oyun; seviye/boss/ölüm zamanları `tools/out/oyna_<sinif>.json`.
 - `node tools/denge.js boss|mob [sinif|hepsi] [deneme]` — boss kazanma oranları ve düşman öldürme süreleri.

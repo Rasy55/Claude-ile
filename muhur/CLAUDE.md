@@ -28,6 +28,8 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, üstten bakışlı, piksel 
 | arayuz.js | HTML arayüzü: çerçeveler, eylem çubuğu, paneller, diyalog, bildirimler, dokunmatik çubuk |
 | ses.js | Web Audio efektleri ve bölgeye göre ortam müziği |
 | giris.js | Başlangıç ekranı, oyun döngüsü, tuşlar, yeni oyuncu ipuçları, test kancaları (`window.__M`) |
+| efekt.js | Savaş hissi: vuruş durması, savuruş yayı, geri tepme, pikselle dağılma, şok halkası, anlık ışık, art görüntü, boss girişi, ganimet uçuşu. Var olanları sarmalar, mantığa dokunmaz |
+| mobil.js | Dokunmatik: yüzen çubuk, Saldırı + yetenek yayı, otomatik hedef ve yaklaşma, yol bulan dokun-yürü, bağlam düğmesi |
 
 - **Durum:** `G` kaydedilen oyuncu durumu (seviye, görevler, eşya, seçimler). `W` çalışma durumu (harita, varlıklar, mermiler, alanlar); kaydedilmez, haritadan yeniden kurulur.
 - **Genişletme:** Kervan'daki gibi `function` bildirimleri sonraki bir dosyada sarmalanabilir.
@@ -36,7 +38,7 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, üstten bakışlı, piksel 
 ## Her değişiklikten sonra
 1. `python3 build.py`
 2. `tools/lint.sh` → "LINT temiz"
-3. `tools/run-tests.sh` → her test GEÇTİ (hızlı set ~2 dk). Büyük değişiklikte `tools/run-tests.sh --uzun` (bot üç sınıfla oyunu baştan sona oynar, ~10 dk).
+3. `tools/run-tests.sh` → her test GEÇTİ (hızlı set ~4 dk: duman, kayıt, boss-ölüm, mobil dokunma, efekt, performans, görsel, düşman dengesi). Büyük değişiklikte `tools/run-tests.sh --uzun` (bot üç sınıfla oyunu baştan sona oynar, ~10 dk).
 4. Görüntüyü etkileyen bir değişiklikte `node tools/tests/gorsel.js` çalıştır ve `tools/out/shots/gorsel_*.png`'lere gerçekten bak.
 5. Savaş, sınıf, düşman ya da boss sayısı değiştiyse `muhur-olcum` becerisiyle önce/sonra ölç (`node tools/denge.js boss|mob`).
 6. `DEGISIKLIKLER.md`'ye not; oyuncuyu ilgilendiriyorsa `KILAVUZ.md`.
@@ -55,3 +57,7 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, üstten bakışlı, piksel 
 - Savaşçının Yarma'sı %20 can çalar: ilk boss'ta (Grell) iyileşme aracı olmayan savaşçı kazanamıyordu.
 - Büyücüde Buz Zırhı 8., Işınlanma 10. seviyede: Vessa'da (8) büyücünün hiç savunması yoktu.
 - Görev oku önce haritadaki en yakın canlı hedefi gösterir; yoksa oyuncunun dibinde olmayan doğma noktasını.
+- Vuruş durması ve ağır çekim yalnız gerçek zamanlı döngüde (`dongu`) uygulanır; bot ve ölçümler `guncelle`'yi doğrudan çağırdığı için etkilenmez.
+- Telefonda soldaki dokunuş, parmak 10 pikselden fazla kayınca çubuk olur; kısa dokunuş yine hedef/konuş/yürü sayılır (sol yarıdaki NPC'ye dokunulamıyordu).
+- Yetenek yayı sabit yuvalarda (iç halka 108, dış 176 px): eşit aralıklı dizilimde 3 düğme üst üste biniyordu.
+- Mobil düzen `(pointer:coarse)` ile açılır; masaüstünde denemek için adrese `#dokun` ekle.

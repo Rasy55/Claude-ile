@@ -10,7 +10,7 @@ const sec = s => G && G.secim[s];
 
 const SINIF = {
   savasci: {
-    ad: 'Savaşçı', varsayilanAd: 'Doruk', renk: '#c8553a', kaynak: 'ofke', kaynakAd: 'Öfke', ikon: 'crossed-swords',
+    ad: 'Savaşçı', varsayilanAd: 'Doruk', renk: '#c8553a', izRenk: '#ffe2c0', kaynak: 'ofke', kaynakAd: 'Öfke', ikon: 'crossed-swords',
     ozet: 'Yakın dövüşün ustası. Öfkesi vurdukça ve yara aldıkça kabarır; hücumla araya girer, girdapla kalabalığı biçer, infazla işi bitirir.',
     zorluk: 'Kolay', rol: 'Yakın dövüş · dayanıklı',
     hp: [80, 28], guc: [6, 3.2], zirh: 10, saldiriAraligi: 2.2, saldiriMenzil: 14,
@@ -19,7 +19,7 @@ const SINIF = {
     baslangicSilah: { ad: 'Paslı Kılıç', slot: 'silah', st: { guc: 1 }, nadir: 'gri' }, baslangicZirh: { ad: 'Acemi Zırh Yeleği', slot: 'zirh', st: { zirh: 6, can: 1 }, nadir: 'gri' }
   },
   buyucu: {
-    ad: 'Büyücü', varsayilanAd: 'Ilgaz', renk: '#5a7ae0', kaynak: 'mana', kaynakAd: 'Mana', ikon: 'fire-spell-cast',
+    ad: 'Büyücü', varsayilanAd: 'Ilgaz', renk: '#5a7ae0', izRenk: '#c8a0ff', kaynak: 'mana', kaynakAd: 'Mana', ikon: 'fire-spell-cast',
     ozet: 'Uzaktan yakan ve donduran büyücü. Ateş okları ısı biriktirir, üç ısıda Alevlenme gelir. Buz ve ışınlanmayla düşmanı uzak tutar, dar anda kalkanına sığınır.',
     zorluk: 'Zor', rol: 'Menzilli · kırılgan · hareketli',
     hp: [66, 21], guc: [7, 3.5], zirh: 4, saldiriAraligi: 2.0, saldiriMenzil: 110, kritikEk: 0.03,
@@ -28,7 +28,7 @@ const SINIF = {
     baslangicSilah: { ad: 'Çırak Asası', slot: 'silah', st: { guc: 1 }, nadir: 'gri' }, baslangicZirh: { ad: 'Yamalı Cübbe', slot: 'zirh', st: { zirh: 2, can: 1 }, nadir: 'gri' }
   },
   isik: {
-    ad: 'Işık Muhafızı', varsayilanAd: 'Selvi', renk: '#e0b84a', kaynak: 'mana', kaynakAd: 'Mana', ikon: 'sun-priest',
+    ad: 'Işık Muhafızı', varsayilanAd: 'Selvi', renk: '#e0b84a', izRenk: '#fff0a0', kaynak: 'mana', kaynakAd: 'Mana', ikon: 'sun-priest',
     ozet: 'Nur ile kuşanmış muhafız. Vuruşlarıyla nur toplar; topladığını ya büyük bir hükümle düşmana ya şefkatle kendi yarasına harcar. Yere kutsal toprak serer, kalkanıyla her şeye dayanır.',
     zorluk: 'Orta', rol: 'Yakın dövüş · kendini iyileştirir',
     hp: [74, 25], guc: [6, 3.0], zirh: 9, saldiriAraligi: 2.4, saldiriMenzil: 14,

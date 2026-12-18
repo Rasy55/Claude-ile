@@ -15,7 +15,13 @@ Atalar, Solgun Kral'ı Velmora'nın derinliklerine gömüp üstünü beş mühü
 | C · N · L · M | Karakter · Yetenekler · Görev defteri · Harita |
 | Esc | Hedefi bırak, pencereyi kapat, ayarlar |
 
-Telefonda: sol altta sanal çubukla yürü, düşmana dokunarak hedef al, yetenek düğmelerine dokun.
+**Telefonda** (yan çevirmen önerilir):
+- Ekranın sol yarısında parmağını kaydır: çubuk parmağının altında belirir, yürürsün.
+- Sağdaki büyük **Saldırı** düğmesine bas ve tut: en yakın düşmanı seçer, yanına gider, vurur.
+- Çevresindeki düğmeler yeteneklerin; uzak bir hedefe yetenek kullanırsan karakter önce yaklaşır. Basılı tutarsan açıklamasını gösterir.
+- Yere dokun: oraya yürü. Düşmana dokun: hedef al. Kişiye dokun: yanına gidip konuş.
+- Yakında konuşulacak ya da kullanılacak bir şey varsa ortada **Konuş / Gir / Kullan** düğmesi çıkar.
+- Kalp şişesi iksir, nişangâh sıradaki hedef, ☰ menü (karakter, yetenekler, görevler, harita, ayarlar).
 
 ## Sınıflar
 - **Savaşçı (kolay):** Öfke vurdukça ve darbe aldıkça dolar, savaş dışında söner. Yarma can çalar. Hücum uzaktan araya girer, Girdap kalabalığı biçer, İnfaz canı azalan hedefi bitirir, Kalkan Darbesi büyüyü keser.

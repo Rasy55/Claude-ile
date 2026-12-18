@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 uzun=0; [ "${1:-}" = "--uzun" ] && { uzun=1; shift; }
-tests=("$@"); [ ${#tests[@]} -eq 0 ] && tests=(duman kayit boss-olum gorsel)
+tests=("$@"); [ ${#tests[@]} -eq 0 ] && tests=(duman kayit boss-olum mobil efekt performans gorsel)
 fail=0
 kos() { local ad="$1"; shift; out=$(timeout 1800 "$@" 2>&1); line=$(echo "$out" | grep -E "^ERRS" | tail -1)
   if [ "$line" = "ERRS none" ] && ! echo "$out" | grep -q "TAKILDI"; then echo "GEÇTİ  $ad"; else echo "KALDI  $ad"; echo "$out" | tail -8 | sed 's/^/    /'; fail=1; fi; }
