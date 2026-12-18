@@ -331,6 +331,7 @@ function sprite(gor, yon, poz, kare) {
   let s = SPR.get(anahtar); if (s) return s;
   let c;
   const gen = gor.gen;
+  if (gen === 'nesne') { const n = nesneSprite(gor.tur, 'cayir', 0, 0); return { c: n.c, b: null, ox: n.ox, oy: n.oy } }
   if (gen === 'insan') c = insanCiz(gor.p, yon, poz, kare);
   else if (gen === 'dort') { c = dortAyakCiz(gor.p, poz, kare); if (yon === 1) c = yatayCevir(c) }
   else if (gen === 'orumcek') c = orumcekCiz(gor.p, poz, kare);
@@ -545,6 +546,8 @@ function nesneUret(tur, tema, v, kare) {
   if (tur === 'tabela') { yap(16, 18); P(g, 7, 6, '#5a3c26', 2, 11); P(g, 1, 2, '#9a7048', 14, 6); P(g, 1, 2, '#b88858', 14, 1); P(g, 3, 4, '#4a3020', 9, 1); return { c: cerceve(c), ox: 8, oy: 17 } }
   if (tur === 'tas_dikili') { yap(14, 26); P(g, 3, 3, '#6a6470', 8, 21); P(g, 4, 1, '#6a6470', 6, 2); P(g, 3, 3, '#8a8490', 2, 21); for (let i = 0; i < 4; i++) P(g, 6, 6 + i * 4, v ? '#ff5a30' : '#a070ff', 2, 2); return { c: cerceve(c), ox: 7, oy: 24, isik: 30 } }
   if (tur === 'kristal') { yap(14, 18); const r = ['#7ae0ff', '#c080ff', '#ff8a5a'][v % 3]; cizgiP(g, 7, 1, 3, 15, r); cizgiP(g, 7, 1, 11, 15, ton(r, -0.3)); for (let y = 2; y < 16; y++) { const w = (y * 0.27) | 0; P(g, 7 - w, y, r, w, 1); P(g, 7, y, ton(r, -0.25), w + 1, 1) } P(g, 6, 3, '#fff', 1, 4); return { c: cerceve(c), ox: 7, oy: 16, isik: 28 } }
+  if (tur === 'kitap') { yap(12, 10); P(g, 1, 3, '#6a3a2a', 10, 6); P(g, 2, 2, '#e8dcc0', 8, 6); P(g, 6, 2, '#a89878', 1, 6); for (let i = 0; i < 3; i++) { P(g, 3, 3 + i * 2, '#7a6a5a', 2, 1); P(g, 7, 3 + i * 2, '#7a6a5a', 2, 1) } return { c: cerceve(c), ox: 6, oy: 9 } }
+  if (tur === 'sancak') { yap(16, 30); P(g, 3, 2, '#3a2a20', 2, 27); P(g, 3, 2, '#5a4030', 1, 27); const yan = v === 9; P(g, 5, 3, yan ? '#2a2020' : '#6a1010', 9, 14); P(g, 5, 3, yan ? '#3a2a2a' : '#8a1a1a', 9, 2); for (let y = 0; y < 3; y++) P(g, 6 + y * 3, 17, yan ? '#2a2020' : '#6a1010', 2, 2 + (y % 2)); if (!yan) { P(g, 8, 7, '#e8c050', 3, 3); P(g, 9, 6, '#e8c050', 1, 5); P(g, 7, 8, '#e8c050', 5, 1) } P(g, 2, 27, '#3a2a20', 4, 2); return { c: cerceve(c), ox: 4, oy: 28 } }
   // bilinmeyen
   yap(8, 8); P(g, 0, 0, '#f0f', 8, 8); return { c, ox: 4, oy: 7 }
 }

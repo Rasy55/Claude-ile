@@ -38,6 +38,7 @@ function engelMi(x, y, r) {
 function duvarMi(x, y) { const H = W.harita, t = H.karo(Math.floor(x / T), Math.floor(y / T)); return t === K.DUVAR || t === K.BOS }
 function hareketEt(e, dx, dy) {
   if (!dx && !dy) return false;
+  if (engelMi(e.x, e.y, e.r)) { e.x += dx; e.y += dy; return true } // engelin içinde kaldıysa serbestçe çıksın
   let hareket = false;
   if (!engelMi(e.x + dx, e.y, e.r)) { e.x += dx; hareket = true }
   else if (Math.abs(dx) > 0.01) { for (const k of [1, -1]) if (!engelMi(e.x + dx * 0.7, e.y + k * Math.abs(dx) * 0.7, e.r)) { e.x += dx * 0.7; e.y += k * Math.abs(dx) * 0.7; hareket = true; break } }

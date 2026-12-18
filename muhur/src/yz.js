@@ -174,7 +174,7 @@ const YZ_YETENEK = {
   },
   yereVur(e, h, ab) {
     if (kenar(e, h) > (ab.r || 36) * 0.8) return false;
-    buyuBasla(e, { ad: ab.ad || 'Yere Vur', sure: ab.sure || 1.2, kesilebilir: false, ikon: 'ground-punch' });
+    buyuBasla(e, { ad: ab.ad || 'Yere Vur', sure: ab.sure || 1.2, kesilebilir: false, ikon: 'punch-blast' });
     alanEkle({ tip: 'daire', x: e.x, y: e.y, r: ab.r || 36, sure: ab.sure || 1.2, k: e, hasar: e.vurus * (ab.carp || 1.5), onSonra: true, etki: (v) => it(v, e.x, e.y, 24) });
     return true
   },
@@ -236,7 +236,7 @@ function dogurucuGuncelle(dt) {
     if (d.varlik && d.varlik.olu && d.varlik.olumT < 3) continue;
     if (d.tekSefer && d.dogdu) continue;
     if (d.olumZamani != null && W.zaman - d.olumZamani < (d.sure || 70)) continue;
-    if (mesafe2(d.x, d.y, W.oyuncu.x, W.oyuncu.y) < 150) continue;
+    if (mesafe2(d.x, d.y, W.oyuncu.x, W.oyuncu.y) < 80) continue;
     if (d.kosul && !d.kosul()) continue;
     d.varlik = dusmanYap(d.dusman, RI(d.lvl[0], d.lvl[1]), d.x, d.y, { dogurucu: d, seckin: d.seckin });
     d.dogdu = true; d.olumZamani = null;

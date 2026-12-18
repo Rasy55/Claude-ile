@@ -15,7 +15,7 @@ const gD = p => ({ gen: 'dort', p });
 // ------------------------------------------------------------
 const DUSMAN = {
   // --- Gümüşvadi ---
-  kurt: { ad: 'Gri Kurt', gorunum: gD({ boy: 13, yuk: 6, renk: '#8a8a90', renk2: '#c8c8c8', goz: '#ffd040' }), hp: 0.85, dmg: 0.85, hiz: 66, aggro: 58, r: 6, aralik: 1.8 },
+  kurt: { ad: 'Gri Kurt', gorunum: gD({ boy: 13, yuk: 6, renk: '#8a8a90', renk2: '#c8c8c8', goz: '#ffd040' }), hp: 0.85, dmg: 0.8, hiz: 66, aggro: 54, r: 6, aralik: 1.8, suru: 30 },
   kurtOnder: { ad: 'Boz Kurt Önder', seckin: true, gorunum: gD({ boy: 16, yuk: 7, renk: '#5e5248', renk2: '#a89888', goz: '#ff6a30', yele: true }), hp: 1, dmg: 1, hiz: 68, r: 7, yetenekler: [{ id: 'h', tip: 'hucum', cd: 10, ad: 'Uluyarak saldırır!' }, { id: 'c', tip: 'cagir', cd: 25, dusman: 'kurt', sayi: 2, maks: 2, ad: 'Sürüsünü çağırıyor!', minHp: 0.6 }] },
   domuz: { ad: 'Yaban Domuzu', gorunum: gD({ boy: 12, yuk: 7, renk: '#6a4a30', renk2: '#8a6a4a', kulak: 'yuvarlak', kuyruk: 'kisa', disler: true, dikenler: true, burun: 2 }), hp: 1.1, dmg: 0.9, hiz: 60, aggro: 34, r: 6, yetenekler: [{ id: 'h', tip: 'hucum', cd: 9, ad: 'Saldırıya geçti!' }] },
   haydut: { ad: 'Tarla Haydudu', gorunum: gI({ ten: '#d8a880', sac: '#3a2a1a', sakal: '#3a2a1a', govde: '#6a5a3a', govde2: '#8a7a4a', bacak: '#4a3a2a', silah: 'balta', baslik: 'kapuson', baslikRenk: '#5a4a2a' }), hp: 1, dmg: 1 },
@@ -51,11 +51,11 @@ const DUSMAN = {
   tarikatSeckin: { ad: 'Tarikat Seçkini', tip: 'menzilli', menzil: 115, istenen: 90, mermi: 'ates', mermiRenk: '#ff5a1a', gorunum: gI({ ten: '#c8a088', govde: '#5a1a1a', govde2: '#e8c050', desen: 'cubbe', baslik: 'kapuson', baslikRenk: '#3a0a0a', silah: 'asa', asaTas: '#ff5a1a', bacak: '#3a1010', pelerin: '#2a0a0a' }), hp: 1, dmg: 0.95, yetenekler: [{ id: 'b', tip: 'buyu', cd: 7, ad: 'Kül Oku', tur: 'ates', renk: '#ff5a1a', carp: 1.6, ilk: 2 }, { id: 's', tip: 'sifa', cd: 12 }, { id: 'a', tip: 'atesAlani', cd: 11, r: 26 }] },
   vargul: { ad: 'Alev Kumandanı Vargul', seckin: true, gorunum: gI({ ten: '#a07060', sac: '#1a0a0a', sakal: '#1a0a0a', govde: '#2a1a1a', govde2: '#ff5a1a', desen: 'arma', bacak: '#1a1010', silah: 'balta', silahRenk: '#ff8a3a', baslik: 'boynuz', pelerin: '#5a1010' }), hp: 1.35, dmg: 1.15, yetenekler: [{ id: 'y', tip: 'yarma', cd: 8, ad: 'Alevli Balta', carp: 1.8, ilk: 3 }, { id: 'a', tip: 'atesAlani', cd: 10, r: 30 }, { id: 'o', tip: 'ofke', cd: 999, minHp: 0.35 }] },
   // --- BOSS'LAR ---
-  grell: { ad: 'Sıçan Kral Grell', boss: true, betik: 'grell', bossHp: 13, bossDmg: 1.25, gorunum: Object.assign(gD({ boy: 16, yuk: 9, renk: '#5a5048', renk2: '#8a8078', kulak: 'yuvarlak', kuyruk: 'ince', goz: '#ff3030', tac: true, burun: 3 }), { olcek: 2 }), hiz: 54, r: 12, aralik: 2.0 },
-  vessa: { ad: 'Vessa, Ağların Anası', boss: true, betik: 'vessa', bossHp: 14, bossDmg: 1.3, gorunum: { gen: 'orumcek', p: { boy: 2.2, renk: '#4a2a5a', desen: '#e0c040', goz: '#ff3040' } }, hiz: 50, r: 15, aralik: 2.0 },
-  demir: { ad: 'Demir Bekçi', boss: true, betik: 'demir', bossHp: 15, bossDmg: 1.3, gorunum: { gen: 'golem', p: { boy: 1.6, renk: '#5a5a64', cekirdek: '#ff7a2a', boynuz: true } }, hiz: 40, r: 14, aralik: 2.6, zirh: 1.4 },
-  ysolde: { ad: 'Ysolde, Boğulmuş Rahibe', boss: true, betik: 'ysolde', bossHp: 14, bossDmg: 1.25, gorunum: { gen: 'insan', olcek: 2, p: { ten: '#8ab8b0', sac: '#1a3a3a', sacStil: 'uzun', govde: '#2a5a5a', govde2: '#70e0d0', desen: 'cubbe', bacak: '#1a3a3a', silah: 'asa', asaTas: '#40c0b0', goz: '#a0fff0' } }, hiz: 50, r: 10, aralik: 2.2 },
-  malakar: { ad: 'Malakar, Kül Peygamberi', boss: true, betik: 'malakar', bossHp: 18, bossDmg: 1.3, gorunum: { gen: 'insan', olcek: 2, p: { ten: '#b89080', sac: '#1a1010', govde: '#3a1010', govde2: '#ff5a1a', desen: 'cubbe', baslik: 'boynuz', silah: 'asa', asaTas: '#ff3a10', pelerin: '#1a0808', bacak: '#2a0808', goz: '#ff5a1a' } }, hiz: 52, r: 10, aralik: 2.0 }
+  grell: { ad: 'Sıçan Kral Grell', boss: true, betik: 'grell', bossHp: 9, bossDmg: 0.95, gorunum: Object.assign(gD({ boy: 16, yuk: 9, renk: '#5a5048', renk2: '#8a8078', kulak: 'yuvarlak', kuyruk: 'ince', goz: '#ff3030', tac: true, burun: 3 }), { olcek: 2 }), hiz: 54, r: 12, aralik: 2.0 },
+  vessa: { ad: 'Vessa, Ağların Anası', boss: true, betik: 'vessa', bossHp: 9.5, bossDmg: 1.0, gorunum: { gen: 'orumcek', p: { boy: 2.2, renk: '#4a2a5a', desen: '#e0c040', goz: '#ff3040' } }, hiz: 50, r: 15, aralik: 2.0 },
+  demir: { ad: 'Demir Bekçi', boss: true, betik: 'demir', bossHp: 9.5, bossDmg: 1.0, gorunum: { gen: 'golem', p: { boy: 1.6, renk: '#5a5a64', cekirdek: '#ff7a2a', boynuz: true } }, hiz: 40, r: 14, aralik: 2.6, zirh: 1.4 },
+  ysolde: { ad: 'Ysolde, Boğulmuş Rahibe', boss: true, betik: 'ysolde', bossHp: 10.5, bossDmg: 0.95, gorunum: { gen: 'insan', olcek: 2, p: { ten: '#8ab8b0', sac: '#1a3a3a', sacStil: 'uzun', govde: '#2a5a5a', govde2: '#70e0d0', desen: 'cubbe', bacak: '#1a3a3a', silah: 'asa', asaTas: '#40c0b0', goz: '#a0fff0' } }, hiz: 50, r: 10, aralik: 2.2 },
+  malakar: { ad: 'Malakar, Kül Peygamberi', boss: true, betik: 'malakar', bossHp: 11.5, bossDmg: 1.0, gorunum: { gen: 'insan', olcek: 2, p: { ten: '#b89080', sac: '#1a1010', govde: '#3a1010', govde2: '#ff5a1a', desen: 'cubbe', baslik: 'boynuz', silah: 'asa', asaTas: '#ff3a10', pelerin: '#1a0808', bacak: '#2a0808', goz: '#ff5a1a' } }, hiz: 52, r: 10, aralik: 2.0 }
 };
 for (const id in DUSMAN) DUSMAN[id].id = id;
 
@@ -326,7 +326,7 @@ function esyaUret(o) {
   const onek = RS(ONEK.filter(x => x[0] <= L).pop()[1]);
   if (slot === 'silah') { st.guc = Math.round(B * 1.15); if (nadir === 'mavi' || nadir === 'mor') st.kritik = Math.round(B * 0.09 * 10) / 10; ad = o.boss ? BOSS_ESYA[o.boss][s] : onek + ' ' + RS(ESYA_AD[s].silah); ikon = ESYA_AD[s].ikon.silah }
   else if (slot === 'zirh') { st.zirh = Math.round(B * (s === 'buyucu' ? 2.2 : 4.5)); st.can = Math.round(B * 0.7); ad = onek + ' ' + RS(ESYA_AD[s].zirh); ikon = ESYA_AD[s].ikon.zirh }
-  else { st.can = Math.round(B * 0.55); st.guc = Math.round(B * 0.45); st.kritik = Math.round(B * 0.06 * 10) / 10; ad = onek + ' ' + RS(MUSKA_AD); ikon = RS(['gem-pendant', 'ring', 'emerald-necklace']) }
+  else { st.can = Math.round(B * 0.55); st.guc = Math.round(B * 0.45); st.kritik = Math.round(B * 0.06 * 10) / 10; ad = onek + ' ' + RS(MUSKA_AD); ikon = RS(['gem-pendant', 'diamond-ring', 'emerald-necklace']) }
   for (const k in st) if (!st[k]) delete st[k];
   return { id: 'e' + Math.floor(R() * 1e9), ad, slot, seviye: L, nadir, st, ikon, deger: Math.round(L * 2 * NADIR[nadir].c + 2) }
 }

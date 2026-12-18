@@ -1,0 +1,35 @@
+<canvas id="oyun" aria-label="Oyun dünyası"></canvas>
+<canvas id="ust" aria-hidden="true"></canvas>
+<div id="hud" style="display:none">
+  <div id="oyuncuCer" class="cerceve"></div>
+  <div id="buffs"></div>
+  <div id="hedefCer" class="cerceve"></div>
+  <div id="bossCer"></div>
+  <div id="sagUst">
+    <div id="mini"><canvas width="150" height="150"></canvas><div id="bolgeAd"></div></div>
+    <div id="gorevTakip"></div>
+  </div>
+  <div id="altOrta">
+    <div id="buyuCub"><i></i><span></span></div>
+    <div id="eylem"></div>
+    <div id="xpCub"><i></i><span></span></div>
+  </div>
+  <div id="menuDugme">
+    <button data-p="karakter" title="Karakter (C)"><svg class="ic" viewBox="0 0 512 512"><path d="M256 48a80 80 0 1 0 0 160 80 80 0 0 0 0-160zM112 464c0-96 64-176 144-176s144 80 144 176z"/></svg><span>C</span></button>
+    <button data-p="yetenek" title="Yetenekler (N)"><svg class="ic" viewBox="0 0 512 512"><path d="M256 32l56 144h152l-124 92 48 156-132-96-132 96 48-156L48 176h152z"/></svg><span>N</span></button>
+    <button data-p="gorevler" title="Görev defteri (L)"><svg class="ic" viewBox="0 0 512 512"><path d="M96 48h256l64 64v352H96zM144 176h224v32H144zm0 80h224v32H144zm0 80h160v32H144z"/></svg><span>L</span></button>
+    <button data-p="harita" title="Harita (M)"><svg class="ic" viewBox="0 0 512 512"><path d="M32 96l144-48 160 48 144-48v368l-144 48-160-48-144 48zM176 80v336m160-304v336" stroke="#000" stroke-width="20" fill="currentColor"/></svg><span>M</span></button>
+    <button data-p="ayar" title="Ayarlar (Esc)"><svg class="ic" viewBox="0 0 512 512"><path d="M224 32h64l12 60 44 18 50-34 46 46-34 50 18 44 60 12v64l-60 12-18 44 34 50-46 46-50-34-44 18-12 60h-64l-12-60-44-18-50 34-46-46 34-50-18-44-60-12v-64l60-12 18-44-34-50 46-46 50 34 44-18zm32 144a80 80 0 1 0 0 160 80 80 0 0 0 0-160z"/></svg><span>Esc</span></button>
+  </div>
+  <div id="bildirimler" aria-live="polite"></div>
+  <div id="afis"></div>
+  <div id="hataYazi" role="alert"></div>
+  <div id="rehber"></div>
+  <div id="joystick"><i></i></div>
+  <div id="dokunDugme"><button id="dokunTab">Hedef</button><button id="dokunE">E</button></div>
+</div>
+<div id="panel" class="panel" style="display:none"></div>
+<div id="ipucu"></div>
+<div id="hikaye" class="ortaPerde" style="display:none"></div>
+<div id="olum" class="ortaPerde" style="display:none"></div>
+<div id="giris" class="ortaPerde" style="display:none"></div>

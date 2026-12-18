@@ -109,7 +109,7 @@ function bolgeUret(b) {
     for (let i = 0; i < kp.sayi; i++) {
       let x, y, dene = 0;
       do { const a = R() * 6.283, r = R() * ((p.r || 6) - 1.2); x = (p.x + 0.5 + Math.cos(a) * r) * T; y = (p.y + 0.5 + Math.sin(a) * r) * T; dene++ } while (engelMiH(H, x, y, 5) && dene < 30);
-      H.dogurucular.push({ x, y, dusman: kp.dusman, lvl: kp.lvl, seckin: kp.seckin, sure: kp.seckin ? 140 : 75, kosul: kp.kosul, tekSefer: kp.tekSefer });
+      H.dogurucular.push({ x, y, dusman: kp.dusman, lvl: kp.lvl, seckin: kp.seckin, sure: kp.seckin ? 120 : 50, kosul: kp.kosul, tekSefer: kp.tekSefer });
     }
   }
   // 7) serbest dolaşanlar (yollar dışında açık alanlara)

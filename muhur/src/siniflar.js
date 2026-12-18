@@ -13,7 +13,7 @@ const SINIF = {
     ad: 'Savaşçı', varsayilanAd: 'Doruk', renk: '#c8553a', kaynak: 'ofke', kaynakAd: 'Öfke', ikon: 'crossed-swords',
     ozet: 'Yakın dövüşün ustası. Öfkesi vurdukça ve yara aldıkça kabarır; hücumla araya girer, girdapla kalabalığı biçer, infazla işi bitirir.',
     zorluk: 'Kolay', rol: 'Yakın dövüş · dayanıklı',
-    hp: [62, 28], guc: [6, 3.2], zirh: 10, saldiriAraligi: 2.2, saldiriMenzil: 14,
+    hp: [80, 28], guc: [6, 3.2], zirh: 10, saldiriAraligi: 2.2, saldiriMenzil: 14,
     gorunum: { gen: 'insan', p: { ten: '#e2ac84', sac: '#6a3a1a', sakal: null, govde: '#8a8a94', govde2: '#b03a2a', bacak: '#4a4a54', cizme: '#3a2a20', silah: 'kilic', silahRenk: '#d0d4dc', kalkan: true, kalkanRenk: '#8a3a2a', baslik: 'migfer', sorguc: '#c83a2a' } },
     yetenekler: ['yarma', 'hucum', 'girdap', 'kalkanDarbesi', 'ikinciSoluk', 'infaz', 'demirDurus', 'savasCilginligi'],
     baslangicSilah: { ad: 'Paslı Kılıç', slot: 'silah', st: { guc: 1 }, nadir: 'gri' }, baslangicZirh: { ad: 'Acemi Zırh Yeleği', slot: 'zirh', st: { zirh: 6, can: 1 }, nadir: 'gri' }
@@ -21,17 +21,17 @@ const SINIF = {
   buyucu: {
     ad: 'Büyücü', varsayilanAd: 'Ilgaz', renk: '#5a7ae0', kaynak: 'mana', kaynakAd: 'Mana', ikon: 'fire-spell-cast',
     ozet: 'Uzaktan yakan ve donduran büyücü. Ateş okları ısı biriktirir, üç ısıda Alevlenme gelir. Buz ve ışınlanmayla düşmanı uzak tutar, dar anda kalkanına sığınır.',
-    zorluk: 'Orta', rol: 'Menzilli · kırılgan · hareketli',
-    hp: [50, 19], guc: [7, 3.5], zirh: 4, saldiriAraligi: 2.0, saldiriMenzil: 110, kritikEk: 0.03,
+    zorluk: 'Zor', rol: 'Menzilli · kırılgan · hareketli',
+    hp: [66, 21], guc: [7, 3.5], zirh: 4, saldiriAraligi: 2.0, saldiriMenzil: 110, kritikEk: 0.03,
     gorunum: { gen: 'insan', p: { ten: '#f0c8a0', sac: '#d8d0c0', sacStil: 'uzun', govde: '#3a4a8a', govde2: '#d8b050', desen: 'cubbe', bacak: '#2a3060', cizme: '#2a2030', silah: 'asa', asaTas: '#ff8a3a', baslik: 'sapka', baslikRenk: '#2a3470' } },
-    yetenekler: ['atesOku', 'buzCivisi', 'alevHalkasi', 'karsiBuyu', 'isinlanma', 'buzZirhi', 'meteor', 'zamanBukumu'],
+    yetenekler: ['atesOku', 'buzCivisi', 'alevHalkasi', 'karsiBuyu', 'buzZirhi', 'isinlanma', 'meteor', 'zamanBukumu'],
     baslangicSilah: { ad: 'Çırak Asası', slot: 'silah', st: { guc: 1 }, nadir: 'gri' }, baslangicZirh: { ad: 'Yamalı Cübbe', slot: 'zirh', st: { zirh: 2, can: 1 }, nadir: 'gri' }
   },
   isik: {
     ad: 'Işık Muhafızı', varsayilanAd: 'Selvi', renk: '#e0b84a', kaynak: 'mana', kaynakAd: 'Mana', ikon: 'sun-priest',
     ozet: 'Nur ile kuşanmış muhafız. Vuruşlarıyla nur toplar; topladığını ya büyük bir hükümle düşmana ya şefkatle kendi yarasına harcar. Yere kutsal toprak serer, kalkanıyla her şeye dayanır.',
     zorluk: 'Orta', rol: 'Yakın dövüş · kendini iyileştirir',
-    hp: [58, 25], guc: [6, 3.0], zirh: 9, saldiriAraligi: 2.4, saldiriMenzil: 14,
+    hp: [74, 25], guc: [6, 3.0], zirh: 9, saldiriAraligi: 2.4, saldiriMenzil: 14,
     gorunum: { gen: 'insan', p: { ten: '#d8a07a', sac: '#d8b060', govde: '#d8d0b8', govde2: '#d8b050', desen: 'arma', pelerin: '#3a5aa0', bacak: '#8a8070', cizme: '#5a4a3a', silah: 'cekic', silahRenk: '#d8c890' } },
     yetenekler: ['nurDarbesi', 'sifaIsigi', 'arinma', 'adaletCekici', 'hukum', 'nurKalkani', 'sefkatSozu', 'seherOfkesi'],
     baslangicSilah: { ad: 'Talim Çekici', slot: 'silah', st: { guc: 1 }, nadir: 'gri' }, baslangicZirh: { ad: 'Keten Tunik', slot: 'zirh', st: { zirh: 5, can: 1 }, nadir: 'gri' }
@@ -52,8 +52,8 @@ const YETENEK = {
   yarma: {
     ad: 'Yarma', lvl: 1, ikon: 'sword-slice', maliyet: { ofke: 15 }, menzil: 16, hedef: 'dusman',
     deger: o => silahVurus(o) * 1.35 * (sec(5) === 'a' ? 1.25 : 1),
-    aciklama: o => `Hedefe güçlü bir kılıç darbesi: ${bicim(YETENEK.yarma.deger(o))} hasar.`,
-    kullan(o, h) { o.anim.vurT = 0.3; hasarVer(o, h, this.deger(o)); ses('vurus') }
+    aciklama: o => `Hedefe güçlü bir kılıç darbesi: ${bicim(YETENEK.yarma.deger(o))} hasar. Verdiğin hasarın %20'si kadar can çalarsın.`,
+    kullan(o, h) { o.anim.vurT = 0.3; const m = hasarVer(o, h, this.deger(o)); if (m > 0) sifaVer(o, o, m * 0.2, { krit: false, sessizYazi: true }); ses('vurus') }
   },
   hucum: {
     ad: 'Hücum', lvl: 2, ikon: 'charging-bull', cd: 14, gcd: false, menzil: 150, minMenzil: 22, hedef: 'dusman',
@@ -105,10 +105,10 @@ const YETENEK = {
 
   // ===================== BÜYÜCÜ =====================
   atesOku: {
-    ad: 'Ateş Oku', lvl: 1, ikon: 'fire-bolt', maliyet: { mana: 7 }, cast: 1.7, menzil: 150, hedef: 'dusman', tur: 'ates',
+    ad: 'Ateş Oku', lvl: 1, ikon: 'fireball', maliyet: { mana: 7 }, cast: 1.7, menzil: 150, hedef: 'dusman', tur: 'ates',
     castDeger: () => sec(15) === 'b' ? 1.3 : 1.7,
     anindaMi: o => !!buffVar(o, 'alevlenme'),
-    deger: o => 4 + 1.65 * o.guc,
+    deger: o => 4 + 2.0 * o.guc,
     aciklama: o => `Ateş topu fırlatır: ${bicim(YETENEK.atesOku.deger(o))} ateş hasarı. Her isabet 1 ısı (kritik 2) verir; 3 ısıda Alevlenme gelir: sonraki Ateş Oku anında atılır ve %30 fazla vurur.`,
     kullan(o, h) {
       const alev = buffVar(o, 'alevlenme'); let carp = 1;
@@ -136,7 +136,7 @@ const YETENEK = {
     kullan(o, h) { if (!buyuKes(h, true, o)) uctuYazi(h, 'Büyü yok', 'soluk'); buffEkle(h, { id: 'sus', ad: 'Susturuldu', sure: 3, sessiz: true, olumsuz: true, ikon: 'silenced' }, o); patlamaEfekt(h.x, h.y - 10, '#c8a0ff', 8) }
   },
   isinlanma: {
-    ad: 'Işınlanma', lvl: 8, ikon: 'teleport', cd: 12, gcd: false, hedef: 'yok',
+    ad: 'Işınlanma', lvl: 10, ikon: 'teleport', cd: 12, gcd: false, hedef: 'yok',
     aciklama: () => `Baktığın ya da yürüdüğün yöne 75 birim ışınlanır, kök ve yavaşlatmalardan kurtulur.${sec(10) === 'a' ? ' Ayrıldığın yerde Alev Halkası patlar.' : ''}`,
     kullan(o) {
       const a = o.hareketAci != null ? o.hareketAci : [Math.PI / 2, Math.PI, 0, -Math.PI / 2][o.yon];
@@ -147,7 +147,7 @@ const YETENEK = {
     }
   },
   buzZirhi: {
-    ad: 'Buz Zırhı', lvl: 10, ikon: 'ice-shield', cd: 25, gcd: false, hedef: 'yok',
+    ad: 'Buz Zırhı', lvl: 8, ikon: 'ice-shield', cd: 25, gcd: false, hedef: 'yok',
     aciklama: o => `10 sn boyunca ${bicim(o.hpMax * (sec(10) === 'b' ? 0.52 : 0.35))} hasarı emen buz kalkanı.${sec(10) === 'b' ? ' Kalkan kırılınca yakındaki düşmanlar 2 sn donar.' : ''}`,
     kullan(o) {
       buffEkle(o, {
@@ -158,11 +158,11 @@ const YETENEK = {
   },
   meteor: {
     ad: 'Meteor', lvl: 12, ikon: 'meteor-impact', maliyet: { mana: 15 }, cd: 18, menzil: 150, hedef: 'dusman', tur: 'ates',
-    aciklama: o => `Hedefin olduğu yere 1 sn sonra meteor düşer: 38 birim içine ${bicim(2.8 * o.guc + 10)} ateş hasarı.${sec(15) === 'a' ? ' Düştüğü yer 4 sn yanar.' : ''}`,
+    aciklama: o => `Hedefin olduğu yere 1 sn sonra meteor düşer: 38 birim içine ${bicim(3.2 * o.guc + 10)} ateş hasarı.${sec(15) === 'a' ? ' Düştüğü yer 4 sn yanar.' : ''}`,
     kullan(o, h) {
       ses('meteorDus');
       alanEkle({ tip: 'daire', x: h.x, y: h.y, r: 38, sure: 1.0, k: o, dost: true, renk: '#ff8a2a', meteor: true,
-        onTetik: a => { for (const v of alanHedefleri(a)) hasarVer(o, v, 2.8 * o.guc + 10, { tur: 'ates' }); patlamaEfekt(a.x, a.y, '#ff8a2a', 40); sarsinti(4); ses('patlama'); isiEkle(o, 1);
+        onTetik: a => { for (const v of alanHedefleri(a)) hasarVer(o, v, 3.2 * o.guc + 10, { tur: 'ates' }); patlamaEfekt(a.x, a.y, '#ff8a2a', 40); sarsinti(4); ses('patlama'); isiEkle(o, 1);
           if (sec(15) === 'a') alanEkle({ tip: 'daire', x: a.x, y: a.y, r: 34, k: o, dost: true, renk: '#ff6a2a', kalici: { sure: 4, aralik: 1, hasar: 0.3 * o.guc, tur: 'ates' } }) } })
     }
   },
@@ -181,8 +181,8 @@ const YETENEK = {
   sifaIsigi: {
     ad: 'Şifa Işığı', lvl: 2, ikon: 'healing', maliyet: { mana: 14 }, cast: 1.8, hedef: 'kendi', tur: 'kutsal',
     castDeger: () => sec(5) === 'b' ? 1.2 : 1.8,
-    aciklama: o => `Kendini iyileştirir: ${bicim(o.hpMax * 0.32)} can.`,
-    kullan(o) { sifaVer(o, o, o.hpMax * 0.32); sifaEfekt(o, '#ffe08a'); ses('sifa') }
+    aciklama: o => `Kendini iyileştirir: ${bicim(o.hpMax * 0.27)} can.`,
+    kullan(o) { sifaVer(o, o, o.hpMax * 0.27); sifaEfekt(o, '#ffe08a'); ses('sifa') }
   },
   arinma: {
     ad: 'Arınma Toprağı', lvl: 4, ikon: 'sun', maliyet: { mana: 10 }, cd: 12, hedef: 'yok', tur: 'kutsal',
@@ -246,7 +246,7 @@ const SECIM = {
     20: { a: ['Demir İrade', 'İkinci Soluk canının %40\'ını yeniler.', 'heart-beats'], b: ['Kan Ayini', 'Savaş Çılgınlığı 25 sn sürer.', 'enrage'] }
   },
   buyucu: {
-    5: { a: ['Yangın Ustası', 'Ateş Oku %12 daha sık kritik vurur.', 'fire-bolt'], b: ['Kış Pençesi', 'Buz Çivisi hedefi ayrıca 1.5 sn yerine çiviler.', 'frozen-block'] },
+    5: { a: ['Yangın Ustası', 'Ateş Oku %12 daha sık kritik vurur.', 'fireball'], b: ['Kış Pençesi', 'Buz Çivisi hedefi ayrıca 1.5 sn yerine çiviler.', 'frozen-block'] },
     10: { a: ['Alevli Kaçış', 'Işınlandığında ayrıldığın yerde Alev Halkası patlar.', 'teleport'], b: ['Buz Kalesi', 'Buz Zırhı %50 daha çok emer; kırılınca yakındakileri dondurur.', 'ice-shield'] },
     15: { a: ['Kızgın Toprak', 'Meteorun düştüğü yer 4 sn yanar.', 'meteor-impact'], b: ['Seri Eller', 'Ateş Oku 0.4 sn daha hızlı atılır.', 'fire-spell-cast'] },
     20: { a: ['Cehennem Kıvılcımı', 'Alevlenme iki Ateş Okunu anında attırır.', 'fire-ray'], b: ['Engin Zihin', 'Mana yenilenmen %60 artar.', 'crystal-ball'] }
