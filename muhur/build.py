@@ -9,7 +9,7 @@ r = lambda f: open(os.path.join(S, f), encoding='utf-8').read()
 # Sıra önemli değil (fonksiyon bildirimleri yukarı taşınır) ama sabitler açılışta hazır olmalı:
 # piksel → çekirdek → veri → sınıflar → sistemler → arayüz → giriş
 JS = ['piksel.js', 'cekirdek.js', 'veri.js', 'siniflar.js', 'savas.js', 'oyuncu.js', 'yz.js', 'boss.js',
-      'harita.js', 'gorev.js', 'cizim.js', 'arayuz.js', 'ses.js', 'giris.js', 'efekt.js', 'mobil.js']
+      'harita.js', 'gorev.js', 'cizim.js', 'arayuz.js', 'ses.js', 'giris.js', 'efekt.js', 'mobil.js', 'normal.js', 'hd2d.js']
 js = '\n'.join(r(f) for f in JS)
 alt = os.path.join(K, 'icons_subset.json')
 tam = os.environ.get('ICONS_JSON')

@@ -5,7 +5,7 @@ h1,h2,h3,h4{font-family:'Cinzel','Alegreya Sans',serif;margin:0 0 .4em;font-weig
 h2 small,h3 small{font-family:'Alegreya Sans',sans-serif;font-weight:500;color:var(--soluk);font-size:.72em;letter-spacing:0}
 button{font:inherit;color:inherit;cursor:pointer}
 .ic{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.2em;flex:none}
-#oyun,#ust{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges}
+#oyun,#ust,#oyunGL{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges}
 #ust{pointer-events:none}
 .soluk{color:var(--soluk)}.iyi{color:var(--iyi)}.kotu{color:var(--kotu)}.sari{color:#ffd23a}
 /* ---------- ortak kutu ---------- */

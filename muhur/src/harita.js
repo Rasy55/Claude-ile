@@ -86,6 +86,7 @@ function bolgeUret(b) {
     if (kenarMi ? r < 0.75 : (orman > (b.orman || 0.6) ? r < 0.5 : r < (b.serpik || 0.025))) { if (k !== K.KIYI) H.nesneKoy('agac', x, y, { v: Math.floor(r * 97) }) }
     else if (r > 0.985) H.nesneKoy('kaya', x, y)
     else if (r > 0.965 && k !== K.KIYI) H.nesneKoy('cali', x, y, { kati: false })
+    else if (r > 0.86 && k !== K.KIYI && b.tema !== 'kul') H.nesneler.push({ tur: 'ot', x: (x + 0.5) * T, y: (y + 1) * T - 1, v: Math.floor(r * 1000) % 7, dx: Math.round((hsh(x, y, 5) - 0.5) * 10) }) // R() tüketmez: harita tohumu aynı kalır
   }
   for (let x = 0; x < b.w; x++) { H.kati[x] = 1; H.kati[(b.h - 1) * b.w + x] = 1 } for (let y = 0; y < b.h; y++) { H.kati[y * b.w] = 1; H.kati[y * b.w + b.w - 1] = 1 }
   // 3) ilgi noktaları: temizle

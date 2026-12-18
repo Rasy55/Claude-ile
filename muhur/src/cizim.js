@@ -4,7 +4,7 @@
 // hava efektleri. Üst katmanda (tam çözünürlük) yazılar ve isimler.
 // ============================================================
 let EKRAN, EG, UST, UG, ISIK, IG;
-const KAM = { x: 0, y: 0, w: 480, h: 270, olcek: 3, sx: 0, sy: 0, sarsinti: 0 };
+const KAM = { x: 0, y: 0, ix: 0, iy: 0, w: 480, h: 270, olcek: 3, sx: 0, sy: 0, sarsinti: 0, akici: false };
 
 function ekranKur() {
   EKRAN = document.getElementById('oyun'); EG = EKRAN.getContext('2d');
@@ -28,17 +28,19 @@ function kameraAyarla(anlik) {
   tx = sinirla(tx, 0, Math.max(0, H.w * T - KAM.w)); ty = sinirla(ty, 0, Math.max(0, H.h * T - KAM.h));
   if (H.w * T < KAM.w) tx = (H.w * T - KAM.w) / 2; if (H.h * T < KAM.h) ty = (H.h * T - KAM.h) / 2;
   if (anlik) { KAM.x = tx; KAM.y = ty } else { const f = 1 - Math.pow(0.0008, W.dt); KAM.x += (tx - KAM.x) * f; KAM.y += (ty - KAM.y) * f }
+  KAM.ix = KAM.akici ? Math.floor(KAM.x) : KAM.x; KAM.iy = KAM.akici ? Math.floor(KAM.y) : KAM.y;
   if (KAM.sarsinti > 0) { KAM.sarsinti = Math.max(0, KAM.sarsinti - W.dt * 12); KAM.sx = (R() - 0.5) * KAM.sarsinti * 2; KAM.sy = (R() - 0.5) * KAM.sarsinti * 2 } else { KAM.sx = 0; KAM.sy = 0 }
 }
 function sarsinti(g) { if (AYAR.sarsinti) KAM.sarsinti = Math.max(KAM.sarsinti, g) }
-const ekranX = x => Math.round(x - KAM.x + KAM.sx), ekranY = y => Math.round(y - KAM.y + KAM.sy);
+// KAM.ix/iy: çizimde kullanılan tam sayı kamera (HD-2D'de kesirli kısım GPU'da kaydırılır, kamera akıcı kayar)
+const ekranX = x => Math.round(x - KAM.ix + KAM.sx), ekranY = y => Math.round(y - KAM.iy + KAM.sy);
 function gorunur(x, y, pay) { pay = pay || 40; return x > KAM.x - pay && x < KAM.x + KAM.w + pay && y > KAM.y - pay && y < KAM.y + KAM.h + pay * 1.5 }
 
 // ------------------------------------------------------------
 // ANA ÇİZİM
 // ------------------------------------------------------------
 function ciz() {
-  const g = EG, H = W.harita, cx = Math.round(KAM.x - KAM.sx), cy = Math.round(KAM.y - KAM.sy);
+  const g = EG, H = W.harita, cx = Math.round(KAM.ix - KAM.sx), cy = Math.round(KAM.iy - KAM.sy);
   g.fillStyle = '#07060a'; g.fillRect(0, 0, KAM.w, KAM.h);
   g.drawImage(H.zeminTuval, cx, cy, KAM.w, KAM.h, 0, 0, KAM.w, KAM.h);
   suParilti(g);

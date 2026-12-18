@@ -3,7 +3,7 @@
 // G: kalıcı oyuncu durumu (kaydedilir)
 // W: dünya / çalışma durumu (kaydedilmez, haritadan yeniden kurulur)
 // ============================================================
-const SURUM = '0.10.0';
+const SURUM = '0.11.0';
 const KAYIT_ANAHTAR = 'besmuhur1';
 let G = null, W = null;
 

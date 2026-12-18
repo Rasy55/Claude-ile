@@ -340,6 +340,7 @@ function sprite(gor, yon, poz, kare) {
   else if (gen === 'ruh') c = ruhCiz(gor.p, poz, kare);
   else if (gen === 'kus') c = kusCiz(gor.p, poz, kare);
   if (gor.olcek && gor.olcek > 1) { const n = tuval(c.width * gor.olcek, c.height * gor.olcek), g = n.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, 0, 0, n.width, n.height); c = n }
+  c._nm = true;
   s = { c, b: null, ox: c.width / 2 | 0, oy: c.height - 3 * (gor.olcek || 1) };
   if (gen === 'insan') s.oy = INS_OY * (gor.olcek || 1);
   SPR.set(anahtar, s); return s
@@ -461,7 +462,7 @@ function zindanKaroCiz(g, tema, tip, tx, ty, harita) {
 const NSN = new Map();
 function nesneSprite(tur, tema, v, kare) {
   const k = tur + '|' + tema + '|' + (v || 0) + '|' + (kare || 0); let s = NSN.get(k); if (s) return s;
-  s = nesneUret(tur, tema, v || 0, kare || 0); NSN.set(k, s); return s
+  s = nesneUret(tur, tema, v || 0, kare || 0); if (!s.isik && tur !== 'ag') s.c._nm = true; NSN.set(k, s); return s
 }
 function nesneUret(tur, tema, v, kare) {
   const tm = TEMA[tema] || TEMA.cayir;
@@ -495,6 +496,12 @@ function nesneUret(tur, tema, v, kare) {
   }
   if (tur === 'kaya') { yap(18, 14); const r = tema === 'kul' ? '#4a4040' : (tema === 'tepe' ? '#8a8478' : '#7e7e80'); elipsGolgeli(g, 9, 8, 7, 5, r, v); elipsGolgeli(g, 6, 6, 3, 2, ton(r, 0.1), v + 1); if (tema === 'orman' || tema === 'bataklik') for (let i = 0; i < 5; i++) P(g, 4 + i * 2, 4 + (i % 2), '#4a7a3a'); return { c: cerceve(c), ox: 9, oy: 12 } }
   if (tur === 'cali') { yap(16, 12); const r = ton(tm.agacRenk || '#3d7a32', 0.1); elipsGolgeli(g, 8, 7, 6, 4, r, v); if (v % 3 === 0) { P(g, 5, 5, '#e04050'); P(g, 10, 6, '#e04050') } return { c: cerceve(c), ox: 8, oy: 11 } }
+  if (tur === 'ot') { // rüzgârda sallanan ot tutamı
+    yap(12, 11); const r = ton(tm.agacRenk || '#3d7a32', 0.18 + (v % 3) * 0.05), k = ton(r, -0.3), a = ton(r, 0.3);
+    for (let i = 0; i < 5; i++) { const x = 2 + i * 2 + (v % 2), boy = 4 + ((v + i * 3) % 4); cizgiP(g, x, 10, x + (i % 2 ? 1 : -1), 10 - boy, i % 2 ? r : k); P(g, x + (i % 2 ? 1 : -1), 10 - boy, a) }
+    if (tm.cicek && v % 5 === 0) { const cc = tm.cicek[v % tm.cicek.length]; P(g, 6, 3, cc); P(g, 5, 3, ton(cc, -0.2)); P(g, 7, 3, ton(cc, -0.2)) }
+    return { c, ox: 6, oy: 10 }
+  }
   if (tur === 'mantar') { yap(10, 10); const r = ['#c83a3a', '#d8a040', '#9060c0'][v % 3]; P(g, 4, 5, '#e8dcc8', 2, 4); elips(g, 5, 4, 3, 2, r); P(g, 3, 3, '#fff'); P(g, 6, 4, '#fff'); return { c: cerceve(c), ox: 5, oy: 9 } }
   if (tur === 'ev') {
     const W = 44, H = 42; yap(W, H); const cati = ['#a04a3a', '#3e5a8a', '#6a5a3a', '#4a6a4a'][v % 4], duvar = '#d8c8a0', kiris = '#5a3c26';

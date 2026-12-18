@@ -30,6 +30,8 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, üstten bakışlı, piksel 
 | giris.js | Başlangıç ekranı, oyun döngüsü, tuşlar, yeni oyuncu ipuçları, test kancaları (`window.__M`) |
 | efekt.js | Savaş hissi: vuruş durması, savuruş yayı, geri tepme, pikselle dağılma, şok halkası, anlık ışık, art görüntü, boss girişi, ganimet uçuşu. Var olanları sarmalar, mantığa dokunmaz |
 | mobil.js | Dokunmatik: yüzen çubuk, Saldırı + yetenek yayı, otomatik hedef ve yaklaşma, yol bulan dokun-yürü, bağlam düğmesi |
+| normal.js | HD-2D için sprite ve zemin normal haritaları (kenar uzaklığından kubbe + parlaklık dokusu); zemin bayrakları: su, lav, boşluk |
+| hd2d.js | HD-2D çizici: renk/normal/ışıksız katmanlar, WebGL2 ışık geçişi (güneş + 48 nokta ışık), bloom, alan derinliği, renk ayarı; güneş gölgeleri, rüzgâr, ezilme; Grafik kalitesi ve kendiliğinden düşürme |
 
 - **Durum:** `G` kaydedilen oyuncu durumu (seviye, görevler, eşya, seçimler). `W` çalışma durumu (harita, varlıklar, mermiler, alanlar); kaydedilmez, haritadan yeniden kurulur.
 - **Genişletme:** Kervan'daki gibi `function` bildirimleri sonraki bir dosyada sarmalanabilir.
@@ -61,3 +63,6 @@ Tarayıcıda tek dosyadan (`index.html`) çalışan, üstten bakışlı, piksel 
 - Telefonda soldaki dokunuş, parmak 10 pikselden fazla kayınca çubuk olur; kısa dokunuş yine hedef/konuş/yürü sayılır (sol yarıdaki NPC'ye dokunulamıyordu).
 - Yetenek yayı sabit yuvalarda (iç halka 108, dış 176 px): eşit aralıklı dizilimde 3 düğme üst üste biniyordu.
 - Mobil düzen `(pointer:coarse)` ile açılır; masaüstünde denemek için adrese `#dokun` ekle.
+- HD-2D'de dünya üç düşük çözünürlüklü tuvale çizilir: ışık alan şeyler renk tuvaline (`CiftG` aynı anda normal tuvaline de yazar; yalnız `_nm` işaretli sprite'ların normali çizilir), efektler/uyarılar/çubuklar ışıksız tuvale (`UNL`). Yeni bir çizim eklerken hangisine gideceğini seç: ışıktan etkilenmesi gerekmiyorsa ışıksız katman.
+- Çizimde `R()` kullanılmaz (tohumlu oyun rastgeleliğini kaydırır); titreme gibi şeyler zamanla (`W.zaman`) yapılır. Süs otları `nesneKoy` yerine doğrudan eklenir, çünkü `nesneKoy` `R()` tüketir.
+- Performans testi HD'de işlemci payını ölçer; başsız Chrome'da GPU yazılımla taklit edildiği için GPU süresi ölçülemez. Gerçek cihazda kare arası 26 ms'yi aşarsa kalite kendiliğinden düşer.

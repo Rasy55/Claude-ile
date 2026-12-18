@@ -13,6 +13,7 @@ Tarayıcıda çalışan, üstten bakışlı, piksel sanatlı bir fantastik rol y
 - Kodla çizilen piksel sanat, zindanlarda meşale ışığı ve karanlık, parçacıklar, kendi ürettiğimiz sesler ve ortam müziği.
 - Otomatik kayıt (tarayıcıda, sınıf başına bir kayıt).
 - **Telefonda** mobil aksiyon RPG düzeni: yüzen çubuk, büyük Saldırı düğmesi ve yetenek yayı, otomatik hedef ve yaklaşma, dokun-yürü, titreşim.
+- **HD-2D görüntü:** piksel sanat, koddan üretilen normal haritaları ve WebGL2 ile gerçek zamanlı ışık, güneş ve bulut gölgeleri, su yansıması, parıltı, alan derinliği, bölgeye göre renk; rüzgârda salınan bitki örtüsü. Ayarlar'dan Yüksek / Orta / Klasik.
 - Savaş efektleri: savuruş yayları, vuruş durması, pikselle dağılan ölümler, şok halkaları, büyü ışıkları, boss girişi.
 
 ## Derleme
@@ -23,7 +24,7 @@ Yeni bir simge adı eklediysen tam `icons.json` gerekir (npm `@iconify-json/game
 
 ## Testler ve ölçüm (`tools/`)
 Node.js ve Playwright gerekir (deponun kökündeki `tools/` ile aynı; `cd ../tools && npm install`).
-- `tools/run-tests.sh` — hızlı set: duman (üç sınıf), kayıt/yükleme, boss'ta ölüm, telefon (gerçek dokunma olaylarıyla), efekt turu, performans (4× yavaş işlemci, bütçe 16 ms), görsel tur, sıradan düşman dengesi.
+- `tools/run-tests.sh` — hızlı set: duman (üç sınıf), kayıt/yükleme, boss'ta ölüm, telefon (gerçek dokunma olaylarıyla), efekt turu, performans (4× yavaş işlemci, bütçe 16 ms; Klasik, Orta ve Yüksek grafik ayrı ayrı), görsel tur, sıradan düşman dengesi.
 - `tools/run-tests.sh --uzun` — ek olarak bot üç sınıfla oyunu baştan sona oynar.
 - `node tools/oyna.js <sinif> [saat] [secim] [tohum]` — bot tam oyun; seviye/boss/ölüm zamanları `tools/out/oyna_<sinif>.json`.
 - `node tools/denge.js boss|mob [sinif|hepsi] [deneme]` — boss kazanma oranları ve düşman öldürme süreleri.

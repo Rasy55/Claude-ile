@@ -50,5 +50,8 @@ Başında **sarı !** olan kişiler görev verir, **sarı ?** olanlar teslim bek
 
 Ölünce köyde (zindandaysa girişte) dirilirsin; boss sıfırlanır.
 
+## Grafik
+Ayarlar (Esc ya da ⚙) içindeki **Grafik** seçeneği: *Yüksek* ışık, gölge, parıltı ve alan derinliğiyle tam görüntü; *Orta* ışık ve gölge; *Klasik* en hafif çizim. Oyun takılırsa kendiliğinden bir alt kaliteye iner; elle seçtiğin kalite korunur.
+
 ## Kayıt
 Oyun kendini sık sık tarayıcıya kaydeder (sınıf başına bir kayıt). Başlangıç ekranında "Devam et" ile sürdür.

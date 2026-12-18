@@ -290,6 +290,7 @@ function ayarPanel() {
   <label class="ayar">Müzik <input type="range" min="0" max="1" step="0.05" value="${AYAR.muzik}" data-ayar="muzik"></label>
   <label class="ayar"><input type="checkbox" ${AYAR.sarsinti ? 'checked' : ''} data-ayar="sarsinti"> Ekran sarsıntısı</label>
   <label class="ayar"><input type="checkbox" ${AYAR.hasarYazi ? 'checked' : ''} data-ayar="hasarYazi"> Hasar sayıları</label>
+  <label class="ayar">Grafik <select onchange="AYAR.grafikElle=true;kaliteAyarla(this.value)">${[['hd', 'Yüksek (HD-2D: ışık, parıltı, alan derinliği)'], ['orta', 'Orta (ışık ve gölge)'], ['klasik', 'Klasik (en hafif)']].map(([k, a]) => `<option value="${k}"${(typeof HD !== 'undefined' ? HD.kalite : 'klasik') === k ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
   <h3>Kontroller</h3><table class="stat kontrol">
   <tr><td>WASD / ok tuşları</td><td>Yürü</td></tr><tr><td>Sol tık · Tab</td><td>Hedef seç · sıradaki düşman</td></tr><tr><td>Sağ tık</td><td>Hedefe saldır</td></tr>
   <tr><td>1–8</td><td>Yetenekler</td></tr><tr><td>Q</td><td>İksir</td></tr><tr><td>E</td><td>Konuş / etkileşim</td></tr>
