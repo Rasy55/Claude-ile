@@ -106,7 +106,7 @@ function dusmanGuncelle(e, dt) {
   // ---- savaş ----
   const h = e.saldirgan;
   if (!h || h.olu) { geriDon(e); return }
-  if (!e.boss && !e.cagrilmis && mesafe2(e.x, e.y, e.evX, e.evY) > (e.def.bag || 230)) { geriDon(e); return }
+  if (!e.boss && !e.cagrilmis) { const ev = mesafe2(e.x, e.y, e.evX, e.evY); if (ev > (e.def.bag || 420) || (ev > 260 && W.zaman - (e.sonHasarT || 0) > 6)) { geriDon(e); return } }
   if (e.boss) bossGuncelle(e, dt);
   if (e.olu || e.durumAI !== 'savas') return;
   if (e.cast) { yuzunuDon(e, h); return }

@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hedefCast.kesilmez i{background:linear-gradient(#c8c8c8,#7a7a7a)}
 .hedefCast span{position:absolute;inset:0;text-align:center;font-size:.68rem;font-weight:700;line-height:11px;text-shadow:0 1px 1px #000}
 #buffs,.hbuffs{display:flex;flex-wrap:wrap;gap:3px}
-#buffs{position:fixed;left:12px;top:84px;max-width:280px}
+#buffs{position:fixed;left:12px;top:104px;max-width:280px}
 .hbuffs{margin-top:4px}
 .buff{position:relative;width:24px;height:24px;display:grid;place-items:center;background:#1e2a1a;border:1px solid #5a8a4a;border-radius:3px}
 .buff.kotu{background:#2a1414;border-color:#a03a2a}
@@ -113,7 +113,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #rehber p{margin:0 0 6px}
 #rehber button,.kucuk{padding:3px 10px;background:#2e2430;border:1px solid var(--cizgi);border-radius:4px;font-size:.82rem}
 /* ---------- panel ---------- */
-.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,94vw);max-height:86vh;overflow:auto;padding:18px 22px;z-index:6}
+.panel{position:fixed;left:50%;top:calc(50% - 50px);transform:translate(-50%,-50%);width:min(820px,94vw);max-height:calc(100vh - 170px);overflow:auto;padding:18px 22px;z-index:6}
 .panel.diyalog{width:min(560px,94vw);left:auto;right:260px;transform:translateY(-50%)}
 .panel .kapat{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--soluk);font-size:1.2rem}
 .panel h2{color:var(--altin2);font-size:1.4rem;border-bottom:1px solid var(--cizgi);padding-bottom:6px}
@@ -219,3 +219,21 @@ body.dokun #menuDugme{bottom:auto;top:200px;flex-direction:column}
   .panel.diyalog{right:auto;left:50%;transform:translate(-50%,-50%)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.kayit .sil.uyar{background:#6a1a14;border-color:#ff6a5a;color:#fff}
+
+input[type=range],input[type=checkbox]{accent-color:var(--altin)}
+.cEsya.uyar,.kucuk.uyar{border-color:#ff6a5a!important;background:#4a1410}
+@media (max-width:600px){
+  #oyuncuCer{width:200px;padding:5px}.portre{width:38px;height:38px}.portre .ic{width:22px;height:22px}
+  #hedefCer{width:200px;top:84px}#buffs{top:150px}
+  #sagUst{width:120px;top:8px;right:8px}#mini,#mini canvas{width:84px;height:84px}#bolgeAd{font-size:.62rem}
+  #gorevTakip{width:150px}#gorevTakip .gt{padding:4px 6px}#gorevTakip .gt b{font-size:.72rem}
+  #eylem{gap:2px;padding:3px}.slot{width:34px;height:34px}.slot .ic{width:22px;height:22px}.slot.iksir{margin-left:3px}.slot .tus{font-size:.56rem}
+  #altOrta{bottom:6px;width:calc(100vw - 8px);align-items:center}#buyuCub{width:200px}
+  body.dokun #joystick{bottom:92px;left:14px;width:104px;height:104px}
+  body.dokun #dokunDugme{bottom:96px;right:10px}body.dokun #menuDugme{top:auto;bottom:220px;right:8px}
+  #afis h2{font-size:1.5rem}#afis.bolge h2{font-size:1.35rem}#afis{top:30%}
+  #rehber{bottom:auto;top:40%;max-width:88vw;font-size:.9rem}
+  .panel{max-height:calc(100vh - 140px);padding:14px}
+}

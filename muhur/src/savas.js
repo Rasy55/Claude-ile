@@ -93,7 +93,7 @@ function hasarVer(k, h, miktar, o) {
   for (const b of h.buffs) if (b.kalkan > 0 && m > 0) { const e2 = Math.min(b.kalkan, m); b.kalkan -= e2; m -= e2; emilen += e2; if (b.kalkan <= 0) { b.kalan = 0 } }
   if (emilen && !o.sessizYazi) uctuYazi(h, 'emildi ' + emilen, 'soluk');
   if (m > 0) {
-    h.hp -= m; h.flash = 0.12;
+    h.hp -= m; h.flash = 0.12; h.sonHasarT = W.zaman;
     if (!o.sessizYazi) uctuYazi(h, String(m), h.oyuncu ? (krit ? 'alinanKrit' : 'alinan') : (krit ? 'krit' : (o.otomatik ? 'beyaz' : 'hasar')), tur);
     if (h.oyuncu) { W.sonHasarT = 0; if (m > h.hpMax * 0.12) sarsinti(Math.min(4, 1 + m / h.hpMax * 10)); }
     if (k && k.oyuncu) { G.istat.hasar += m; if (krit) sarsinti(1.2) }
@@ -262,7 +262,7 @@ function olum(h, k) {
 function mobXp(h) {
   if (h.cagrilmis) return 0;
   const L = h.lvl, d = h.def, f = L - G.lvl;
-  let xp = (16 + 7 * L) * (d.xp || 1) * (h.seckin ? 2.5 : 1) * (h.boss ? 8 : 1);
+  let xp = (12 + 5.3 * L) * (d.xp == null ? 1 : d.xp) * (h.seckin ? 2.5 : 1) * (h.boss ? 8 : 1);
   if (f <= -5) return 0;
   xp *= f < 0 ? 1 + f * 0.16 : 1 + f * 0.1;
   return Math.round(xp)

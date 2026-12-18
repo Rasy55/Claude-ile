@@ -112,7 +112,8 @@ window.BOT = (function () {
       if (kovalayan && kovalayan !== h && R() < 0.02) { }
       // kaçarak savaş: yakın dövüşçü dibimizdeyse önce yavaşlat, sonra uzaklaş
       const tehdit = dusmanlar.filter(x => x.def && x.def.tip !== 'menzilli' && !x.hareketsiz).sort((a, b) => kenar(o, a) - kenar(o, b))[0];
-      if (tehdit && kenar(o, tehdit) < 26) B.kac = true; if (!tehdit || kenar(o, tehdit) > 72) B.kac = false;
+      const kacabilir = tehdit && (tehdit.boss || buffVar(tehdit, 'yavas') || durum(tehdit, 'kok') || (Y('buzCivisi') && hp < 0.75) || hp < 0.45);
+      if (tehdit && kenar(o, tehdit) < 26 && kacabilir) B.kac = true; if (!tehdit || kenar(o, tehdit) > 72 || !kacabilir) B.kac = false;
       if (tehdit && B.kac) {
         if (!buffVar(tehdit, 'yavas') && Y('buzCivisi')) { o.hedef = tehdit; yetenekKullan('buzCivisi'); o.hedef = h }
         else if (buffVar(o, 'alevlenme') && Y('atesOku')) yetenekKullan('atesOku');

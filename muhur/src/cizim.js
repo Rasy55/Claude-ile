@@ -58,6 +58,8 @@ function ciz() {
     else if (l.kapi) { const s = nesneSprite('kapi', H.tema, 0); g.drawImage(s.c, ekranX(H.kapi.x - s.ox), ekranY(H.kapi.y - s.oy)) }
     else varlikCiz(g, l.v);
   }
+  // büyük bir yaratık oyuncuyu örtüyorsa oyuncunun silüetini üstte göster
+  { const o = W.oyuncu; if (!o.olu && W.varliklar.some(v => (v.boss || v.r >= 8) && !v.olu && v.y > o.y && Math.abs(v.x - o.x) < 24 && v.y - o.y < 30)) { const sp = varlikSprite(o); g.globalAlpha = 0.5; g.drawImage(sp.c, ekranX(o.x) - sp.ox, ekranY(o.y) - sp.oy); g.globalAlpha = 1 } }
   for (const m of W.mermiler) mermiCiz(g, m);
   parcacikCiz(g);
   havaCiz(g);
@@ -222,8 +224,9 @@ function parcacikGuncelle(dt) {
 }
 function parcacikCiz(g) {
   for (const p of W.parcaciklar) {
-    if (!gorunur(p.x, p.y, 10)) continue;
+    if (!gorunur(p.x, p.y, 40)) continue;
     const a = 1 - p.t / p.omur;
+    if (p.tip === 'sis') { g.globalAlpha = 0.16 * Math.sin(Math.PI * p.t / p.omur); const s = sisSprite(p.renk); g.drawImage(s, Math.round(ekranX(p.x) - p.boy), Math.round(ekranY(p.y) - p.boy * 0.6), p.boy * 2, p.boy * 1.2); continue }
     g.globalAlpha = p.tip === 'duman' ? a * 0.5 : Math.min(1, a * 1.5);
     g.fillStyle = p.renk;
     const b = p.tip === 'duman' ? Math.ceil(p.boy * (1 + p.t / p.omur * 1.5)) : p.boy;
@@ -232,6 +235,8 @@ function parcacikCiz(g) {
   }
   g.globalAlpha = 1;
 }
+const _sis = {};
+function sisSprite(renk) { if (_sis[renk]) return _sis[renk]; const c = tuval(32, 32), g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, renk); gr.addColorStop(1, renk + '00'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return _sis[renk] = c }
 // --- hazır efektler ---
 function patlamaEfekt(x, y, renk, n) { for (let i = 0; i < n; i++) { const a = R() * 6.283, v = RA(20, 70); parcacik(x, y, Math.cos(a) * v, Math.sin(a) * v - 10, RA(0.25, 0.6), R() < 0.3 ? '#ffffff' : renk, R() < 0.3 ? 2 : 1, 40) } }
 function hasarEfekt(h, tur, krit) { const n = krit ? 10 : 5, renk = tur === 'fiziksel' ? (h.def && ['golemcik', 'demir', 'iskelet'].includes(h.def.id) ? '#c8c0b0' : (h.def && ['kivilcim', 'kulRuhu', 'sisRuhu'].includes(h.def.id) ? '#c8c8d8' : '#c8303a')) : TUR_RENK[tur]; patlamaEfekt(h.x, h.y - 8, renk, n) }
@@ -274,7 +279,7 @@ function suParilti(g) {
 function havaCiz(g) {
   const H = W.harita, tm = TEMA[H.tema];
   W.havaT = (W.havaT || 0) + W.dt;
-  if (H.tip === 'acik' && (tm.sis) && W.havaT > 0.05) { W.havaT = 0; parcacik(KAM.x + R() * KAM.w, KAM.y + R() * KAM.h, RA(4, 10), RA(-1, 1), RA(3, 5), tm.sis, RI(6, 12), 0, 'duman') }
+  if (H.tip === 'acik' && (tm.sis) && W.havaT > 0.12) { W.havaT = 0; parcacik(KAM.x - 20 + R() * (KAM.w + 40), KAM.y + R() * KAM.h, RA(3, 8), RA(-1, 1), RA(5, 8), tm.sis, RI(18, 34), 0, 'sis') }
   if (H.tema === 'kul' && R() < 0.5) parcacik(KAM.x + R() * KAM.w, KAM.y - 4, RA(-6, 6), RA(8, 20), RA(3, 6), R() < 0.2 ? '#ff7a2a' : '#8a8078', 1, 0);
   if (H.tema === 'bataklik' && R() < 0.06) parcacik(KAM.x + R() * KAM.w, KAM.y + R() * KAM.h, RA(-5, 5), RA(-5, 5), RA(2, 4), '#d0ff80', 1, 0, 'parilti');
   if (H.tip === 'zindan' && R() < 0.15) parcacik(KAM.x + R() * KAM.w, KAM.y + R() * KAM.h, RA(-3, 3), RA(-3, 3), RA(2, 4), 'rgba(200,190,170,0.5)', 1, 0);
@@ -392,7 +397,7 @@ function konusmaBalonu(v, metin, sure) { W.balonlar = W.balonlar.filter(b => b.v
 function hedefOku(g, sx, sy, dpr) {
   const h = izlenenHedefKonum(); if (!h) return;
   const o = W.oyuncu, ox = sx(o.x), oy = sy(o.y - 8), hx = sx(h.x), hy = sy(h.y - 8);
-  const W2 = innerWidth * dpr, H2 = innerHeight * dpr, pay = 60 * dpr;
+  const W2 = innerWidth * dpr, H2 = innerHeight * dpr, pay = 60 * dpr, payX = 90 * dpr, payU = 120 * dpr, payA = 130 * dpr;
   const ekranda = hx > pay && hx < W2 - pay && hy > pay && hy < H2 - pay;
   const a = Math.atan2(hy - oy, hx - ox);
   if (ekranda) {
@@ -402,7 +407,7 @@ function hedefOku(g, sx, sy, dpr) {
   }
   // ekran kenarına ok
   const cx = W2 / 2, cy = H2 / 2;
-  const t = Math.min(Math.abs((W2 / 2 - pay) / (Math.cos(a) || 1e-6)), Math.abs((H2 / 2 - pay) / (Math.sin(a) || 1e-6)));
+  const t = Math.min(Math.abs((W2 / 2 - payX) / (Math.cos(a) || 1e-6)), Math.abs((H2 / 2 - (Math.sin(a) < 0 ? payU : payA)) / (Math.sin(a) || 1e-6)));
   const x = cx + Math.cos(a) * t, y = cy + Math.sin(a) * t;
   g.save(); g.translate(x, y); g.rotate(a);
   g.fillStyle = '#ffd23a'; g.strokeStyle = '#2a1a00'; g.lineWidth = 2 * dpr;

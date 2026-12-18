@@ -80,7 +80,8 @@ function oyuncuGuncelle(dt) {
   if (zorunluHareket(o, dt)) return;
   // hareket girişi
   let dx = 0, dy = 0;
-  if (!W.diyalog && !W.panelAcik) {
+  if (W.diyalog && mesafe(o, W.diyalog) > 48) diyalogKapat();
+  {
     if (TUS['w'] || TUS['ArrowUp']) dy -= 1; if (TUS['s'] || TUS['ArrowDown']) dy += 1;
     if (TUS['a'] || TUS['ArrowLeft']) dx -= 1; if (TUS['d'] || TUS['ArrowRight']) dx += 1;
     if (W.dokunYon) { dx += W.dokunYon.x; dy += W.dokunYon.y }

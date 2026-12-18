@@ -75,7 +75,7 @@ function arayuzGuncelle(dt) {
   if (UI.buffs._s !== bs) { UI.buffs.innerHTML = bs; UI.buffs._s = bs }
   // hedef
   const h = o.hedef;
-  if (h && !h.olu) {
+  if (h && !h.olu && !(h.boss && W.boss === h)) {
     UI.hedefCer.style.display = 'block';
     const isim = UI.hedefCer.querySelector('.isim');
     const ust = h.npc ? h.def.unvan : (h.boss ? 'Boss' : (h.seckin ? 'Seçkin · ' : '') + 'Seviye ' + h.lvl);
@@ -308,8 +308,8 @@ function panelBagla(ad) {
     G.secim[b.dataset.lv] = b.dataset.k; ses('kusan'); statHesapla(W.oyuncu); panelAc('yetenek', true); kaydet(true)
   });
   if (ad === 'gorevler') {
-    p.querySelectorAll('[data-izle]').forEach(b => b.onclick = () => { G.izlenen = b.dataset.izle; panelAc('gorevler', true); arayuzGorevTakip() });
-    p.querySelectorAll('[data-birak]').forEach(b => b.onclick = () => { delete G.gorevler[b.dataset.birak]; panelAc('gorevler', true); arayuzGorevTakip() });
+    p.querySelectorAll('[data-izle]').forEach(b => b.onclick = () => { G.izlenen = G.izlenen === b.dataset.izle ? null : b.dataset.izle; panelAc('gorevler', true); arayuzGorevTakip() });
+    p.querySelectorAll('[data-birak]').forEach(b => b.onclick = () => { if (!b.dataset.emin) { b.dataset.emin = 1; b.textContent = 'Emin misin?'; b.classList.add('uyar'); return } delete G.gorevler[b.dataset.birak]; panelAc('gorevler', true); arayuzGorevTakip() });
   }
   if (ad === 'ayar') p.querySelectorAll('[data-ayar]').forEach(i => i.oninput = () => { const k = i.dataset.ayar; AYAR[k] = i.type === 'checkbox' ? i.checked : +i.value; ayarYaz(AYAR); sesAyarla() });
 }
@@ -359,7 +359,7 @@ function diyalogAc(v, secili) {
 }
 function odulHtml(id, secmeli) {
   const g = GOREV[id]; let s = `<h4>Ödül</h4><p class="odul"><span class="altinY">${g.odul.altin || 0} altın</span> · <span class="xpY">${bicim(gorevXp(g))} TP</span></p>`;
-  if (g.odul.esya) { const se = G.gorevler[id] ? gorevOdulSecenek(id) : null; if (se) { s += `<p class="soluk">${secmeli ? 'Bir eşya seç:' : 'Şunlardan birini seçebileceksin:'}</p><div class="odulSecenek">`; se.forEach((e, i) => s += `<button class="odulSec" data-i="${i}" style="border-color:${NADIR[e.nadir].renk}">${ic(e.ikon)}<div><b style="color:${NADIR[e.nadir].renk}">${kac(e.ad)}</b><small>${Object.keys(e.st).map(k => '+' + e.st[k] + ' ' + STAT_AD[k]).join(' · ')}</small></div></button>`); s += '</div>' } else s += `<p class="soluk">+ eşya seçimi</p>` }
+  if (g.odul.esya) { const se = G.gorevler[id] ? gorevOdulSecenek(id) : null; if (se) kaydet(true); if (se) { s += `<p class="soluk">${secmeli ? 'Bir eşya seç:' : 'Şunlardan birini seçebileceksin:'}</p><div class="odulSecenek">`; se.forEach((e, i) => s += `<button class="odulSec" data-i="${i}" style="border-color:${NADIR[e.nadir].renk}">${ic(e.ikon)}<div><b style="color:${NADIR[e.nadir].renk}">${kac(e.ad)}</b><small>${Object.keys(e.st).map(k => '+' + e.st[k] + '\u00a0' + STAT_AD[k].replace(' ', '\u00a0')).join(' · ')}</small></div></button>`); s += '</div>' } else s += `<p class="soluk">+ eşya seçimi</p>` }
   return s
 }
 function diyalogKapat() { W.diyalog = null; W.satici = false; UI.panel.style.display = 'none'; ipucuGizle() }
@@ -373,7 +373,7 @@ function saticiAc(v) {
   s += `</div><div class="dugmeler"><button onclick="diyalogAc(W.diyalog)">Geri</button></div>`;
   p.innerHTML = s;
   $('#iksirAl').onclick = () => { iksirAl(); saticiAc(v) };
-  p.querySelectorAll('.cEsya').forEach(b => { const i = +b.dataset.i; b.onclick = () => { ipucuGizle(); esyaSat(i); saticiAc(v) }; b.onmouseenter = e => ipucuGoster(esyaIpucu(G.canta[i], true), e); b.onmouseleave = ipucuGizle });
+  p.querySelectorAll('.cEsya').forEach(b => { const i = +b.dataset.i; b.onclick = () => { const e = G.canta[i]; if (esyaPuan(e) > esyaPuan(G.ekipman[e.slot]) && !b.dataset.emin) { b.dataset.emin = 1; b.classList.add('uyar'); hataYazisi('Bu eşya kuşandığından iyi. Satmak için yine tıkla.'); return } ipucuGizle(); esyaSat(i); saticiAc(v) }; b.onmouseenter = e => ipucuGoster(esyaIpucu(G.canta[i], true), e); b.onmouseleave = ipucuGizle });
 }
 
 // ------------------------------------------------------------

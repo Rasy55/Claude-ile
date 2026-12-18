@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hedefCast.kesilmez i{background:linear-gradient(#c8c8c8,#7a7a7a)}
 .hedefCast span{position:absolute;inset:0;text-align:center;font-size:.68rem;font-weight:700;line-height:11px;text-shadow:0 1px 1px #000}
 #buffs,.hbuffs{display:flex;flex-wrap:wrap;gap:3px}
-#buffs{position:fixed;left:12px;top:84px;max-width:280px}
+#buffs{position:fixed;left:12px;top:104px;max-width:280px}
 .hbuffs{margin-top:4px}
 .buff{position:relative;width:24px;height:24px;display:grid;place-items:center;background:#1e2a1a;border:1px solid #5a8a4a;border-radius:3px}
 .buff.kotu{background:#2a1414;border-color:#a03a2a}
@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #rehber p{margin:0 0 6px}
 #rehber button,.kucuk{padding:3px 10px;background:#2e2430;border:1px solid var(--cizgi);border-radius:4px;font-size:.82rem}
 /* ---------- panel ---------- */
-.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,94vw);max-height:86vh;overflow:auto;padding:18px 22px;z-index:6}
+.panel{position:fixed;left:50%;top:calc(50% - 50px);transform:translate(-50%,-50%);width:min(820px,94vw);max-height:calc(100vh - 170px);overflow:auto;padding:18px 22px;z-index:6}
 .panel.diyalog{width:min(560px,94vw);left:auto;right:260px;transform:translateY(-50%)}
 .panel .kapat{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--soluk);font-size:1.2rem}
 .panel h2{color:var(--altin2);font-size:1.4rem;border-bottom:1px solid var(--cizgi);padding-bottom:6px}
@@ -229,6 +229,24 @@ body.dokun #menuDugme{bottom:auto;top:200px;flex-direction:column}
   .panel.diyalog{right:auto;left:50%;transform:translate(-50%,-50%)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.kayit .sil.uyar{background:#6a1a14;border-color:#ff6a5a;color:#fff}
+
+input[type=range],input[type=checkbox]{accent-color:var(--altin)}
+.cEsya.uyar,.kucuk.uyar{border-color:#ff6a5a!important;background:#4a1410}
+@media (max-width:600px){
+  #oyuncuCer{width:200px;padding:5px}.portre{width:38px;height:38px}.portre .ic{width:22px;height:22px}
+  #hedefCer{width:200px;top:84px}#buffs{top:150px}
+  #sagUst{width:120px;top:8px;right:8px}#mini,#mini canvas{width:84px;height:84px}#bolgeAd{font-size:.62rem}
+  #gorevTakip{width:150px}#gorevTakip .gt{padding:4px 6px}#gorevTakip .gt b{font-size:.72rem}
+  #eylem{gap:2px;padding:3px}.slot{width:34px;height:34px}.slot .ic{width:22px;height:22px}.slot.iksir{margin-left:3px}.slot .tus{font-size:.56rem}
+  #altOrta{bottom:6px;width:calc(100vw - 8px);align-items:center}#buyuCub{width:200px}
+  body.dokun #joystick{bottom:92px;left:14px;width:104px;height:104px}
+  body.dokun #dokunDugme{bottom:96px;right:10px}body.dokun #menuDugme{top:auto;bottom:220px;right:8px}
+  #afis h2{font-size:1.5rem}#afis.bolge h2{font-size:1.35rem}#afis{top:30%}
+  #rehber{bottom:auto;top:40%;max-width:88vw;font-size:.9rem}
+  .panel{max-height:calc(100vh - 140px);padding:14px}
+}
 
 </style>
 </head>
@@ -599,6 +617,7 @@ function kusCiz(p, poz, kare) {
 // ============================================================
 const SPR = new Map();
 function sprite(gor, yon, poz, kare) {
+  kare = Math.max(0, kare | 0) % 4; if (yon < 0 || yon > 3) yon = 0;
   const anahtar = (gor.anahtar || (gor.anahtar = JSON.stringify(gor))) + '|' + yon + poz + kare;
   let s = SPR.get(anahtar); if (s) return s;
   let c;
@@ -975,7 +994,7 @@ const gD = p => ({ gen: 'dort', p });
 const DUSMAN = {
   // --- Gümüşvadi ---
   kurt: { ad: 'Gri Kurt', gorunum: gD({ boy: 13, yuk: 6, renk: '#8a8a90', renk2: '#c8c8c8', goz: '#ffd040' }), hp: 0.85, dmg: 0.8, hiz: 66, aggro: 54, r: 6, aralik: 1.8, suru: 30 },
-  kurtOnder: { ad: 'Boz Kurt Önder', seckin: true, gorunum: gD({ boy: 16, yuk: 7, renk: '#5e5248', renk2: '#a89888', goz: '#ff6a30', yele: true }), hp: 1, dmg: 1, hiz: 68, r: 7, yetenekler: [{ id: 'h', tip: 'hucum', cd: 10, ad: 'Uluyarak saldırır!' }, { id: 'c', tip: 'cagir', cd: 25, dusman: 'kurt', sayi: 2, maks: 2, ad: 'Sürüsünü çağırıyor!', minHp: 0.6 }] },
+  kurtOnder: { ad: 'Boz Kurt Önder', seckin: true, yalniz: true, aggro: 44, gorunum: gD({ boy: 16, yuk: 7, renk: '#5e5248', renk2: '#a89888', goz: '#ff6a30', yele: true }), hp: 1, dmg: 1, hiz: 68, r: 7, yetenekler: [{ id: 'h', tip: 'hucum', cd: 10, ad: 'Uluyarak saldırır!' }, { id: 'c', tip: 'cagir', cd: 25, dusman: 'kurt', sayi: 2, maks: 2, ad: 'Sürüsünü çağırıyor!', minHp: 0.6 }] },
   domuz: { ad: 'Yaban Domuzu', gorunum: gD({ boy: 12, yuk: 7, renk: '#6a4a30', renk2: '#8a6a4a', kulak: 'yuvarlak', kuyruk: 'kisa', disler: true, dikenler: true, burun: 2 }), hp: 1.1, dmg: 0.9, hiz: 60, aggro: 34, r: 6, yetenekler: [{ id: 'h', tip: 'hucum', cd: 9, ad: 'Saldırıya geçti!' }] },
   haydut: { ad: 'Tarla Haydudu', gorunum: gI({ ten: '#d8a880', sac: '#3a2a1a', sakal: '#3a2a1a', govde: '#6a5a3a', govde2: '#8a7a4a', bacak: '#4a3a2a', silah: 'balta', baslik: 'kapuson', baslikRenk: '#5a4a2a' }), hp: 1, dmg: 1 },
   hayduOkcu: { ad: 'Haydut Okçusu', tip: 'menzilli', menzil: 105, istenen: 85, kacar: true, gorunum: gI({ ten: '#e0b090', sac: '#6a3a1a', govde: '#4a5a3a', govde2: '#6a7a4a', bacak: '#3a3a2a', silah: 'yay', baslik: 'kapuson', baslikRenk: '#3a4a2a' }), hp: 0.8, dmg: 0.8, aralik: 2.2 },
@@ -1004,10 +1023,10 @@ const DUSMAN = {
   ruhCagirici: { ad: 'Ruh Çağırıcı', tip: 'menzilli', menzil: 110, istenen: 90, mermi: 'golge', mermiRenk: '#a060e0', gorunum: gI({ ten: '#a89080', govde: '#3a2a4a', govde2: '#a060e0', desen: 'cubbe', baslik: 'kapuson', baslikRenk: '#2a1a3a', silah: 'asa', asaTas: '#a060e0', bacak: '#2a1a3a' }), hp: 0.9, dmg: 0.9, yetenekler: [{ id: 'b', tip: 'buyu', cd: 7, ad: 'Gölge Oku', carp: 1.6, ilk: 2 }, { id: 's', tip: 'sifa', cd: 10 }] },
   morvo: { ad: 'İskelet Kaptan Morvo', seckin: true, gorunum: gI({ ten: '#ddd8c4', sacStil: 'kel', govde: '#2a2a3a', govde2: '#c8a040', desen: 'kaburga', bacak: '#bbb5a0', silah: 'pala', silahRenk: '#c8c8d0', baslik: 'sapka', baslikRenk: '#1a1a24', goz: '#40e0c0' }), hp: 1.3, dmg: 1.1, yetenekler: [{ id: 'y', tip: 'yarma', cd: 8, ad: 'Kaptanın Kılıcı', carp: 1.8, ilk: 3 }, { id: 'c', tip: 'cagir', cd: 20, dusman: 'iskelet', sayi: 2, maks: 2, ad: 'Mürettebat, güverteye!', minHp: 0.7 }] },
   // --- Kül Kalesi ---
-  korTazisi: { ad: 'Kor Tazısı', gorunum: gD({ boy: 13, yuk: 6, renk: '#2a2222', renk2: '#4a3a3a', goz: '#ff8a2a', catlak: true, yele: true }), hp: 0.95, dmg: 1.1, hiz: 76, r: 6, aralik: 1.6, yetenekler: [{ id: 'h', tip: 'hucum', cd: 8, ad: 'Atıldı!' }] },
-  kulRuhu: { ad: 'Kül Ruhu', tip: 'menzilli', menzil: 105, istenen: 80, mermi: 'ates', mermiRenk: '#ffa040', gorunum: { gen: 'ruh', p: { renk: '#8a7a70', renk2: '#ffb060', goz: '#ff5a1a' } }, hp: 0.85, dmg: 1, hiz: 56, yetenekler: [{ id: 'a', tip: 'atesAlani', cd: 8, r: 26, ilk: 2 }] },
-  kulMuhafizi: { ad: 'Kül Muhafızı', gorunum: gI({ ten: '#a08070', sac: '#1a1010', govde: '#3a2a2a', govde2: '#c84a1a', desen: 'arma', bacak: '#2a1a1a', cizme: '#1a1010', silah: 'kilic', silahRenk: '#c8c8d0', kalkan: true, kalkanRenk: '#3a2020', baslik: 'migfer', baslikRenk: '#3a3036', sorguc: '#ff5a1a' }), hp: 1.7, dmg: 1.15, zirh: 1.5, yetenekler: [{ id: 'y', tip: 'yarma', cd: 9, ad: 'Kül Kılıcı', carp: 1.7, ilk: 3 }] },
-  tarikatSeckin: { ad: 'Tarikat Seçkini', tip: 'menzilli', menzil: 115, istenen: 90, mermi: 'ates', mermiRenk: '#ff5a1a', gorunum: gI({ ten: '#c8a088', govde: '#5a1a1a', govde2: '#e8c050', desen: 'cubbe', baslik: 'kapuson', baslikRenk: '#3a0a0a', silah: 'asa', asaTas: '#ff5a1a', bacak: '#3a1010', pelerin: '#2a0a0a' }), hp: 1, dmg: 0.95, yetenekler: [{ id: 'b', tip: 'buyu', cd: 7, ad: 'Kül Oku', tur: 'ates', renk: '#ff5a1a', carp: 1.6, ilk: 2 }, { id: 's', tip: 'sifa', cd: 12 }, { id: 'a', tip: 'atesAlani', cd: 11, r: 26 }] },
+  korTazisi: { ad: 'Kor Tazısı', gorunum: gD({ boy: 13, yuk: 6, renk: '#2a2222', renk2: '#4a3a3a', goz: '#ff8a2a', catlak: true, yele: true }), hp: 0.95, dmg: 0.95, hiz: 76, r: 6, aralik: 1.6, yetenekler: [{ id: 'h', tip: 'hucum', cd: 8, ad: 'Atıldı!' }] },
+  kulRuhu: { ad: 'Kül Ruhu', tip: 'menzilli', menzil: 105, istenen: 80, mermi: 'ates', mermiRenk: '#ffa040', gorunum: { gen: 'ruh', p: { renk: '#8a7a70', renk2: '#ffb060', goz: '#ff5a1a' } }, hp: 0.85, dmg: 0.85, hiz: 56, yetenekler: [{ id: 'a', tip: 'atesAlani', cd: 9, r: 26, ilk: 3 }] },
+  kulMuhafizi: { ad: 'Kül Muhafızı', gorunum: gI({ ten: '#a08070', sac: '#1a1010', govde: '#3a2a2a', govde2: '#c84a1a', desen: 'arma', bacak: '#2a1a1a', cizme: '#1a1010', silah: 'kilic', silahRenk: '#c8c8d0', kalkan: true, kalkanRenk: '#3a2020', baslik: 'migfer', baslikRenk: '#3a3036', sorguc: '#ff5a1a' }), hp: 1.6, dmg: 1.0, zirh: 1.4, yetenekler: [{ id: 'y', tip: 'yarma', cd: 9, ad: 'Kül Kılıcı', carp: 1.7, ilk: 3 }] },
+  tarikatSeckin: { ad: 'Tarikat Seçkini', tip: 'menzilli', menzil: 115, istenen: 90, mermi: 'ates', mermiRenk: '#ff5a1a', gorunum: gI({ ten: '#c8a088', govde: '#5a1a1a', govde2: '#e8c050', desen: 'cubbe', baslik: 'kapuson', baslikRenk: '#3a0a0a', silah: 'asa', asaTas: '#ff5a1a', bacak: '#3a1010', pelerin: '#2a0a0a' }), hp: 0.9, dmg: 0.72, suru: 36, yetenekler: [{ id: 'b', tip: 'buyu', cd: 8, ad: 'Kül Oku', tur: 'ates', renk: '#ff5a1a', carp: 1.5, ilk: 3 }, { id: 's', tip: 'sifa', cd: 14 }] },
   vargul: { ad: 'Alev Kumandanı Vargul', seckin: true, gorunum: gI({ ten: '#a07060', sac: '#1a0a0a', sakal: '#1a0a0a', govde: '#2a1a1a', govde2: '#ff5a1a', desen: 'arma', bacak: '#1a1010', silah: 'balta', silahRenk: '#ff8a3a', baslik: 'boynuz', pelerin: '#5a1010' }), hp: 1.35, dmg: 1.15, yetenekler: [{ id: 'y', tip: 'yarma', cd: 8, ad: 'Alevli Balta', carp: 1.8, ilk: 3 }, { id: 'a', tip: 'atesAlani', cd: 10, r: 30 }, { id: 'o', tip: 'ofke', cd: 999, minHp: 0.35 }] },
   // --- BOSS'LAR ---
   grell: { ad: 'Sıçan Kral Grell', boss: true, betik: 'grell', bossHp: 9, bossDmg: 0.95, gorunum: Object.assign(gD({ boy: 16, yuk: 9, renk: '#5a5048', renk2: '#8a8078', kulak: 'yuvarlak', kuyruk: 'ince', goz: '#ff3030', tac: true, burun: 3 }), { olcek: 2 }), hiz: 54, r: 12, aralik: 2.0 },
@@ -1029,7 +1048,8 @@ const BOLGE = {
       koy: { x: 15, y: 40, r: 10, ad: 'Gümüşvadi Köyü', koy: true, guvenli: true, evler: 5 },
       ciftlik: { x: 40, y: 16, r: 6, ad: 'Hamo Çiftliği', dekor: [['cuval', 3], ['varil', 2]], guvenli: true },
       tarla: { x: 56, y: 12, r: 8, ad: 'Yağmalanan Tarla', dekor: [['cuval', 3]] },
-      kurtIni: { x: 44, y: 64, r: 8, ad: 'Kurt İni', dekor: [['kemik', 5], ['kaya', 2]] },
+      kurtIni: { x: 42, y: 62, r: 8, ad: 'Kurt İni', dekor: [['kemik', 5], ['kaya', 2]] },
+      onderIn: { x: 54, y: 71, r: 5, ad: 'Önderin Kayalığı', dekor: [['kemik', 4]] },
       kavsak: { x: 58, y: 38, r: 4, ad: 'Üç Yol Kavşağı', dekor: [['tabela', 1]] },
       mese: { x: 66, y: 56, r: 9, ad: 'Meşelik' },
       kamp: { x: 80, y: 22, r: 9, ad: 'Haydut Kampı', dekor: [['cadir', 3], ['ates', 1], ['sandik', 2], ['varil', 2]] },
@@ -1037,9 +1057,9 @@ const BOLGE = {
       degirmen: { x: 92, y: 52, r: 8, ad: 'Eski Değirmen', giris: 1, dekor: [['varil', 3], ['cuval', 2]] },
       dogu: { x: 108, y: 38, r: 3, ad: 'Sisliorman Yolu', cikis: 2, varis: 'bati' }
     },
-    yollar: [['koy', 'kavsak'], ['koy', 'ciftlik'], ['ciftlik', 'tarla'], ['kavsak', 'kamp'], ['kavsak', 'mese'], ['mese', 'degirmen'], ['kavsak', 'dogu'], ['koy', 'kurtIni'], ['mese', 'ayin']],
+    yollar: [['koy', 'kavsak'], ['koy', 'ciftlik'], ['ciftlik', 'tarla'], ['kavsak', 'kamp'], ['kavsak', 'mese'], ['mese', 'degirmen'], ['kavsak', 'dogu'], ['koy', 'kurtIni'], ['kurtIni', 'onderIn'], ['mese', 'ayin']],
     kamplar: [
-      { poi: 'kurtIni', dusman: 'kurt', sayi: 6, lvl: [1, 2] }, { poi: 'kurtIni', dusman: 'kurtOnder', sayi: 1, lvl: [3, 3] },
+      { poi: 'kurtIni', dusman: 'kurt', sayi: 5, lvl: [1, 2] }, { poi: 'onderIn', dusman: 'kurtOnder', sayi: 1, lvl: [3, 3] },
       { poi: 'tarla', dusman: 'haydut', sayi: 7, lvl: [1, 2] },
       { poi: 'kamp', dusman: 'haydut', sayi: 3, lvl: [2, 3] }, { poi: 'kamp', dusman: 'hayduOkcu', sayi: 5, lvl: [2, 3] },
       { poi: 'mese', dusman: 'domuz', sayi: 7, lvl: [2, 3] },
@@ -1150,9 +1170,9 @@ const BOLGE = {
     kamplar: [
       { poi: 'tazi', dusman: 'korTazisi', sayi: 8, lvl: [17, 18] },
       { poi: 'ova', dusman: 'kulRuhu', sayi: 8, lvl: [17, 18] },
-      { poi: 'oncu', dusman: 'tarikatSeckin', sayi: 5, lvl: [18, 19] }, { poi: 'oncu', dusman: 'korTazisi', sayi: 2, lvl: [18, 18] },
+      { poi: 'oncu', dusman: 'tarikatSeckin', sayi: 4, lvl: [18, 19] }, { poi: 'oncu', dusman: 'korTazisi', sayi: 2, lvl: [18, 18] },
       { poi: 'avlu', dusman: 'kulMuhafizi', sayi: 8, lvl: [18, 19] },
-      { poi: 'kumandan', dusman: 'vargul', sayi: 1, lvl: [20, 20] }, { poi: 'kumandan', dusman: 'tarikatSeckin', sayi: 3, lvl: [19, 19] }, { poi: 'kumandan', dusman: 'kulMuhafizi', sayi: 2, lvl: [19, 19] },
+      { poi: 'kumandan', dusman: 'vargul', sayi: 1, lvl: [20, 20] }, { poi: 'kumandan', dusman: 'tarikatSeckin', sayi: 2, lvl: [19, 19] }, { poi: 'kumandan', dusman: 'kulMuhafizi', sayi: 1, lvl: [19, 19] },
       { poi: 'kale', dusman: 'kulMuhafizi', sayi: 3, lvl: [19, 20] }
     ],
     serbest: [{ dusman: 'korTazisi', sayi: 5, lvl: [17, 18] }, { dusman: 'kulRuhu', sayi: 5, lvl: [17, 18] }],
@@ -1212,7 +1232,7 @@ const GOREV_LISTE = [
   { id: 'z1_kurtlar', ad: 'Köyün Eşiği', veren: 'bersa', lvl: 1, metin: 'Demek yeni muhafız sensin. Hoş geldin. Gece kurtlar köyün çitlerine kadar indi; böylesini hiç görmedim. Köyün güneyinde ve kurt ininde dolaşan Gri Kurtlardan altısını avla. Köylüler bu gece rahat uyusun.', bitis: 'Güzel iş. Kurtlar aç değildi, korkmuşlardı. Bir şey onları inlerinden sürüyor. Bunu aklımızın bir köşesinde tutalım.', hedefler: [{ tip: 'oldur', dusman: ['kurt'], sayi: 6, ad: 'Gri Kurt' }], odul: { altin: 6 } },
   { id: 'z1_tohum', ad: 'Çalınan Tohumlar', veren: 'hamo', lvl: 1, metin: 'Haydutlar ambarımı soydu! Bu yılın bütün tohumu çuvallardaydı. Çiftliğin doğusundaki tarlada kamp kurdular, aç gözlü çakallar. Beş tohum çuvalımı geri getirirsen sana borçlu kalırım.', bitis: 'Hepsi burada! Toprak bu yıl da bizi doyuracak. Al, bu küçük şey benden.', hedefler: [{ tip: 'topla', dusman: ['haydut'], esyaAd: 'Tohum çuvalı', sayi: 5, sans: 0.65 }], odul: { altin: 8, esya: true } },
   { id: 'z1_domuz', ad: 'Meşelikteki Dişler', veren: 'doran', lvl: 2, metin: 'Meşelikteki yaban domuzları azdı, yoldan geçeni süsüyorlar. Altı tanesini indir. Dikkat et: uzaktan seni görünce hücum ederler, yanlarına yaklaşırken hazır ol.', bitis: 'Az daha boynuzlanıyordun ama iyi iş çıkardın. Etleri kışa yeter.', hedefler: [{ tip: 'oldur', dusman: ['domuz'], sayi: 6, ad: 'Yaban Domuzu' }], odul: { altin: 8 } },
-  { id: 'z1_onder', ad: 'Boz Kurt Önder', veren: 'doran', lvl: 3, onkosul: ['z1_kurtlar'], metin: 'Kurtları köye süren tek bir hayvan var: yaşlı, boz postlu bir önder. Kurt İni\'nde yaşıyor ve sıkışınca sürüsünü çağırır. Onu öldür. Yalnız gitme demek isterdim ama başka kimse yok.', bitis: 'Önder düştü demek... Gözlerinde kızıl bir ışık var mıydı? Benimkini de böyle gördüm. Doğal değil bu.', hedefler: [{ tip: 'oldur', dusman: ['kurtOnder'], sayi: 1, ad: 'Boz Kurt Önder' }], odul: { altin: 12, esya: true } },
+  { id: 'z1_onder', ad: 'Boz Kurt Önder', veren: 'doran', lvl: 3, onkosul: ['z1_kurtlar'], metin: 'Kurtları köye süren tek bir hayvan var: yaşlı, boz postlu bir önder. Kurt İni\'nin ötesindeki kayalıkta yaşıyor ve sıkışınca sürüsünü çağırır. Onu öldür. Yalnız gitme demek isterdim ama başka kimse yok.', bitis: 'Önder düştü demek... Gözlerinde kızıl bir ışık var mıydı? Benimkini de böyle gördüm. Doğal değil bu.', hedefler: [{ tip: 'oldur', dusman: ['kurtOnder'], sayi: 1, ad: 'Boz Kurt Önder' }], odul: { altin: 12, esya: true } },
   { id: 'z1_iz', ad: 'Haydutların Hamisi', veren: 'bersa', lvl: 2, onkosul: ['z1_kurtlar'], metin: 'Tarla haydutları bu kadar cüretkâr olmazdı. Biri onlara para veriyor. Doğudaki haydut kampına git, okçularını dağıt ve başlarının sandığını ara. Ne bulursan getir.', bitis: 'Bir mektup... üstünde külden bir mühür. "Kül Tarikatı." Haydutlara değirmen yolunu boş tutmaları için altın ödenmiş. Bu iş tarla soygunundan büyük.', hedefler: [{ tip: 'oldur', dusman: ['hayduOkcu'], sayi: 4, ad: 'Haydut Okçusu' }, { tip: 'etkiles', nesne: 'z1_sandik', sayi: 1, ad: 'Haydut başının sandığını ara' }], odul: { altin: 10, esya: true } },
   { id: 'z1_sican', ad: 'Kirli Sular', veren: 'ilvana', lvl: 3, metin: 'Köy kuyusunun suyu kokuyor. Eski değirmenin mahzenlerinden çıkan sıçanlar her yere hastalık taşıyor ve zehirli ısırıyorlar. Değirmenin çevresindeki sekiz Çürük Sıçanı temizle; gerisini Işık\'a bırakalım.', bitis: 'Teşekkür ederim. Bu sıçanlar mahzenden çıkmış... Mahzen yıllardır kapalıydı. Biri o kapıyı açtı.', hedefler: [{ tip: 'oldur', dusman: ['sican'], sayi: 8, ad: 'Çürük Sıçan' }], odul: { altin: 10 } },
   { id: 'z1_cirak', ad: 'Kül Çırakları', veren: 'bersa', lvl: 3, onkosul: ['z1_iz'], metin: 'Mektupta yazan ayin yeri meşeliğin güneyinde. Tarikatın çırakları orada taşlara kül sürüyor. Beş tanesini dağıt. Ateş atarlar; büyü okurken onlara ulaşırsan işin kolaylaşır.', bitis: 'Çıraklardan biri ölmeden önce "mühür" dedi, başka bir şey değil. Değirmenin altında ne olduğunu biliyorum artık.', hedefler: [{ tip: 'oldur', dusman: ['kultCirak'], sayi: 5, ad: 'Kül Çırağı' }], odul: { altin: 12, esya: true } },
@@ -1251,7 +1271,7 @@ const GOREV_LISTE = [
   { id: 'z5_kul', ad: 'Kül Ruhları', veren: 'iren', lvl: 17, onkosul: ['z5_haber'], metin: 'Kül ovasındaki ruhlar yanan köylerin külünden doğdu. Ayaklarının altına ateş çağırırlar. Sekiz tanesini dağıt; büyülerini incelemem gerek.', bitis: 'Hepsi aynı kaynaktan besleniyor: kalenin içindeki mühürden. Malakar mührü yakıt gibi kullanıyor.', hedefler: [{ tip: 'oldur', dusman: ['kulRuhu'], sayi: 8, ad: 'Kül Ruhu' }], odul: { altin: 30, esya: true } },
   { id: 'z5_sancak', ad: 'Tarikat Sancakları', veren: 'bersa5', lvl: 18, onkosul: ['z5_tazi'], metin: 'Tarikatın sancakları askerlerine cesaret veriyor. Öncü kampta ve kalenin dış avlusunda ikişer sancak var. Dördünü de yak.', bitis: 'Duman buradan görünüyor! Askerlerim tezahürat ediyor. Bir sonraki adım daha zor olacak.', hedefler: [{ tip: 'etkiles', nesne: 'z5_sancak', sayi: 4, ad: 'Tarikat sancaklarını yak' }], odul: { altin: 34, esya: true } },
   { id: 'z5_muhafiz', ad: 'Kalenin Muhafızları', veren: 'iren', lvl: 18, onkosul: ['z5_kul'], metin: 'Dış avluyu Kül Muhafızları tutuyor: zırhlı, sabırlı, acımasız. Sekizini düşür ki birlik kapıya ilerleyebilsin.', bitis: 'Avlu açıldı. Kapıya yalnızca bir kumandan kaldı.', hedefler: [{ tip: 'oldur', dusman: ['kulMuhafizi'], sayi: 8, ad: 'Kül Muhafızı' }], odul: { altin: 34 } },
-  { id: 'z5_seckin', ad: 'Seçkinler', veren: 'iren', lvl: 19, onkosul: ['z5_muhafiz'], metin: 'Öncü kamptaki seçkinler hem ateş yağdırır hem birbirini iyileştirir. Altısını sustur. Şifa okuyanı kesmeyi unutma.', bitis: 'Seçkinler gitti. Malakar artık yalnız; ama yalnız olması onu daha da tehlikeli yapıyor.', hedefler: [{ tip: 'oldur', dusman: ['tarikatSeckin'], sayi: 6, ad: 'Tarikat Seçkini' }], odul: { altin: 38, esya: true } },
+  { id: 'z5_seckin', ad: 'Seçkinler', veren: 'iren', lvl: 19, onkosul: ['z5_muhafiz'], metin: 'Öncü kamptaki seçkinler kül oku atar ve birbirini iyileştirir. Altısını sustur. Şifa okuyanı kesmeyi unutma.', bitis: 'Seçkinler gitti. Malakar artık yalnız; ama yalnız olması onu daha da tehlikeli yapıyor.', hedefler: [{ tip: 'oldur', dusman: ['tarikatSeckin'], sayi: 6, ad: 'Tarikat Seçkini' }], odul: { altin: 38, esya: true } },
   { id: 'z5_vargul', ad: 'Alev Kumandanı', veren: 'bersa5', lvl: 19, onkosul: ['z5_sancak'], metin: 'Kalenin anahtarı Alev Kumandanı Vargul\'da. Güneydeki kumandanlığında oturuyor, yanında seçkinleri var. Onu öldür, kapıyı aç.', bitis: 'Anahtar elimizde. Son Mühür\'e giden yol açık. Dinlen, iksirlerini topla; gerisi senin.', hedefler: [{ tip: 'oldur', dusman: ['vargul'], sayi: 1, ad: 'Alev Kumandanı Vargul' }], odul: { altin: 40, esya: true } },
   { id: 'z5_ana', ad: 'Son Mühür', veren: 'bersa5', lvl: 20, ana: true, onkosul: ['z5_vargul', 'z5_seckin'], metin: 'Malakar Son Mühür\'ün başında. Üç evrede savaşacak: önce kül okları ve odayı süpüren dalgalar, sonra muhafızlar ve çevresini yakan halka, en sonunda mühür kırılırken gökten yağan parçalar. Halkada ona sokul; dalgalarda boşluğu bul. Gümüşvadi\'den buraya bunun için geldin. Git ve mührü kurtar.', bitis: 'Bitti... Mühür bütün mü? Işık adına, bütün! Solgun Kral uykusuna döndü. Velmora sana borçlu, muhafız. Adın her ateşin başında anılacak.', hedefler: [{ tip: 'boss', boss: 'malakar', ad: 'Malakar\'ı yen' }, { tip: 'etkiles', nesne: 'muhur5', sayi: 1, ad: 'Son Mühür\'ü onar' }], odul: { altin: 150, esya: true }, son: true }
 ];
@@ -1467,7 +1487,7 @@ const YETENEK = {
 
   // ===================== IŞIK MUHAFIZI =====================
   nurDarbesi: {
-    ad: 'Nur Darbesi', lvl: 1, ikon: 'sun-radiations', maliyet: { mana: 4 }, cd: 4, menzil: 16, hedef: 'dusman', tur: 'kutsal',
+    ad: 'Nur Darbesi', lvl: 1, ikon: 'sun-radiations', maliyet: { mana: 3 }, cd: 4, menzil: 16, hedef: 'dusman', tur: 'kutsal',
     aciklama: o => `Işıkla vurur: ${bicim(silahVurus(o) * 1.15)} kutsal hasar, 1 nur toplar.${sec(5) === 'a' ? ' Vuruş canının %3\'ünü yeniler.' : ''}`,
     kullan(o, h) { o.anim.vurT = 0.3; hasarVer(o, h, silahVurus(o) * 1.15, { tur: 'kutsal' }); nurEkle(o, 1); kutsalEfekt(h); ses('kutsal'); if (sec(5) === 'a') sifaVer(o, o, o.hpMax * 0.03, { krit: false, sessizYazi: true }) }
   },
@@ -1567,7 +1587,7 @@ function kaynakGuncelle(o, dt) {
   const S = SINIF[G.sinif];
   if (S.kaynak === 'ofke') { if (!o.savasta) o.kaynak = Math.max(0, o.kaynak - 6 * dt) }
   else {
-    const reg = (o.savasta ? 0.012 : 0.07) * (sec(20) === 'b' && G.sinif === 'buyucu' ? 1.6 : 1);
+    const reg = (o.savasta ? (G.sinif === 'isik' ? 0.02 : 0.012) : 0.07) * (sec(20) === 'b' && G.sinif === 'buyucu' ? 1.6 : 1);
     o.kaynak = Math.min(o.kaynakMax, o.kaynak + o.kaynakMax * reg * dt)
   }
   if (!o.savasta && G.sinif === 'isik' && o.nur > 0) { o.nurSonT = (o.nurSonT || 0) + dt; if (o.nurSonT > 8) { o.nur--; o.nurSonT = 6 } } else o.nurSonT = 0;
@@ -1674,7 +1694,7 @@ function hasarVer(k, h, miktar, o) {
   for (const b of h.buffs) if (b.kalkan > 0 && m > 0) { const e2 = Math.min(b.kalkan, m); b.kalkan -= e2; m -= e2; emilen += e2; if (b.kalkan <= 0) { b.kalan = 0 } }
   if (emilen && !o.sessizYazi) uctuYazi(h, 'emildi ' + emilen, 'soluk');
   if (m > 0) {
-    h.hp -= m; h.flash = 0.12;
+    h.hp -= m; h.flash = 0.12; h.sonHasarT = W.zaman;
     if (!o.sessizYazi) uctuYazi(h, String(m), h.oyuncu ? (krit ? 'alinanKrit' : 'alinan') : (krit ? 'krit' : (o.otomatik ? 'beyaz' : 'hasar')), tur);
     if (h.oyuncu) { W.sonHasarT = 0; if (m > h.hpMax * 0.12) sarsinti(Math.min(4, 1 + m / h.hpMax * 10)); }
     if (k && k.oyuncu) { G.istat.hasar += m; if (krit) sarsinti(1.2) }
@@ -1843,7 +1863,7 @@ function olum(h, k) {
 function mobXp(h) {
   if (h.cagrilmis) return 0;
   const L = h.lvl, d = h.def, f = L - G.lvl;
-  let xp = (16 + 7 * L) * (d.xp || 1) * (h.seckin ? 2.5 : 1) * (h.boss ? 8 : 1);
+  let xp = (12 + 5.3 * L) * (d.xp == null ? 1 : d.xp) * (h.seckin ? 2.5 : 1) * (h.boss ? 8 : 1);
   if (f <= -5) return 0;
   xp *= f < 0 ? 1 + f * 0.16 : 1 + f * 0.1;
   return Math.round(xp)
@@ -1951,7 +1971,8 @@ function oyuncuGuncelle(dt) {
   if (zorunluHareket(o, dt)) return;
   // hareket girişi
   let dx = 0, dy = 0;
-  if (!W.diyalog && !W.panelAcik) {
+  if (W.diyalog && mesafe(o, W.diyalog) > 48) diyalogKapat();
+  {
     if (TUS['w'] || TUS['ArrowUp']) dy -= 1; if (TUS['s'] || TUS['ArrowDown']) dy += 1;
     if (TUS['a'] || TUS['ArrowLeft']) dx -= 1; if (TUS['d'] || TUS['ArrowRight']) dx += 1;
     if (W.dokunYon) { dx += W.dokunYon.x; dy += W.dokunYon.y }
@@ -2228,7 +2249,7 @@ function dusmanGuncelle(e, dt) {
   // ---- savaş ----
   const h = e.saldirgan;
   if (!h || h.olu) { geriDon(e); return }
-  if (!e.boss && !e.cagrilmis && mesafe2(e.x, e.y, e.evX, e.evY) > (e.def.bag || 230)) { geriDon(e); return }
+  if (!e.boss && !e.cagrilmis) { const ev = mesafe2(e.x, e.y, e.evX, e.evY); if (ev > (e.def.bag || 420) || (ev > 260 && W.zaman - (e.sonHasarT || 0) > 6)) { geriDon(e); return } }
   if (e.boss) bossGuncelle(e, dt);
   if (e.olu || e.durumAI !== 'savas') return;
   if (e.cast) { yuzunuDon(e, h); return }
@@ -2407,7 +2428,7 @@ function bossOldu(e) {
   for (const v of W.varliklar) if (v.cagrilmis || v.bossEki) { v.olu = true; v.olumT = 99 }
   W.alanlar = W.alanlar.filter(a => a.dost);
   const s = BOSS_BETIK[e.def.betik]; if (s && s.olum) s.olum(e);
-  afis(e.ad + ' yenildi!', 'Mühür sunağına git (E)');
+  setTimeout(() => afis(e.ad + ' yenildi!', 'Mühür sunağına git (E)'), 1800);
   sarsinti(6); ses('zafer'); bossPatlama(e);
   // ganimet: sınıfına göre güçlü silah + bir parça
   esyaKazan(esyaUret({ seviye: e.lvl + 1, nadir: 'mor', slot: 'silah', boss: e.def.id }), true);
@@ -2836,6 +2857,7 @@ function gorevAl(id) {
   // hedef zaten gerçekleşmişse say (ör. boss önceden öldürüldüyse)
   g.hedefler.forEach((h, i) => { if (h.tip === 'boss' && G.olenBoss[h.boss]) G.gorevler[id].ilerleme[i] = 1 });
   G.izlenen = id;
+  if (G.bayrak.ip_baslangic) { const r = document.getElementById('rehber'); if (r) r.style.display = 'none' }
   bildir('Görev alındı: ' + g.ad, 'gorev'); ses('gorevAl');
   gorevKontrol(id); arayuzGorevTakip(); kaydet(true);
 }
@@ -2852,7 +2874,7 @@ function hedefIlerlet(tipFn) {
     const gv = G.gorevler[id], g = GOREV[id]; if (gv.durum !== 'aktif') continue;
     let degisti = false;
     g.hedefler.forEach((h, i) => { if (gv.ilerleme[i] < (h.sayi || 1) && tipFn(h)) { gv.ilerleme[i]++; degisti = true; if (h.tip === 'oldur') uctuYazi(W.oyuncu, (h.ad || '') + ' ' + gv.ilerleme[i] + '/' + h.sayi, 'gorev') } });
-    if (degisti) gorevKontrol(id);
+    if (degisti) { gorevKontrol(id); kaydet(true) }
   }
 }
 function olayDusmanOldu(h) { hedefIlerlet(hd => hd.tip === 'oldur' && hd.dusman.includes(h.def.id)) }
@@ -2914,12 +2936,13 @@ function izlenenHedefKonum() {
   if (H.bolge && H.bolge.id !== g.bolge) return bolgeyeYol(g.bolge);
   if (h.tip === 'etkiles') { let en = null, ed = 1e9; for (const n of H.etkilesimler) if (n.gorevNesne === h.nesne && !n.alindi) { const d = mesafe(W.oyuncu, n); if (d < ed) { ed = d; en = n } } return en ? { x: en.x, y: en.y } : null }
   if (h.tip === 'oldur' || h.tip === 'topla') {
+    // önce haritadaki en yakın canlı hedef
     let en = null, ed = 1e9;
-    for (const v of W.varliklar) if (v.dusman && !v.olu && h.dusman.includes(v.def.id)) { const d = mesafe(W.oyuncu, v); if (d < ed) { ed = d; en = v } }
-    if (en && ed < 260) return { x: en.x, y: en.y };
-    // kampın merkezi
+    for (const v of W.varliklar) if (v.dusman && !v.olu && !v.cagrilmis && h.dusman.includes(v.def.id) && v.durumAI !== 'donus') { const d = mesafe(W.oyuncu, v); if (d < ed) { ed = d; en = v } }
+    if (en) return { x: en.x, y: en.y };
+    // hiçbiri canlı değilse: oyuncunun dibinde olmayan, en kalabalık kampın doğma noktası (orada yeniden doğacaklar)
     let enD = null; ed = 1e9;
-    for (const d of W.dogurucular) if (h.dusman.includes(d.dusman)) { const m = mesafe2(d.x, d.y, W.oyuncu.x, W.oyuncu.y); if (m < ed) { ed = m; enD = d } }
+    for (const d of W.dogurucular) if (h.dusman.includes(d.dusman)) { const m = mesafe2(d.x, d.y, W.oyuncu.x, W.oyuncu.y); const komsu = W.dogurucular.filter(x => x.dusman === d.dusman && mesafe2(x.x, x.y, d.x, d.y) < 120).length; const skor = m - komsu * 60; if (m > 100 && skor < ed) { ed = skor; enD = d } }
     return enD ? { x: enD.x, y: enD.y } : null
   }
   return null
@@ -3122,6 +3145,8 @@ function ciz() {
     else if (l.kapi) { const s = nesneSprite('kapi', H.tema, 0); g.drawImage(s.c, ekranX(H.kapi.x - s.ox), ekranY(H.kapi.y - s.oy)) }
     else varlikCiz(g, l.v);
   }
+  // büyük bir yaratık oyuncuyu örtüyorsa oyuncunun silüetini üstte göster
+  { const o = W.oyuncu; if (!o.olu && W.varliklar.some(v => (v.boss || v.r >= 8) && !v.olu && v.y > o.y && Math.abs(v.x - o.x) < 24 && v.y - o.y < 30)) { const sp = varlikSprite(o); g.globalAlpha = 0.5; g.drawImage(sp.c, ekranX(o.x) - sp.ox, ekranY(o.y) - sp.oy); g.globalAlpha = 1 } }
   for (const m of W.mermiler) mermiCiz(g, m);
   parcacikCiz(g);
   havaCiz(g);
@@ -3286,8 +3311,9 @@ function parcacikGuncelle(dt) {
 }
 function parcacikCiz(g) {
   for (const p of W.parcaciklar) {
-    if (!gorunur(p.x, p.y, 10)) continue;
+    if (!gorunur(p.x, p.y, 40)) continue;
     const a = 1 - p.t / p.omur;
+    if (p.tip === 'sis') { g.globalAlpha = 0.16 * Math.sin(Math.PI * p.t / p.omur); const s = sisSprite(p.renk); g.drawImage(s, Math.round(ekranX(p.x) - p.boy), Math.round(ekranY(p.y) - p.boy * 0.6), p.boy * 2, p.boy * 1.2); continue }
     g.globalAlpha = p.tip === 'duman' ? a * 0.5 : Math.min(1, a * 1.5);
     g.fillStyle = p.renk;
     const b = p.tip === 'duman' ? Math.ceil(p.boy * (1 + p.t / p.omur * 1.5)) : p.boy;
@@ -3296,6 +3322,8 @@ function parcacikCiz(g) {
   }
   g.globalAlpha = 1;
 }
+const _sis = {};
+function sisSprite(renk) { if (_sis[renk]) return _sis[renk]; const c = tuval(32, 32), g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, renk); gr.addColorStop(1, renk + '00'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return _sis[renk] = c }
 // --- hazır efektler ---
 function patlamaEfekt(x, y, renk, n) { for (let i = 0; i < n; i++) { const a = R() * 6.283, v = RA(20, 70); parcacik(x, y, Math.cos(a) * v, Math.sin(a) * v - 10, RA(0.25, 0.6), R() < 0.3 ? '#ffffff' : renk, R() < 0.3 ? 2 : 1, 40) } }
 function hasarEfekt(h, tur, krit) { const n = krit ? 10 : 5, renk = tur === 'fiziksel' ? (h.def && ['golemcik', 'demir', 'iskelet'].includes(h.def.id) ? '#c8c0b0' : (h.def && ['kivilcim', 'kulRuhu', 'sisRuhu'].includes(h.def.id) ? '#c8c8d8' : '#c8303a')) : TUR_RENK[tur]; patlamaEfekt(h.x, h.y - 8, renk, n) }
@@ -3338,7 +3366,7 @@ function suParilti(g) {
 function havaCiz(g) {
   const H = W.harita, tm = TEMA[H.tema];
   W.havaT = (W.havaT || 0) + W.dt;
-  if (H.tip === 'acik' && (tm.sis) && W.havaT > 0.05) { W.havaT = 0; parcacik(KAM.x + R() * KAM.w, KAM.y + R() * KAM.h, RA(4, 10), RA(-1, 1), RA(3, 5), tm.sis, RI(6, 12), 0, 'duman') }
+  if (H.tip === 'acik' && (tm.sis) && W.havaT > 0.12) { W.havaT = 0; parcacik(KAM.x - 20 + R() * (KAM.w + 40), KAM.y + R() * KAM.h, RA(3, 8), RA(-1, 1), RA(5, 8), tm.sis, RI(18, 34), 0, 'sis') }
   if (H.tema === 'kul' && R() < 0.5) parcacik(KAM.x + R() * KAM.w, KAM.y - 4, RA(-6, 6), RA(8, 20), RA(3, 6), R() < 0.2 ? '#ff7a2a' : '#8a8078', 1, 0);
   if (H.tema === 'bataklik' && R() < 0.06) parcacik(KAM.x + R() * KAM.w, KAM.y + R() * KAM.h, RA(-5, 5), RA(-5, 5), RA(2, 4), '#d0ff80', 1, 0, 'parilti');
   if (H.tip === 'zindan' && R() < 0.15) parcacik(KAM.x + R() * KAM.w, KAM.y + R() * KAM.h, RA(-3, 3), RA(-3, 3), RA(2, 4), 'rgba(200,190,170,0.5)', 1, 0);
@@ -3456,7 +3484,7 @@ function konusmaBalonu(v, metin, sure) { W.balonlar = W.balonlar.filter(b => b.v
 function hedefOku(g, sx, sy, dpr) {
   const h = izlenenHedefKonum(); if (!h) return;
   const o = W.oyuncu, ox = sx(o.x), oy = sy(o.y - 8), hx = sx(h.x), hy = sy(h.y - 8);
-  const W2 = innerWidth * dpr, H2 = innerHeight * dpr, pay = 60 * dpr;
+  const W2 = innerWidth * dpr, H2 = innerHeight * dpr, pay = 60 * dpr, payX = 90 * dpr, payU = 120 * dpr, payA = 130 * dpr;
   const ekranda = hx > pay && hx < W2 - pay && hy > pay && hy < H2 - pay;
   const a = Math.atan2(hy - oy, hx - ox);
   if (ekranda) {
@@ -3466,7 +3494,7 @@ function hedefOku(g, sx, sy, dpr) {
   }
   // ekran kenarına ok
   const cx = W2 / 2, cy = H2 / 2;
-  const t = Math.min(Math.abs((W2 / 2 - pay) / (Math.cos(a) || 1e-6)), Math.abs((H2 / 2 - pay) / (Math.sin(a) || 1e-6)));
+  const t = Math.min(Math.abs((W2 / 2 - payX) / (Math.cos(a) || 1e-6)), Math.abs((H2 / 2 - (Math.sin(a) < 0 ? payU : payA)) / (Math.sin(a) || 1e-6)));
   const x = cx + Math.cos(a) * t, y = cy + Math.sin(a) * t;
   g.save(); g.translate(x, y); g.rotate(a);
   g.fillStyle = '#ffd23a'; g.strokeStyle = '#2a1a00'; g.lineWidth = 2 * dpr;
@@ -3554,7 +3582,7 @@ function arayuzGuncelle(dt) {
   if (UI.buffs._s !== bs) { UI.buffs.innerHTML = bs; UI.buffs._s = bs }
   // hedef
   const h = o.hedef;
-  if (h && !h.olu) {
+  if (h && !h.olu && !(h.boss && W.boss === h)) {
     UI.hedefCer.style.display = 'block';
     const isim = UI.hedefCer.querySelector('.isim');
     const ust = h.npc ? h.def.unvan : (h.boss ? 'Boss' : (h.seckin ? 'Seçkin · ' : '') + 'Seviye ' + h.lvl);
@@ -3787,8 +3815,8 @@ function panelBagla(ad) {
     G.secim[b.dataset.lv] = b.dataset.k; ses('kusan'); statHesapla(W.oyuncu); panelAc('yetenek', true); kaydet(true)
   });
   if (ad === 'gorevler') {
-    p.querySelectorAll('[data-izle]').forEach(b => b.onclick = () => { G.izlenen = b.dataset.izle; panelAc('gorevler', true); arayuzGorevTakip() });
-    p.querySelectorAll('[data-birak]').forEach(b => b.onclick = () => { delete G.gorevler[b.dataset.birak]; panelAc('gorevler', true); arayuzGorevTakip() });
+    p.querySelectorAll('[data-izle]').forEach(b => b.onclick = () => { G.izlenen = G.izlenen === b.dataset.izle ? null : b.dataset.izle; panelAc('gorevler', true); arayuzGorevTakip() });
+    p.querySelectorAll('[data-birak]').forEach(b => b.onclick = () => { if (!b.dataset.emin) { b.dataset.emin = 1; b.textContent = 'Emin misin?'; b.classList.add('uyar'); return } delete G.gorevler[b.dataset.birak]; panelAc('gorevler', true); arayuzGorevTakip() });
   }
   if (ad === 'ayar') p.querySelectorAll('[data-ayar]').forEach(i => i.oninput = () => { const k = i.dataset.ayar; AYAR[k] = i.type === 'checkbox' ? i.checked : +i.value; ayarYaz(AYAR); sesAyarla() });
 }
@@ -3838,7 +3866,7 @@ function diyalogAc(v, secili) {
 }
 function odulHtml(id, secmeli) {
   const g = GOREV[id]; let s = `<h4>Ödül</h4><p class="odul"><span class="altinY">${g.odul.altin || 0} altın</span> · <span class="xpY">${bicim(gorevXp(g))} TP</span></p>`;
-  if (g.odul.esya) { const se = G.gorevler[id] ? gorevOdulSecenek(id) : null; if (se) { s += `<p class="soluk">${secmeli ? 'Bir eşya seç:' : 'Şunlardan birini seçebileceksin:'}</p><div class="odulSecenek">`; se.forEach((e, i) => s += `<button class="odulSec" data-i="${i}" style="border-color:${NADIR[e.nadir].renk}">${ic(e.ikon)}<div><b style="color:${NADIR[e.nadir].renk}">${kac(e.ad)}</b><small>${Object.keys(e.st).map(k => '+' + e.st[k] + ' ' + STAT_AD[k]).join(' · ')}</small></div></button>`); s += '</div>' } else s += `<p class="soluk">+ eşya seçimi</p>` }
+  if (g.odul.esya) { const se = G.gorevler[id] ? gorevOdulSecenek(id) : null; if (se) kaydet(true); if (se) { s += `<p class="soluk">${secmeli ? 'Bir eşya seç:' : 'Şunlardan birini seçebileceksin:'}</p><div class="odulSecenek">`; se.forEach((e, i) => s += `<button class="odulSec" data-i="${i}" style="border-color:${NADIR[e.nadir].renk}">${ic(e.ikon)}<div><b style="color:${NADIR[e.nadir].renk}">${kac(e.ad)}</b><small>${Object.keys(e.st).map(k => '+' + e.st[k] + '\u00a0' + STAT_AD[k].replace(' ', '\u00a0')).join(' · ')}</small></div></button>`); s += '</div>' } else s += `<p class="soluk">+ eşya seçimi</p>` }
   return s
 }
 function diyalogKapat() { W.diyalog = null; W.satici = false; UI.panel.style.display = 'none'; ipucuGizle() }
@@ -3852,7 +3880,7 @@ function saticiAc(v) {
   s += `</div><div class="dugmeler"><button onclick="diyalogAc(W.diyalog)">Geri</button></div>`;
   p.innerHTML = s;
   $('#iksirAl').onclick = () => { iksirAl(); saticiAc(v) };
-  p.querySelectorAll('.cEsya').forEach(b => { const i = +b.dataset.i; b.onclick = () => { ipucuGizle(); esyaSat(i); saticiAc(v) }; b.onmouseenter = e => ipucuGoster(esyaIpucu(G.canta[i], true), e); b.onmouseleave = ipucuGizle });
+  p.querySelectorAll('.cEsya').forEach(b => { const i = +b.dataset.i; b.onclick = () => { const e = G.canta[i]; if (esyaPuan(e) > esyaPuan(G.ekipman[e.slot]) && !b.dataset.emin) { b.dataset.emin = 1; b.classList.add('uyar'); hataYazisi('Bu eşya kuşandığından iyi. Satmak için yine tıkla.'); return } ipucuGizle(); esyaSat(i); saticiAc(v) }; b.onmouseenter = e => ipucuGoster(esyaIpucu(G.canta[i], true), e); b.onmouseleave = ipucuGizle });
 }
 
 // ------------------------------------------------------------
@@ -4052,10 +4080,10 @@ function oyunBaslat(sinif, ad, kayit) {
   $('#giris').style.display = 'none'; $('#hud').style.display = 'block';
   hudKur();
   let harita = G.harita || 'b1';
-  if (harita[0] === 'z') { const z = ZINDAN[+harita.slice(1)]; harita = 'b' + z.bolge; haritaDegis(harita, 'zindan' + z.id) }
+  if (harita[0] === 'z') { haritaDegis(harita); W.oyuncu.hp = Math.max(W.oyuncu.hp, W.oyuncu.hpMax * 0.6) }
   else haritaDegis(harita, null, G.poz);
   if (!kayit) {
-    hikayeGoster('Velmora', 'Yüzyıllar önce atalarımız, adını anmaya bile korktukları bir şeyi, Solgun Kral\'ı, toprağın derinliklerine gömdüler ve üstünü beş mühürle kapattılar. Mühürler ayrı diyarlara saklandı, bekçilerine emanet edildi, sonra unutuldu.\n\nŞimdi Gümüşvadi\'de kurtlar çitlere kadar iniyor, kuyuların suyu kokuyor ve geceleri değirmenin oradan küllü bir duman yükseliyor.\n\nSen köyün yeni muhafızısın. Komutan Bersa seni bekliyor.', () => ipucuGosterBir('baslangic', 'Başında sarı ! olan kişiler görev verir. Komutan Bersa\'ya yürü ve E tuşuna bas. Yürümek için WASD.'));
+    hikayeGoster('Velmora', 'Yüzyıllar önce atalarımız, adını anmaya bile korktukları bir şeyi, Solgun Kral\'ı, toprağın derinliklerine gömdüler ve üstünü beş mühürle kapattılar. Mühürler ayrı diyarlara saklandı, bekçilerine emanet edildi, sonra unutuldu.\n\nŞimdi Gümüşvadi\'de kurtlar çitlere kadar iniyor, kuyuların suyu kokuyor ve geceleri değirmenin oradan küllü bir duman yükseliyor.\n\nSen köyün yeni muhafızısın. Komutan Bersa seni bekliyor.', () => ipucuGosterBir('baslangic', document.body.classList.contains('dokun') ? 'Başında sarı ! olan kişiler görev verir. Sol alttaki çubukla Komutan Bersa\'ya yürü ve E düğmesine dokun.' : 'Başında sarı ! olan kişiler görev verir. Komutan Bersa\'ya yürü ve E tuşuna bas. Yürümek için WASD.'));
   }
   if (!_dongu) { _son = performance.now(); _dongu = requestAnimationFrame(dongu) }
 }
@@ -4073,8 +4101,9 @@ function ipucuGosterBir(ad, metin) {
 function rehberKontrol() {
   const o = W.oyuncu;
   if (W.varliklar.some(v => v.dusman && v.saldirgan === o)) ipucuGosterBir('savas', 'Saldırı! Düşmana tıkla ya da Tab ile seç, sonra 1 tuşuyla vur. Hedef seçiliyken karakterin kendiliğinden de saldırır.');
-  if (W.alanlar.some(a => !a.dost && a.faz === 'uyari' && mesafe2(a.x, a.y, o.x, o.y) < 120)) ipucuGosterBir('alan', 'Yerde kırmızı bir alan beliriyor: dolmadan içinden çık! Bu saldırılar çok sert vurur.');
+  if (W.alanlar.some(a => !a.dost && a.faz === 'uyari' && mesafe2(a.x, a.y, o.x, o.y) < 120)) ipucuGosterBir('alan', 'Yerde renkli bir uyarı alanı doluyor: dolmadan içinden çık! Bu saldırılar çok sert vurur.');
   if (W.oyuncu.hedef && W.oyuncu.hedef.cast && W.oyuncu.hedef.cast.kesilebilir && G.lvl >= 6) ipucuGosterBir('kes', 'Düşman büyü okuyor. Turuncu büyü çubuğunu kesme yeteneğinle durdurabilirsin (6. tuş civarı).');
+  if (G.sinif === 'buyucu' && o.cast && W.varliklar.some(v => v.dusman && v.saldirgan === o)) ipucuGosterBir('buyuDur', 'Büyü okurken yürürsen büyü bozulur. Düşman yanına gelse bile Ateş Oku\'nu bitir. 2. seviyede gelen Buz Çivisi ile düşmanı yavaşlatıp uzaklaşabilirsin.');
   if (o.hp / o.hpMax < 0.35 && G.iksir > 0) ipucuGosterBir('iksir', 'Canın azaldı. Q tuşuyla iksir içebilirsin. Savaş bitince can kendiliğinden hızla dolar.');
   if (G.lvl >= 2) ipucuGosterBir('seviye2', G.sinif === 'savasci' ? 'Yeni yetenek: Hücum (2). Uzaktaki düşmana atılıp onu sersemletir ve öfke kazandırır.' : G.sinif === 'buyucu' ? 'Yeni yetenek: Buz Çivisi (2). Düşmanı yavaşlatır; yaklaşmadan Ateş Oku okumaya vakit kazanırsın.' : 'Yeni yetenek: Şifa Işığı (2). Kendini iyileştirir; okurken yürürsen büyü bozulur.');
   if (G.lvl >= 5 && !G.secim[5]) ipucuGosterBir('secim', 'Yetenek seçimi açıldı! N tuşuyla yetenek ekranını aç ve iki seçenekten birini seç.');
@@ -4089,7 +4118,7 @@ function tuslariIsle() {
     if (k === 'Escape') { if ($('#hikaye').style.display === 'flex') continue; if (W.diyalog) diyalogKapat(); else if (W.panelAcik) panelKapat(); else if (o.hedef) o.hedef = null; else panelAc('ayar'); continue }
     if (W.duraklat) continue;
     if (k === 'c') panelAc('karakter'); else if (k === 'n' || k === 'k') panelAc('yetenek'); else if (k === 'l' || k === 'j') panelAc('gorevler'); else if (k === 'm') panelAc('harita');
-    if (W.diyalog || W.panelAcik) continue;
+    if (W.diyalog && 'eq12345678'.includes(k)) { if (k === 'e') continue }
     const i = '12345678'.indexOf(k);
     if (i >= 0 && S.yetenekler[i]) { yetenekBasildi(S.yetenekler[i]) }
     else if (k === 'q') iksirIc();
@@ -4097,7 +4126,7 @@ function tuslariIsle() {
     else if (k === 'Tab') hedefSecYakin(true);
   }
   // basılı tutma ve sıra
-  if (!W.duraklat && !W.diyalog && !W.panelAcik) {
+  if (!W.duraklat) {
     for (let i = 0; i < S.yetenekler.length; i++) if (TUS[String(i + 1)] && !TUS_BASILDI.includes(String(i + 1))) { const id = S.yetenekler[i]; if (yetenekDurum(o, id).hazir && !o.cast) yetenekKullan(id) }
     if (W.kuyruk) { const q = W.kuyruk; if (W.zaman - q.t > 0.5) W.kuyruk = null; else if (!o.cast && o.gcd <= 0) { W.kuyruk = null; yetenekKullan(q.id) } }
   }
@@ -4135,10 +4164,10 @@ function guncelle(dt) {
   if (W.bossYazi) { W.bossYazi.t -= dt; if (W.bossYazi.t <= 0) W.bossYazi = null }
   // boss odasına girince karşılaşma başlar
   const H = W.harita;
-  if (H.bossOda && !W.boss) { const bo = H.bossOda, o = W.oyuncu; if (o.x > (bo.x + 1.5) * T && o.x < (bo.x + bo.w) * T && o.y > bo.y * T && o.y < (bo.y + bo.h) * T) { const b = W.varliklar.find(v => v.boss && !v.olu); if (b && b.durumAI === 'bos') saldirganYap(b, o) } }
+  if (H.bossOda && !W.boss && !W.oyuncu.olu) { const bo = H.bossOda, o = W.oyuncu; if (o.x > (bo.x + 1.5) * T && o.x < (bo.x + bo.w) * T && o.y > bo.y * T && o.y < (bo.y + bo.h) * T) { const b = W.varliklar.find(v => v.boss && !v.olu); if (b && b.durumAI === 'bos') saldirganYap(b, o) } }
   gecisKontrol();
   kameraAyarla();
-  W.kayitT += dt; if (W.kayitT > 40) { W.kayitT = 0; kaydet(true) }
+  W.kayitT += dt; if (W.kayitT > 10) { W.kayitT = 0; kaydet(true) }
 }
 
 // ------------------------------------------------------------
@@ -4162,7 +4191,7 @@ function girisEkrani() {
   gk.querySelectorAll('.sinifKart').forEach(b => b.onclick = () => { gk.querySelectorAll('.sinifKart').forEach(x => x.classList.remove('secili')); b.classList.add('secili'); secili = b.dataset.s; $('#basla').disabled = false; const a = $('#adGir'); if (!a.value) a.placeholder = SINIF[secili].varsayilanAd; ses('hedef') });
   $('#basla').onclick = () => { if (!secili) return; const ad = ($('#adGir').value || SINIF[secili].varsayilanAd).trim().slice(0, 16); kayitSil(secili); oyunBaslat(secili, ad) };
   gk.querySelectorAll('.devam').forEach(b => b.onclick = () => oyunBaslat(b.dataset.s, null, k[b.dataset.s].g));
-  gk.querySelectorAll('.sil').forEach(b => b.onclick = () => { if (confirm(SINIF[b.dataset.s].ad + ' kaydı silinsin mi?')) { kayitSil(b.dataset.s); girisEkrani() } });
+  gk.querySelectorAll('.sil').forEach(b => b.onclick = () => { if (b.dataset.emin) { kayitSil(b.dataset.s); girisEkrani() } else { b.dataset.emin = 1; b.textContent = 'Emin misin?'; b.classList.add('uyar'); setTimeout(() => { if (b.isConnected) { delete b.dataset.emin; b.textContent = 'Sil'; b.classList.remove('uyar') } }, 3000) } });
   // sınıf önizlemeleri: yürüyen karakter
   const tuvaller = [...gk.querySelectorAll('canvas[data-s]')]; let t = 0;
   clearInterval(girisEkrani._z);
@@ -4176,6 +4205,7 @@ function girisEkrani() {
 // ------------------------------------------------------------
 // AÇILIŞ
 // ------------------------------------------------------------
+addEventListener('pagehide', () => kaydet(true)); addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') kaydet(true) });
 function acilis() {
   ekranKur(); arayuzKur(); girisKur();
   dunyaKur();

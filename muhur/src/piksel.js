@@ -327,6 +327,7 @@ function kusCiz(p, poz, kare) {
 // ============================================================
 const SPR = new Map();
 function sprite(gor, yon, poz, kare) {
+  kare = Math.max(0, kare | 0) % 4; if (yon < 0 || yon > 3) yon = 0;
   const anahtar = (gor.anahtar || (gor.anahtar = JSON.stringify(gor))) + '|' + yon + poz + kare;
   let s = SPR.get(anahtar); if (s) return s;
   let c;

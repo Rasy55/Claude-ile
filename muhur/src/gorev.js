@@ -27,6 +27,7 @@ function gorevAl(id) {
   // hedef zaten gerçekleşmişse say (ör. boss önceden öldürüldüyse)
   g.hedefler.forEach((h, i) => { if (h.tip === 'boss' && G.olenBoss[h.boss]) G.gorevler[id].ilerleme[i] = 1 });
   G.izlenen = id;
+  if (G.bayrak.ip_baslangic) { const r = document.getElementById('rehber'); if (r) r.style.display = 'none' }
   bildir('Görev alındı: ' + g.ad, 'gorev'); ses('gorevAl');
   gorevKontrol(id); arayuzGorevTakip(); kaydet(true);
 }
@@ -43,7 +44,7 @@ function hedefIlerlet(tipFn) {
     const gv = G.gorevler[id], g = GOREV[id]; if (gv.durum !== 'aktif') continue;
     let degisti = false;
     g.hedefler.forEach((h, i) => { if (gv.ilerleme[i] < (h.sayi || 1) && tipFn(h)) { gv.ilerleme[i]++; degisti = true; if (h.tip === 'oldur') uctuYazi(W.oyuncu, (h.ad || '') + ' ' + gv.ilerleme[i] + '/' + h.sayi, 'gorev') } });
-    if (degisti) gorevKontrol(id);
+    if (degisti) { gorevKontrol(id); kaydet(true) }
   }
 }
 function olayDusmanOldu(h) { hedefIlerlet(hd => hd.tip === 'oldur' && hd.dusman.includes(h.def.id)) }
@@ -105,12 +106,13 @@ function izlenenHedefKonum() {
   if (H.bolge && H.bolge.id !== g.bolge) return bolgeyeYol(g.bolge);
   if (h.tip === 'etkiles') { let en = null, ed = 1e9; for (const n of H.etkilesimler) if (n.gorevNesne === h.nesne && !n.alindi) { const d = mesafe(W.oyuncu, n); if (d < ed) { ed = d; en = n } } return en ? { x: en.x, y: en.y } : null }
   if (h.tip === 'oldur' || h.tip === 'topla') {
+    // önce haritadaki en yakın canlı hedef
     let en = null, ed = 1e9;
-    for (const v of W.varliklar) if (v.dusman && !v.olu && h.dusman.includes(v.def.id)) { const d = mesafe(W.oyuncu, v); if (d < ed) { ed = d; en = v } }
-    if (en && ed < 260) return { x: en.x, y: en.y };
-    // kampın merkezi
+    for (const v of W.varliklar) if (v.dusman && !v.olu && !v.cagrilmis && h.dusman.includes(v.def.id) && v.durumAI !== 'donus') { const d = mesafe(W.oyuncu, v); if (d < ed) { ed = d; en = v } }
+    if (en) return { x: en.x, y: en.y };
+    // hiçbiri canlı değilse: oyuncunun dibinde olmayan, en kalabalık kampın doğma noktası (orada yeniden doğacaklar)
     let enD = null; ed = 1e9;
-    for (const d of W.dogurucular) if (h.dusman.includes(d.dusman)) { const m = mesafe2(d.x, d.y, W.oyuncu.x, W.oyuncu.y); if (m < ed) { ed = m; enD = d } }
+    for (const d of W.dogurucular) if (h.dusman.includes(d.dusman)) { const m = mesafe2(d.x, d.y, W.oyuncu.x, W.oyuncu.y); const komsu = W.dogurucular.filter(x => x.dusman === d.dusman && mesafe2(x.x, x.y, d.x, d.y) < 120).length; const skor = m - komsu * 60; if (m > 100 && skor < ed) { ed = skor; enD = d } }
     return enD ? { x: enD.x, y: enD.y } : null
   }
   return null

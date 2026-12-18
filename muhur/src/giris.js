@@ -15,10 +15,10 @@ function oyunBaslat(sinif, ad, kayit) {
   $('#giris').style.display = 'none'; $('#hud').style.display = 'block';
   hudKur();
   let harita = G.harita || 'b1';
-  if (harita[0] === 'z') { const z = ZINDAN[+harita.slice(1)]; harita = 'b' + z.bolge; haritaDegis(harita, 'zindan' + z.id) }
+  if (harita[0] === 'z') { haritaDegis(harita); W.oyuncu.hp = Math.max(W.oyuncu.hp, W.oyuncu.hpMax * 0.6) }
   else haritaDegis(harita, null, G.poz);
   if (!kayit) {
-    hikayeGoster('Velmora', 'Yüzyıllar önce atalarımız, adını anmaya bile korktukları bir şeyi, Solgun Kral\'ı, toprağın derinliklerine gömdüler ve üstünü beş mühürle kapattılar. Mühürler ayrı diyarlara saklandı, bekçilerine emanet edildi, sonra unutuldu.\n\nŞimdi Gümüşvadi\'de kurtlar çitlere kadar iniyor, kuyuların suyu kokuyor ve geceleri değirmenin oradan küllü bir duman yükseliyor.\n\nSen köyün yeni muhafızısın. Komutan Bersa seni bekliyor.', () => ipucuGosterBir('baslangic', 'Başında sarı ! olan kişiler görev verir. Komutan Bersa\'ya yürü ve E tuşuna bas. Yürümek için WASD.'));
+    hikayeGoster('Velmora', 'Yüzyıllar önce atalarımız, adını anmaya bile korktukları bir şeyi, Solgun Kral\'ı, toprağın derinliklerine gömdüler ve üstünü beş mühürle kapattılar. Mühürler ayrı diyarlara saklandı, bekçilerine emanet edildi, sonra unutuldu.\n\nŞimdi Gümüşvadi\'de kurtlar çitlere kadar iniyor, kuyuların suyu kokuyor ve geceleri değirmenin oradan küllü bir duman yükseliyor.\n\nSen köyün yeni muhafızısın. Komutan Bersa seni bekliyor.', () => ipucuGosterBir('baslangic', document.body.classList.contains('dokun') ? 'Başında sarı ! olan kişiler görev verir. Sol alttaki çubukla Komutan Bersa\'ya yürü ve E düğmesine dokun.' : 'Başında sarı ! olan kişiler görev verir. Komutan Bersa\'ya yürü ve E tuşuna bas. Yürümek için WASD.'));
   }
   if (!_dongu) { _son = performance.now(); _dongu = requestAnimationFrame(dongu) }
 }
@@ -36,8 +36,9 @@ function ipucuGosterBir(ad, metin) {
 function rehberKontrol() {
   const o = W.oyuncu;
   if (W.varliklar.some(v => v.dusman && v.saldirgan === o)) ipucuGosterBir('savas', 'Saldırı! Düşmana tıkla ya da Tab ile seç, sonra 1 tuşuyla vur. Hedef seçiliyken karakterin kendiliğinden de saldırır.');
-  if (W.alanlar.some(a => !a.dost && a.faz === 'uyari' && mesafe2(a.x, a.y, o.x, o.y) < 120)) ipucuGosterBir('alan', 'Yerde kırmızı bir alan beliriyor: dolmadan içinden çık! Bu saldırılar çok sert vurur.');
+  if (W.alanlar.some(a => !a.dost && a.faz === 'uyari' && mesafe2(a.x, a.y, o.x, o.y) < 120)) ipucuGosterBir('alan', 'Yerde renkli bir uyarı alanı doluyor: dolmadan içinden çık! Bu saldırılar çok sert vurur.');
   if (W.oyuncu.hedef && W.oyuncu.hedef.cast && W.oyuncu.hedef.cast.kesilebilir && G.lvl >= 6) ipucuGosterBir('kes', 'Düşman büyü okuyor. Turuncu büyü çubuğunu kesme yeteneğinle durdurabilirsin (6. tuş civarı).');
+  if (G.sinif === 'buyucu' && o.cast && W.varliklar.some(v => v.dusman && v.saldirgan === o)) ipucuGosterBir('buyuDur', 'Büyü okurken yürürsen büyü bozulur. Düşman yanına gelse bile Ateş Oku\'nu bitir. 2. seviyede gelen Buz Çivisi ile düşmanı yavaşlatıp uzaklaşabilirsin.');
   if (o.hp / o.hpMax < 0.35 && G.iksir > 0) ipucuGosterBir('iksir', 'Canın azaldı. Q tuşuyla iksir içebilirsin. Savaş bitince can kendiliğinden hızla dolar.');
   if (G.lvl >= 2) ipucuGosterBir('seviye2', G.sinif === 'savasci' ? 'Yeni yetenek: Hücum (2). Uzaktaki düşmana atılıp onu sersemletir ve öfke kazandırır.' : G.sinif === 'buyucu' ? 'Yeni yetenek: Buz Çivisi (2). Düşmanı yavaşlatır; yaklaşmadan Ateş Oku okumaya vakit kazanırsın.' : 'Yeni yetenek: Şifa Işığı (2). Kendini iyileştirir; okurken yürürsen büyü bozulur.');
   if (G.lvl >= 5 && !G.secim[5]) ipucuGosterBir('secim', 'Yetenek seçimi açıldı! N tuşuyla yetenek ekranını aç ve iki seçenekten birini seç.');
@@ -52,7 +53,7 @@ function tuslariIsle() {
     if (k === 'Escape') { if ($('#hikaye').style.display === 'flex') continue; if (W.diyalog) diyalogKapat(); else if (W.panelAcik) panelKapat(); else if (o.hedef) o.hedef = null; else panelAc('ayar'); continue }
     if (W.duraklat) continue;
     if (k === 'c') panelAc('karakter'); else if (k === 'n' || k === 'k') panelAc('yetenek'); else if (k === 'l' || k === 'j') panelAc('gorevler'); else if (k === 'm') panelAc('harita');
-    if (W.diyalog || W.panelAcik) continue;
+    if (W.diyalog && 'eq12345678'.includes(k)) { if (k === 'e') continue }
     const i = '12345678'.indexOf(k);
     if (i >= 0 && S.yetenekler[i]) { yetenekBasildi(S.yetenekler[i]) }
     else if (k === 'q') iksirIc();
@@ -60,7 +61,7 @@ function tuslariIsle() {
     else if (k === 'Tab') hedefSecYakin(true);
   }
   // basılı tutma ve sıra
-  if (!W.duraklat && !W.diyalog && !W.panelAcik) {
+  if (!W.duraklat) {
     for (let i = 0; i < S.yetenekler.length; i++) if (TUS[String(i + 1)] && !TUS_BASILDI.includes(String(i + 1))) { const id = S.yetenekler[i]; if (yetenekDurum(o, id).hazir && !o.cast) yetenekKullan(id) }
     if (W.kuyruk) { const q = W.kuyruk; if (W.zaman - q.t > 0.5) W.kuyruk = null; else if (!o.cast && o.gcd <= 0) { W.kuyruk = null; yetenekKullan(q.id) } }
   }
@@ -98,10 +99,10 @@ function guncelle(dt) {
   if (W.bossYazi) { W.bossYazi.t -= dt; if (W.bossYazi.t <= 0) W.bossYazi = null }
   // boss odasına girince karşılaşma başlar
   const H = W.harita;
-  if (H.bossOda && !W.boss) { const bo = H.bossOda, o = W.oyuncu; if (o.x > (bo.x + 1.5) * T && o.x < (bo.x + bo.w) * T && o.y > bo.y * T && o.y < (bo.y + bo.h) * T) { const b = W.varliklar.find(v => v.boss && !v.olu); if (b && b.durumAI === 'bos') saldirganYap(b, o) } }
+  if (H.bossOda && !W.boss && !W.oyuncu.olu) { const bo = H.bossOda, o = W.oyuncu; if (o.x > (bo.x + 1.5) * T && o.x < (bo.x + bo.w) * T && o.y > bo.y * T && o.y < (bo.y + bo.h) * T) { const b = W.varliklar.find(v => v.boss && !v.olu); if (b && b.durumAI === 'bos') saldirganYap(b, o) } }
   gecisKontrol();
   kameraAyarla();
-  W.kayitT += dt; if (W.kayitT > 40) { W.kayitT = 0; kaydet(true) }
+  W.kayitT += dt; if (W.kayitT > 10) { W.kayitT = 0; kaydet(true) }
 }
 
 // ------------------------------------------------------------
@@ -125,7 +126,7 @@ function girisEkrani() {
   gk.querySelectorAll('.sinifKart').forEach(b => b.onclick = () => { gk.querySelectorAll('.sinifKart').forEach(x => x.classList.remove('secili')); b.classList.add('secili'); secili = b.dataset.s; $('#basla').disabled = false; const a = $('#adGir'); if (!a.value) a.placeholder = SINIF[secili].varsayilanAd; ses('hedef') });
   $('#basla').onclick = () => { if (!secili) return; const ad = ($('#adGir').value || SINIF[secili].varsayilanAd).trim().slice(0, 16); kayitSil(secili); oyunBaslat(secili, ad) };
   gk.querySelectorAll('.devam').forEach(b => b.onclick = () => oyunBaslat(b.dataset.s, null, k[b.dataset.s].g));
-  gk.querySelectorAll('.sil').forEach(b => b.onclick = () => { if (confirm(SINIF[b.dataset.s].ad + ' kaydı silinsin mi?')) { kayitSil(b.dataset.s); girisEkrani() } });
+  gk.querySelectorAll('.sil').forEach(b => b.onclick = () => { if (b.dataset.emin) { kayitSil(b.dataset.s); girisEkrani() } else { b.dataset.emin = 1; b.textContent = 'Emin misin?'; b.classList.add('uyar'); setTimeout(() => { if (b.isConnected) { delete b.dataset.emin; b.textContent = 'Sil'; b.classList.remove('uyar') } }, 3000) } });
   // sınıf önizlemeleri: yürüyen karakter
   const tuvaller = [...gk.querySelectorAll('canvas[data-s]')]; let t = 0;
   clearInterval(girisEkrani._z);
@@ -139,6 +140,7 @@ function girisEkrani() {
 // ------------------------------------------------------------
 // AÇILIŞ
 // ------------------------------------------------------------
+addEventListener('pagehide', () => kaydet(true)); addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') kaydet(true) });
 function acilis() {
   ekranKur(); arayuzKur(); girisKur();
   dunyaKur();

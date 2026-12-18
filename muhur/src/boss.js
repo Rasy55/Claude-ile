@@ -38,7 +38,7 @@ function bossOldu(e) {
   for (const v of W.varliklar) if (v.cagrilmis || v.bossEki) { v.olu = true; v.olumT = 99 }
   W.alanlar = W.alanlar.filter(a => a.dost);
   const s = BOSS_BETIK[e.def.betik]; if (s && s.olum) s.olum(e);
-  afis(e.ad + ' yenildi!', 'Mühür sunağına git (E)');
+  setTimeout(() => afis(e.ad + ' yenildi!', 'Mühür sunağına git (E)'), 1800);
   sarsinti(6); ses('zafer'); bossPatlama(e);
   // ganimet: sınıfına göre güçlü silah + bir parça
   esyaKazan(esyaUret({ seviye: e.lvl + 1, nadir: 'mor', slot: 'silah', boss: e.def.id }), true);

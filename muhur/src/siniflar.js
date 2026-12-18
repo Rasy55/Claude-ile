@@ -174,7 +174,7 @@ const YETENEK = {
 
   // ===================== IŞIK MUHAFIZI =====================
   nurDarbesi: {
-    ad: 'Nur Darbesi', lvl: 1, ikon: 'sun-radiations', maliyet: { mana: 4 }, cd: 4, menzil: 16, hedef: 'dusman', tur: 'kutsal',
+    ad: 'Nur Darbesi', lvl: 1, ikon: 'sun-radiations', maliyet: { mana: 3 }, cd: 4, menzil: 16, hedef: 'dusman', tur: 'kutsal',
     aciklama: o => `Işıkla vurur: ${bicim(silahVurus(o) * 1.15)} kutsal hasar, 1 nur toplar.${sec(5) === 'a' ? ' Vuruş canının %3\'ünü yeniler.' : ''}`,
     kullan(o, h) { o.anim.vurT = 0.3; hasarVer(o, h, silahVurus(o) * 1.15, { tur: 'kutsal' }); nurEkle(o, 1); kutsalEfekt(h); ses('kutsal'); if (sec(5) === 'a') sifaVer(o, o, o.hpMax * 0.03, { krit: false, sessizYazi: true }) }
   },
@@ -274,7 +274,7 @@ function kaynakGuncelle(o, dt) {
   const S = SINIF[G.sinif];
   if (S.kaynak === 'ofke') { if (!o.savasta) o.kaynak = Math.max(0, o.kaynak - 6 * dt) }
   else {
-    const reg = (o.savasta ? 0.012 : 0.07) * (sec(20) === 'b' && G.sinif === 'buyucu' ? 1.6 : 1);
+    const reg = (o.savasta ? (G.sinif === 'isik' ? 0.02 : 0.012) : 0.07) * (sec(20) === 'b' && G.sinif === 'buyucu' ? 1.6 : 1);
     o.kaynak = Math.min(o.kaynakMax, o.kaynak + o.kaynakMax * reg * dt)
   }
   if (!o.savasta && G.sinif === 'isik' && o.nur > 0) { o.nurSonT = (o.nurSonT || 0) + dt; if (o.nurSonT > 8) { o.nur--; o.nurSonT = 6 } } else o.nurSonT = 0;
